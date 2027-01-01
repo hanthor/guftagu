@@ -16,7 +16,7 @@ class RoadTest {
     /** Does everything of [level] that one person can do alone. */
     private fun Store.doAll(level: Int) {
         val c = content; val m = c.metadata
-        (c.pointing.map { it.key } + c.routines.map { it.key } + c.boards.map { it.key } + When.SETS.map { it.key } + c.structuredInput.map { "si:${it.id}" } + c.watch.map { "watch:${it.video}" } + c.books.map { "book:${it.id}" } + c.phonemes.map { "phonemes:${it.id}" } +
+        (c.pointing.map { it.key } + c.routines.map { it.key } + c.boards.map { it.key } + When.SETS.map { it.key } + c.maps.map { it.key } + c.structuredInput.map { "si:${it.id}" } + c.watch.map { "watch:${it.video}" } + c.books.map { "book:${it.id}" } + c.phonemes.map { "phonemes:${it.id}" } +
             c.strips.map { "strip:${it.id}" } + c.allStories.map { "story:${it.id}" } + c.dialogues.map { "talk:${it.id}" } + c.silentVideos.map { "silent:${it.id}" } + c.topics.indices.map { "topic:$it" } + c.shows.map { "show:${it.id}" } +
             (c.clips + others).map { "clip:${it.id}" } + listOf("make:ghar:1", "make:ghar:2", "chai:1", "chai:2", "sprint:work") + (0..5).flatMap { listOf("form:$it", "act:$it", "keep:$it", "say:$it") }).forEach(::finish)
         repeat(3) { day++; listOf(YesNo.KEY, Refresh.KEY, Questions.KEY, Questions.GAME, Sayable.PAGE, "tell").forEach(::finish) }

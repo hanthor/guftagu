@@ -4895,6 +4895,64 @@ About this scene | اس منظر کے بارے میں | इस सीन के 
 Tell your guide the whole story, from beginning to end, as if they hadn't seen it. | اپنے رہنما کو شروع سے آخر تک پوری کہانی سنائیے، جیسے انھوں نے دیکھی ہی نہ ہو۔ | अपने रहनुमा को शुरू से आख़िर तक पूरी कहानी सुनाइए, जैसे उन्होंने देखी ही न हो।
 Then talk about it | پھر اس پر بات کیجیے | फिर उस पर बात कीजिए
 We wrote these questions from published accounts of each story, not while watching. If a scene is different, trust the film. | یہ سوال ہم نے ہر کہانی کے شائع شدہ خلاصوں سے لکھے ہیں، فلم دیکھتے ہوئے نہیں۔ منظر الگ ہو تو فلم کی مانیے۔ | ये सवाल हमने हर कहानी के छपे हुए सारांशों से लिखे हैं, फ़िल्म देखते हुए नहीं। सीन अलग हो तो फ़िल्म की मानिए।
+
+# The map game, and the packs of town words
+Find the way | راستہ ڈھونڈیے | रास्ता ढूँढिए
+Turn right, go past the bank: drive a car where the voice says. | دائیں مڑیے، بینک سے آگے جائیے: گاڑی وہاں لے جائیے جہاں آواز کہے۔ | दाएँ मुड़िए, बैंक से आगे जाइए: गाड़ी वहाँ ले जाइए जहाँ आवाज़ कहे।
+Listen, and take the car where the voice says. There's nothing to read or say. | سنیے، اور جہاں آواز کہے، گاڑی وہیں لے جائیے۔ نہ کچھ پڑھنا ہے، نہ بولنا۔ | सुनिए, और जहाँ आवाज़ कहे, गाड़ी वहीं ले जाइए। न कुछ पढ़ना है, न बोलना।
+Listen, then tap the car | سنیے، پھر گاڑی کو چھوئیے | सुनिए, फिर गाड़ी को छुइए
+Listen, and tap where the car goes | سنیے، اور جہاں گاڑی جائے گی وہاں چھوئیے | सुनिए, और जहाँ गाड़ी जाएगी वहाँ छुइए
+The yellow lights are the front of the car. Right and left are the driver's. | پیلی بتیاں گاڑی کے آگے ہیں۔ دایاں اور بایاں ڈرائیور کا ہے۔ | पीली बत्तियाँ गाड़ी के आगे हैं। दायाँ और बायाँ ड्राइवर का है।
+Only you look at the screen: it shows where the car goes. | اسکرین صرف آپ دیکھیے: اس پر دکھایا گیا ہے کہ گاڑی کہاں جائے گی۔ | स्क्रीन सिर्फ़ आप देखिए: उस पर दिखाया गया है कि गाड़ी कहाँ जाएगी।
+Drive there yourself, and say this. | گاڑی خود وہاں لے جائیے، اور یہ کہیے۔ | गाड़ी ख़ुद वहाँ ले जाइए, और यह कहिए।
+Say this. They drive the car. | یہ کہیے۔ گاڑی وہ چلائیں گے۔ | यह कहिए। गाड़ी वे चलाएँगे।
+Further along the same road is right too. | اسی سڑک پر اور آگے جانا بھی صحیح ہے۔ | उसी सड़क पर और आगे जाना भी सही है।
+This is everything the voice said. Hear it again whenever you like. | آواز نے یہی سب کہا۔ جب جی چاہے پھر سنیے۔ | आवाज़ ने यही सब कहा। जब जी चाहे फिर सुनिए।
+In the neighbourhood | محلے میں | मोहल्ले में
+The school, the mosque, the temple and the bakery | اسکول، مسجد، مندر اور بیکری | स्कूल, मस्जिद, मंदिर और बेकरी
+A toy car, and a big sheet of paper with these roads and six places drawn on it | ایک کھلونا گاڑی، اور ایک بڑا کاغذ جس پر یہ سڑکیں اور چھ جگہیں بنی ہوں | एक खिलौना गाड़ी, और एक बड़ा काग़ज़ जिस पर ये सड़कें और छह जगहें बनी हों
+Over the bridge | پل کے پار | पुल के पार
+The bank, the post office and the hospital, on two sides of a river | بینک، ڈاک خانہ اور ہسپتال، دریا کے دونوں طرف | बैंक, डाकख़ाना और अस्पताल, नदी के दोनों तरफ़
+A toy car, and a big sheet of paper with a river, a bridge, these roads and six places drawn on it | ایک کھلونا گاڑی، اور ایک بڑا کاغذ جس پر دریا، پل، یہ سڑکیں اور چھ جگہیں بنی ہوں | एक खिलौना गाड़ी, और एक बड़ा काग़ज़ जिस पर नदी, पुल, ये सड़कें और छह जगहें बनी हों
+Across the city | شہر کے اس پار | शहर के उस पार
+The bus station, the police station and the museum | بس اڈا، تھانہ اور عجائب گھر | बस अड्डा, थाना और अजायबघर
+A toy car, and a big sheet of paper with a river, a bridge, two crossroads and six places drawn on it | ایک کھلونا گاڑی، اور ایک بڑا کاغذ جس پر دریا، پل، دو چوراہے اور چھ جگہیں بنی ہوں | एक खिलौना गाड़ी, और एक बड़ा काग़ज़ जिस पर नदी, पुल, दो चौराहे और छह जगहें बनी हों
+Shops | دکانیں | दुकानें
+What each of them sells | کس دکان پر کیا ملتا ہے | किस दुकान पर क्या मिलता है
+The rooms of a house | گھر کے کمرے | घर के कमरे
+Where people cook, sleep and wash | لوگ کہاں کھانا پکاتے، سوتے اور نہاتے ہیں | लोग कहाँ खाना पकाते, सोते और नहाते हैं
+In the traffic | سڑک پر | सड़क पर
+From the horse cart to the metro | تانگے سے میٹرو تک | ताँगे से मेट्रो तक
+More places in town | شہر کی اور جگہیں | शहर की और जगहें
+For work, for travel and for a day out | کام، سفر اور سیر کے لیے | काम, सफ़र और सैर के लिए
+More people at work | کام کرنے والے اور لوگ | काम करने वाले और लोग
+In the shop, on the ladder and at the gate | دکان میں، سیڑھی پر اور دروازے پر | दुकान में, सीढ़ी पर और दरवाज़े पर
+What they do at work | وہ کام پر کیا کرتے ہیں | वे काम पर क्या करते हैं
+A job, and what is done there | ایک کام، اور اس میں کیا کیا جاتا ہے | एक काम, और उसमें क्या किया जाता है
+Talks that stretch you | لمبی بات، کھل کر | लंबी बात, खुलकर
+Argue for a view, explain your work, give a short talk | اپنی رائے منوائیے، اپنا کام سمجھائیے، چھوٹی سی تقریر کیجیے | अपनी राय मनवाइए, अपना काम समझाइए, छोटी-सी तक़रीर कीजिए
+Give this twenty or thirty minutes each time you meet. Keep two or three subjects going, and come back to them for days: each day has a new question about them. | ہر ملاقات میں بیس تیس منٹ اسے دیجیے۔ دو تین موضوع ساتھ ساتھ چلائیے اور کئی دن تک انہی پر لوٹیے: ہر دن ان پر ایک نیا سوال ہے۔ | हर मुलाक़ात में बीस-तीस मिनट इसे दीजिए। दो-तीन मौज़ू साथ-साथ चलाइए और कई दिन तक उन्हीं पर लौटिए: हर दिन उन पर एक नया सवाल है।
+Argue for a view | اپنی رائے منوائیے | अपनी राय मनवाइए
+Say what you think and defend it, while your guide takes the other side. | جو سوچتے ہیں وہ کہیے اور اس پر قائم رہیے، جبکہ آپ کے رہنما دوسری طرف سے بولیں گے۔ | जो सोचते हैं वह कहिए और उस पर क़ायम रहिए, जबकि आपके रहनुमा दूसरी तरफ़ से बोलेंगे।
+Something you have a firm view on | ایسی بات جس پر آپ کی پکی رائے ہو | ऐसी बात जिस पर आपकी पक्की राय हो
+Explain what you do | اپنا کام سمجھائیے | अपना काम समझाइए
+Your work, what you studied, or what you love doing, to someone who knows nothing about it. | آپ کا کام، آپ کی پڑھائی یا آپ کا شوق، کسی ایسے کو جو اس کے بارے میں کچھ نہیں جانتا۔ | आपका काम, आपकी पढ़ाई या आपका शौक़, किसी ऐसे को जो उसके बारे में कुछ नहीं जानता।
+What you'll explain | آپ کیا سمجھائیں گے | आप क्या समझाएँगे
+Give a short talk | چھوٹی سی تقریر کیجیے | छोटी-सी तक़रीर कीजिए
+Five minutes on your feet, and questions at the end. | پانچ منٹ کھڑے ہو کر، اور آخر میں سوال۔ | पाँच मिनट खड़े होकर, और आख़िर में सवाल।
+What your talk is about | آپ کس بارے میں بولیں گے | आप किस बारे में बोलेंगे
+Day %d | دن %d | दिन %d
+Subjects so far: %d | اب تک کے موضوع: %d | अब तक के मौज़ू: %d
+Go on with the next question | اگلے سوال پر چلیے | अगले सवाल पर चलिए
+We've finished with this subject | اس موضوع پر بات پوری ہو گئی | इस मौज़ू पर बात पूरी हो गई
+You've finished with this subject. | آپ اس موضوع پر پوری بات کر چکے ہیں۔ | आप इस मौज़ू पर पूरी बात कर चुके हैं।
+Listen to yourself and mark it | خود کو سنیے اور نشان لگائیے | ख़ुद को सुनिए और निशान लगाइए
+Give it again | پھر سے بولیے | फिर से बोलिए
+Record myself talking | اپنی بات ریکارڈ کیجیے | अपनी बात रिकॉर्ड कीजिए
+Say what you think and why. When your guide disagrees, answer that too. Go on for ten minutes or more. | بتائیے کہ آپ کیا سوچتے ہیں اور کیوں۔ جب آپ کے رہنما نہ مانیں تو اس کا جواب بھی دیجیے۔ دس منٹ یا اس سے زیادہ بولیے۔ | बताइए कि आप क्या सोचते हैं और क्यों। जब आपके रहनुमा न मानें तो उसका जवाब भी दीजिए। दस मिनट या उससे ज़्यादा बोलिए।
+Go slowly and leave nothing out. Where a word is missing, describe the thing, and ask for its name. Go on for ten minutes or more. | آہستہ آہستہ بتائیے اور کچھ نہ چھوڑیے۔ جہاں لفظ نہ ملے، چیز کا حال بتائیے اور اس کا نام پوچھیے۔ دس منٹ یا اس سے زیادہ بولیے۔ | धीरे-धीरे बताइए और कुछ न छोड़िए। जहाँ लफ़्ज़ न मिले, चीज़ का हाल बताइए और उसका नाम पूछिए। दस मिनट या उससे ज़्यादा बोलिए।
+Take a few minutes to get ready, but don't write it out. Then speak without stopping, and leave the questions for the end. | تیاری کے لیے چند منٹ لیجیے، پر سب کچھ لکھیے مت۔ پھر رکے بغیر بولیے، اور سوال آخر کے لیے رکھیے۔ | तैयारी के लिए कुछ मिनट लीजिए, पर सब कुछ लिखिए मत। फिर रुके बिना बोलिए, और सवाल आख़िर के लिए रखिए।
+Take five or ten minutes, or up to fifteen. If you don't know a word, say it another way, or say it in English and go on. | پانچ دس منٹ لیجیے، یا زیادہ سے زیادہ پندرہ۔ کوئی لفظ نہ آئے تو اسے دوسرے طریقے سے کہیے، یا انگریزی میں کہہ کر آگے بڑھیے۔ | पाँच-दस मिनट लीजिए, या ज़्यादा से ज़्यादा पंद्रह। कोई लफ़्ज़ न आए तो उसे दूसरे तरीक़े से कहिए, या अंग्रेज़ी में कहकर आगे बढ़िए।
 Days, the clock and the weather | دن، گھڑی اور موسم | दिन, घड़ी और मौसम
 Hear a day, a time or the weather, and find it on a calendar or a clock. | کوئی دن، وقت یا موسم سنیے، اور اسے کیلنڈر یا گھڑی پر ڈھونڈیے۔ | कोई दिन, वक़्त या मौसम सुनिए, और उसे कैलेंडर या घड़ी पर ढूँढिए।
 Listen, and tap what you hear. There's nothing to read or say. | سنیے، اور جو سنیں اسے چھوئیے۔ نہ کچھ پڑھنا ہے، نہ بولنا۔ | सुनिए, और जो सुनें उसे छुइए। न कुछ पढ़ना है, न बोलना।
@@ -4946,27 +5004,3 @@ Say the question aloud, then tap it to hear the answer. Once you're sure, tap th
 You found all %d by asking. | آپ نے پوچھ پوچھ کر سب %d ڈھونڈ لیے۔ | आपने पूछ-पूछकर सब %d ढूँढ लिए।
 Questions it took: %s | کتنے سوال لگے: %s | कितने सवाल लगे: %s
 Hear the questions again | سوال پھر سے سنیے | सवाल फिर से सुनिए
-Talks that stretch you | لمبی بات، کھل کر | लंबी बात, खुलकर
-Argue for a view, explain your work, give a short talk | اپنی رائے منوائیے، اپنا کام سمجھائیے، چھوٹی سی تقریر کیجیے | अपनी राय मनवाइए, अपना काम समझाइए, छोटी-सी तक़रीर कीजिए
-Give this twenty or thirty minutes each time you meet. Keep two or three subjects going, and come back to them for days: each day has a new question about them. | ہر ملاقات میں بیس تیس منٹ اسے دیجیے۔ دو تین موضوع ساتھ ساتھ چلائیے اور کئی دن تک انہی پر لوٹیے: ہر دن ان پر ایک نیا سوال ہے۔ | हर मुलाक़ात में बीस-तीस मिनट इसे दीजिए। दो-तीन मौज़ू साथ-साथ चलाइए और कई दिन तक उन्हीं पर लौटिए: हर दिन उन पर एक नया सवाल है।
-Argue for a view | اپنی رائے منوائیے | अपनी राय मनवाइए
-Say what you think and defend it, while your guide takes the other side. | جو سوچتے ہیں وہ کہیے اور اس پر قائم رہیے، جبکہ آپ کے رہنما دوسری طرف سے بولیں گے۔ | जो सोचते हैं वह कहिए और उस पर क़ायम रहिए, जबकि आपके रहनुमा दूसरी तरफ़ से बोलेंगे।
-Something you have a firm view on | ایسی بات جس پر آپ کی پکی رائے ہو | ऐसी बात जिस पर आपकी पक्की राय हो
-Explain what you do | اپنا کام سمجھائیے | अपना काम समझाइए
-Your work, what you studied, or what you love doing, to someone who knows nothing about it. | آپ کا کام، آپ کی پڑھائی یا آپ کا شوق، کسی ایسے کو جو اس کے بارے میں کچھ نہیں جانتا۔ | आपका काम, आपकी पढ़ाई या आपका शौक़, किसी ऐसे को जो उसके बारे में कुछ नहीं जानता।
-What you'll explain | آپ کیا سمجھائیں گے | आप क्या समझाएँगे
-Give a short talk | چھوٹی سی تقریر کیجیے | छोटी-सी तक़रीर कीजिए
-Five minutes on your feet, and questions at the end. | پانچ منٹ کھڑے ہو کر، اور آخر میں سوال۔ | पाँच मिनट खड़े होकर, और आख़िर में सवाल।
-What your talk is about | آپ کس بارے میں بولیں گے | आप किस बारे में बोलेंगे
-Day %d | دن %d | दिन %d
-Subjects so far: %d | اب تک کے موضوع: %d | अब तक के मौज़ू: %d
-Go on with the next question | اگلے سوال پر چلیے | अगले सवाल पर चलिए
-We've finished with this subject | اس موضوع پر بات پوری ہو گئی | इस मौज़ू पर बात पूरी हो गई
-You've finished with this subject. | آپ اس موضوع پر پوری بات کر چکے ہیں۔ | आप इस मौज़ू पर पूरी बात कर चुके हैं।
-Listen to yourself and mark it | خود کو سنیے اور نشان لگائیے | ख़ुद को सुनिए और निशान लगाइए
-Give it again | پھر سے بولیے | फिर से बोलिए
-Record myself talking | اپنی بات ریکارڈ کیجیے | अपनी बात रिकॉर्ड कीजिए
-Say what you think and why. When your guide disagrees, answer that too. Go on for ten minutes or more. | بتائیے کہ آپ کیا سوچتے ہیں اور کیوں۔ جب آپ کے رہنما نہ مانیں تو اس کا جواب بھی دیجیے۔ دس منٹ یا اس سے زیادہ بولیے۔ | बताइए कि आप क्या सोचते हैं और क्यों। जब आपके रहनुमा न मानें तो उसका जवाब भी दीजिए। दस मिनट या उससे ज़्यादा बोलिए।
-Go slowly and leave nothing out. Where a word is missing, describe the thing, and ask for its name. Go on for ten minutes or more. | آہستہ آہستہ بتائیے اور کچھ نہ چھوڑیے۔ جہاں لفظ نہ ملے، چیز کا حال بتائیے اور اس کا نام پوچھیے۔ دس منٹ یا اس سے زیادہ بولیے۔ | धीरे-धीरे बताइए और कुछ न छोड़िए। जहाँ लफ़्ज़ न मिले, चीज़ का हाल बताइए और उसका नाम पूछिए। दस मिनट या उससे ज़्यादा बोलिए।
-Take a few minutes to get ready, but don't write it out. Then speak without stopping, and leave the questions for the end. | تیاری کے لیے چند منٹ لیجیے، پر سب کچھ لکھیے مت۔ پھر رکے بغیر بولیے، اور سوال آخر کے لیے رکھیے۔ | तैयारी के लिए कुछ मिनट लीजिए, पर सब कुछ लिखिए मत। फिर रुके बिना बोलिए, और सवाल आख़िर के लिए रखिए।
-Take five or ten minutes, or up to fifteen. If you don't know a word, say it another way, or say it in English and go on. | پانچ دس منٹ لیجیے، یا زیادہ سے زیادہ پندرہ۔ کوئی لفظ نہ آئے تو اسے دوسرے طریقے سے کہیے، یا انگریزی میں کہہ کر آگے بڑھیے۔ | पाँच-दस मिनट लीजिए, या ज़्यादा से ज़्यादा पंद्रह। कोई लफ़्ज़ न आए तो उसे दूसरे तरीक़े से कहिए, या अंग्रेज़ी में कहकर आगे बढ़िए।

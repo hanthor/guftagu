@@ -260,6 +260,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
             Act.POINT -> c.pointing.find { it.id == id }?.let { task("First words, one at a time", it.title, it.sub, "Two pictures to begin with. Another joins when you know them by ear.") }
             Act.DO -> c.routines.find { it.id == id }?.let { task("Hear it and do it", it.title, it.sub, "Hear a command and do it. The body remembers what the ear alone forgets.") }
             Act.PUT -> c.boards.find { it.id == id }?.let { task("Put it there", it.title, it.sub, "Hear where something goes, and put it there.") }
+            Act.WAY -> c.maps.find { it.id == id }?.let { task("Find the way", it.title, it.sub, "Turn right, go past the bank: drive a car where the voice says.") }
             Act.WHEN -> When.find(id)?.let { task("Days, the clock and the weather", it.title, it.sub, "Hear a day, a time or the weather, and find it on a calendar or a clock.") }
             Act.YESNO -> task("Yes or no?", null, "Hear a sentence about a picture you know. Is it true?", "Some sentences are true and some aren't. Only one thing is ever wrong.")
             Act.QUESTIONS -> if (i.key == Questions.GAME) task("Now you ask", null, "Six journeys, and one of them is meant. Ask until you know which.", "No one question is enough. Listen to each answer, and see which pictures it leaves.")
