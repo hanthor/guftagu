@@ -163,6 +163,7 @@ object Road {
         // ---- Level 6
         RoadItem("P6-02", "Focus sprints & lifestyle", "Rate real-life domains and track two-stage sprints", "world", "sprints", "/sprints", 1) { of("sprint:") + of("un6:") },
         RoadItem("P6-05", "Shows and podcasts", "Listen there, come back, and talk about it here.", "city", "part:world", "/shows", 4) { shows(beyond = true) },
+        RoadItem("P6-06", "Making room in the week", "Bigger changes, one at a time: for you, your family or your team", "family", Week.ROOM, "/room", 0),
     )
 
     /** What is built, wholly or in part, and has no step of its own, with the reason. */
@@ -172,7 +173,7 @@ object Road {
         "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
         "P4-07" to "the films of P3-04",
         "P5-02" to "how each recording is worked through", "P5-10" to "the dictionary so far",
-        "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far", "P6-06" to "the week of P4-13 so far",
+        "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far",
     )
 
     /** The page that keeps what helpers recorded. */

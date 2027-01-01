@@ -288,7 +288,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     private fun weekIdea(id: String) = content.week.find { it.id == id }
     private fun weekPartOf(id: String) = WeekPart.entries.find { it.wire == id }
     private fun WeekPart.data(): dynamic = json("id" to wire, "label" to label, "about" to about, "pic" to pic, "how" to week.how[this]?.wire)
-    private fun WeekIdea.data(): dynamic = json("id" to id, "todo" to todo.let { if (!set.urduOnly) it.en else if (set.appInHi) it.hi else it.ur }, "say" to say.forSpeaker(set.feminine).data())
+    private fun WeekIdea.data(): dynamic = json("id" to id, "todo" to gist(todo), "say" to say.forSpeaker(set.feminine).data(), "where" to making?.where?.label, "start" to making?.start?.let(::gist))
     fun weekPart(id: String): dynamic = weekPartOf(id)?.data()
     /** The parts of the week by what the learner said of each, with those not looked at yet before those left as they are. */
     fun weekParts() = listOf(WeekHow.LIVED, WeekHow.COULD, null, WeekHow.OUT).data { h -> json("heading" to (h?.heading ?: "Not looked at yet"), "parts" to week.parts(h).data { it.data() }) }
@@ -297,6 +297,13 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** What there is to take up, or none until the learner has said where they live. */
     fun weekIdeas(part: String) = weekPartOf(part)?.let { p -> people.living?.let { week.ideas(content.week, p, it) } }.orEmpty().data { it.data() }
     fun weekRoom() = week.room
+    /** Whose week there is to be more room in, and where in it. */
+    fun roomFor() = RoomFor.entries.toList().data { json("id" to it.wire, "label" to it.label, "on" to (it == week.whose)) }
+    fun roomIn() = RoomIn.entries.toList().data { json("id" to it.wire, "label" to it.label) }
+    fun roomMake(whose: String) { week.makeRoom(RoomFor.entries.find { it.wire == whose } ?: return) }
+    /** The bigger changes for them, [at] one place or with a blank anywhere. None until they've said whose week it is and where they live. */
+    fun roomIdeas(at: String) = week.whose?.let { w -> people.living?.let { week.making(content.week, w, RoomIn.entries.find { it.wire == at }, it) } }.orEmpty().data { it.data() }
+    fun roomPass(idea: String) = week.pass(idea)
     fun weekHas(idea: String) = week.has(idea)
     fun weekChoose(idea: String) = weekIdea(idea)?.let { week.choose(it, store.day()) } == true
     fun weekChooseOwn(part: String, own: String) = weekPartOf(part)?.let { week.choose(it, own, store.day()) } == true

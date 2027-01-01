@@ -74,5 +74,18 @@ class WeekScreensTest {
         go("asking"); go("${Week.PAGE}:friends"); tap("Meet new people"); assertTrue(shows("People you've met"))
     }
 
+    @Test fun aFamilyMakesRoomOneIdeaAtATime() {
+        val all = language.content.week; fun left(at: RoomIn?) = week.making(all, RoomFor.FAMILY, at, Living.NEAR)
+        mount(); go(Week.PAGE); tap("Making room in the week"); assertFalse(shows("Where could there be room?")); tap("My family"); tap("Where some people speak the language"); assertTrue(shows("Where could there be room?"))
+        val first = left(null); assertTrue(shows(first[0].todo.en)); assertTrue(shows(first[0].making!!.start.en)); assertFalse(shows(first[1].todo.en), "one at a time"); shot("room")
+        tap("Another idea"); assertFalse(shows(first[0].todo.en)); assertTrue(shows(first[1].todo.en))
+        tap("Study"); val study = left(RoomIn.STUDY); assertTrue(shows(study[0].todo.en)); tap("I'll try this"); assertTrue(shows("You've chosen this")); assertEquals(study[0].id, week.trying.single().idea); shot("room-chosen")
+        tap("Another idea"); assertTrue(shows(study[1].todo.en)); assertTrue(shows("What you're trying"))
+        tap(study[0].todo.en); assertTrue(shows("The first step")); assertTrue(shows(study[0].making!!.start.en)); shot("room-change"); tap("It's part of my week now"); assertTrue(week.changes.single().kept)
+        assertEquals(RoomFor.FAMILY, MyWeek(saved).whose); assertFalse("family" in store.export().substringAfter("\"week"), "not in what a backup takes")
+    }
+
+    @Test fun roomForATeamFitsATablet() { size = 1280 to 800; people.live(Living.FAR); week.makeRoom(RoomFor.TEAM); mount(); go(Week.ROOM); assertTrue(shows("My team")); assertTrue(shows("The first step")); shot("room-tablet") }
+
     @Test fun aTabletHasRoomForIt() { size = 1280 to 800; people.live(Living.NEAR); week.mark(WeekPart.MEDIA, WeekHow.LIVED); week.choose(language.content.week.first { it.id == "home-list" }, 98); mount(); go(Week.PAGE); assertTrue(shows("What you're trying")); shot("tablet") }
 }
