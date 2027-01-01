@@ -183,6 +183,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "sketch" -> SketchScreen(env, arg, go)
                     "roles" -> RolePlaysScreen(env, go)
                     Bingo.KEY -> BingoScreen(env)
+                    Market.KEY -> MarketScreen(env, arg, go)
                     RolePlay.KIND -> env.content.rolePlays.find { it.id == arg }?.let { RolePlayScreen(env, it) } ?: RolePlaysScreen(env, go)
                     Swaps.PAGE -> SwapsScreen(env, go)
                     Swaps.ONE -> arg.split(':').let { a -> env.content.rolePlays.find { it.id == a[0] }?.let { r -> if (a.size == 3) SwapStepScreen(env, r, a[1].toInt(), EventStep.entries[a[2].toInt()], go) else SwapScreen(env, r, go) } } ?: SwapsScreen(env, go)
