@@ -125,7 +125,7 @@ object Road {
         // ---- Level 3
         RoadItem("P3-01", "Familiar stories", "Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening.", "tale", "part:stories", "/stories", 4) { of("story", content.bridge.map { it.id }) },
         RoadItem("P3-02", "How a day goes", "Buying bread, catching a bus: told step by step by someone who does it", "bazaar", Events.PAGE, "/events", 3, helper = true) { told("event-", "event-place_", "event-way_", "event-thing_") },
-        RoadItem("P3-03", "Shared memories", GUIDES, "friends", "interviews", "/interviews", 1, helper = true) { of("interview", listOf("shared_outing", "old_photo")) },
+        RoadItem("P3-03", "Remember when we…", "Do something together, and next time tell each other what happened", "friends", Shared.PAGE, "/remember", 2, helper = true) { store.ideas.values.count { it.kind == ListKind.DAYS && Events.key(it.id) in store.finished } },
         RoadItem("P3-04", "Wordless shorts to narrate", "Wordless CC-BY shorts to narrate live or retell smoothly", "world", "silents", "/silent", 3, speaks = true) { of("silent:") },
         RoadItem("P3-05", "Be me for a while", "Hear what you could say, then say it yourself", "speaking", Swaps.PAGE, "/swaps", 3, helper = true, speaks = true) { of("${Swaps.ONE}:") },
         RoadItem("P3-05", "Conversations", "You take one side", "talks", "part:talks", "/talks", 4, speaks = true) { of("talk:") },

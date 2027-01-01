@@ -294,6 +294,15 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         store.list(Lists.idea(content.rolePlays[0], 2L)); go("${Events.STEP}:play-${content.rolePlays[0].id}"); look("a role-play on the list"); go(Lists.PAGE); press(Lists.PAGE)
     }
 
+    @Test fun `a day they shared, and its photos`() = walk {
+        welcomed(); voice = true; val names = listOf("aaaaaa", "bbbbbb").map(Shared::name); phone.picked = names
+        go(Shared.PAGE); look("no days yet"); val i = Lists.idea(ListKind.DAYS, "میلہ", 1L, emptyList())!!; store.list(i)
+        go("${Events.STEP}:${i.id}"); look("before the day"); go("${Shared.ALBUM}:${i.id}"); look("no photos yet")
+        env.photos.add(i.id, names); env.photos.add("own-9", listOf(Shared.name("cccccc"))); go("${Shared.ALBUM}:${i.id}"); look("its photos"); go(Shared.PAGE); look("a day, and lost photos")
+        for (st in EventStep.entries) { store.event(i.id) { EventRun(true, listOf("ایک", "دو", "تین"), story = "private_1", done = st.ordinal) }; go("${Events.STEP}:${i.id}:${st.ordinal}"); look("day $st") }
+        go("${Shared.HEAR}:${i.id}"); look("its recording")
+    }
+
     @Test fun `a helper who plays the learner`() = walk {
         welcomed(); voice = true
         val r = content.rolePlays[0]

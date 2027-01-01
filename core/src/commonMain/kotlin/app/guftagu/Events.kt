@@ -71,7 +71,7 @@ object Events {
         val from = starts.sorted().filter { it < whole - SHORT }.fold(listOf(0f)) { l, s -> if (s - l.last() < SHORT) l else l + s }
         return from.mapIndexed { i, s -> StoryDraftSegment(s, from.getOrNull(i + 1) ?: whole, "", "", "") }
     }
-    private const val SHORT = 1f
+    internal const val SHORT = 1f
 
     private fun about(g: InterviewGuide, what: Line) = Line("${g.line.ur}: ${what.ur}", "${g.line.hi}: ${what.hi}", "${g.line.ro}: ${what.ro}", "${g.line.en}: ${what.en}")
     /** What to say to the helper at the start. */

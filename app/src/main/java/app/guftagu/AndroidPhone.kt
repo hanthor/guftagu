@@ -16,11 +16,14 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalView
@@ -125,6 +128,8 @@ class AndroidPhone(
 
     override fun image(path: String): androidx.compose.ui.graphics.ImageBitmap? {
         if (path.startsWith("https://")) return remoteImage(path)
+        // Not among [images]: what was deleted has to be gone.
+        if (Shared.mine(path)) return photoFiles?.image(path)?.asImageBitmap()
         val key = "${Language.folder()}/$path"
         synchronized(images) { images.get(key) }?.let { return it }
         return runCatching { context.assets.open(key).use { BitmapFactory.decodeStream(it) }?.asImageBitmap() }.getOrNull()
@@ -213,6 +218,23 @@ class AndroidPhone(
         }
         return { launcher.launch(arrayOf("audio/*", "application/ogg")) }
     }
+
+    private val photoFiles get() = (context.applicationContext as? GuftaguApp)?.photoFiles
+    override val canAddPhotos: Boolean = true
+    /** The phone's own photo picker, which shows the app nothing but what is chosen, so it needs no permission. */
+    @Composable override fun photoPicker(room: Int, done: (List<String>, Boolean) -> Unit): () -> Unit {
+        val files = photoFiles; val heard by rememberUpdatedState(done); val most by rememberUpdatedState(room)
+        val launcher = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(Shared.PHOTOS)) { uris ->
+            if (uris.isEmpty() || files == null) return@rememberLauncherForActivityResult
+            val some = uris.take(most)
+            kotlin.concurrent.thread(name = "guftagu-photos") {
+                val kept = files.keep(some) { context.contentResolver.openInputStream(it) }
+                android.os.Handler(android.os.Looper.getMainLooper()).post { heard(kept, kept.size < some.size) }
+            }
+        }
+        return { launcher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    }
+    override fun dropPhotos(names: Collection<String>) { photoFiles?.drop(names) }
 
     override fun qrBitmap(text: String, sizePx: Int) = renderQrBitmap(text, sizePx)
 

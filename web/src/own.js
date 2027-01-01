@@ -16,11 +16,13 @@ import asks from './asks.js'
 import beside from './sentences.js'
 import discussing from './discuss.js'
 import lookingBack from './lookback.js'
+import * as photo from './photos.js'
 import passing from './passon.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js). */
 export default function pages(kit) {
   const { tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush } = kit
+  const shown = kit.image; kit.image = p => p.startsWith('mine/') ? photo.address(p) : shown(p)
   const own = () => kit.web().mine, at = () => new URLSearchParams(location.search)
   const FAILED = k("The microphone didn't start. Allow it in the browser's settings and try again."), NOTHING = k('Nothing was recorded this time.'), FULL = k("This browser couldn't keep the recording. Private windows don't, and there may be no room left.")
   // Whatever else is read or played here ends a recording that is playing.
@@ -43,7 +45,7 @@ export default function pages(kit) {
   // ---- Telling something, and listening back.
   /** Has here the texts that what was told is about: an everyday event, or something told to a helper. */
   async function texts(more = '') {
-    const all = [more, ...own().rounds()], { load } = kit, need = [all.some(r => r.startsWith('event-')) && [load.interviews, load.roles], all.some(r => r.startsWith('tale-')) && [load.stories, load.bridge, load.tales, load.stretch, load.turns], all.some(r => r.startsWith('form-')) && [load.real], all.some(r => r.startsWith('past:')) && [load.sittings]].flat().filter(Boolean)
+    const all = [more, ...own().rounds()], { load } = kit, need = [all.some(r => r.startsWith('event-')) && [load.interviews, load.roles, load.shared], all.some(r => r.startsWith('tale-')) && [load.stories, load.bridge, load.tales, load.stretch, load.turns], all.some(r => r.startsWith('form-')) && [load.real], all.some(r => r.startsWith('past:')) && [load.sittings]].flat().filter(Boolean)
     await Promise.all(need.map(f => f())).catch(() => {})
   }
   const talking = on => document.querySelector('main')?.classList.toggle('talking', on)
@@ -54,7 +56,7 @@ export default function pages(kit) {
   }
   async function tell() {
     const mine = location.href; await texts(at().get('q') || ''); if (mine !== location.href) return
-    const q = at(), a = own().ask(q.get('q') || '', +q.get('again') || 0); if (!a) return lost()
+    const q = at(), a = own().ask(q.get('q') || '', +q.get('again') || 0); if (!a) return lost(); await photo.ready(a.pages).catch(() => {}); if (mine !== location.href) return
     const their = a.round.startsWith('theirs:'), drawn = their && await sheet(a.round.slice(7)); if (mine !== location.href) return
     const signal = kit.signal(), [time] = timed(), count = h('p', { class: 'clock', role: 'timer' }, '0:00'), problem = h('p', { class: 'hide', role: 'alert' }); let rec = null, busy = false
     const main = button(tr('Start talking'), () => rec ? rec.stop() : start(), 'main', 'mic')

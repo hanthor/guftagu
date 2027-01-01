@@ -52,7 +52,7 @@ internal fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.second
     val s = env.store
     val v = env.voiceNote
     // A picture story keeps its pictures in sight.
-    val pages = remember(round) { Retellings.pages(round?.id) }
+    val pages = remember(round) { Retellings.pages(round?.id).ifEmpty { Events.of(round?.id.orEmpty())?.let(env.photos::of).orEmpty() } }
     // And so does a story that the guide drew.
     val drawn = remember(round) { GuideStories.of(round?.id, env.privateLibrary.stories)?.sketch }; val back = pages.isNotEmpty() || GuideStories.holds(round?.id.orEmpty())
     val topic = round?.let { Topic(it.line, if (back) Retellings.HELPERS else ANSWER) } ?: env.content.topics.getOrNull(again?.topic ?: -1) ?: Telling.DAY
