@@ -193,7 +193,7 @@ function welcome(step = 0) {
 }
 let fetching = null
 /** Has the Urdu and Hindi for the app's texts ready (even when English is the UI language, e.g. for word lookups). */
-async function allWords() { if (!web || words) return; await (fetching ??= Promise.all([reading(A.urdu), reading(A.hindi)]).then(([u, h]) => { web.tongues(u, h); words = true }).finally(() => { fetching = null })) }
+async function allWords() { if (!web || words) return; await (fetching ??= Promise.all([reading(A.urdu), reading(A.hindi), reading(A.names)]).then(([u, h, n]) => { web.tongues(u, h); web.names(n); words = true }).finally(() => { fetching = null })) }
 /** Has the Urdu and Hindi for the app's texts ready, if they're needed now. */
 async function tongues() { if (!web || words || app() === 'en') return; await allWords() }
 function broken() { page({ title: 'Guftagu', heading: false }, h('h1', {}, tr("Guftagu couldn't load.")), h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => location.reload(), 'main')) }
@@ -394,7 +394,7 @@ function finding() {
   const put = m => new Promise((ok, no) => { open.set(++n, [ok, no]); w.postMessage({ ...m, n }) })
   const fail = () => { finder = null; w.terminate(); open.forEach(([, no]) => no(new Error('finder'))) }
   w.onmessage = ({ data: d }) => { const [ok, no] = open.get(d.n); open.delete(d.n); if (d.failed) { no(new Error(d.failed)); fail() } else ok(d.got) }; w.onerror = fail
-  finder = put; put({ files: Object.fromEntries(['content', 'index', 'titles', 'all', 'dialogues', 'stories', 'bridge', 'tales'].map(x => [x, new URL(A[x], location).href])), saved: web.export() }).catch(() => {})
+  finder = put; put({ files: Object.fromEntries(['content', 'index', 'titles', 'names', 'all', 'dialogues', 'stories', 'bridge', 'tales'].map(x => [x, new URL(A[x], location).href])), saved: web.export() }).catch(() => {})
 }
 
 // ---- One recording: listen, answer, say how it was, read along.
