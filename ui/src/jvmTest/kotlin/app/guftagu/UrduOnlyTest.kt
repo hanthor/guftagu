@@ -207,8 +207,10 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
             addAll(listOf(Reads.PAGE, Reads.all.first().key, Reads.find("waternews")!!.key, Reads.find("ghalib")!!.key))
             addAll(listOf(Ways.PAGE, Ways.all.first().key) + TalkSetting.entries.map { it.key })
+            store.list(Lists.plot("sholay", 1)); addAll(listOf("${Lists.PAGE}:${ListKind.PLOTS.wire}", "${Events.STEP}:plot-sholay") + (0..3).map { "${Events.STEP}:plot-sholay:$it" })
+            News.new("بارش", "weather", 5, emptyList())!!.let { store.news(it.copy(days = listOf(Followed(day - 3, "jang", "تیز"), Followed(day - 2), Followed(day - 1)))) }; store.news(News.new("चुनाव", "vote", 6, emptyList())!!.copy(days = listOf(Followed(day)))); addAll(listOf(News.PAGE, News.key("5"), News.key("6")))
             addAll(listOf(Films.PAGE, "${Films.PAGE}:piku", "${Films.PAGE}:piku:0", "${Films.PAGE}:piku:4"))
-            add(Unseen.KIND); Unseen.stories.forEach { add(it.key) }; add(When.KIND); add("${When.KIND}:${When.TODAY}"); When.SETS.forEach { add(it.key) }
+            add(Plots.PAGE); add(Unseen.KIND); Unseen.stories.forEach { add(it.key) }; add(When.KIND); add("${When.KIND}:${When.TODAY}"); When.SETS.forEach { add(it.key) }
             add(Board.KIND); c.boards.forEach { add(it.key) }
             add(TownMap.KIND); c.maps.forEach { add(it.key) }
             addAll(listOf(LookBack.PAGE, "${LookBack.PAGE}:${LookBack.TWO}", LookBack.MINUTES))

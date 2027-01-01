@@ -24,7 +24,7 @@ export default function pages(kit, bits) {
     const text = h('input', { type: 'text', dir: 'auto', maxlength: most, 'aria-label': label, placeholder: label })
     return h('form', { class: 'row adding', onsubmit: e => { e.preventDefault(); const t = text.value.trim(); if (!t) return; text.value = ''; add(t) } }, text, h('button', { class: 'tonal' }, tr('Add')))
   }
-  const loadGuides = () => Promise.all([kit.load.interviews(), kit.load.roles(), kit.load.shared()])
+  const loadGuides = () => Promise.all([kit.load.interviews(), kit.load.roles(), kit.load.shared(), kit.load.knownPlots()])
   const { bits: shared, ...days } = remembering(kit, { ...bits, loadGuides, oneOf, adding })
   const cue = (n, text, off) => h('div', { class: 'row cue' }, h('b', {}, String(n)), h('p', { class: 'grow', dir: 'auto' }, text), off && button(tr('Remove'), off))
 
@@ -166,7 +166,7 @@ export default function pages(kit, bits) {
   async function event(id) {
     const mine = location.href, rows = await hold(); await shared.ready(own().photosOf(id)).catch(() => {}); if (mine !== location.href) return
     const e = own().event(id), day = e?.list === 'day'; if (!e) return lost()
-    const back = day ? '/remember' : id.startsWith('own-') || id.startsWith('play-') ? `/lists?kind=${e.list}` : e.known ? '/known' : '/events', [time, to] = timed(), over = step => { own().eventOver(id, step); to(() => event(id)) }; kit.leave(time)
+    const back = day ? '/remember' : /^(own|play|plot)-/.test(id) ? `/lists?kind=${e.list}` : e.known ? '/known' : '/events', [time, to] = timed(), over = step => { own().eventOver(id, step); to(() => event(id)) }; kit.leave(time)
     const open = step => step === 'TELL' ? go(`/tell?q=${encodeURIComponent(e.round)}`) : to(WAYS[step])
     /** The steps, in a box that is drawn again whenever one changes. */
     const cues = (box, draw, off = true) => box.replaceChildren(...own().event(id).cues.map((c, i) => cue(i + 1, c, off && (() => { own().uncue(id, i); draw() }))))
@@ -216,7 +216,8 @@ export default function pages(kit, bits) {
     page({ title: a.label, back: '/lists' }, quiet_(a.sub), adding(a.hint, a.most, t => { own().listAdd(kind, t, Date.now()); draw(); document.querySelector('.adding input')?.focus() }), a.events && link(tr('Choose from everyday events'), '/events', 'edge'), a.known && link(tr('Choose from places and things'), '/known', 'edge'), kind === 'day' && link(tr('Ideas, and how it goes'), '/remember', 'edge'),
       list(a.all.map(l => h('li', {}, h('div', { class: 'panel grow', 'data-idea': l.id }, h('a', { href: `/events?n=${l.id}`, dir: 'auto' }, h('b', {}, l.name)), marks(l),
         h('div', { class: 'row' }, l.id === a.next ? h('b', { class: 'grow' }, tr('This is next')) : h('span', { class: 'grow' }, !l.told && button(tr('Do this next'), () => { own().choose(l.id); draw() })), l.begun || l.told || own().photosOf(l.id).length ? surely(tr('Remove'), tr('What you put down about it goes too. A recording of it stays.') + (own().photosOf(l.id).length ? ' ' + tr('Its photos go from Guftagu. Your own copies stay where they are.') : ''), tr('Remove'), () => { shared.drop(own().unlist(l.id)); draw() }) : button(tr('Remove'), () => { own().unlist(l.id); draw() })))))),
-      a.plays.length > 0 && [h('h3', {}, tr('Tap one to put it on the list')), h('div', { class: 'row' }, a.plays.map(p => button(p.name, () => { own().listPlay(p.id, Date.now()); draw() }, 'chip')))], PRIVATE())
+      a.plots && quiet("Tap one that you've both seen or read, in any language. Your guide can watch it again beforehand."),
+      a.offers.map(o => [h('h3', {}, o.label), h('div', { class: 'row' }, o.all.map(p => button(p.name, () => { own().listOffer(kind, p.id, Date.now()); draw() }, 'chip')))]), a.plots && link(tr('Watch a film together'), '/cinema', 'edge'), PRIVATE())
   }
   return { ...days, tales, stretch, events, known, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }), ...swaps(kit, { ...bits, say, recording, clearing, wording }), ...chatted(kit, { own, at, hold, loadGuides }) }
 }

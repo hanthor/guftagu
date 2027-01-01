@@ -107,10 +107,9 @@ When a learner is reaching for a form, flood them with it.
 Local stories become shared ones by learning what happens beforehand, in a language the learner knows.
 - Must: every local story has a short account of its plot.
 - Must: a learner can read it over several days, a part at a time, before hearing the story.
-- Status: partial
+- Status: built
 - Owner: code
-- Have: app/src/main/assets/languages/ur/tales.txt, app/src/main/assets/languages/ur/metadata.txt
-- Gap: The plots are there; spreading them over days is not.
+- Have: core/src/texts/plots.txt, core/src/commonMain/kotlin/app/guftagu/Plots.kt#object Plots, ui/src/commonMain/kotlin/app/guftagu/PlotsScreen.kt, web/src/plots.js, core/src/commonTest/kotlin/app/guftagu/PlotsTest.kt, ui/src/jvmTest/kotlin/app/guftagu/PlotsScreensTest.kt, web/test/plots.test.mjs
 - Audit: host_stories_3b
 - Source: Phase 3 guide, 3B
 
@@ -149,11 +148,10 @@ Explanations are harder than stories, unless the subject is yours.
 ### P3-14 · Films, books and news in short
 - Must: a guide is asked for the plot of a film or book both know, and it's recorded and cleared up.
 - Must: steps for following one news story over several days, with links to news in Hindi and Urdu.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P3-09
-- Have: app/src/main/assets/languages/ur/shows.txt
-- Gap: Programmes to listen to, but nothing yet for plots or for news.
+- Have: core/src/commonMain/kotlin/app/guftagu/Lists.kt#PLOTS, core/src/texts/known_plots.txt, core/src/commonMain/kotlin/app/guftagu/News.kt, core/src/texts/news.txt, docs/news-links.md, ui/src/commonMain/kotlin/app/guftagu/NewsScreen.kt, web/src/news.js
 - Source: Phase 3 guide, 3C
 
 ### P3-15 · The same story told to a friend

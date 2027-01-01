@@ -81,11 +81,12 @@ private fun Env.listed() = Lists.all(content, store, privateLibrary.stories, sto
             if (l.id == next?.id) Text(tr("This is next"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             else if (!l.told) TextButton({ s.choose(l.id) }, contentPadding = PaddingValues(0.dp)) { Text(tr("Do this next")) }
         } }
-        val more = if (kind == ListKind.SITUATIONS) env.content.rolePlays.filter { p -> s.ideas.values.none { it.play == p.id } } else emptyList()
-        if (more.isNotEmpty()) {
-            Text(tr("Tap one to put it on the list"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { more.forEach { p -> AssistChip({ s.list(Lists.idea(p, now())) }, { Text(env.gist(p.title)) }) } }
+        if (kind == ListKind.PLOTS) Quiet("Tap one that you've both seen or read, in any language. Your guide can watch it again beforehand.")
+        Lists.offers(kind, env.content, s.ideas.values).forEach { (label, more) ->
+            Text(tr(label), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { more.forEach { (i, title) -> AssistChip({ s.list(i.copy(at = now())) }, { Text(env.gist(title)) }) } }
         }
+        if (kind == ListKind.PLOTS) OutlinedButton({ open(Films.PAGE) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Watch a film together")) }
         Quiet("The lists stay with your progress on this phone and in your backups. Leave out names and anything private.")
     }
     if (going.isNotEmpty()) AlertDialog({ going = "" }, title = { Text(tr("Take it off the list?")) }, text = { Text(tr("What you put down about it goes too. A recording of it stays.") + if (env.photos.of(going).isEmpty()) "" else " " + tr("Its photos go from Guftagu. Your own copies stay where they are.")) },

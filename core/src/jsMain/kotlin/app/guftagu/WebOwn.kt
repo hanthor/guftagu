@@ -337,6 +337,23 @@ class WebOwn internal constructor(private val store: Store, private val content:
     /** A recording was deleted, and what was decided about it goes too. */
     fun passForget(recording: String) = passed().forget(PassOn.key(recording))
 
+    // ---- One story in the news, followed for several days. All of it needs news.txt.
+    private fun row(s: NewsStory): dynamic = json("id" to s.id, "name" to s.name, "over" to s.over, "sub" to tr("Days so far: %d", s.days.size) + " · " + tr(if (s.over) "Finished" else if (News.rests(s, store.day())) "More tomorrow" else News.plan(s.days.size).label))
+    private fun row(s: NewsSource): dynamic = json("id" to s.id, "url" to s.url, "name" to gist(s.name), "how" to tr(if (s.urdu) "In Urdu" else "In Hindi") + " · " + tr(s.how), "about" to gist(s.about))
+    fun news(): dynamic = json("stories" to News.order(store.news.values, store.day()).data { row(it) }, "topics" to News.topics.data { json("id" to it.id, "label" to gist(it.label)) },
+        "sources" to News.shelves(set).flatMap { it.second }.data { row(it) }, "checked" to News.CHECKED, "most" to Tales.LETTERS)
+    /** Begins to follow a story and gives its id, or "" without a name. */
+    fun newsNew(name: String, topic: String, now: Double): String = News.new(name, topic, now.toLong(), store.news.values)?.also { store.news(it) }?.id ?: ""
+    fun newsOne(id: String): dynamic = store.news[id]?.let { s -> val d = row(s); val day = News.plan(s.days.size)
+        d.rests = News.rests(s, store.day()); d.long = if (News.enough(s)) s.days.size else 0; d.day = tr("Day %d", s.days.size + 1) + ": " + tr(day.label); d.tasks = News.tasks(day).data { json("todo" to gist(it.todo), "say" to it.say.data()) }
+        d.sources = News.suggest(s, set).data { row(it) }; d.checked = News.CHECKED; d.most = Meeting.LETTERS
+        d.words = News.topic(s.topic)?.words.orEmpty().data { w -> json("side" to (w.side?.let { tr(if (it == "ur") "Mostly in Urdu news" else "Mostly in Hindi news") } ?: ""), "line" to w.line.data()) }
+        d.days = s.days.withIndex().reversed().data { (i, f) -> json("when" to listOfNotNull(tr("Day %d", i + 1), ago(f.day), News.sources.find { it.id == f.source }?.let { gist(it.name) }).joinToString(" · "), "note" to f.note) }; d }
+    fun newsFollow(id: String, source: String, note: String) = News.follow(store, id, source, note)
+    fun newsOver(id: String, over: Boolean) { store.news[id]?.let { store.news(it.copy(over = over)) } }
+    fun newsTalk(id: String, now: Double): String = store.news[id]?.let { News.talk(it, store, now.toLong()) }?.id ?: ""
+    fun unfollow(id: String) = store.unfollow(id)
+
     // ---- Everyday events, and the lists a pair keeps to choose from.
     private fun row(l: OnList): dynamic = json("id" to l.id, "name" to called(l.guide.line), "told" to l.told, "begun" to l.begun, "list" to tr(l.kind.label), "step" to (l.next ?: l.kind.first).name, "next" to tr(Shared.next(l, store.event(l.id))),
         "marks" to listOf("Recorded" to l.recorded, "Cleared up" to l.cleared, "Told back" to l.told).data { (label, done) -> json("label" to tr(label), "done" to done, "said" to tr(label) + ": " + tr(if (done) "Done" else "Not yet")) })
@@ -350,10 +367,11 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun choose(id: String) = store.choose(id)
     fun list(id: String): dynamic = ListKind.entries.find { it.wire == id }?.let { k -> val all = listed()
         json("label" to tr(k.label), "sub" to tr(k.sub), "hint" to tr(k.hint), "most" to Lists.LETTERS, "events" to (k == ListKind.EVENTS), "known" to (k == ListKind.PLACES || k == ListKind.THINGS), "next" to (Lists.next(all, store.chosen).firstOrNull()?.id ?: ""), "all" to all.filter { it.kind == k }.sortedBy { it.told }.data { row(it) },
-            "plays" to (if (k == ListKind.SITUATIONS) content.rolePlays.filter { p -> store.ideas.values.none { it.play == p.id } } else emptyList()).data { json("id" to it.id, "name" to gist(it.title)) }) }
+            "plots" to (k == ListKind.PLOTS), "offers" to Lists.offers(k, content, store.ideas.values).data { (label, l) -> json("label" to tr(label), "all" to l.data { (i, title) -> json("id" to i.id, "name" to gist(title)) }) }) }
     fun listAdd(kind: String, text: String, now: Double) { val k = ListKind.entries.find { it.wire == kind } ?: return
         Lists.idea(k, text, now.toLong(), store.ideas.values)?.let { i -> store.list(i); if (k == ListKind.EVENTS) store.event(i.id) { it.copy(lived = true) } } }
-    fun listPlay(id: String, now: Double) { content.rolePlays.find { it.id == id }?.let { store.list(Lists.idea(it, now.toLong())) } }
+    /** Puts one of the app's own on the list of [kind], by the id it was offered under. */
+    fun listOffer(kind: String, id: String, now: Double) { val k = ListKind.entries.find { it.wire == kind } ?: return; Lists.offers(k, content, store.ideas.values).firstNotNullOfOrNull { (_, l) -> l.find { it.first.id == id } }?.let { store.list(it.first.copy(at = now.toLong())) } }
     /** Takes [id] off its list. Gives the names of its photos, for those to go too. */
     fun unlist(id: String): Array<String> { store.unlist(id); return pictures().forget(id).toTypedArray() }
 
@@ -390,7 +408,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun event(id: String): dynamic {
         val g = Lists.guide(id, store, content) ?: return null; val run = store.event(id); val next = Events.next(id, store, stories); val there = run.story in held; val kind = g.list ?: ListKind.EVENTS; val words = Lists.words(kind); val day = Shared.day(g); val before = day && !Shared.over(run)
         return json("name" to called(g.line), "own" to Lists.plain(g.line), "before" to before, "speak" to !set.listenOnly, "photos" to (if (day) pictures().of(id) else emptyList()).toTypedArray(),
-            "during" to (if (day) Shared.during else emptyList()).data { it.data() }, "asks" to (if (day) Shared.asks else emptyList()).data { it.data() }, "line" to g.line.data(), "list" to (g.list?.wire ?: ""), "play" to (store.ideas[id]?.play ?: ""), "events" to (kind == ListKind.EVENTS), "known" to (g.spot != null), "livedLabel" to tr(if (g.spot != null) Familiar.lived(kind) else "I've done this myself"),
+            "during" to (if (day) Shared.during else emptyList()).data { it.data() }, "asks" to (if (day) Shared.asks else emptyList()).data { it.data() }, "line" to g.line.data(), "list" to (g.list?.wire ?: ""), "play" to Lists.cards(store.ideas[id]), "events" to (kind == ListKind.EVENTS), "known" to (g.spot != null), "livedLabel" to tr(if (g.spot != null) Familiar.lived(kind) else "I've done this myself"),
             "notYet" to tr(if (g.spot != null) Familiar.notYet(kind) else "It's much easier to follow when you've been through it. If you haven't yet, go and do it first, or choose another."), "map" to if (kind == ListKind.PLACES) Sketches.PLACE else "", "doings" to (if (g.kind == InterviewKind.THING) g.probes else emptyList()).data { it.data() },
             "says" to json("put" to tr(words.put), "next" to tr(words.next), "fewest" to tr(words.fewest, Events.FEWEST), "gaps" to tr(words.gaps), "missing" to tr(words.missing), "here" to tr(words.here), "record" to tr(words.record)), "lived" to run.lived,
             "there" to there, "story" to held[run.story]?.data(), "next" to (next?.name ?: ""), "nextLabel" to (next?.let { tr(Lists.step(kind, it).label) } ?: ""), "shelved" to (there && (next == null || next > EventStep.CLEAR)),
