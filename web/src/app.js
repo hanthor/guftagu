@@ -139,7 +139,9 @@ function follow(box, words) {
   }
 }
 /** Has a recording's text here, with its word times. */
-async function fetched(id) { if (!web.ready(id)) web.text(id, await reading(`/t/${id}.txt`)) }
+/** Where recordings were made, by their ids: the app's own from the build, and the others as their texts arrive. */
+const marks = MARKS
+async function fetched(id) { if (web.ready(id)) return; const text = await reading(`/t/${id}.txt`), at = text.match(/^%(\w+)$/m); if (at) marks[id] = at[1]; web.text(id, text) }
 /** The button that plays, one that plays slower, and how far it has got. */
 function bar(id, from, to, { label = k('Play'), whole = false, onEnd, signal = coming.signal } = {}) {
   const text = h('span', {}), pic = h('span', { class: 'row' }), problem = h('p', { class: 'quiet hide', role: 'alert' }), far = h('progress', { max: 1, value: 0, 'aria-hidden': 'true' })
@@ -410,8 +412,7 @@ async function recording(id) {
   }
   /** Where they are, when the recording itself shows it, and a way to others made in the same place. */
   function setting() {
-    const box = h('div', { class: 'row' });
-    Promise.resolve(loadWays()).then(() => { const s = web.more.settingOf(id); if (s) box.append(h('a', { class: 'quiet', href: `/ways?s=${s.id}` }, tr('Setting: %s', s.label))) }).catch(() => {}); return box
+    const s = web.more.settingOf(id, marks[id]); return s && h('div', { class: 'row' }, h('a', { class: 'quiet', href: `/ways?s=${s.id}` }, tr('Setting: %s', s.label)))
   }
   /** The words on the first listen, for someone who is lost. Their answers then say nothing about their listening. */
   function words() {

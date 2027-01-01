@@ -48,7 +48,9 @@ object Ways {
     fun setting(id: String) = TalkSetting.entries.find { it.id == id }
     fun notice(s: TalkSetting) = rows.getValue(s.id).single { it[0] == "notice" }.line(1)
     /** Where [c] was made, if its own words or the question that comes with it show that. Most that don't are left unmarked, and what a learner brought in always is. */
-    fun of(c: Clip): TalkSetting? = when { c.private -> null; c.ask != null && c.roles.isEmpty() -> TalkSetting.ASKED; else -> marks[c.id] }
+    fun of(c: Clip): TalkSetting? = of(c) { marks[c.id] }
+    /** The same where the mark comes from somewhere else than the file, as on the web, where it comes with the recording's text. */
+    fun of(c: Clip, mark: () -> TalkSetting?): TalkSetting? = when { c.private -> null; c.ask != null && c.roles.isEmpty() -> TalkSetting.ASKED; else -> mark() }
     /** Those made in each setting, for the settings that have any: what hasn't been heard first, and the shortest first. */
     fun sorted(clips: Collection<Clip>, finished: Set<String>): Map<TalkSetting, List<Clip>> {
         val by = clips.groupBy { of(it) }
