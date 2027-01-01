@@ -184,6 +184,11 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     val news = mutableStateMapOf<String, NewsStory>()
     fun news(s: NewsStory) { news[s.id] = s; save() }
     fun unfollow(id: String) { news.remove(id); save() }
+    /** The recordings being gone through step by step, by the id of each; see [TenSteps]. */
+    val worked = mutableStateMapOf<String, Worked>()
+    fun work(w: Worked) { if (worked[w.id] != w) { worked[w.id] = w; save() } }
+    /** Forgets the steps, the marks and the notes. The recording stays. */
+    fun unwork(id: String) { if (worked.remove(id) != null) save() }
     /** Forgets what the learner was telling. The recordings stay. */
     fun untale(id: String) { tales.remove(id); save() }
     /** The days on which a learner and a guide sat down together, with what they noted at the end; see [LookBack]. */
@@ -499,7 +504,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val o = offer; val more = listOfNotNull(o?.let { "offer" to json("day" to it.day, "sign" to it.sign, "items" to JsonArray(it.items.map { i -> array(listOf(i.kind.name, i.key, i.cause.name, i.note)) })) },
             if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }),
             if (begun.isEmpty()) null else "begun" to JsonObject(begun.mapValues { JsonPrimitive(it.value) }))
-        if (more.isEmpty() && words.isEmpty() && sprint.isEmpty && events.isEmpty() && ideas.isEmpty() && chosen.isEmpty() && tales.isEmpty() && news.isEmpty() && sessions.isEmpty() && looks.isEmpty()) all else JsonObject(
+        if (more.isEmpty() && words.isEmpty() && sprint.isEmpty && events.isEmpty() && ideas.isEmpty() && chosen.isEmpty() && tales.isEmpty() && news.isEmpty() && worked.isEmpty() && sessions.isEmpty() && looks.isEmpty()) all else JsonObject(
             all + more
                 + (if (words.isEmpty()) emptyList() else listOf("words" to JsonObject(words.mapValues { (_, k) -> array(listOf((k.sure * 100).toInt() / 100.0, k.met, k.last)) })))
                 + (if (events.isEmpty()) emptyList() else listOf("events" to JsonObject(events.mapValues { (_, e) -> json("lived" to e.lived, "cues" to array(e.cues), "words" to array(e.words), "story" to e.story, "done" to e.done) })))
@@ -507,6 +512,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
                 + (if (tales.isEmpty()) emptyList() else listOf("tales" to JsonObject(tales.mapValues { (_, t) -> json("kind" to t.kind.wire, "text" to t.text, "about" to t.about, "at" to t.at, "over" to t.over,
                     "parts" to JsonArray(t.parts.map { json("told" to it.told, "note" to it.note, "story" to it.story, "clear" to it.clear, "day" to it.day, "turns" to array(it.turns)) })) })))
                 + (if (news.isEmpty()) emptyList() else listOf("news" to JsonObject(news.mapValues { (_, n) -> json("name" to n.name, "topic" to n.topic, "at" to n.at, "over" to n.over, "days" to JsonArray(n.days.map { json("day" to it.day, "source" to it.source, "note" to it.note) })) })))
+                + (if (worked.isEmpty()) emptyList() else listOf("worked" to JsonObject(worked.mapValues { (_, w) -> json("at" to w.at, "parts" to w.parts, "alone" to w.alone, "step" to w.step.wire, "sum" to w.sum, "found" to w.found, "answer" to w.answer,
+                    "unclear" to moments(w.unclear), "words" to moments(w.words), "life" to moments(w.life), "days" to array(w.days), "over" to w.over) })))
                 + (if (sessions.isEmpty()) emptyList() else listOf("sessions" to JsonObject(sessions.entries.sortedBy { it.key }.associate { (n, r) -> "$n" to json("day" to r.day, "at" to r.at, "did" to array(r.did), "opened" to r.opened, "over" to r.over, "back" to r.back, "chosen" to array(r.chosen)) })))
                 + (if (looks.isEmpty()) emptyList() else listOf("looks" to JsonArray(looks.values.sortedBy { it.day }.map { json("day" to it.day, "well" to it.well, "next" to it.next) })))
                 + (if (chosen.isEmpty()) emptyList() else listOf("chosen" to JsonPrimitive(chosen)))
@@ -567,6 +574,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         // The one that got further, whole: its parts belong together.
         other.tales.forEach { (id, t) -> val cur = tales[id]; if (cur == null || t.reach > cur.reach) tales[id] = t }
         other.news.forEach { (id, n) -> val cur = news[id]; if (cur == null || n.days.size > cur.days.size) news[id] = n }
+        other.worked.forEach { (id, w) -> val cur = worked[id]; if (cur == null || w.reach > cur.reach) worked[id] = w }
         other.looks.forEach { (d, l) -> val cur = looks[d]; looks[d] = Look(d, cur?.well.orEmpty().ifEmpty { l.well }, cur?.next.orEmpty().ifEmpty { l.next }) }
         // The one held last, whole.
         other.sessions.forEach { (n, r) -> val cur = sessions[n]; if (cur == null || r.day > cur.day || r.day == cur.day && r.did.size > cur.did.size) sessions[n] = r }
@@ -675,6 +683,9 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             TaleKind.entries.find { it.wire == at("kind").jsonPrimitive.content }?.takeIf { parts.isNotEmpty() }?.let { id to Tale(id, it, at("text").jsonPrimitive.content, at("about").jsonPrimitive.content, at("at").jsonPrimitive.long, parts, flag("over")) } } }.toMap()
         val fol = o["news"]?.jsonObject.orEmpty().mapValues { (id, v) -> v.jsonObject.run { NewsStory(id, at("name").jsonPrimitive.content, at("topic").jsonPrimitive.content, at("at").jsonPrimitive.long,
             at("days").jsonArray.map { d -> d.jsonObject.run { Followed(at("day").jsonPrimitive.long, at("source").jsonPrimitive.content, at("note").jsonPrimitive.content) } }, flag("over")) } }
+        val gon = o["worked"]?.jsonObject.orEmpty().mapNotNull { (id, v) -> v.jsonObject.run { TenStep.entries.find { it.wire == at("step").jsonPrimitive.content }?.let { step ->
+            id to Worked(id, at("at").jsonPrimitive.long, int("parts").coerceAtLeast(1), flag("alone"), step, at("sum").jsonPrimitive.content, at("found").jsonPrimitive.content, at("answer").jsonPrimitive.content,
+                moments("unclear"), moments("words"), moments("life"), at("days").jsonArray.map { it.jsonPrimitive.long }, flag("over")) } } }.toMap()
         val sit = o["sessions"]?.jsonObject.orEmpty().mapNotNull { (n, v) -> v.jsonObject.run {
             n.toIntOrNull()?.let { it to SessionRun(at("day").jsonPrimitive.long, int("at"), at("did").jsonArray.map { d -> d.jsonPrimitive.content }.toSet(), at("opened").jsonPrimitive.content, flag("over"), flag("back"), at("chosen").jsonArray.map { c -> c.jsonPrimitive.content }) } } }.toMap()
         val sat = o["looks"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run { Look(at("day").jsonPrimitive.long, at("well").jsonPrimitive.content, at("next").jsonPrimitive.content) } }
@@ -683,6 +694,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         ideas.clear(); ideas.putAll(ide); chosen = cho
         tales.clear(); tales.putAll(telling)
         news.clear(); news.putAll(fol)
+        worked.clear(); worked.putAll(gon)
         sessions.clear(); sessions.putAll(sit)
         looks.clear(); looks.putAll(sat.associateBy { it.day })
         events.clear(); events.putAll(eve)

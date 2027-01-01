@@ -246,7 +246,7 @@ export async function studioPage({ tr, quiet, page, button, link, chip, web, her
               await addClarification(st.id, { word: w, blob: clarBlob, mimeType: clarBlob.type || 'audio/webm' })
               drawStories()
             }, 'tonal'))),
-        u && [link(tr('Talk about it, and record the talk'), `/discuss?n=${st.id}`, 'edge', 'mic'), web.mine.talks(st.id).map(t => h('a', { class: 'card', href: `/discussed?n=${t.id}` }, h('b', { dir: 'auto' }, t.title), h('span', { class: 'quiet' }, t.sub)))],
+        u && [link(tr('Talk about it, and record the talk'), `/discuss?n=${st.id}`, 'edge', 'mic'), web.mine.talks(st.id).map(t => h('a', { class: 'card', href: `/discussed?n=${t.id}` }, h('b', { dir: 'auto' }, t.title), h('span', { class: 'quiet' }, t.sub))), !st.about && !st.apart && link(web.mine.stepsOffer(st.id) === 'on' ? tr('Go on with the ten steps') : tr('Take it in ten steps'), `/steps?n=${st.id}&begin=1`, 'edge')],
         removing(st.id))
     }))
   }

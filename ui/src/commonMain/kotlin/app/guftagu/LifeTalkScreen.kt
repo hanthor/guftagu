@@ -214,24 +214,26 @@ internal fun question(t: LifeTalk) = Asking.OPENERS.find { it.first == t.ask }?.
     }
 }
 
-/** Plays a long recording, stops and goes on from there, goes back a phrase, and marks the place, each with one tap. With [more], a second button puts the place on the list to ask more about, which has [listed] from this recording. */
-@Composable internal fun Player(env: Env, clip: Clip, label: String, onEnd: () -> Unit = {}, more: ((Float) -> Unit)? = null, listed: Int = 0, mark: (Float) -> Unit) {
+/** Plays a long recording, stops and goes on from there, goes back a phrase, and marks the place, each with one tap. With [more], a second button puts the place on the list to ask more about, which has [listed] from this recording. With [part], from one second to another, it plays only that. */
+@Composable internal fun Player(env: Env, clip: Clip, label: String, onEnd: () -> Unit = {}, more: ((Float) -> Unit)? = null, listed: Int = 0, part: Pair<Float, Float> = 0f to clip.seconds, mark: (Float) -> Unit) {
     val p = env.clips
-    val mine = p.on(clip)
-    val at = if (mine) p.position.coerceIn(0f, clip.seconds) else 0f
+    val (start, end) = part
+    // What plays of the same recording outside this part isn't this player's.
+    val mine = p.on(clip) && p.position in start - 0.5f..end + 0.5f
+    val at = if (mine) p.position.coerceIn(start, end) else start
     val playing = mine && p.playing
-    fun from(x: Float) { env.speaker.stop(); p.play(clip, x.coerceIn(0f, clip.seconds), clip.seconds, onEnd = onEnd) }
+    fun from(x: Float) { env.speaker.stop(); p.play(clip, x.coerceIn(start, end), end, onEnd = onEnd) }
     Look(0.8f) { Panel {
         var drag by remember { mutableStateOf<Float?>(null) }
-        Slider(drag ?: (at / clip.seconds), { drag = it }, Modifier.fillMaxWidth(), onValueChangeFinished = { drag?.let { from(it * clip.seconds) }; drag = null })
+        Slider(drag ?: ((at - start) / (end - start)), { drag = it }, Modifier.fillMaxWidth(), onValueChangeFinished = { drag?.let { from(start + it * (end - start)) }; drag = null })
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-            FilledTonalButton({ if (playing) p.stop() else from(if (at >= clip.seconds - 0.5f) 0f else at) }, Modifier.heightIn(min = 48.dp)) {
+            FilledTonalButton({ if (playing) p.stop() else from(if (at >= end - 0.5f) start else at) }, Modifier.heightIn(min = 48.dp)) {
                 Icon(if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, null); Spacer(Modifier.width(6.dp)); Text(tr(if (playing) "Stop" else "Play")) }
-            TextButton({ from(at - LifeTalk.PHRASE) }, enabled = at > 0f) { Text(tr("Back a little")) }
-            Text(clock(at) + " / " + clock(clip.seconds), color = MaterialTheme.colorScheme.onSurfaceVariant, softWrap = false)
+            TextButton({ from(at - LifeTalk.PHRASE) }, enabled = at > start) { Text(tr("Back a little")) }
+            Text(clock(at) + " / " + clock(end), color = MaterialTheme.colorScheme.onSurfaceVariant, softWrap = false)
         }
-        Button({ mark(at) }, Modifier.fillMaxWidth().heightIn(min = 54.dp), enabled = at > 0f) { Text(tr(label)) }
-        if (more != null) { OutlinedButton({ more(at) }, Modifier.fillMaxWidth().heightIn(min = 50.dp), enabled = at > 0f) { Text(tr("Ask more about this")) }
+        Button({ mark(at) }, Modifier.fillMaxWidth().heightIn(min = 54.dp), enabled = at > start) { Text(tr(label)) }
+        if (more != null) { OutlinedButton({ more(at) }, Modifier.fillMaxWidth().heightIn(min = 50.dp), enabled = at > start) { Text(tr("Ask more about this")) }
             if (listed > 0) Quiet(tr("On your list from this recording: %d", listed)) }
         if (mine && p.failed) Quiet("This recording didn't play. Try again, or restart the app.")
     } }

@@ -162,6 +162,7 @@ object Road {
         // ---- Level 5
         RoadItem("P5-01", "Real voices", "People talking to each other, not to you", "calls", "part:voices", "/all", 8) { recordings(5) },
         RoadItem("P5-01", "Shows and podcasts", "Listen there, come back, and talk about it here.", "world", "part:world", "/shows", 3) { shows(beyond = false) },
+        RoadItem("P5-02", TenSteps.TITLE, TenSteps.SUB, "voices", TenSteps.PAGE, "/steps", 1) { of("${TenSteps.PAGE}:") },
         RoadItem("P5-03", "Recordings and stories", "Record someone you know, or bring in what you have", "friends", RECORDED, "/recordings", 0),
         RoadItem("P5-04", "Watch a film together", "Films and serials, one scene at a time", "poetry", Films.PAGE, "/cinema", 4, helper = true) { scenes() },
         RoadItem("P5-05", "Words that shrink away", "Hear them in real lines, and take out each one as it gets easy", "words", "track", "", 3, free = true) { days("track") },
@@ -184,7 +185,6 @@ object Road {
         "P3-18" to "what comes after the small talk in a session with a guide",
         "P3-11" to "how the next recording is chosen",
         "P4-07" to "the films of P3-04",
-        "P5-02" to "how each recording is worked through",
         "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far",
     )
 

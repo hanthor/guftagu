@@ -141,7 +141,7 @@ import kotlin.random.Random
 /** Asks before a private recording goes. The talks about it have pieces of it in them, so they can go with it, as they must when whoever told it wants it gone. */
 @Composable internal fun DeleteRecording(env: Env, id: String, close: () -> Unit, gone: () -> Unit) {
     val lib = env.privateLibrary; val talks = Discussions.all(lib.stories, id)
-    fun delete(all: Boolean) { close(); env.clips.stop(); for (x in (if (all) talks.map { it.id } else emptyList()) + id) { lib.delete(x); env.passed.forget(PassOn.key(x)) }; gone() }
+    fun delete(all: Boolean) { close(); env.clips.stop(); for (x in (if (all) talks.map { it.id } else emptyList()) + id) { lib.delete(x); env.passed.forget(PassOn.key(x)); env.store.unwork(x) }; gone() }
     AlertDialog(close, title = { Text(tr("Delete recording")) },
         text = { Text(tr("This private recording will be removed from this phone.") + if (talks.isEmpty()) "" else " " + tr("Pieces of it can still be heard in the talks you recorded about it.")) },
         confirmButton = { if (talks.isNotEmpty()) TextButton({ delete(true) }) { Text(tr("Delete the talks too")) }; TextButton({ delete(false) }) { Text(tr(if (talks.isEmpty()) "Delete recording" else "Delete only this")) } },

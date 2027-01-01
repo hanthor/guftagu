@@ -36,6 +36,15 @@ class WebOwnTest {
 
     private fun row(n: String) = json("id" to n, "title" to n, "speaker" to "", "seconds" to 9.0, "createdAt" to 1.0, "apart" to true)
 
+    @Test fun aRecordingIsTakenInTenSteps() {
+        val o = own(); val long = json("id" to "private_1", "title" to "The wedding", "speaker" to "Dadi", "seconds" to 900.0, "createdAt" to 1.0, "apart" to false); o.holds(arrayOf(long))
+        assertEquals(1, (o.steps(arrayOf("private_1")).own as Array<*>).size); o.stepsBegin("private_1"); fun at() = own().also { it.holds(arrayOf(long)) }.stepsOne("private_1")
+        o.stepsNext("private_1"); o.stepsSum("private_1", "A wedding"); o.stepsNext("private_1"); assertEquals("A wedding", at().sum, "another visit goes on with it"); o.stepsNext("private_1")
+        assertEquals("clear", at().step); assertTrue(at().rests as Boolean); assertEquals(300f, at().to); o.stepsMark("private_1", 12.0, ""); o.stepsNote("private_1", 1, "what they shouted"); assertEquals("what they shouted", at().marks[0].note)
+        today += 1; assertFalse(at().rests as Boolean); assertEquals("private_1", o.stepsToday().id); o.stepsLater("private_1"); assertNull(o.stepsToday())
+        assertEquals("private_1", o.stepsOf(0, "steps-first-private_1")); assertEquals("", o.stepsOf(0, "day")); o.passForget("private_1"); assertNull(o.stepsOne("private_1"), "it goes with the recording")
+    }
+
     @Test fun aLongStoryGoesOnWhereItStopped() {
         val o = own(); val id = o.taleNew("parts", " My school days ", "", 5.0); assertEquals("TELL", o.tale(id).step)
         o.taleNote(id, "the first day"); o.taleTold(id); assertEquals("RECORD", o.tale(id).step)

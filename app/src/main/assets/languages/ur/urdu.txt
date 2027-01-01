@@ -5512,3 +5512,55 @@ It's in this browser already | یہ اس براؤزر میں پہلے سے ہے 
 Record it here | یہیں ریکارڈ کیجیے | यहीं रिकॉर्ड कीजिए
 Lend them this screen for it. It's best if you aren't there, or they'll go slowly for you again. | اس کے لیے انہیں یہ سکرین دے دیجیے۔ اچھا ہو کہ آپ وہاں نہ ہوں، ورنہ وہ پھر آپ کے لیے آہستہ سنائیں گے۔ | इसके लिए उन्हें यह स्क्रीन दे दीजिए। अच्छा हो कि आप वहाँ न हों, वरना वे फिर आपके लिए धीरे सुनाएँगे।
 If they send you a recording some other way, bring it in under “Recordings and stories” and then choose it here. | اگر وہ کسی اور طرح ریکارڈنگ بھیجیں تو اسے «ریکارڈنگ اور کہانیاں» میں لائیے، پھر یہاں چنیے۔ | अगर वे किसी और तरह रिकॉर्डिंग भेजें तो उसे “रिकॉर्डिंग और कहानियाँ” में लाइए, फिर यहाँ चुनिए।
+Ten steps through a recording | ایک ریکارڈنگ، دس قدم | एक रिकॉर्डिंग, दस क़दम
+From a first hearing to telling it back, a part a day if it's long | پہلی بار سننے سے لے کر خود سنانے تک، لمبی ہو تو روز ایک حصہ | पहली बार सुनने से लेकर ख़ुद सुनाने तक, लंबी हो तो रोज़ एक हिस्सा
+Choose a recording | کوئی ریکارڈنگ چنیے | कोई रिकॉर्डिंग चुनिए
+Hear it right through, once | ایک بار شروع سے آخر تک سنیے | एक बार शुरू से आख़िर तक सुनिए
+Say what you think you understood | بتائیے کہ آپ کو کیا سمجھ آیا | बताइए कि आपको क्या समझ आया
+Hear how close you were | دیکھیے کہ آپ کتنا ٹھیک سمجھے | देखिए कि आप कितना ठीक समझे
+Go through it bit by bit | تھوڑا تھوڑا کر کے پھر سنیے | थोड़ा-थोड़ा करके फिर सुनिए
+Notice what you don't know about life here | یہاں کی زندگی کی وہ باتیں ڈھونڈیے جو آپ کو معلوم نہیں | यहाँ की ज़िंदगी की वे बातें ढूँढिए जो आपको मालूम नहीं
+Find out more about it | اس کے بارے میں اور معلوم کیجیے | इसके बारे में और मालूम कीजिए
+Ask whatever else you'd like to know | اور جو جاننا چاہیں، وہ پوچھیے | और जो जानना चाहें, वह पूछिए
+Go on with this recording | یہ ریکارڈنگ آگے بڑھائیے | यह रिकॉर्डिंग आगे बढ़ाइए
+Take it in ten steps | اسے دس قدموں میں سنیے | इसे दस क़दमों में सुनिए
+Go on with the ten steps | دس قدموں میں آگے بڑھیے | दस क़दमों में आगे बढ़िए
+Recordings of people talking to each other are hard at first. Ten small steps take you from a first hearing to telling it back. A long one is spread over several days. | جب لوگ آپس میں بات کریں تو شروع میں سمجھنا مشکل ہوتا ہے۔ دس چھوٹے قدم آپ کو پہلی بار سننے سے خود سنانے تک لے جاتے ہیں۔ لمبی ریکارڈنگ کئی دنوں میں بانٹ دی جاتی ہے۔ | जब लोग आपस में बात करें तो शुरू में समझना मुश्किल होता है। दस छोटे क़दम आपको पहली बार सुनने से ख़ुद सुनाने तक ले जाते हैं। लंबी रिकॉर्डिंग कई दिनों में बाँट दी जाती है।
+Your own recordings | آپ کی اپنی ریکارڈنگیں | आपकी अपनी रिकॉर्डिंग
+From the library | لائبریری سے | लाइब्रेरी से
+This recording isn't on this phone any more. | یہ ریکارڈنگ اب اس فون پر نہیں ہے۔ | यह रिकॉर्डिंग अब इस फ़ोन पर नहीं है।
+Go on now | ابھی آگے بڑھیے | अभी आगे बढ़िए
+You've been through all of it | آپ پوری ریکارڈنگ سے گزر چکے | आप पूरी रिकॉर्डिंग से गुज़र चुके
+You've heard all of it | آپ نے پوری سن لی | आपने पूरी सुन ली
+That part is done | یہ حصہ ہو گیا | यह हिस्सा हो गया
+Tomorrow you tell it back. | کل آپ اسے خود سنائیں گے۔ | कल आप इसे ख़ुद सुनाएँगे।
+Tomorrow you go through the first part of it, bit by bit. | کل اس کا پہلا حصہ تھوڑا تھوڑا کر کے سنیں گے۔ | कल इसका पहला हिस्सा थोड़ा-थोड़ा करके सुनेंगे।
+The next part is for tomorrow. Tonight, hear this one again. | اگلا حصہ کل کے لیے ہے۔ آج رات یہی ایک بار اور سنیے۔ | अगला हिस्सा कल के लिए है। आज रात यही एक बार और सुनिए।
+With my guide | اپنے رہنما کے ساتھ | अपने रहनुमा के साथ
+On my own | اکیلے | अकेले
+I've heard it | میں نے سن لیا | मैंने सुन लिया
+Record what you say | جو کہیں، اسے ریکارڈ کیجیے | जो कहें, उसे रिकॉर्ड कीजिए
+What you understood at first | شروع میں آپ کو کیا سمجھ آیا | शुरू में आपको क्या समझ आया
+What you said at first | شروع میں آپ نے کیا کہا | शुरू में आपने क्या कहा
+What you said at the end | آخر میں آپ نے کیا کہا | आख़िर में आपने क्या कहा
+What looks different to you now? | اب آپ کو کیا الگ لگتا ہے؟ | अब आपको क्या अलग लगता है?
+First, the part before this | پہلے، اس سے پچھلا حصہ | पहले, इससे पिछला हिस्सा
+A new word or saying | کوئی نیا لفظ یا محاورہ | कोई नया लफ़्ज़ या मुहावरा
+I have it | یہ مجھے آ گیا | यह मुझे आ गया
+Record the talk about a word | کسی لفظ پر بات چیت ریکارڈ کیجیے | किसी लफ़्ज़ पर बातचीत रिकॉर्ड कीजिए
+I don't know about this | یہ مجھے معلوم نہیں | यह मुझे मालूम नहीं
+Something you didn't know about | کوئی بات جو آپ کو معلوم نہ تھی | कोई बात जो आपको मालूम न थी
+You marked nothing here, so there's nothing to look into. Go on, or go back a step and listen once more. | آپ نے یہاں کوئی نشان نہیں لگایا، اس لیے معلوم کرنے کو کچھ نہیں۔ آگے بڑھیے، یا ایک قدم پیچھے جا کر پھر سنیے۔ | आपने यहाँ कोई निशान नहीं लगाया, इसलिए मालूम करने को कुछ नहीं। आगे बढ़िए, या एक क़दम पीछे जाकर फिर सुनिए।
+I know now | اب معلوم ہے | अब मालूम है
+Still open: %d. They can wait until you meet someone who knows. | ابھی باقی: %d۔ جب کوئی جاننے والا ملے، تب پوچھ لیجیے۔ | अभी बाक़ी: %d। जब कोई जानने वाला मिले, तब पूछ लीजिए।
+Record your telling | اپنا سنانا ریکارڈ کیجیے | अपना सुनाना रिकॉर्ड कीजिए
+Another sentence | کوئی اور جملہ | कोई और जुमला
+You went all the way through it | آپ نے اسے شروع سے آخر تک پورا کر لیا | आपने इसे शुरू से आख़िर तक पूरा कर लिया
+Hear it again now and then. Each time a little more of it is easy. | کبھی کبھی اسے پھر سنیے۔ ہر بار تھوڑا اور آسان لگے گا۔ | कभी-कभी इसे फिर सुनिए। हर बार थोड़ा और आसान लगेगा।
+To ask someone who knows | کسی جاننے والے سے پوچھنا ہے | किसी जानने वाले से पूछना है
+What your guide said | آپ کے رہنما نے کیا کہا | आपके रहनुमा ने क्या कहा
+Record your guide's answer | اپنے رہنما کا جواب ریکارڈ کیجیے | अपने रहनुमा का जवाब रिकॉर्ड कीजिए
+Ask your guide first. The words are here if you need them. | پہلے اپنے رہنما سے پوچھیے۔ ضرورت ہو تو لکھے ہوئے لفظ یہاں ہیں۔ | पहले अपने रहनुमा से पूछिए। ज़रूरत हो तो लिखे हुए लफ़्ज़ यहाँ हैं।
+Tap again to remove them. The recording stays. | ہٹانے کے لیے پھر دبائیے۔ ریکارڈنگ رہے گی۔ | हटाने के लिए फिर दबाइए। रिकॉर्डिंग रहेगी।
+Play it to them first, and tell them what you understood. Then record what they say. | پہلے انہیں یہ سنائیے، اور بتائیے کہ آپ کو کیا سمجھ آیا۔ پھر جو وہ کہیں، اسے ریکارڈ کیجیے۔ | पहले उन्हें यह सुनाइए, और बताइए कि आपको क्या समझ आया। फिर जो वे कहें, उसे रिकॉर्ड कीजिए।
+The recording stays. | ریکارڈنگ رہے گی۔ | रिकॉर्डिंग रहेगी।
