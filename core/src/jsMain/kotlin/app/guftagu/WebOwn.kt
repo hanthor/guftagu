@@ -3,12 +3,15 @@ package app.guftagu
 
 import kotlin.js.json
 
+/** The recordings of the app and the library, for what is done with one of them in the learner's own pages. [near] has those to offer, and how far each is from the learner's level. */
+internal class Rack(val clip: (String) -> Clip?, val name: (Clip) -> String, val near: () -> Pair<List<Clip>, (Clip) -> Int>)
+
 /**
  * What the web version sees of the learner's own talking, and of the stories other people tell them. Like [Web], it has no rules of its own.
  * The sound itself is in the browser's own storage and never comes through here: [holds] only says which recordings there are.
  */
 @JsExport
-class WebOwn internal constructor(private val store: Store, private val content: Content, private val clips: Map<String, Clip>, private val pictures: () -> DayPhotos, private val people: () -> People, private val passed: () -> PassedOn, private val noted: () -> Sights, private val say: (String, Array<Any>) -> String) {
+class WebOwn internal constructor(private val store: Store, private val content: Content, private val clips: Map<String, Clip>, private val pictures: () -> DayPhotos, private val people: () -> People, private val passed: () -> PassedOn, private val noted: () -> Sights, private val shelf: () -> Rack, private val say: (String, Array<Any>) -> String) {
     private val set get() = store.settings
     private fun tr(en: String, vararg args: Any) = say(en, arrayOf(*args))
     private fun Line.data(): dynamic = json("ur" to ur, "hi" to hi, "ro" to ro, "en" to en, "man" to man)
@@ -33,7 +36,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
 
     // ---- Telling something oneself.
     private fun asked(id: String?): Prompt? = content.prompts.find { it.id == id } ?: Life.STORIES.find { it.id == id } ?: LookBack.ASK.takeIf { it.id == id } ?: content.real.prompts.find { it.id == id } ?: Telling.PROMPTS.find { it.id == id }
-        ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Retellings.asked(id) ?: GuideStories.asked(id) ?: Tales.asked(id.orEmpty(), store, content) ?: Weeks.asked(id, store, content)
+        ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Retellings.asked(id) ?: GuideStories.asked(id) ?: TenSteps.asked(id) ?: Tales.asked(id.orEmpty(), store, content) ?: Weeks.asked(id, store, content)
     private fun about(t: Telling): Line = you((asked(t.round)?.line) ?: (content.topics.getOrNull(t.topic) ?: Telling.DAY).line)
     private fun whenSaid(t: Telling) = store.day().let { today -> (if (today - t.day in 1..6) tr(WEEK[((t.day + 3) % 7).toInt()]) else ago(t.day)) + " · " + clock(t.seconds) }
     private fun short(t: Telling): dynamic = json("id" to t.id, "day" to t.day.toDouble(), "seconds" to t.seconds, "file" to t.file, "gist" to gist(about(t)), "when" to whenSaid(t), "again" to (t.first > 0))
@@ -335,7 +338,52 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun passTold(key: String, who: String, daysAgo: Int) = PassOn.told(key, who, store.day() - daysAgo, passed(), store)
     fun passUntold(key: String, n: Int) = passed().untold(key, n)
     /** A recording was deleted, and what was decided about it goes too. */
-    fun passForget(recording: String) = passed().forget(PassOn.key(recording))
+    fun passForget(recording: String) { passed().forget(PassOn.key(recording)); store.unwork(recording) }
+
+    // ---- Ten steps through one recording. All of it needs steps.txt, and [holds] first.
+    private val near = { id: String -> id in held || shelf().clip(id) != null }
+    private fun called(id: String) = held[id]?.title ?: shelf().clip(id)?.let { shelf().name(it) } ?: ""
+    private fun long(id: String) = held[id]?.seconds ?: shelf().clip(id)?.seconds ?: 0f
+    private fun stands(w: Worked) = if (w.over) tr("Finished") else listOfNotNull(if (w.long && w.step.parted) tr("Part %d of %d", w.part + 1, w.parts) else null, tr("Step %d of %d", w.step.n, TenStep.entries.size), if (TenSteps.rests(w, store.day())) tr("More tomorrow") else null).joinToString(" · ")
+    private fun row(w: Worked): dynamic = json("id" to w.id, "name" to called(w.id), "sub" to stands(w), "done" to w.over)
+    /** The recordings being gone through, those to choose from and those that are done. [ids] are the learner's own that are somebody talking. */
+    fun steps(ids: Array<String>): dynamic { val help = TenSteps.help(TenStep.CHOOSE, set.alone); val (clips, hard) = shelf().near()
+        return json("going" to TenSteps.going(store, near).data { row(it) }, "done" to TenSteps.done(store, near).data { row(it) }, "label" to tr(TenStep.CHOOSE.label), "todo" to help.todo.data { gist(it) }, "say" to help.say.data { mine(it).data() },
+            "own" to ids.mapNotNull { held[it] }.filter { it.id !in store.worked && it.talk == null }.sortedByDescending { it.made }.data { json("id" to it.id, "name" to it.title, "sub" to listOf(clock(it.seconds), it.speaker).filter(String::isNotBlank).joinToString(" · ")) },
+            "library" to TenSteps.offers(clips, store, hard).take(30).data { json("id" to it.id, "name" to shelf().name(it), "sub" to clock(it.seconds)) }) }
+    fun stepsBegin(id: String) { if (near(id)) TenSteps.begin(id, long(id), store) }
+    /** What the page of a recording offers: to begin, to go on, or "" for one that isn't worth ten steps. */
+    fun stepsOffer(id: String): String = if (store.worked[id]?.over == false) "on" else if (id in held || long(id) >= TenSteps.LEAST && set.level >= 4) "begin" else ""
+    /** One recording at the step it has reached, or null if it isn't being gone through or isn't here. */
+    fun stepsOne(id: String): dynamic { val w = store.worked[id] ?: return null; if (!near(id)) return null
+        val n = w.part.coerceAtMost(w.parts - 1); val clip = shelf().clip(id); val (from, to) = if (w.step.parted && !w.over) TenSteps.cuts(long(id), w.parts, clip?.segments.orEmpty())[n] else 0f to long(id)
+        val help = TenSteps.help(w.step, w.alone); val told = { round: String -> TenSteps.last(store.told.values, round)?.let { short(it) } }; val d = row(w)
+        d.private = id in held; d.seconds = long(id); d.step = w.step.wire; d.n = w.step.n; d.label = tr(w.step.label); d.alone = w.alone; d.over = w.over; d.rests = TenSteps.rests(w, store.day()); d.long = w.long; d.part = n; d.parts = w.parts; d.from = from; d.to = to
+        // The part that was done last, to hear once more the same evening.
+        if (w.part > 0) TenSteps.cuts(long(id), w.parts, clip?.segments.orEmpty())[w.part - 1].let { d.lastFrom = it.first; d.lastTo = it.second }
+        d.passed = w.part; d.todo = help.todo.data { gist(it) }; d.say = help.say.data { mine(it).data() }; d.sum = w.sum; d.found = w.found; d.answer = w.answer.takeIf { it in held } ?: ""; d.most = Meeting.LETTERS; d.speaks = !set.listenOnly
+        d.round = TenSteps.round(w); d.first = told(TenSteps.first(id)); d.end = told(TenSteps.end(id)); d.now = told(TenSteps.round(w)); d.partAsk = gist(TenSteps.PART_ASK); d.ask = TenSteps.REPLY_ASK.data()
+        d.marks = TenSteps.here(w, w.step, from to to, n == w.parts - 1).data { it.shown() }; d.open = TenSteps.open(w); d.behind = Behind.key(id) in store.finished; d.life = w.life.filter { !it.done }.data { it.shown() }; d.progress = 100.0 * (w.reach.coerceAtMost(w.parts * 10 + 9) + 1) / (w.parts * 10 + 10)
+        return d }
+    private fun worked(id: String, f: (Worked) -> Worked) { store.worked[id]?.let { store.work(f(it)) } }
+    fun stepsNext(id: String) = TenSteps.next(id, store)
+    fun stepsBack(id: String) = TenSteps.back(id, store)
+    fun stepsAlone(id: String, on: Boolean) = worked(id) { it.copy(alone = on) }
+    fun stepsSum(id: String, text: String) = worked(id) { it.copy(sum = text.take(Meeting.LETTERS)) }
+    fun stepsFound(id: String, text: String) = worked(id) { it.copy(found = text.take(Meeting.LETTERS)) }
+    fun stepsAnswer(id: String, recording: String) = worked(id) { it.copy(answer = recording) }
+    fun stepsMark(id: String, at: Double, note: String) = worked(id) { TenSteps.mark(it, it.step, at.toFloat(), note.take(200)) }
+    private fun marked(id: String, n: Int, f: (Moment) -> Moment) = worked(id) { w -> w.marks(w.step).find { it.n == n }?.let { TenSteps.change(w, w.step, f(it)) } ?: w }
+    fun stepsNote(id: String, n: Int, note: String) = marked(id, n) { it.copy(note = note.take(200)) }
+    fun stepsTick(id: String, n: Int, on: Boolean) = marked(id, n) { it.copy(done = on) }
+    fun stepsDrop(id: String, n: Int) = worked(id) { TenSteps.drop(it, it.step, n) }
+    fun stepsForget(id: String) = store.unwork(id)
+    /** The recording that the telling [id], or what is to be told for [round], is about, or "". */
+    fun stepsOf(id: Int, round: String): String = TenSteps.of(store.told[id]?.round ?: round) ?: ""
+    /** Whether Today may have one to go on with, before anything is fetched, and which that is. */
+    fun stepsTime() = TenSteps.waiting(store) { true } != null
+    fun stepsToday(): dynamic = TenSteps.waiting(store, near)?.let { row(it) }
+    fun stepsLater(id: String) = store.pass(TenSteps.key(id))
 
     // ---- One story in the news, followed for several days. All of it needs news.txt.
     private fun row(s: NewsStory): dynamic = json("id" to s.id, "name" to s.name, "over" to s.over, "sub" to tr("Days so far: %d", s.days.size) + " · " + tr(if (s.over) "Finished" else if (News.rests(s, store.day())) "More tomorrow" else News.plan(s.days.size).label))

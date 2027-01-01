@@ -103,6 +103,16 @@ The rules are in [`LookBack.kt`](../core/src/commonMain/kotlin/app/guftagu/LookB
 
 Once the learner knows one of their guide's stories well, the guide is asked to tell it again to somebody who speaks the language, with the learner out of the room. It comes out faster and looser, and knowing the story carries the learner through it. The page keeps both recordings side by side, with questions to ask about what changed. The guide can record it on the learner's phone, or on their own in guide mode and send it, and then it finds its place beside the first by itself. A recording that came some other way can be chosen by hand. Only the second recording knows what it belongs to (`PrivateStory.friend`), so deleting the first leaves it as a recording like any other.
 
+## Ten steps through a recording
+
+For a recording of people talking to each other, and not to the learner. They choose one, hear it once without stopping, say what they think it was about, and hear how close they were. Then they go through it bit by bit, keep the new words, mark what they don't know about life here and find out more about it, ask whatever else they'd like to know, and tell it back.
+
+- **With a guide,** the guide hears what the learner understood and answers in easy words. That answer can be recorded, and is kept beside the recording as a talk about it.
+- **Alone,** every step has another form. The learner hears their own first account again, listens once more, looks at the text if there is one, and looks things up. What only a person can answer stays on a list. It can be changed at any step.
+- **A long recording** is cut into parts of about five minutes, between two sentences where the text shows them. On the first day it is heard whole, then comes a part a day, each beginning with the last one told from memory, and on the last day all of it is told. Nobody is held to that: "Go on now" is always there. Today brings back one that was left.
+
+Where a learner has got to is kept with their progress (`Worked`), by the recording's id. Deleting the recording removes it. The recordings themselves aren't touched.
+
 ## Two sides to each step
 
 - **Guide:** what to say and do, in Hindi or Urdu, written and read aloud. No English is needed.

@@ -5,6 +5,7 @@ import * as tape from './tape.js'
 import pictures from './pictures.js'
 import swaps from './swaps.js'
 import toFriend from './friend.js'
+import tenSteps from './steps.js'
 import remembering from './remember.js'
 import chatted from './afterchat.js'
 
@@ -220,5 +221,5 @@ export default function pages(kit, bits) {
       a.plots && quiet("Tap one that you've both seen or read, in any language. Your guide can watch it again beforehand."),
       a.offers.map(o => [h('h3', {}, o.label), h('div', { class: 'row' }, o.all.map(p => button(p.name, () => { own().listOffer(kind, p.id, Date.now()); draw() }, 'chip')))]), a.plots && link(tr('Watch a film together'), '/cinema', 'edge'), PRIVATE())
   }
-  return { bits: { recording, oneOf, adding }, ...days, ...toFriend(kit, { ...bits, say, trouble, warn, recording, oneOf }), tales, stretch, events, known, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }), ...swaps(kit, { ...bits, say, recording, clearing, wording }), ...chatted(kit, { own, at, hold, loadGuides }) }
+  return { bits: { recording, oneOf, adding }, ...days, ...toFriend(kit, { ...bits, say, trouble, warn, recording, oneOf }), ...tenSteps(kit, { ...bits, say, recording, oneOf }), tales, stretch, events, known, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }), ...swaps(kit, { ...bits, say, recording, clearing, wording }), ...chatted(kit, { own, at, hold, loadGuides }) }
 }

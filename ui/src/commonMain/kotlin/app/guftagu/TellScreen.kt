@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 
 private fun Env.asked(id: String?) = content.prompts.find { it.id == id } ?: Life.STORIES.find { it.id == id } ?: LookBack.ASK.takeIf { it.id == id } ?: content.real.prompts.find { it.id == id } ?: Telling.PROMPTS.find { it.id == id }
-    ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Retellings.asked(id) ?: GuideStories.asked(id) ?: Tales.asked(id.orEmpty(), store, content) ?: Weeks.asked(id, store, content)
+    ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Retellings.asked(id) ?: GuideStories.asked(id) ?: TenSteps.asked(id) ?: Tales.asked(id.orEmpty(), store, content) ?: Weeks.asked(id, store, content)
 internal fun Env.about(t: Telling?) = you(asked(t?.round)?.line ?: (content.topics.getOrNull(t?.topic ?: -1) ?: Telling.DAY).line)
 /** "Mon · 1:20" for the past week, and how long ago for older ones. */
 @Composable internal fun whenSaid(env: Env, t: Telling): String {

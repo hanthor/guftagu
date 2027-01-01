@@ -81,7 +81,7 @@ export default function pages(kit) {
       if (!signal.aborted) go(`/told?n=${own().told(take.seconds, a.round, a.topic, a.first)}`, true)
     }
     kit.leave(time)
-    page({ title: a.title, back: a.life ? '/life' : a.round.startsWith('event-') ? `/events?n=${a.round.slice(6)}` : their ? `/theirs?n=${a.round.slice(7)}` : a.round.startsWith('form-') ? '/forms' : a.pages.length ? '/pictures' : a.round.startsWith('tale-') ? `/tales?n=${a.round.split('-')[1]}` : own().weeksOf(a.round) ? `/weeks?n=${own().weeksOf(a.round)}` : a.round ? '/topics' : '/', bottom: main },
+    page({ title: a.title, back: a.life ? '/life' : a.round.startsWith('event-') ? `/events?n=${a.round.slice(6)}` : their ? `/theirs?n=${a.round.slice(7)}` : own().stepsOf(0, a.round) ? `/steps?n=${own().stepsOf(0, a.round)}` : a.round.startsWith('form-') ? '/forms' : a.pages.length ? '/pictures' : a.round.startsWith('tale-') ? `/tales?n=${a.round.split('-')[1]}` : own().weeksOf(a.round) ? `/weeks?n=${own().weeksOf(a.round)}` : a.round ? '/topics' : '/', bottom: main },
       h('div', { class: 'look part' }, h('div', { class: 'panel soft' }, scripts(a.line, { big: true }), speak(a.line)), a.pages.length > 0 && h('div', { class: 'whiches' }, a.pages.map((p, i) => h('div', { class: 'which' }, h('img', { src: kit.image(p), alt: tr('Picture %d', i + 1), class: 'leaf' })))), drawn, count, problem), their && quiet('It happened to your guide, so say “they”, not “I”.'),
       a.last ? quiet('Last time you talked for %s. Tell it again, as if to someone new.', a.last) : a.long ? quiet("Take five or ten minutes, or up to fifteen. If you don't know a word, say it another way, or say it in English and go on.") : quiet("A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on."),
       a.fixes.length > 0 && h('div', { class: 'panel soft' }, h('h3', {}, tr('This time, say it like this')), meant(a.fixes, signal)),
@@ -111,7 +111,7 @@ export default function pages(kit) {
     }
     draw(); slips.forEach(b => { b.disabled = true })
     const write = button(tr('Write down what I said'), () => to(() => put(id, blob)), t.latest && t.ready ? 'edge' : 'main')
-    page({ title: tr('Listen back'), back: '/told', progress: 33, bottom: t.latest && t.ready ? [link(tr('Tell it again'), again, 'main', 'mic'), write] : write },
+    page({ title: tr('Listen back'), back: own().stepsOf(id, '') ? `/steps?n=${own().stepsOf(id, '')}` : '/told', progress: 33, bottom: t.latest && t.ready ? [link(tr('Tell it again'), again, 'main', 'mic'), write] : write },
       h('p', {}, h('b', { dir: 'auto' }, t.it.gist)),
       t.meant.length > 0 && h('div', { class: 'panel soft' }, h('h3', {}, tr('What you meant to say better')), meant(t.meant, signal), quiet('Listen for it below, the first time and this time.')),
       h('div', { class: 'look part' },
@@ -372,6 +372,6 @@ export default function pages(kit) {
       button(c.kept ? tr('Remove') : tr('Let it go'), () => { web.weekDrop(id); go('/week') }, 'plain'))
   }
 
-  const sitting = helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, talkAbout, pass, FAILED, NOTHING, FULL })
+  const sitting = helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, talkAbout, typed, spots, marks, pass, FAILED, NOTHING, FULL })
   return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...penning(kit, { at, list, typed, surely, pass }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...newcomers(kit, { at, play: () => kit.web().play, entry, list, pass }), ...following(kit, { at, entry, list, typed, surely, own, PRIVATE }), ...wondering(kit, { at, entry, list, typed, surely, own, hold, play, PRIVATE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, listHere, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...staying(kit, { own, at, entry, list, surely, hold }), ...belonging(kit, { own, at, play, entry, list, surely, hold, says }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...looking(kit, { own, at, play, entry, list, surely, written, hold, talking, ...sitting.bits, FAILED, NOTHING, FULL }), ...guideStories(kit, { own, at, play, entry, list, surely, says }), ...plotting(kit, { at, entry, list }), ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
 }

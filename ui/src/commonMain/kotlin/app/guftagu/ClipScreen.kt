@@ -185,6 +185,7 @@ fun help(s: Stop) = when (s) {
                 AskHere(env, clip, open)
                 if (clip.private) ListHere(env, clip, open)
                 TalkAbout(env, clip.id, open)
+                InTenSteps(env, clip, open)
                 Text(tr("Listen right through before you look at anything. Who is speaking, about what, and how do they feel about it?"), style = MaterialTheme.typography.bodyLarge)
                 if (!heard) TextButton({ heard = true }) { Text(tr("Skip ahead")) }
                 TextButton({ words = !words; looked = true }) { Text(tr(if (words) "Hide the words" else "Show me the words")) }

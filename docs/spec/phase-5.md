@@ -18,11 +18,10 @@ The phase guide gives it another 500 hours, two thirds of them clearing up 100 t
 Listen through once; say what you think you understood; hear a speaker's response; go through it bit by bit; expand on what's new about life; tell it back.
 - Must: a learner is led through the steps, over several days for a long recording.
 - Must: a learner alone gets each step in a form that works without a mentor.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P2-06
-- Have: ui/src/commonMain/kotlin/app/guftagu/ClipScreen.kt, agent
-- Gap: The app goes from gist to detail to telling it back; the summary isn't answered by a person, and long recordings aren't split over days.
+- Have: core/src/commonMain/kotlin/app/guftagu/TenSteps.kt#object TenSteps, core/src/texts/steps.txt, ui/src/commonMain/kotlin/app/guftagu/TenStepsScreen.kt#fun TenStepScreen, core/src/commonTest/kotlin/app/guftagu/TenStepsTest.kt#aLongOneTakesSeveralDays, ui/src/jvmTest/kotlin/app/guftagu/TenStepsScreensTest.kt#aGuideLeadsThroughAllTen, ui/src/jvmTest/kotlin/app/guftagu/TenStepsScreensTest.kt#aloneEachStepWorksWithoutAnybody, web/src/steps.js, web/test/steps.test.mjs, docs/practise-with-someone.md#Ten steps through a recording
 - Source: Phase 5 guide, conversation with a mentor
 
 ### P5-03 · Bring your own recording

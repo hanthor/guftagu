@@ -742,7 +742,7 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
     fun ratings(saved: String?, keep: (String) -> Unit) = WebRatings(saved, keep, store, { Tally(content, library, store) }) { en, args -> tongue.say(en, *args) }
     val market by lazy { WebMarket(store, content, { aim.words }) { en, args -> tongue.say(en, *args) } }
     /** The learner's own talking and other people's stories. */
-    val mine by lazy { WebOwn(store, content, clips, { photos }, { people }, { passed }, { sights }) { en, args -> tongue.say(en, *args) } }
+    val mine by lazy { WebOwn(store, content, clips, { photos }, { people }, { passed }, { sights }, { Rack({ clips[it] }, { tongue.name(it) }) { val a = aim; val order = listOf(Fit.RIGHT, Fit.STRETCH, Fit.EASY, Fit.HARD); clips.values.filter { it.id in own } + library.filter { it.id !in own } to { c: Clip -> order.indexOf(a.fit(c)) } } }) { en, args -> tongue.say(en, *args) } }
     private var sights = Sights()
     fun sights(saved: String?, persist: (String) -> Unit) { sights = Sights(saved, persist) }
     // The names of the learner's photos have a place of their own in the browser, and the photos another.

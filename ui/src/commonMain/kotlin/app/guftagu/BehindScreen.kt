@@ -8,7 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 
-private const val BEHIND = "What was really going on?"
+internal const val BEHIND = "What was really going on?"
 @Composable private fun Heading(text: String) = Text(tr(text), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
 private fun Env.toAsk() = Behind.order(store.toAsk.values)
 @Composable private fun standing(a: ToAsk) = tr(if (a.clear) "Clear now" else if (a.said.isEmpty()) "Nobody has explained it yet" else "Somebody has explained it")

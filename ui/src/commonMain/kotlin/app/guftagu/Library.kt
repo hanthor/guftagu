@@ -160,6 +160,7 @@ val PRACTISE = listOf(
         add(5 to { StretchEntry(env, open) })
         add(5 to { BehindEntry(env, open) })
         add(5 to { WaysEntry(env, open) })
+        add(5 to { TenStepsEntry(env, open) })
         add(3 to { ListsEntry(env, open) })
         add(3 to { NewsEntry(env, open) })
         add(3 to { EventsEntry(env, open) })
