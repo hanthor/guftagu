@@ -4966,6 +4966,24 @@ At school | اسکول میں | स्कूल में
 At work | کام پر | काम पर
 At an office, a bank or the police | دفتر، بینک یا تھانے میں | दफ़्तर, बैंक या थाने में
 Answering an interviewer | سوالوں کے جواب دیتے ہوئے | सवालों के जवाब देते हुए
+Make up a story by turns | باری باری کہانی بنائیے | बारी-बारी कहानी बनाइए
+A sentence each, until it has an ending | ایک ایک جملہ، یہاں تک کہ کہانی پوری ہو جائے | एक-एक जुमला, जब तक कहानी पूरी न हो जाए
+A sentence each, until it has an ending. Then your guide tells all of it. | ایک ایک جملہ، یہاں تک کہ کہانی پوری ہو جائے۔ پھر آپ کے رہنما پوری کہانی سناتے ہیں۔ | एक-एक जुमला, जब तक कहानी पूरी न हो जाए। फिर आपके रहनुमा पूरी कहानी सुनाते हैं।
+Make it up | کہانی بنائیے | कहानी बनाइए
+One of you says a sentence, and the other goes on from there. Nobody knows how it will end. Two learners can do it too, with a guide beside them. | ایک شخص ایک جملہ کہتا ہے اور دوسرا وہیں سے آگے بڑھتا ہے۔ کسی کو نہیں پتا کہ کہانی کہاں پہنچے گی۔ دو سیکھنے والے بھی یہ کر سکتے ہیں، جب رہنما ساتھ ہوں۔ | एक शख़्स एक जुमला कहता है और दूसरा वहीं से आगे बढ़ता है। किसी को नहीं पता कि कहानी कहाँ पहुँचेगी। दो सीखने वाले भी यह कर सकते हैं, जब रहनुमा साथ हों।
+Said it | کہہ دیا | कह दिया
+It begins like this | کہانی یوں شروع ہوتی ہے | कहानी यूँ शुरू होती है
+Your guide's turn | آپ کے رہنما کی باری | आपके रहनुमा की बारी
+You could begin with this: | آپ یوں شروع کر سکتے ہیں: | आप यूँ शुरू कर सकते हैं:
+Or think about this: | یا یہ سوچیے: | या यह सोचिए:
+They begin the story with one sentence. | وہ ایک جملے سے کہانی شروع کرتے ہیں۔ | वे एक जुमले से कहानी शुरू करते हैं।
+They go on from your sentence with one of their own. | وہ آپ کے جملے سے آگے اپنا ایک جملہ کہتے ہیں۔ | वे आपके जुमले से आगे अपना एक जुमला कहते हैं।
+A few words to remember it by, if you like | چاہیں تو یاد رکھنے کے لیے دو چار لفظ | चाहें तो याद रखने के लिए दो-चार लफ़्ज़
+That's a long story! Bring it to its end. | یہ تو لمبی کہانی ہو گئی! اب اسے آخر تک پہنچائیے۔ | यह तो लंबी कहानी हो गई! अब इसे आख़िर तक पहुँचाइए।
+It can end once there are %d sentences. | %d جملوں کے بعد کہانی ختم ہو سکتی ہے۔ | %d जुमलों के बाद कहानी ख़त्म हो सकती है।
+The story so far | اب تک کی کہانی | अब तक की कहानी
+Take back the last sentence | آخری جملہ واپس لیجیے | आख़िरी जुमला वापस लीजिए
+Tell all of it yourself | اب پوری کہانی آپ سنائیے | अब पूरी कहानी आप सुनाइए
 Talks that stretch you | لمبی بات، کھل کر | लंबी बात, खुलकर
 Argue for a view, explain your work, give a short talk | اپنی رائے منوائیے، اپنا کام سمجھائیے، چھوٹی سی تقریر کیجیے | अपनी राय मनवाइए, अपना काम समझाइए, छोटी-सी तक़रीर कीजिए
 Give this twenty or thirty minutes each time you meet. Keep two or three subjects going, and come back to them for days: each day has a new question about them. | ہر ملاقات میں بیس تیس منٹ اسے دیجیے۔ دو تین موضوع ساتھ ساتھ چلائیے اور کئی دن تک انہی پر لوٹیے: ہر دن ان پر ایک نیا سوال ہے۔ | हर मुलाक़ात में बीस-तीस मिनट इसे दीजिए। दो-तीन मौज़ू साथ-साथ चलाइए और कई दिन तक उन्हीं पर लौटिए: हर दिन उन पर एक नया सवाल है।
@@ -5382,3 +5400,17 @@ Next photo | اگلی تصویر | अगली तस्वीर
 Tap Next photo when your guide goes on to it. Then the photos can follow their voice. | جب آپ کے رہنما اگلی تصویر پر جائیں تو ”اگلی تصویر“ دبائیے۔ پھر تصویریں ان کی آواز کے ساتھ چل سکیں گی۔ | जब आपके रहनुमा अगली तस्वीर पर जाएँ तो “अगली तस्वीर” दबाइए। फिर तस्वीरें उनकी आवाज़ के साथ चल सकेंगी।
 Ideas, and how it goes | خیالات، اور طریقہ | सुझाव, और तरीक़ा
 Its photos go from Guftagu. Your own copies stay where they are. | اس کی تصویریں گفتگو سے چلی جائیں گی۔ آپ کی اپنی تصویریں جہاں ہیں وہیں رہیں گی۔ | इसकी तस्वीरें गुफ़्तगू से चली जाएँगी। आपकी अपनी तस्वीरें जहाँ हैं वहीं रहेंगी।
+Your guide's story, in drawings | رہنما کی کہانی، تصویروں میں | रहनुमा की कहानी, तस्वीरों में
+They draw and tell it. Then you tell it back. | وہ بناتے اور سناتے ہیں۔ پھر آپ وہی کہانی سناتے ہیں۔ | वे बनाते और सुनाते हैं। फिर आप वही कहानी सुनाते हैं।
+Ready to tell back: %s | اب آپ سنا سکتے ہیں: %s | अब आप सुना सकते हैं: %s
+Draw and tell a new one | نئی کہانی بنائیے اور سنائیے | नई कहानी बनाइए और सुनाइए
+When you've drawn something from your own life, it's your guide's turn. A drawing slows a story down, and you can ask about every part of it. | جب آپ اپنی زندگی کی کوئی بات بنا چکیں، تو رہنما کی باری ہے۔ تصویر بنانے سے کہانی آہستہ چلتی ہے، اور آپ ہر حصے کے بارے میں پوچھ سکتے ہیں۔ | जब आप अपनी ज़िंदगी की कोई बात बना चुकें, तो रहनुमा की बारी है। तस्वीर बनाने से कहानी धीरे चलती है, और आप हर हिस्से के बारे में पूछ सकते हैं।
+Listen, and watch the drawing grow as it did when your guide told it. | سنیے، اور تصویر کو ویسے ہی بنتے دیکھیے جیسے رہنما نے سناتے ہوئے بنائی تھی۔ | सुनिए, और तस्वीर को वैसे ही बनते देखिए जैसे रहनुमा ने सुनाते हुए बनाई थी।
+Listen, and find each part in the drawing. | سنیے، اور ہر حصہ تصویر میں ڈھونڈیے۔ | सुनिए, और हर हिस्सा तस्वीर में ढूँढिए।
+If something isn't clear | اگر کوئی بات سمجھ نہ آئے | अगर कोई बात समझ न आए
+For your guide, while you tell it | رہنما کے لیے، جب آپ سنائیں | रहनुमा के लिए, जब आप सुनाएँ
+I've told it without recording | میں نے ریکارڈ کیے بغیر سنا دی | मैंने रिकॉर्ड किए बिना सुना दी
+The drawing goes with it. What you told yourself stays. | تصویر بھی ساتھ مٹ جائے گی۔ جو آپ نے خود سنایا وہ رہے گا۔ | तस्वीर भी साथ मिट जाएगी। जो आपने ख़ुद सुनाया वह रहेगा।
+It happened to your guide, so say "they", not "I". | یہ رہنما کے ساتھ ہوا تھا، اس لیے «میں» نہیں، «وہ» کہیے۔ | यह रहनुमा के साथ हुआ था, इसलिए “मैं” नहीं, “वे” कहिए।
+Help with the drawing, and ask about what you see. These questions can get a story going. | تصویر بنانے میں مدد کیجیے، اور جو نظر آئے اس کے بارے میں پوچھیے۔ ان سوالوں سے کہانی شروع ہو سکتی ہے۔ | तस्वीर बनाने में मदद कीजिए, और जो दिखे उसके बारे में पूछिए। इन सवालों से कहानी शुरू हो सकती है।
+Give it a title and record the story first. | پہلے عنوان لکھیے اور کہانی ریکارڈ کیجیے۔ | पहले शीर्षक लिखिए और कहानी रिकॉर्ड कीजिए।

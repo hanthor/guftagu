@@ -133,11 +133,10 @@ The learner tells something from their life with simple drawings. The guide tell
 
 ### P2-13 · The guide's story too
 - Must: the guide can draw and tell in the same way, and the learner tells it back.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P2-12
-- Have: ui/src/commonMain/kotlin/app/guftagu/NurturerScreen.kt
-- Gap: A guide can record a story, without drawings, and nothing asks the learner to tell it back.
+- Have: core/src/commonMain/kotlin/app/guftagu/GuideStories.kt#object GuideStories, core/src/commonTest/kotlin/app/guftagu/GuideStoriesTest.kt#tellingItBackFinishesIt, ui/src/commonMain/kotlin/app/guftagu/GuideStoriesScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/GuideStoriesScreensTest.kt#theGuideDrawsAndTellsAndTheLearnerTellsItBack, web/src/theirs.js, web/test/theirs.test.mjs, docs/practise-with-someone.md#in drawings
 - Source: Phase 2 guide, 2C
 
 ### P2-14 · How listeners listen

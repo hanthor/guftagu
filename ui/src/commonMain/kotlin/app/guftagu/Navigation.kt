@@ -187,6 +187,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     NewWords.PAGE -> NewWordsScreen(env, arg)
                     Retellings.PAGE -> RetoldScreen(env, arg, go)
                     Retellings.TELL -> Retellings.prompt(arg).let { p -> TellScreen(env, remember { Retellings.last(env.store.told.values, arg) }, go, p) }
+                    GuideStories.PAGE -> if (arg.isEmpty()) GuideStoriesScreen(env, go) else GuideStoryScreen(env, arg, go)
+                    GuideStories.TELL -> TellScreen(env, remember { GuideStories.last(env.store.told.values, arg) }, go, GuideStories.prompt(arg))
                     "sketch" -> SketchScreen(env, arg, go)
                     "roles" -> RolePlaysScreen(env, go)
                     Bingo.KEY -> BingoScreen(env)

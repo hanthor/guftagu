@@ -24,3 +24,5 @@ internal expect fun holdsText(name: String): Boolean
 internal val SITTINGS by lazy { HeldTexts("sittings.txt") }
 /** Subjects to argue, explain and give talks about. */
 internal val STRETCH by lazy { HeldTexts("stretch.txt") }
+/** Stories to make up by turns. */
+internal val TURNS by lazy { HeldTexts("turns.txt") }

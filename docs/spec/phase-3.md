@@ -85,8 +85,11 @@ When a learner is reaching for a form, flood them with it.
 
 ### P3-08 · Building a story by turns
 - Must: two people make up a story, a sentence each, and the guide records the whole.
-- Status: missing
+- Must: whoever is stuck gets a way to begin the next sentence and a question to think about, and these move with the story from its start to its end.
+- Status: built
 - Owner: code
+- Needs: P3-16
+- Have: core/src/commonMain/kotlin/app/guftagu/ByTurns.kt#object ByTurns, core/src/texts/turns.txt, ui/src/commonMain/kotlin/app/guftagu/TurnsScreen.kt#Your guide's turn, core/src/commonTest/kotlin/app/guftagu/ByTurnsTest.kt#theTwoOfThemTakeTurns, ui/src/jvmTest/kotlin/app/guftagu/TurnsScreensTest.kt#aStoryIsMadeUpByTurnsAndTheGuideTellsAllOfIt, web/test/turns.test.mjs
 - Source: Phase 3 guide, stories made together
 
 ### P3-09 · Lists to draw on

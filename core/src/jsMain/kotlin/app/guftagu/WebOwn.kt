@@ -33,7 +33,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
 
     // ---- Telling something oneself.
     private fun asked(id: String?): Prompt? = content.prompts.find { it.id == id } ?: Life.STORIES.find { it.id == id } ?: LookBack.ASK.takeIf { it.id == id } ?: content.real.prompts.find { it.id == id } ?: Telling.PROMPTS.find { it.id == id }
-        ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Retellings.asked(id) ?: Tales.asked(id.orEmpty(), store, content)
+        ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Retellings.asked(id) ?: GuideStories.asked(id) ?: Tales.asked(id.orEmpty(), store, content)
     private fun about(t: Telling): Line = you((asked(t.round)?.line) ?: (content.topics.getOrNull(t.topic) ?: Telling.DAY).line)
     private fun whenSaid(t: Telling) = store.day().let { today -> (if (today - t.day in 1..6) tr(WEEK[((t.day + 3) % 7).toInt()]) else ago(t.day)) + " · " + clock(t.seconds) }
     private fun short(t: Telling): dynamic = json("id" to t.id, "day" to t.day.toDouble(), "seconds" to t.seconds, "file" to t.file, "gist" to gist(about(t)), "when" to whenSaid(t), "again" to (t.first > 0))
@@ -45,7 +45,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
         val life = prompt in Life.STORIES
         // One of the three stories is told again whenever its time comes, so its last telling is looked up here.
         val old = of ?: prompt?.takeIf { life }?.let { Life.last(store.told.values, it) }
-        val topic = prompt?.let { Topic(it.line, if (Retellings.pages(it.id).isEmpty()) ANSWER else Retellings.HELPERS) } ?: content.topics.getOrNull(old?.topic ?: -1) ?: Telling.DAY
+        val topic = prompt?.let { Topic(it.line, if (Retellings.pages(it.id).isEmpty() && !GuideStories.holds(it.id)) ANSWER else Retellings.HELPERS) } ?: content.topics.getOrNull(old?.topic ?: -1) ?: Telling.DAY
         val most = Tales.most(prompt?.id.orEmpty(), store)
         val ways = if (most > Telling.MOST) Tales.ways(store.tales.getValue(prompt!!.id.split('-')[1]).kind).data { face(you(it)) } else null
         return json("title" to tr(if (life) "Three stories from your life" else if (prompt != null) "Now you" else if (topic === Telling.DAY) "Tell me about your day" else "Speak at length"),
@@ -267,7 +267,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
     private fun row(t: Tale): dynamic {
         val next = Tales.next(t, stories); val stopped = if (t.stopped.isNotEmpty()) tr("It stopped at: %s", t.stopped) else ""
         return json("id" to t.id, "name" to titled(t), "done" to Tales.done(t, stories), "sub" to (if (t.kind.more && t.parts.size > 1) tr(if (t.kind.stretch) "Day %d" else "Part %d", t.parts.size) + " · " else "") +
-            if (next == TaleStep.TELL && stopped.isNotEmpty()) stopped else if (next != null) tr("Next: %s", tr(next.label)) else if (Tales.goesOn(t, stories)) stopped.ifEmpty { tr("Ready to go on") } else tr("Done"))
+            if (next == TaleStep.TELL && stopped.isNotEmpty()) stopped else if (next != null) tr("Next: %s", tr(Tales.label(t.kind, next))) else if (Tales.goesOn(t, stories)) stopped.ifEmpty { tr("Ready to go on") } else tr("Done"))
     }
     fun tales(): dynamic { val all = store.tales.values.filter { !it.kind.stretch }; return json("going" to Tales.open(all, stories).take(3).data { row(it) },
         "kinds" to TaleKind.entries.filter { !it.stretch }.data(::kind)) }
@@ -283,11 +283,18 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun tale(id: String): dynamic {
         val t = store.tales[id] ?: return null; val next = Tales.next(t, stories); val at = t.parts.lastIndex; val prompt = Tales.prompt(t, content); val title = titled(t)
         val called = Tales.title(t, content)?.let(::name)?.ifEmpty { title } ?: title
-        return json("name" to title, "kind" to t.kind.wire, "label" to tr(t.kind.label), "more" to t.kind.more, "stretch" to t.kind.stretch, "how" to tr(Tales.how(t.kind)), "ways" to Tales.ways(t.kind).data { face(you(it)) }, "over" to t.over, "goesOn" to Tales.goesOn(t, stories), "done" to Tales.done(t, stories), "step" to (next?.name ?: ""), "next" to (next?.let { tr(it.label) } ?: ""),
+        return json("name" to title, "kind" to t.kind.wire, "label" to tr(t.kind.label), "more" to t.kind.more, "stretch" to t.kind.stretch, "how" to tr(Tales.how(t.kind)), "ways" to Tales.ways(t.kind).data { face(you(it)) }, "over" to t.over, "goesOn" to Tales.goesOn(t, stories), "done" to Tales.done(t, stories), "step" to (next?.name ?: ""), "next" to (next?.let { tr(Tales.label(t.kind, it)) } ?: ""),
             "parts" to t.parts.mapIndexed { i, p -> json("n" to i + 1, "ask" to (if (t.kind.stretch) gist(Tales.question(t, i)) else ""), "told" to p.told, "whole" to (p.told && (i < at || next == null)), "when" to ago(p.day), "note" to p.note, "story" to held[p.story]?.data(), "clear" to p.clear, "mine" to Tales.mine(t, i, store.told.values)?.let { short(it) }) }.toTypedArray(),
             "stopped" to t.stopped, "before" to Tales.before(t, stories)?.let { held[it.id]?.data() }, "prompt" to prompt?.let { you(it.line).data() }, "round" to Tales.round(t), "help" to Tales.help(t.kind).data(), "retell" to Tales.retell(t.kind).data(),
-            "called" to if (t.parts.size > 1) "$called · ${t.parts.size}" else called, "most" to Tales.LETTERS)
+            "called" to if (t.parts.size > 1) "$called · ${t.parts.size}" else called, "most" to Tales.LETTERS, "turns" to if (t.kind == TaleKind.TURNS) turns(t) else null)
     }
+    /** A story made up by turns: what was said, whose turn it is, and something to help them on. */
+    private fun turns(t: Tale): dynamic { val first = ByTurns.opening(t)?.let(::you)
+        return json("first" to first?.data(), "all" to t.part.turns.mapIndexed { i, w -> json("mine" to ByTurns.mine(t, i), "words" to w) }.toTypedArray(), "mine" to ByTurns.mine(t), "full" to (t.part.turns.size >= ByTurns.MOST), "canEnd" to ByTurns.canEnd(t.part), "least" to ByTurns.LEAST,
+            "cues" to ByTurns.cues(t.part, first?.let(::name).orEmpty()).toTypedArray(), "hint" to { more: Int -> ByTurns.hint(t, more).let { (way, ask) -> arrayOf(way.data(), ask.data()) } })
+    }
+    fun turnSaid(id: String, words: String) = store.part(id) { ByTurns.said(it, words) }
+    fun turnUndo(id: String) = store.part(id) { ByTurns.undo(it) }
     fun taleNote(id: String, note: String) = store.part(id) { it.copy(note = note.trim().take(Tales.LETTERS)) }
     fun taleTold(id: String) = store.part(id) { it.copy(told = true, day = if (it.told) it.day else store.day()) }
     /** The helper has told it too, as [recording], or without one if that is "". */
@@ -450,6 +457,13 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun wordsKnown(ids: Array<String>) = ids.all { NewWords.key(it) in store.finished }
     fun heardAll(ids: Array<String>) = ids.all { "clip:$it" in store.finished }
     fun heardPast(id: String) = store.finish("clip:$id")
+    // ---- Stories that a guide drew and told. The drawings are in the browser's storage, with the learner's own.
+    /** What there is to say about the story [id], and the learner's own last telling of it. */
+    fun guideStory(id: String): dynamic = json("round" to GuideStories.key(id), "done" to GuideStories.done(id, store), "mine" to GuideStories.last(store.told.values, id)?.let { short(it) }, "speak" to !set.listenOnly, "help" to GuideStories.HELP.data())
+    fun guideDraws(): dynamic = GuideStories.DRAW.data()
+    /** It was told back face to face. */
+    fun guideStoryTold(id: String) = store.finish(GuideStories.key(id))
+
     /** The story that [page] is from, for telling it in the past: its pages, the ways to tell it, and the learner's own last telling. */
     fun past(page: String): dynamic = json("title" to tr(RETOLD), "pages" to NewWords.pages(page).toTypedArray(), "round" to Retellings.prompt(page).id, "mine" to Retellings.last(store.told.values, page)?.let { short(it) }, "speak" to !set.listenOnly,
         "ways" to Way.entries.data { w -> json("id" to w.name, "label" to tr(w.label), "how" to RetoldSay.HOW.getValue(w).data(), "blind" to (w == Way.MEMORY), "slow" to (w == Way.DETAIL), "hint" to tr(when (w) {
