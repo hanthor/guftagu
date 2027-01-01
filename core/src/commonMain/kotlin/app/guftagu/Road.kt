@@ -94,6 +94,7 @@ object Road {
         sets("P1-21", "Who, where, when, what?", "Match everyday questions to the right scene", "si_near_table", 1, listOf("question_words")),
         RoadItem("P1-21", "Now you ask", "Six journeys, and one of them is meant. Ask until you know which.", "on_foot", Questions.GAME, "/youask", 2) { days(Questions.GAME) },
         RoadItem("P1-22", "Days, the clock and the weather", "Hear a day, a time or the weather, and find it on a calendar or a clock.", "clock", When.KIND, "/when", 5) { of("${When.KIND}:") },
+        RoadItem("P1-23", "Find the way", "Turn right, go past the bank: drive a car where the voice says.", "crossing", TownMap.KIND, "/way", 3) { of("way:") },
         sets("P1-25", "Can they or can't they?", POINT, "gr_can_reach", 6, GRAMMAR),
 
         // ---- Level 2

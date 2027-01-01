@@ -154,7 +154,7 @@ class WebPlay internal constructor(private val store: Store, private val content
     fun placing(): WebPlacing = WebPlacing(PlacementSession(set.effectivePhase)) { PlacementCheck.apply(store, it) }
 
     private companion object {
-        val KINDS = listOf("book" to listOf("books"), "point" to listOf("pointing"), "do" to listOf("routines"), "put" to listOf("boards"), "strip" to listOf("strips"), "si" to listOf("si"), "chai" to listOf("makes"), "make" to listOf("makes"), "story" to listOf("stories", "bridge", "tales"), "talk" to listOf("talks"))
+        val KINDS = listOf("book" to listOf("books"), "point" to listOf("pointing"), "do" to listOf("routines"), "put" to listOf("boards"), "way" to listOf("maps"), "strip" to listOf("strips"), "si" to listOf("si"), "chai" to listOf("makes"), "make" to listOf("makes"), "story" to listOf("stories", "bridge", "tales"), "talk" to listOf("talks"))
     }
 }
 
