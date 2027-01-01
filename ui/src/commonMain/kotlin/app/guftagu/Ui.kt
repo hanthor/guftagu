@@ -78,6 +78,7 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
           val smallNotes: SmallNotes = SmallNotes(),
           val people: People = People(),
           val week: MyWeek = MyWeek(),
+          val passed: PassedOn = PassedOn(),
           val groups: MyGroups = MyGroups(),
           val photos: DayPhotos = DayPhotos()) {
     /** Staged imported audio waiting for review in [StoryStudioScreen]. */

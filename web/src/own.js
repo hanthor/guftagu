@@ -16,6 +16,7 @@ import beside from './sentences.js'
 import discussing from './discuss.js'
 import lookingBack from './lookback.js'
 import * as photo from './photos.js'
+import passing from './passon.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js). */
 export default function pages(kit) {
@@ -242,7 +243,7 @@ export default function pages(kit) {
             s.picked && [s.far ? send([say.mention, say.sendMe], s.picked.note) : says(say.mentioned), getting(s.answer, s.answerElsewhere)]] },
         AGAIN: () => [h('p', {}, tr("Now that it's clear, hear all of it again without stopping. Notice how much more you follow.")), s.recordings.length ? h('div', { class: 'look part' }, heard(true)) : quiet('Play it wherever you kept it.')],
         TELL: () => [h('p', {}, s.far ? tr("Call them, or send them a message, and tell them their story as you understood it. They'll put right what you missed.") : tr("Tell them their story as you understood it. They'll put right what you missed.")), h('div', { class: 'look part' }, says(say.understood)), h('h2', {}, tr('What did you understand?')), typed(tr('A few words are enough'), s.sum, v => { own().sum(id, v); look() }), PRIVATE()],
-        DONE: () => [h('div', { class: 'look part' }, question(), heard()), s.sum && written(s.sum), s.left.length > 0 && [h('h3', {}, tr('Still to ask about: %d', s.left.length)), s.left.filter(m => m.note.trim()).map(m => written(m.note))], moreEntry()],
+        DONE: () => [h('div', { class: 'look part' }, question(), heard()), s.sum && written(s.sum), s.left.length > 0 && [h('h3', {}, tr('Still to ask about: %d', s.left.length)), s.left.filter(m => m.note.trim()).map(m => written(m.note))], moreEntry(), s.story && list([entry(`/passon?n=story:${s.story.id}`, tr('May you pass this on?'), tr('Tell it to many people'))])],
       }
       const body = steps[s.step]()
       page({ title: s.title, back: '/asking', progress: s.done ? null : 100 * (s.n - 1) / s.of, bottom: s.done ? [s.left.length > 0 && button(tr('Ask about something else'), () => { own().another(id); to(draw) }, 'edge'), link(tr('Close'), '/asking', 'main')].filter(Boolean) : [skip, later, main] },
@@ -352,5 +353,5 @@ export default function pages(kit) {
   }
 
   const sitting = helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, FAILED, NOTHING, FULL })
-  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
+  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
 }

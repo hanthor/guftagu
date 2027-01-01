@@ -98,9 +98,10 @@ Record a story, then stop at each sentence. What did I say, how would a speaker 
 The same story told to a fifth person is much better than to the first.
 - Must: a story can be marked as told, to whom and when, and is suggested again.
 - Must: other people's stories are suggested only with their names left out, and never if they're private.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P3-16
+- Have: core/src/commonMain/kotlin/app/guftagu/PassOn.kt#class PassedOn, ui/src/commonMain/kotlin/app/guftagu/PassOnScreen.kt, core/src/commonTest/kotlin/app/guftagu/PassOnTest.kt#neverWithoutLeave, ui/src/jvmTest/kotlin/app/guftagu/PassOnScreensTest.kt#toldAndSuggestedAgain, web/src/passon.js, web/test/passon.test.mjs
 - Source: Phase 4 guide, ways to talk a lot
 
 ### P4-10 · Writing to someone
