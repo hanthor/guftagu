@@ -159,6 +159,7 @@ export default function pages(kit) {
       p.finished && soft(h('h2', {}, tr("You've done what's here to do alone.")), p.offer && [h('p', {}, tr('Move on when you like, or stay. Everything here stays open.')), h('div', { class: 'row' }, link(tr('Take the short check'), '/check', 'tonal'), button(tr('Stay here a bit longer'), () => { play().snooze(n + 1); path() }))]),
       quiet("A tick means you've done enough of something to go on. There's more of each, and any order is fine."),
       h('ol', { class: 'list path' }, p.steps.map(step)), p.alone && h('a', { class: 'card', href: '/alone' }, h('b', {}, tr('Learning on your own')), h('span', { class: 'quiet' }, tr('What takes the place of a guide at your level'))),
+      h('a', { class: 'card', href: '/rate' }, h('b', {}, tr('Vote on the activities')), h('span', { class: 'quiet' }, tr('Which should we keep, improve or drop? A tap each is enough.'))),
       h('h2', {}, tr('Other levels')), h('div', { class: 'row' }, [1, 2, 3, 4, 5, 6].filter(x => x !== n).map(x => link(tr('Level %d', x), `/path?level=${x}`, 'edge'))))
   }
 

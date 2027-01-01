@@ -74,3 +74,17 @@ CREATE TABLE IF NOT EXISTS feedback_signals (
   day INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS feedback_signals_day ON feedback_signals (day);
+
+-- What each person says of an activity: one current vote each, which a later one replaces. [activity] is its id in core's Road.kt, [why] a JSON list of
+-- reasons from a fixed set, and [done] how often they had done it, up to 9. Deleted on POST /delete.
+CREATE TABLE IF NOT EXISTS activity_votes (
+  phone TEXT NOT NULL,
+  activity TEXT NOT NULL,
+  vote TEXT NOT NULL CHECK (vote IN ('keep', 'improve', 'drop')),
+  why TEXT NOT NULL,
+  done INTEGER NOT NULL,
+  day INTEGER NOT NULL,
+  PRIMARY KEY (phone, activity)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS activity_days (day INTEGER PRIMARY KEY, count INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS activity_totals (one INTEGER PRIMARY KEY CHECK (one = 1), at INTEGER NOT NULL, body TEXT NOT NULL);

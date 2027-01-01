@@ -96,7 +96,7 @@ export default function pages(kit, bits) {
       }
       page({ title: tr('Ask more about this'), back: PAGE, bottom: l.step ? main : link(tr('Close'), PAGE, 'main') }, l.step !== 'RECORDED' && [h('h2', { dir: 'auto' }, l.about), plain(tr('From: %s', l.source))], ticks(l.steps),
         l.undo && button(tr('Step before'), () => { own().askBack(key); to(draw) }), l.step ? steps[l.step]() : [h('div', { class: 'look part' }, heard([l.answer])), opened()],
-        surely(tr('Take it off the list'), tr('What you put down about it goes too. A recording of it stays.'), tr('Remove'), () => { own().unspot(l.story, true, l.moment.n); go(PAGE, true) }))
+        link(tr('Start a list from this'), `/lifelists?from=${encodeURIComponent(own().lifeLine(key))}`, 'edge'), surely(tr('Take it off the list'), tr('What you put down about it goes too. A recording of it stays.'), tr('Remove'), () => { own().unspot(l.story, true, l.moment.n); go(PAGE, true) }))
     }
     draw()
   }

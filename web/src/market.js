@@ -83,7 +83,7 @@ export default function pages(kit, { at, entry, list }) {
       const n = t.now(), not = button(tr('Not this one after all'), () => move('x'), 'plain'), bottom = n.at === 'PICK' ? n.offers.some(o => o.sold) && button(tr("We've finished shopping"), open(s.next), 'main') : n.at === 'PRICE' ? not : n.at === 'PAY' ? [hand(n.down, move), not] : hand(n.down, move)
       page({ ...top, bottom: bottom || null }, h('div', { class: 'panel soft', role: 'status' }, h('b', {}, n.gist), n.gist !== n.tell[script] && theirs(n.tell)),
         n.at === 'PICK' ? wares(n.offers.map(o => ({ pic: o.pic, off: !!o.sold, under: o.sold && `${o.sold}` })), i => move(`t${i}`)) : leaf(n.pic),
-        n.at === 'PRICE' && prices(n.prices, [], p => move(`p${p}`)), n.at === 'PAY' && [h('h3', {}, tr('Price: %d', n.price)), purse(tr("The customer's purse"), n.purse, n.down, n.laid, move)],
+        n.at === 'PRICE' && [prices(n.prices, n.beyond, p => move(`p${p}`)), n.beyond.length > 0 && [h('p', {}, n.short.gist), n.short.gist !== n.short.line[script] && theirs(n.short.line)]], n.at === 'PAY' && [h('h3', {}, tr('Price: %d', n.price)), purse(tr("The customer's purse"), n.purse, n.down, n.laid, move)],
         n.at === 'CHANGE' && [pieces(tr('They give you %d. The price is %d.', n.given, n.price), n.paid), till(n.down, move)],
         n.at === 'PICK' && [again === 'learner' && card(mineBuys), again === 'helper' && card(!mineBuys, true), button(again === 'learner' ? tr('Hide') : tr("The learner's card"), flip('learner'), 'edge'), theirButton(again === 'helper' ? roles.hide : roles.again, flip('helper'), 'edge')])
     }
