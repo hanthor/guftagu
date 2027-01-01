@@ -135,6 +135,13 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun lookBack(): dynamic { LookBack.met(store); val l = store.looks[store.day()]
         return json("guide" to LookBack.GUIDE.data(), "asks" to LookBack.QUESTIONS.data { (id, q) -> json("id" to id, "gist" to gist(q), "line" to q.data()) }, "well" to l?.well.orEmpty(), "next" to l?.next.orEmpty(),
             "most" to LookBack.MOST, "letters" to LookBack.LETTERS, "minute" to (LookBack.due(store) || LookBack.today(store) != null)) }
+    // ---- What comes after the small talk, from the third level on.
+    fun chats() = AfterChat.due(store)
+    /** What to do once they have chatted, after [turn] taps on "Other ideas", and whether there is more than that. */
+    fun afterChat(turn: Int): dynamic { val all = AfterChat.offers(listed(), Tally(content, emptyList(), store), web = true); val few = AfterChat.few(all, turn)
+        return json("guide" to AfterChat.guide().data(), "more" to (all.size > few.size), "all" to few.data { o -> json("id" to o.id, "own" to (o.line != null), "name" to (o.line?.let(::called) ?: tr(o.title)), "sub" to tr(o.sub), "pic" to o.picture, "to" to o.web) }) }
+    /** They go on to something together, so they have sat down together today. */
+    fun chatOver() = LookBack.met(store)
     fun lookKept(well: String, next: String) = LookBack.keep(store, well, next)
     fun lookDone() = LookBack.finish(store)
     /** What to talk about for a minute, every minute so far with the earliest first, today's if there is one, and the name for the next one's sound. */

@@ -135,7 +135,7 @@ class PairedTogetherScreensTest {
     private fun makeEnv(
         lib: LoopbackMemoryLibrary,
         transport: LoopbackPeerTransport,
-        store: Store = Store(null, { 100L }) { }.apply { update { it.copy(welcomed = true, level = 2) } },
+        store: Store = Store(null, { 100L }) { }.apply { update { it.copy(welcomed = true, level = 2, phase = 2) } },
         speaker: Speaking = Mute,
     ): Env {
         val phone = object : Phone {

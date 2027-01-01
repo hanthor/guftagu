@@ -190,7 +190,7 @@ object PairedSession {
         is PairProtocol.ControlFrame.SmallAsk -> {
             // Only to open with. A question this version doesn't know is left to the learner to ask.
             if (frame.sessionId != state.sessionId || state.ended || state.stepIndex > 0) state
-            else state.copy(small = frame.takeIf { SmallTalk.question(it.ask) != null || When.Opening.of(it.ask) != null })
+            else state.copy(small = frame.takeIf { SmallTalk.question(it.ask) != null || it.ask == AfterChat.ASK || When.Opening.of(it.ask) != null })
         }
         is PairProtocol.ControlFrame.SayWords -> {
             // Only until the naming would begin, so that both phones still have the same steps before them.

@@ -75,6 +75,14 @@ The words are in [`when.txt`](../core/src/texts/when.txt) and the rules in [`Whe
 
 **The notes are about the guide, so they are private.** They stay on the learner's device and out of every backup. The questions are in [`sittings.txt`](../core/src/texts/sittings.txt) and the rules in [`SmallTalk.kt`](../core/src/commonMain/kotlin/app/guftagu/SmallTalk.kt). Never use the id of one question for another.
 
+## After the small talk
+
+**From level 3 on, a few minutes of chat lead to something to do.** By then a learner can chat for an hour, and would mostly say what they can say already. After five minutes the small talk says that something else comes next. It cuts nothing off.
+
+**Then the pair chooses.** What they put on [their own lists](../core/src/commonMain/kotlin/app/guftagu/Lists.kt) leads. After it come the activities for two at the learner's level and those before it, down to level 3, with what they haven't tried first. What they picked at the start of the session is there too, and leads if it was anything but the usual round. They can also ask for other ideas, or chat a bit longer and be offered something again. Back from an activity, they can choose another or look back together. With two phones, the learner's shows the choices, and the guide's says what is going on.
+
+A planned session goes back to its own page after the small talk, where the next thing is waiting. The rules are in [`AfterChat.kt`](../core/src/commonMain/kotlin/app/guftagu/AfterChat.kt). Five minutes, three ideas at a time and their order are our own choices.
+
 ## A short look back
 
 **A session ends with up to five minutes in any language the two share.** The page asks what went well, what the learner wanted to say and couldn't, and what to do next time. The guide is told to say the missing thing for the learner to hear, and to leave the rules of grammar out. A clock counts the five minutes down, and nothing happens when they are over but a line that says so.
