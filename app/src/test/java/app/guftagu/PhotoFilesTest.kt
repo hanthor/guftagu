@@ -44,6 +44,7 @@ class PhotoFilesTest {
     @Test fun aBigOneIsMadeSmallerAndWhatCannotBeReadIsLeftOut() {
         val files = PhotoFiles(dir); val names = files.keep(listOf(photo(1, "2026:12:30 12:00:00", 3000, 1500), "not a photo".toByteArray())) { it.inputStream() }
         assertEquals(1280, files.image(names.single())!!.width); assertEquals(640, files.image(names.single())!!.height)
-        files.drop(names + "mine/../photos"); assertNull(files.image(names.single())); assertEquals(0, dir.listFiles()!!.size); assertNull(files.image("mine/../secret"))
+        // The folder first: asked for a file that is gone, Robolectric makes an empty one.
+        files.drop(names + "mine/../photos"); assertEquals(0, dir.listFiles()!!.size); assertNull(files.image(names.single())); assertNull(files.image("mine/../secret"))
     }
 }

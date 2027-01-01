@@ -30,8 +30,7 @@ class PhotoFiles(private val dir: File) {
         val turned = Bitmap.createBitmap(read, 0, 0, read.width, read.height, Matrix().apply { postScale(scale, scale); upright(said?.getAttributeInt(ExifInterface.TAG_ORIENTATION, 1) ?: 1) }, true)
         val name = Shared.name(ByteArray(8).also(SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) })
         dir.mkdirs(); val file = file(name); val half = File(dir, "${file.name}.tmp")
-        half.outputStream().use { check(turned.compress(Bitmap.CompressFormat.JPEG, 85, it)) }
-        check(half.renameTo(file))
+        try { half.outputStream().use { check(turned.compress(Bitmap.CompressFormat.JPEG, 85, it)) }; check(half.renameTo(file)) } finally { half.delete() }
         return name to said?.getAttribute(ExifInterface.TAG_DATETIME_ORIGINAL)?.takeIf { it.isNotBlank() }
     }
     /** Turns it the way the camera was held. */
