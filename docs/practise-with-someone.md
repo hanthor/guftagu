@@ -75,6 +75,16 @@ The words are in [`when.txt`](../core/src/texts/when.txt) and the rules in [`Whe
 
 **The notes are about the guide, so they are private.** They stay on the learner's device and out of every backup. The questions are in [`sittings.txt`](../core/src/texts/sittings.txt) and the rules in [`SmallTalk.kt`](../core/src/commonMain/kotlin/app/guftagu/SmallTalk.kt). Never use the id of one question for another.
 
+## A short look back
+
+**A session ends with up to five minutes in any language the two share.** The page asks what went well, what the learner wanted to say and couldn't, and what to do next time. The guide is told to say the missing thing for the learner to hear, and to leave the rules of grammar out. A clock counts the five minutes down, and nothing happens when they are over but a line that says so.
+
+**What they want to do next comes back when they next sit down,** at the top of a planned session or of "Practise with someone". The two notes are optional and short. They stay with the learner's progress, and so go into backups.
+
+**Every few sessions the learner talks for a minute,** always about the same thing: themselves and what is going on in their life. The first minute is recorded at the first look back from the second level on, and another after every fourth session day. "A minute of you, over the months" plays the first beside the latest, without a score. Someone who only listens is never asked. The recordings stay on the device, outside backups, until the learner deletes them.
+
+The rules are in [`LookBack.kt`](../core/src/commonMain/kotlin/app/guftagu/LookBack.kt), and the questions in [`sittings.txt`](../core/src/texts/sittings.txt). Every fourth session is our own choice.
+
 ## Two sides to each step
 
 - **Guide:** what to say and do, in Hindi or Urdu, written and read aloud. No English is needed.

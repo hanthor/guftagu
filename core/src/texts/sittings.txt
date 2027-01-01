@@ -1,4 +1,4 @@
-// What a learner and a guide do together: things to point at and name, things to do, everyday situations, busy pictures, stories without words, and small talk.
+// What a learner and a guide do together: things to point at and name, things to do, everyday situations, busy pictures, stories without words, small talk, and a look back at the end.
 // Lines go Urdu | Devanagari | roman | English, after an id where there is one. The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
 
 # things
@@ -561,3 +561,9 @@ lost | کیا آپ کی کوئی کھوئی ہوئی چیز کبھی واپس م
 habit | آپ کی کون سی عادت پر گھر والے ہنستے ہیں؟ | आपकी कौन सी आदत पर घर वाले हँसते हैं? | aap ki kaun si aadat par ghar waale hanste hain? | Which of your habits does your family laugh about?
 advice | آپ کو کس کی کون سی بات ہمیشہ یاد رہتی ہے؟ | आपको किसकी कौन सी बात हमेशा याद रहती है? | aap ko kis ki kaun si baat hamesha yaad rehti hai? | What did somebody once tell you that you always remember?
 company | کسی مشہور شخص کے ساتھ چائے پینی ہو تو آپ کس کو چنیں گے؟ | किसी मशहूर शख़्स के साथ चाय पीनी हो तो आप किसको चुनेंगे? | kisi mashhoor shakhs ke saath chaay peeni ho to aap kis ko chunenge? | If you could have tea with a famous person, who would you choose?
+
+# look back
+guide | اب پانچ منٹ کے لیے آپ دونوں جس زبان میں چاہیں بات کر سکتے ہیں۔ بتائیے کہ آج انھوں نے کیا اچھا کیا۔ پھر پوچھیے کہ وہ کیا کہنا چاہتے تھے اور نہیں کہہ پائے، اور وہ بات کہہ کر سنائیے۔ قاعدے سمجھانے کی ضرورت نہیں۔ | अब पाँच मिनट के लिए आप दोनों जिस भाषा में चाहें बात कर सकते हैं। बताइए कि आज इन्होंने क्या अच्छा किया। फिर पूछिए कि ये क्या कहना चाहते थे और नहीं कह पाए, और वह बात कहकर सुनाइए। नियम समझाने की ज़रूरत नहीं। | ab paanch minute ke liye aap donon jis zabaan mein chaahen baat kar sakte hain. bataaiye ke aaj inhon ne kya achchha kiya. phir poochhiye ke ye kya kehna chaahte the aur nahin keh paae, aur vo baat keh kar sunaaiye. qaaide samjhaane ki zaroorat nahin. | For the next five minutes the two of you may talk in any language you like. Say what they did well today. Then ask what they wanted to say and couldn't, and say it for them to hear. There's no need to explain rules.
+well | آج کیا اچھا رہا؟ | आज क्या अच्छा रहा? | aaj kya achchha raha? | What went well today?
+stuck | کون سی بات کہنی تھی مگر کہی نہیں گئی؟ | कौन सी बात कहनी थी मगर कही नहीं गई? | kaun si baat kehni thi magar kahi nahin gai? | What did you want to say, and couldn't?
+next | اگلی بار کیا کریں؟ | अगली बार क्या करें? | agli baar kya karen? | What shall we do next time?

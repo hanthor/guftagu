@@ -110,6 +110,7 @@ object Road {
         RoadItem("P2-02", RETOLD, "The same pictures, and how the story sounds once it is over.", "tale", RECORDED, "/recordings", 1, helper = true) { told("past:") },
         RoadItem("P2-03", "New words from a picture story", "Hear them again after the story, one at a time.", "words", RECORDED, "/recordings", 6, helper = true) { of("newword:") },
         RoadItem("P2-05", "Three stories from your life", "Tell each one now, and again every three months", "speaking", "stories3", "/life", 3, speaks = true) { told("life-") },
+        RoadItem("P2-05", "A short look back", "After a session: what went well, what next, and now and then a minute of you", "friends", LookBack.PAGE, "/lookback", 3, helper = true) { days(LookBack.PAGE) },
         RoadItem("P2-06", "Real voices", "Short recordings of real people", "voices", "part:voices", "/all", 5) { recordings(2) },
         RoadItem("P2-07", "Heard first, seen later", "A story for your ears. The pictures come afterwards.", "ear", Unseen.KIND, "/unseen", 4) { of("${Unseen.KIND}:") },
         RoadItem("P2-07", "Picture books", "The pictures tell you what the words mean", "rain", "part:books", "/books", 4) { books(second = true) },

@@ -119,7 +119,7 @@ object Sessions {
         if (!r.over && parts(n, content, store).all { it.id in r.did }) end(n, store)
     }
     /** They leave it at that. What wasn't done isn't missed: nothing later counts on it. */
-    fun end(n: Int, store: Store) { store.session(n, run(n, store).copy(over = true, opened = "")); store.finish("$ONE:$n") }
+    fun end(n: Int, store: Store) { store.session(n, run(n, store).copy(over = true, opened = "")); store.finish("$ONE:$n"); LookBack.met(store) }
     /** Back on the page of session [n]: a page of the app that was opened from it and worked through today counts. */
     fun returned(n: Int, content: Content, store: Store) {
         val id = store.sessions[n]?.opened?.ifEmpty { null } ?: return
