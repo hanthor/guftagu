@@ -67,7 +67,8 @@ for (const [id, t] of texts) {
 }
 put('index', 'txt', index.join('\n') + '\n'); put('all', 'txt', [...texts.values()].join('')); // A column at a time, because like packs well with like. Web.kt makes rows of it again.
 const titleRows = titles.split('\n').filter(l => l.trim() && l[0] !== '#').map(l => l.split('|').map(x => x.trim())); if (titleRows.some(r => r.length !== 5)) die('Each line of titles.txt has five parts.')
-put('titles', 'txt', titleRows[0].map((_, c) => titleRows.map(r => r[c]).join('\n')).join('\f'))
+// English is what a first visit shows. The names in the other two scripts come with the rest of the app's Urdu and Hindi.
+const column = c => titleRows.map(r => r[c]).join('\n'); put('titles', 'txt', [0, 1, 2].map(column).join('\f')); put('names', 'txt', [3, 4].map(column).join('\f'))
 
 // ---- The app's texts. Those that only other parts of the Android app use stay behind.
 const content = Object.fromEntries(['language', 'voices', 'common', 'readings', 'doubts', 'course', 'times', 'watch', 'metadata', 'scenes', 'topics'].map(f => [f + '.txt', asset(f + '.txt')]))
@@ -106,7 +107,7 @@ const word = new Map(asset('urdu.txt').split('\n').filter(l => l.includes('|') &
 export const said = code => [...code.matchAll(/\b(?:tr|k|quiet)\((?:[^'"()]*\? ?)?(?:'((?:[^'\\]|\\.)+)'|"((?:[^"\\]|\\.)+)")(?: : (?:'((?:[^'\\]|\\.)+)'|"((?:[^"\\]|\\.)+)"))?/g)].flatMap(m => m.slice(1).filter(Boolean)).map(s => s.replace(/\\'/g, "'"))
 const app = src('app.js'), early = app.slice(app.indexOf('// ---- The two questions'), app.indexOf('// ---- Home.')) + app.slice(app.indexOf('const CANT'), app.indexOf('const cant'))
 const EARLY = Object.fromEntries([...said(early), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))].filter(k => word.has(k)).map(k => [k, word.get(k)]))
-const files = ['core', 'content', 'index', 'titles', 'urdu', 'hindi', 'all', 'dict', 'phrases', 'dialogues', 'lessons', 'stories', 'bridge', 'tales', 'books', 'strips', 'phonemes', 'pointing', 'commands', 'places', 'maps', 'si', 'silent_videos', 'life_prompts', 'interviews', 'role_plays', 'rounds', 'shows', 'real', 'make', 'week', 'sittings', 'frames', 'alone', 'films', 'sessions', 'ways', 'reads', 'market', 'stretch', 'turns', 'when', 'questions', 'unseen', 'plots', 'acting', 'groups', 'meeting', 'shared', 'halves']
+const files = ['core', 'content', 'index', 'titles', 'names', 'urdu', 'hindi', 'all', 'dict', 'phrases', 'dialogues', 'lessons', 'stories', 'bridge', 'tales', 'books', 'strips', 'phonemes', 'pointing', 'commands', 'places', 'maps', 'si', 'silent_videos', 'life_prompts', 'interviews', 'role_plays', 'rounds', 'shows', 'real', 'make', 'week', 'sittings', 'frames', 'alone', 'films', 'sessions', 'ways', 'reads', 'market', 'stretch', 'turns', 'when', 'questions', 'unseen', 'plots', 'acting', 'groups', 'meeting', 'shared', 'halves']
 put('finder', 'js', await bundle(join(HERE, 'src/finder.js')))
 put('studio', 'js', await bundle(join(HERE, 'src/studio.js')))
 put('sketches', 'js', await bundle(join(HERE, 'src/sketches.js')))
