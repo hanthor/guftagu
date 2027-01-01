@@ -6,8 +6,8 @@ import kotlin.js.json
 
 private fun Line.data(): dynamic = json("ur" to ur, "hi" to hi, "ro" to ro, "en" to en)
 private fun <T> List<T>.data(f: (T) -> Any?): Array<Any?> = map(f).toTypedArray()
-/** The titles as a table again. The site sends them a column at a time, which packs a fifth smaller. */
-private fun rows(table: String): String { val columns = table.split('\u000c').map { it.split('\n') }; return if (columns.size < 2) table else columns[0].indices.joinToString("\n") { i -> columns.joinToString("|") { it[i] } } }
+/** The titles as a table again. The site sends them a column at a time, which packs a fifth smaller, and those in Urdu and Devanagari by themselves ([Web.names]). Until they are here the English ones stand in. */
+private fun rows(table: String): String { val columns = table.split('\u000c').map { it.split('\n') }.let { if (it.size == 3) it + listOf(it[2], it[2]) else it }; return if (columns.size < 2) table else columns[0].indices.joinToString("\n") { i -> columns.joinToString("|") { it[i] } } }
 /** One question about two sounds, and one sentence with its pictures, as the pages know them. */
 internal fun PhonemeStep.data(line: (Line) -> dynamic): dynamic = json("kind" to kind.name, "first" to line(first), "second" to second?.let(line), "a" to line(pair.a), "b" to line(pair.b), "answer" to answerIndex, "key" to key)
 internal fun SiRound.data(line: (Line) -> dynamic): dynamic = json("line" to line(promptLine), "target" to targetTileId, "choices" to choices.toTypedArray(), "answer" to answerIndex, "key" to key)
@@ -18,12 +18,12 @@ internal fun line(d: dynamic) = Line(d.ur as String, d.hi as String, d.ro as Str
  * [read] gives a content file by name. [index] lists the packs' recordings without their text, one a line, as [lines] makes it; the text of each comes with [text] or [texts] once it's wanted.
  */
 @JsExport
-class Web(read: (String) -> String, index: String, labels: String, saved: String?, today: () -> Double, persist: (String) -> Unit) {
+class Web(read: (String) -> String, index: String, private val labels: String, saved: String?, today: () -> Double, persist: (String) -> Unit) {
     private val folder = LanguageFolder(read)
     private val content = folder.content
     private val store = Store(saved, { today().toLong() }, persist)
     private var words = Words("")
-    private val named = Labels(rows(labels))
+    private var named = Labels(rows(labels))
     /** Every recording by its id, the app's own first. Those from packs have no lines until their text is here. */
     private val clips = LinkedHashMap<String, Clip>()
     private val pack = HashMap<String, String>(); private val bytes = HashMap<String, Int>(); private val own = content.clips.map { it.id }.toSet()
@@ -53,6 +53,11 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     private val tongue get() = Tongue(words, set.urduOnly, set.appInHi, set.hindiFirst)
     /** Takes in urdu.txt and optional natural hindi.txt overrides for No English and meanings. */
     fun tongues(file: String, hindi: String = "") { words = Words(file, hindi) }
+    /** The names of recordings in Urdu and Devanagari, for those who read no English and for searching. */
+    fun names(file: String) {
+        named = Labels(rows(labels + '\u000c' + file)); searches.clear()
+        for ((id, was) in clips.entries.toList()) if (id !in own) clips[id] = named.on(was).also { it.needed = was.needed }
+    }
     /** Opens what [read] holds of the language's own folder, as the phone apps do: its screen words, which a language without a course has none of, and its word help. Urdu and Hindi's come later, through [tongues] and [book]. */
     fun opened() { words = folder.words; book = folder.dictionary.value }
     fun say(en: String, args: Array<Any>) = tongue.say(en, *args)

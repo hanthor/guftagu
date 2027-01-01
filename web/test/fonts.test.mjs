@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { createRequire } from 'node:module'
 const { chromium } = createRequire(import.meta.url)('playwright')
 const HERE = join(import.meta.dirname, '..'), url = f => `data:font/ttf;base64,${readFileSync(f).toString('base64')}`, WHOLE = join(HERE, '../app/src/main/res/font'), made = join(HERE, 'public/a')
-const text = readdirSync(made).filter(f => /^(all|urdu|content|titles)-/.test(f)).map(f => readFileSync(join(made, f), 'utf8')).join('\n').replaceAll('\\n', ' ')
+const text = readdirSync(made).filter(f => /^(all|urdu|content|titles|names)-/.test(f)).map(f => readFileSync(join(made, f), 'utf8')).join('\n').replaceAll('\\n', ' ')
 
 test('words look the same in the cut-down fonts', async t => {
   // Some Linux machines fit letters to the pixels by hints that the cut-down fonts leave out. iPhones and Macs ignore them.
