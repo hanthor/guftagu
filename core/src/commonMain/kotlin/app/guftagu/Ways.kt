@@ -28,10 +28,11 @@ enum class TalkSetting(val label: String, val picture: String) {
 /** The same thing said to a child, a friend, an elder and an official, and recordings marked by setting to compare. The texts are in core/src/texts/ways.txt. */
 object Ways {
     const val PAGE = "ways"
-    const val ONE = "way"
+    /** Not "way", which is the maps'. */
+    const val ONE = "fourways"
     const val SETTING = "setting"
     private val file by lazy { HeldTexts("ways.txt") }
-    val all: List<TalkMoment> by lazy { file.all(ONE).map { (id, rows) ->
+    val all: List<TalkMoment> by lazy { file.all("way").map { (id, rows) ->
         fun row(what: String) = rows.single { it[0] == what }.line(1)
         TalkMoment(id, row("title"), row("notice"), Hearer.entries.associateWith { row(it.name.lowercase()) })
     } }

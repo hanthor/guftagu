@@ -20,7 +20,7 @@ test('one thing is heard four times, compared, and said', async t => {
   await p.getByRole('heading', { name: 'What changed?' }).waitFor(); for (const who of PEOPLE) await p.getByText(who, { exact: true }).waitFor()
   assert.equal(new Set(await p.locator('.four .t [lang=hi]').allTextContents()).size, 4); await p.shot('ways-compare', true)
   await p.tap1('Now you say it'); await p.getByRole('button', { name: 'An official' }).click(); assert.equal(await p.getByText(/मिल सकता है/).count(), 0); await p.getByRole('button', { name: 'Show me one way to say it' }).click(); await p.getByText(/मिल सकता है/).waitFor(); await p.shot('ways-say')
-  await p.tap1('Done'); await p.getByRole('heading', { name: 'Recordings by setting' }).waitFor(); assert.ok((await p.evaluate(() => localStorage.getItem('guftagu-progress'))).includes('"way:pen"'))
+  await p.tap1('Done'); await p.getByRole('heading', { name: 'Recordings by setting' }).waitFor(); assert.ok((await p.evaluate(() => localStorage.getItem('guftagu-progress'))).includes('"fourways:pen"'))
   await p.goto(U + '/ways?n=nothing'); await p.locator('main').waitFor(); assert.equal(await p.getByRole('heading', { name: 'Who are they talking to?' }).count(), 0)
 })
 

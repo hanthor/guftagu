@@ -151,6 +151,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     PointPack.KIND -> env.content.pointing.find { it.id == arg }?.let { PointScreen(env, it) } ?: PointListScreen(env, go)
                     Routine.KIND -> env.content.routines.find { it.id == arg }?.let { CommandScreen(env, it) } ?: CommandListScreen(env, go)
                     Board.KIND -> env.content.boards.find { it.id == arg }?.let { PlacesScreen(env, it) } ?: PlacesListScreen(env, go)
+                    TownMap.KIND -> env.content.maps.find { it.id == arg }?.let { WayScreen(env, it) } ?: WayListScreen(env, go)
                     YesNo.KEY -> YesNoScreen(env, go)
                     When.KIND -> if (arg == When.TODAY) TodayScreen(env) else When.find(arg)?.let { WhenScreen(env, it) } ?: WhenListScreen(env, go)
                     Questions.KEY -> QuestionsScreen(env, go)
