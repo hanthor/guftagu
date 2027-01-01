@@ -124,7 +124,10 @@ import androidx.compose.ui.unit.LayoutDirection
                     "track" -> TrackScreen(env)
                     "stories3" -> LifeScreen(env, go)
                     "life" -> Life.STORIES.first { it.id == arg }.let { p -> TellScreen(env, remember { Life.last(env.store.told.values, p) }, go, p) }
-                    TOGETHER -> TogetherScreen(env, go)
+                    TOGETHER -> TogetherScreen(env, open = go)
+                    Sessions.PAGE -> if (arg == "all") SessionListScreen(env, go) else SessionScreen(env, null, go)
+                    Sessions.ONE -> arg.substringBefore(':').toIntOrNull()?.takeIf { it in 1..Sessions.COUNT }.let { n -> val part = arg.substringAfter(':', "")
+                        if (n == null || part.isEmpty()) SessionScreen(env, n, go) else if (part == CHOOSE) SessionChoiceScreen(env, n) else SessionPartScreen(env, n, part, go) }
                     "asking" -> AskingScreen(env, go)
                     "ask" -> AskScreen(env, arg.substringBefore(':'), arg.substringAfter(':', "").toIntOrNull() ?: 0, go)
                     "lifetalk" -> LifeTalkScreen(env, arg.toIntOrNull() ?: 0, go)

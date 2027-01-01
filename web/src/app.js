@@ -84,7 +84,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips|phrases|look|shows|shelf|listen)/],
-  ['/recordings', /^\/(sketches|studio|told|pair|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|askmore|sentences|sayings|routines|calls|acts|forms|ways)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|snags|point|pointed|refresh|yesno|market|questions|youask|unseen|do|put|way)$|^\/when(\/|$)/], ['/practise/together', /^\/(together|alone|smalltalk|partner|roles|bingo|acting|race|tales|swaps|cinema|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told|pair|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|askmore|sentences|sayings|routines|calls|acts|forms|ways)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|snags|point|pointed|refresh|yesno|market|questions|youask|unseen|do|put|way)$|^\/when(\/|$)/], ['/practise/together', /^\/(sessions|session)(\/|$)|^\/(together|alone|smalltalk|partner|roles|bingo|acting|race|tales|swaps|cinema|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -95,7 +95,12 @@ function tabs() {
 /** What goes on one side of a tablet or a laptop, with the rest of the page beside it. On a phone it stays where it stands among the rest. */
 const LOOK = ['.look', '.leaf', '.whiches', '.deeds', '.board', '.bingo', '.calendar', '.front', '.sketch-canvas'].map(c => ':scope > main > ' + c).join()
 /** Pages of cards, which stand side by side where there's room. */
-const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|pair|told|topics|life|asking|askmore|sentences|tales|stretch|swaps|cinema|events|known|lists|watching|silent|books|strips|stories|unseen|talks|interviews|roles|point|pointed|when|do|put|way|phonemes|si|market|phrases|look|shows|routines|calls|acts|forms|ways)$/
+const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|sessions\/all|pair|told|topics|life|asking|askmore|sentences|tales|stretch|swaps|cinema|events|known|lists|watching|silent|books|strips|stories|unseen|talks|interviews|roles|point|pointed|when|do|put|way|phonemes|si|market|phrases|look|shows|routines|calls|acts|forms|ways)$/
+/** The way back to a planned session, on the pages of whatever was opened from it. */
+function seat() {
+  const s = JSON.parse(sessionStorage.getItem('guftagu-session') || 'null'), p = here()
+  return s && (p === s.at || p.startsWith(s.at + '/')) && link(tr('Back to session %d', s.n), '/session/' + s.n, 'edge')
+}
 /** Puts a page on screen. [bottom] stays in reach of the thumb. */
 function page({ title, back = '/', progress = null, tools, bottom, heading }, ...body) {
   view.abort(); view = coming; coming = new AbortController(); document.getElementById('word')?.remove()
@@ -107,7 +112,7 @@ function page({ title, back = '/', progress = null, tools, bottom, heading }, ..
   const barTools = (fbBtn || tools) ? h('div', { class: 'tools' }, fbBtn, tools) : null
   const top = heading === false ? h('header', {}) : h('header', { class: 'top' }, h('div', { class: back ? '' : 'home' }, back && h('a', { class: 'button icon', href: back, 'aria-label': tr('Back'), onclick: e => { if (history.state?.inside) { e.preventDefault(); e.stopPropagation(); history.back() } } }, icon('back')),
     back ? h('h1', { tabindex: -1 }, title) : heading ?? h('h1', { tabindex: -1 }, title), barTools), progress != null && h('progress', { max: 100, value: progress, 'aria-label': tr('Progress') }))
-  root.replaceChildren(top, h('main', { class: 'page' }, body), bottom ? h('div', { class: 'bottom' }, h('div', {}, bottom)) : '', tabs())
+  root.replaceChildren(top, h('main', { class: 'page' }, seat(), body), bottom ? h('div', { class: 'bottom' }, h('div', {}, bottom)) : '', tabs())
   root.className = root.querySelector(LOOK) ? 'split' : BROAD.test(here().replace(/(.)\/$/, '$1')) || root.querySelector('.scenes') ? 'broad' : ''
 }
 /** Tells people who listen to the page where they are now. */
@@ -204,7 +209,7 @@ function home() {
   const n = web.next(), t = n.today, streak = web.streak(), heard = web.heard(), rows = n.ahead.filter(r => r.id !== t.id), online = navigator.onLine
   const mark = h('h1', { class: 'mark', tabindex: -1, 'aria-label': NAME[app()] }, h('span', { lang: 'hi' }, 'गुफ़्तगू'), h('span', { lang: 'ur', dir: 'rtl' }, 'گفتگو'))
   const pick = t.done ? rows[0] : t, kept = web.keptWords().length, due = web.dueWords().length, review = recallCard()
-  const remember = h('div', { class: 'part' }), mineHome = here()
+  const remember = h('div', { class: 'part' }), mineHome = here(), planned = web.play.sessionNext()
   const snags = snagsCard(), bring = card => remember.replaceChildren(...[card || snags || kept > 0 ? h('h2', {}, tr('Remember')) : null, card, snags, wordsCard(kept, due)].filter(Boolean))
   bring(review)
   if (!review && online && !web.hasPhrases() && (heard > 0 || kept > 0 || web.hasMemory())) {
@@ -218,7 +223,7 @@ function home() {
     !online ? [offlineHome(), remember] : [
       levelOffer(), h('a', { class: 'card', href: '/path' }, h('b', {}, tr('Where you are')), h('span', { class: 'quiet' }, tr('Level %d: %s', web.settings().phase, web.play.level(web.settings().phase).title))), remember,
       pick && [h('h2', {}, tr('Take in')), h('section', { class: 'panel soft' }, h('h3', {}, t.done ? tr("You've done today's. One more?") : tr("Today's recording")), h('p', {}, h('b', {}, pick.name)), h('p', { class: 'quiet' }, [pick.time, pick.who, pick.place].join(' · ')), pick === t && h('p', { class: 'quiet' }, why(n)), link(tr('Listen'), `/r/${pick.id}`, 'main', 'play'))],
-      h('h2', {}, tr('Use it')), use(), meetingCard(), web.settings().alone && aloneCard(), recordingsCard(),
+      h('h2', {}, tr('Use it')), use(), meetingCard(), web.settings().alone && aloneCard(), planned.begun && planned.n > 0 && !web.settings().alone && card('/sessions', k('Forty sessions with a guide'), tr('Next: session %d of %d', planned.n, planned.of), 'friends'), recordingsCard(),
       offers(), more.length > 0 && [h('h2', {}, tr('Next for you')), list(more)]],
     quiet('Want more? Take something in from the Library, or try it in Practise.'),
     h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Reminders, and stories sent straight from a guide\'s phone. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
@@ -271,7 +276,7 @@ const PARTS = {
     ['/sprints', k('Focus sprints & lifestyle'), k('Rate real-life domains and track two-stage sprints')]]],
   ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/refresh', k('The big review'), k("Everything you've met so far, by ear")], ['/yesno', k('Yes or no?'), k('Hear a sentence about a picture you know. Is it true?')], ['/questions', k('Who, where, when, why?'), k('Somebody is going somewhere. Hear a question, and tap its answer.')], ['/youask', k('Now you ask'), k('Six journeys, and one of them is meant. Ask until you know which.')], ['/unseen', k('Heard first, seen later'), k('A story for your ears. The pictures come afterwards.')], ['/do', k('Hear it and do it'), k('Stand, sit, open, close: a voice says it, and you do it.')], ['/put', k('Put it there'), k('A room, a market and a town: hear where things go, and put them there.')], ['/way', k('Find the way'), k('Turn right, go past the bank: drive a car where the voice says.')], ['/when', k('Days, the clock and the weather'), k('Hear a day, a time or the weather, and find it on a calendar or a clock.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
     ['/si', k('Listen and point'), k('Hear a sentence and tap the matching picture before seeing the words')], ['/snags', k('What you missed comes back'), k('The sounds and sentences you miss most, until you have them')], ['/market', k('At the market'), k('Ask the price, bargain, pay, and count your change')]]],
-  together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a guide')], ['/pictures', k('Make up a story from pictures'), k('A story in pictures, and the words are yours')], ['/pictures?kind=strip', k('Everyday situations'), k('Four pictures each: what would people say?')], ['/tales', k('Tell it to your guide'), k('Your stories, your weekend, a long story in parts')], ['/stretch', k('Talks that stretch you'), k('Argue for a view, explain your work, give a short talk')], ['/sentences', k('Sentence by sentence'), k("Hear yourself with a guide, and how they'd say it")],
+  together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a guide')], ['/sessions', k('Forty sessions with a guide'), k('An hour each, laid out for the two of you')], ['/pictures', k('Make up a story from pictures'), k('A story in pictures, and the words are yours')], ['/pictures?kind=strip', k('Everyday situations'), k('Four pictures each: what would people say?')], ['/tales', k('Tell it to your guide'), k('Your stories, your weekend, a long story in parts')], ['/stretch', k('Talks that stretch you'), k('Argue for a view, explain your work, give a short talk')], ['/sentences', k('Sentence by sentence'), k("Hear yourself with a guide, and how they'd say it")],
     ['/lists', k('Lists to draw on'), k('Events, days, places, things and situations for the two of you')], ['/events', k('How a day goes'), k('Buying bread, catching a bus: told step by step by someone who does it')],
     ['/known', k('Places and things we both know'), k('Your street, the market, a lock and key: talked through by someone who knows them')],
     ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')],
@@ -964,17 +969,72 @@ async function whenPage(id) {
   const mine = here(); let pages; try { [pages] = await Promise.all([loadDays(), voice.ready()]) } catch { return mine === here() && pointAgain(tr('Days, the clock and the weather'), '/', () => whenPage(id)) } if (mine !== here()) return
   return !id ? pages.list() : id === 'today' ? pages.today() : pages.session(id)
 }
-async function together() {
-  // The pictures found by ear say which words can be asked for. Without a connection the session goes on without them.
-  const mine = here(), [, , days] = await Promise.all([voice.ready(), Promise.resolve(loadPointing()).catch(() => {}), web.play.whenOpens() && loadDays().catch(() => null)]); if (mine !== here()) return
-  let byEar = false, none = false, busy = false, listenOnly = web.settings().listenOnly
-  const top = { title: tr('Practise with someone'), back: '/' }
-  const speakLine = line => voice.say('together', [line], { whole: true })
+/** Goes through [plan] with a guide, step by step, and then calls [finish] with what was known and what wasn't. */
+function guided({ top, byEar, speakLine, plan, finish }) {
   const drawPic = (pic, alt = '') => pic && PICS[pic] && h('img', { src: PICS[pic], alt, class: 'leaf wide' })
   /** One of the helper's answers to a try, in their letters first. */
   const rung = (r, i, on) => { const lead = web.settings().hindiFirst ? 'hi' : 'ur'
     return h('button', { type: 'button', class: i ? 'tonal' : 'edge', onclick: on }, h('span', { lang: LANG[lead], dir: lead === 'ur' ? 'rtl' : 'ltr' }, r[lead]), !web.settings().only && h('small', { lang: 'en', dir: 'ltr' }, r.en)) }
   const wholePic = s => s.pages[0]?.startsWith('busy/') && h('img', { src: BUSY + s.pages[0].slice(5), alt: tr('A busy picture'), class: 'leaf full' })
+  /** A situation in pictures: one at a time, or all of them together. */
+  const stripPics = s => { const l = s.pages.filter(p => p.startsWith('strips/')).map(p => STRIPS + p.slice(7)), pic = (src, n) => h('img', { src, alt: tr('Picture %d', n + 1), class: 'leaf' }); return l.length > 0 && (l.length === 1 ? pic(l[0], 0) : h('div', { class: 'whiches' }, l.map((src, n) => h('div', { class: 'which' }, pic(src, n))))) }
+  const queue = [...plan.steps], knew = [], notYet = [], seen = new Set(), total = queue.length
+  const [time, to] = timed()
+  let reveal = false, look = false
+  function advance(known) {
+    const s = queue.shift()
+    if (!s) return end()
+    if (s.meets) web.meet(s.meets) // Kept however far they get.
+    if (s.checked) {
+      const same = w => w.ur === s.word.ur, again = s.tries ? notYet.some(same) : seen.has(s.word.ur)
+      seen.add(s.word.ur)
+      if (!known && !again && !s.tries) queue.push(s.again ? { ...s, helper: s.again } : s) // In other words the second time.
+      if (known && !again && !knew.some(same)) knew.push(s.word)
+      else if (!known && !again) { notYet.push(s.word); if (knew.some(same)) knew.splice(knew.findIndex(same), 1) }
+    }
+    reveal = look = false
+    if (queue.length) to(show)
+    else end()
+  }
+  function show() {
+    const s = queue[0], done = total - queue.length, tries = s.tries, helper = tries?.helper() || s.helper, learner = tries?.learner() || s.learner, hideText = byEar && !reveal && voice.can()
+    const helperBox = h('section', { class: 'panel soft' },
+      h('h3', {}, tr('For the guide')),
+      !hideText && scripts(helper),
+      h('div', { class: 'row' },
+        button(tr('Hear it again'), () => speakLine(helper), 'tonal', 'play'),
+        byEar && voice.can() && button(reveal ? tr('Hide the words') : tr('Show the words'), () => { reveal = !reveal; show() }, 'plain')))
+    const grid = s.among.length > 0 && h('div', { class: 'whiches' }, s.among.map(id => h('div', { class: 'which' }, drawPic(id))))
+    const learnerBox = !hideText && h('section', { class: 'panel' }, h('h3', {}, tr('For you')), scripts(learner), s.said && scripts(s.said),
+      s.doing === 'RECALL' && !look && button(tr(s.pages.length === 1 ? 'Show the picture' : 'Show the pictures'), () => { look = true; show() }, 'plain'))
+    // How a try at a word sounded, and after the last one only the way on.
+    const bottom = tries && !tries.over() ? h('div', { class: 'rungs', role: 'group', 'aria-label': tr('How did it sound?') }, tries.rungs.map((r, i) => rung(r, i, () => { tries.tap(i); show() })))
+      : tries ? button(tr('Next'), () => advance(tries.came()), 'main')
+      : s.checked
+      ? [button(tr('Not yet'), () => advance(false), 'edge'), button(tr('Knew it'), () => advance(true), 'main')]
+      : button(tr('Next'), () => advance(true), 'main')
+    page({ ...top, progress: total ? 100 * Math.max(0, done) / total : 0, bottom },
+      helperBox,
+      (s.doing !== 'RECALL' || look) && (grid || (s.pic ? drawPic(s.pic) : wholePic(s) || stripPics(s))),
+      learnerBox)
+    if (byEar) speakLine(helper)
+  }
+  function end() { time(); finish(knew, notYet) }
+  leave = time; show()
+}
+/** The forty planned sessions (sessions.js), once they and all that goes into one are here. */
+async function sessionPage() {
+  const mine = location.href; let mod
+  try { [mod] = await Promise.all([import(A.planned), holds('sessions'), loadSittings(), loadWhen(), loadPointing(), loadSi(), loadRoutines(), loadBoards(), loadMaps(), loadStrips(), loadPhonemes(), voice.ready()]) } catch { return mine === location.href && pointAgain(tr('Forty sessions with a guide'), '/practise/together', sessionPage) } if (mine !== location.href) return
+  const from = p => p.startsWith('strips/') ? STRIPS + p.slice(7) : p.startsWith('busy/') ? BUSY + p.slice(5) : PICS[p]
+  return mod.default({ tr, quiet, page, button, link, scripts, voice, go, lost, focus, guided, smallTalk, days: loadDays, web: () => web, image: (p, cls = '') => h('img', { src: from(p), alt: '', class: cls, loading: 'lazy' }) })
+}
+async function together() {
+  // The pictures found by ear say which words can be asked for. Without a connection the session goes on without them.
+  const mine = here(), [, , days] = await Promise.all([voice.ready(), Promise.resolve(loadPointing()).catch(() => {}), web.play.whenOpens() && loadDays().catch(() => null)]); if (mine !== here()) return
+  let byEar = web.play.guideByEar(), none = false, busy = false, listenOnly = web.settings().listenOnly
+  const top = { title: tr('Practise with someone'), back: '/' }
+  const speakLine = line => voice.say('together', [line], { whole: true })
   function setup() {
     const zero = h('input', { type: 'checkbox', checked: none, onchange: e => { none = e.target.checked; if (none) busy = crowd.checked = false } })
     // Talking about a picture asks for a few words to begin with.
@@ -983,7 +1043,7 @@ async function together() {
       h('p', {}, tr('Share one screen with a guide who speaks the language.')),
       mute() || sends(),
       h('section', { class: 'panel' },
-        h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: byEar, onchange: e => { byEar = e.target.checked } }), h('span', {}, h('b', {}, tr('By ear (no reading)')), h('br'), h('span', { class: 'quiet' }, tr('Speak every prompt for the guide aloud and hide the text.')))),
+        h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: byEar, onchange: e => { byEar = e.target.checked; web.play.guideReads(byEar) } }), h('span', {}, h('b', {}, tr('By ear (no reading)')), h('br'), h('span', { class: 'quiet' }, tr('Speak every prompt for the guide aloud and hide the text.')))),
         h('label', { class: 'tick' }, zero, h('span', {}, h('b', {}, tr('Starting from zero')))),
         h('label', { class: 'tick' }, crowd, h('span', {}, h('b', {}, tr('Talk about a busy picture')), h('br'), h('span', { class: 'quiet' }, tr('One crowded picture, from “where is…” to “why…”')))),
         h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: listenOnly, onchange: e => { listenOnly = e.target.checked } }), h('span', {}, h('b', {}, tr('Listening-only start'))))),
@@ -994,56 +1054,14 @@ async function together() {
   }
   function run() {
     const plan = web.together(none, listenOnly, busy)
-    const queue = [...plan.steps], knew = [], notYet = [], seen = new Set(), total = queue.length
-    const [time, to] = timed()
-    let reveal = false
-    function advance(known) {
-      const s = queue.shift()
-      if (!s) return finish()
-      if (s.meets) web.meet(s.meets) // Kept however far they get.
-      if (s.checked) {
-        const same = w => w.ur === s.word.ur, again = s.tries ? notYet.some(same) : seen.has(s.word.ur)
-        seen.add(s.word.ur)
-        if (!known && !again && !s.tries) queue.push(s.again ? { ...s, helper: s.again } : s) // In other words the second time.
-        if (known && !again && !knew.some(same)) knew.push(s.word)
-        else if (!known && !again) { notYet.push(s.word); if (knew.some(same)) knew.splice(knew.findIndex(same), 1) }
-      }
-      reveal = false
-      if (queue.length) to(show)
-      else finish()
-    }
-    function show() {
-      const s = queue[0], done = total - queue.length, tries = s.tries, helper = tries?.helper() || s.helper, learner = tries?.learner() || s.learner, hideText = byEar && !reveal && voice.can()
-      const helperBox = h('section', { class: 'panel soft' },
-        h('h3', {}, tr('For the guide')),
-        !hideText && scripts(helper),
-        h('div', { class: 'row' },
-          button(tr('Hear it again'), () => speakLine(helper), 'tonal', 'play'),
-          byEar && voice.can() && button(reveal ? tr('Hide the words') : tr('Show the words'), () => { reveal = !reveal; show() }, 'plain')))
-      const grid = s.among.length > 0 && h('div', { class: 'whiches' }, s.among.map(id => h('div', { class: 'which' }, drawPic(id))))
-      const learnerBox = !hideText && h('section', { class: 'panel' }, h('h3', {}, tr('For you')), scripts(learner))
-      // How a try at a word sounded, and after the last one only the way on.
-      const bottom = tries && !tries.over() ? h('div', { class: 'rungs', role: 'group', 'aria-label': tr('How did it sound?') }, tries.rungs.map((r, i) => rung(r, i, () => { tries.tap(i); show() })))
-        : tries ? button(tr('Next'), () => advance(tries.came()), 'main')
-        : s.checked
-        ? [button(tr('Not yet'), () => advance(false), 'edge'), button(tr('Knew it'), () => advance(true), 'main')]
-        : button(tr('Next'), () => advance(true), 'main')
-      page({ ...top, progress: total ? 100 * Math.max(0, done) / total : 0, bottom },
-        helperBox,
-        grid || (s.pic ? drawPic(s.pic) : wholePic(s)),
-        learnerBox)
-      if (byEar) speakLine(helper)
-    }
-    function finish() {
+    guided({ top, byEar, speakLine, plan, finish(knew, notYet) {
       web.togetherDone(knew, notYet, plan.tale || '')
-      time()
       page({ ...top, progress: 100, bottom: [link(tr('Record session recap'), '/recap', 'edge', 'mic'), link(tr('Go to the start'), '/', 'main')] },
         h('h2', {}, tr('Session done')),
         h('p', {}, tr('Knew it: %d', knew.length)),
         notYet.length > 0 && h('p', {}, tr('Not yet: %d', notYet.length)),
         web.hasPictures() && link(tr('Your picture words'), '/pointed', 'edge'))
-    }
-    leave = time; show()
+    } })
   }
   setup()
 }
@@ -2093,436 +2111,16 @@ async function pairPage() {
   m.default({ tr, quiet, page: (...a) => { const s = coming.signal; page(...a); return s }, button, chip, said, wasm: A.pairwasm, script: () => web.settings().hi || !web.settings().ur ? 'hi' : 'ur', studio: () => import(A.studio), tongue })()
 }
 async function studioPage() {
-  const mine = here(), signal = coming.signal
-  const studio = await import(A.studio)
-  if (mine !== here() || signal.aborted) return
-  const urls = []
-  const revokeAll = () => { while (urls.length) { try { URL.revokeObjectURL(urls.pop()) } catch {} } }
-  let activeRec = null, activeStream = null, activeAudio = null
-  const stopAudio = () => { if (activeAudio) { try { activeAudio.pause(); activeAudio.src = '' } catch {} activeAudio = null } }
-  const stopRec = () => { if (activeRec && activeRec.state !== 'inactive') { try { activeRec.stop() } catch {} } activeRec = null; activeStream?.getTracks().forEach(t => t.stop()); activeStream = null }
-  signal.addEventListener('abort', () => { stopRec(); stopAudio(); revokeAll() })
-
-  let draftBlob = null, draftName = '', draftScript = web.settings().hindiFirst ? 'hi' : 'ur', recStory = false, status = ''
-  const titleEl = h('input', { type: 'text', maxlength: '80', 'aria-label': tr('Story title'), placeholder: tr('Story title') })
-  const speakerEl = h('input', { type: 'text', maxlength: '40', 'aria-label': tr('Speaker'), placeholder: tr('Speaker') })
-  const textEl = h('textarea', { rows: '3', dir: 'auto', 'aria-label': tr('Transcript'), placeholder: tr('Transcript') })
-  const fileEl = h('input', { type: 'file', accept: 'audio/*', 'aria-label': tr('Choose audio file') })
-  const statusEl = h('p', { class: 'quiet', role: 'status' })
-  const listBox = h('div', { class: 'play' })
-  const draftBox = h('div', { class: 'play' })
-
-  fileEl.addEventListener('change', () => {
-    const f = fileEl.files?.[0]
-    if (f) { draftBlob = f; draftName = f.name; status = ''; drawDraft() }
-  })
-
-  function drawDraft() {
-    statusEl.textContent = status
-    const parts = []
-    if (draftBlob) {
-      const u = URL.createObjectURL(draftBlob); urls.push(u)
-      parts.push(h('p', { class: 'quiet' }, draftName || tr('Import audio')), h('audio', { controls: true, src: u }))
-    }
-    draftBox.replaceChildren(...parts)
-  }
-
-  async function toggleRecordStory() {
-    if (recStory) { stopRec(); return }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      const chunks = []
-      activeStream = stream
-      const mr = new MediaRecorder(stream)
-      activeRec = mr
-      recStory = true
-      mr.ondataavailable = e => { if (e.data?.size) chunks.push(e.data) }
-      mr.onstop = () => {
-        recStory = false
-        stream.getTracks().forEach(t => t.stop())
-        if (signal.aborted) return
-        const b = new Blob(chunks, { type: mr.mimeType || 'audio/webm' })
-        if (b.size > 0) { draftBlob = b; draftName = ''; status = '' } else status = tr('Nothing was recorded this time.')
-        recBtn.textContent = tr('Record a story')
-        drawDraft()
-      }
-      recBtn.textContent = tr('Stop recording')
-      mr.start()
-    } catch {
-      recStory = false
-      status = tr('Could not open the microphone.')
-      statusEl.textContent = status
-    }
-  }
-  const recBtn = button(tr('Record a story'), toggleRecordStory, 'tonal', 'mic')
-
-  async function drawStories() {
-    stopAudio()
-    const rows = (await studio.listStories()).filter(s => !s.about) // What is of a picture story is on a page of its own, and so is a talk about a recording.
-    if (mine !== here() || signal.aborted) return
-    web.mine.holds(rows.map(({ id, title, speaker, seconds, createdAt, apart, talk }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart, talk })))
-    const told = rows.filter(s => !s.talk)
-    if (!told.length) {
-      listBox.replaceChildren(quiet('No stories saved here yet.'))
-      return
-    }
-    listBox.replaceChildren(...told.map(st => {
-      const u = st.blob ? URL.createObjectURL(st.blob) : ''
-      if (u) urls.push(u)
-      const clarWord = h('input', { type: 'text', maxlength: '40', 'aria-label': tr('Word to clarify'), placeholder: tr('Word to clarify') })
-      const clarFile = h('input', { type: 'file', accept: 'audio/*', 'aria-label': tr('Choose audio file') })
-      const clarStatus = h('p', { class: 'quiet', role: 'status' })
-      let clarBlob = null, clarRec = false
-      clarFile.addEventListener('change', () => { clarBlob = clarFile.files?.[0] || null })
-      const clarRecBtn = button(tr('Record word clip (W · S · W)'), async () => {
-        if (clarRec) { stopRec(); return }
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-          const chunks = []
-          activeStream = stream
-          const mr = new MediaRecorder(stream)
-          activeRec = mr
-          clarRec = true
-          mr.ondataavailable = e => { if (e.data?.size) chunks.push(e.data) }
-          mr.onstop = () => {
-            clarRec = false
-            stream.getTracks().forEach(t => t.stop())
-            if (signal.aborted) return
-            const b = new Blob(chunks, { type: mr.mimeType || 'audio/webm' })
-            if (b.size > 0) { clarBlob = b; clarStatus.textContent = tr('Word clip') } else clarStatus.textContent = tr('Nothing was recorded this time.')
-            clarRecBtn.textContent = tr('Record word clip (W · S · W)')
-          }
-          clarRecBtn.textContent = tr('Stop word clip')
-          mr.start()
-        } catch {
-          clarRec = false
-          clarStatus.textContent = tr('Could not open the microphone.')
-        }
-      }, 'edge', 'mic')
-
-      const clarChips = (st.clarifications || []).map(c => {
-        const cu = c.blob ? URL.createObjectURL(c.blob) : ''
-        if (cu) urls.push(cu)
-        return h('div', { class: 'row' },
-          button(`● ${c.word}`, () => {
-            stopAudio()
-            if (cu) { activeAudio = new Audio(cu); activeAudio.play().catch(() => {}) }
-          }, 'chip'),
-          button(tr('Delete'), async () => {
-            await studio.deleteClarification(st.id, c.id)
-            drawStories()
-          }, 'edge'))
-      })
-
-      return h('section', { class: 'panel', 'data-story-id': st.id },
-        h('h3', {}, st.title),
-        st.speaker && h('p', { class: 'quiet' }, st.speaker),
-        u && askHere(st, h('audio', { controls: true, src: u })),
-        st.transcript && h('p', { dir: 'auto' }, st.transcript),
-        clarChips.length > 0 && h('div', { class: 'play' }, h('b', {}, tr('Clarifying words (Word · Sentence · Word)')), ...clarChips),
-        h('details', {},
-          h('summary', {}, tr('Add word clip')),
-          h('div', { class: 'play' },
-            quiet('Add a short word explanation clip'),
-            clarWord,
-            clarRecBtn,
-            clarFile,
-            clarStatus,
-            button(tr('Save'), async () => {
-              const w = clarWord.value.trim()
-              if (!w || !clarBlob) { clarStatus.textContent = tr('Please enter a word and record or choose a clip.'); return }
-              await studio.addClarification(st.id, { word: w, blob: clarBlob, mimeType: clarBlob.type || 'audio/webm' })
-              drawStories()
-            }, 'tonal'))),
-        u && [link(tr('Talk about it, and record the talk'), `/discuss?n=${st.id}`, 'edge', 'mic'), web.mine.talks(st.id).map(t => h('a', { class: 'card', href: `/discussed?n=${t.id}` }, h('b', { dir: 'auto' }, t.title), h('span', { class: 'quiet' }, t.sub)))],
-        removing(st.id))
-    }))
-  }
-
-  /** The button that deletes a recording. Talks about it have pieces of it in them, so where there are any it asks whether they go too. */
-  function removing(id) {
-    const box = h('div', { class: 'play' }), gone = async all => { for (const x of [...all ? web.mine.talksWith(id) : [], id]) await studio.deleteStory(x); drawStories() }
-    const still = () => box.replaceChildren(button(tr('Delete story'), () => web.mine.talksWith(id).length ? box.replaceChildren(h('div', { class: 'panel' }, h('p', {}, tr('Pieces of it can still be heard in the talks you recorded about it.')), h('div', { class: 'row' }, button(tr('Delete the talks too'), () => gone(true), 'danger'), button(tr('Delete only this'), () => gone(false), 'danger'), button(tr('Cancel'), still)))) : gone(false), 'danger'))
-    still(); return box
-  }
-
-  const hiChip = chip('हिन्दी', draftScript === 'hi', () => { draftScript = 'hi'; hiChip.setAttribute('aria-pressed', 'true'); urChip.setAttribute('aria-pressed', 'false') }, 'hi')
-  const urChip = chip('اردو', draftScript === 'ur', () => { draftScript = 'ur'; urChip.setAttribute('aria-pressed', 'true'); hiChip.setAttribute('aria-pressed', 'false') }, 'ur')
-
-  const saveBtn = button(tr('Save story'), async () => {
-    const t = titleEl.value.trim()
-    if (!draftBlob || !t) { status = tr('Please choose an audio file and enter a title.'); statusEl.textContent = status; return }
-    const id = `private_${Date.now()}_${Math.random().toString(16).slice(2, 8)}`
-    await studio.saveStory({
-      id,
-      title: t,
-      speaker: speakerEl.value.trim(),
-      transcript: textEl.value.trim(),
-      script: draftScript,
-      blob: draftBlob,
-      mimeType: draftBlob.type || 'audio/webm',
-      createdAt: Date.now(),
-      clarifications: [],
-    })
-    draftBlob = null; draftName = ''; titleEl.value = ''; speakerEl.value = ''; textEl.value = ''; fileEl.value = ''; status = ''
-    drawDraft()
-    await drawStories()
-  }, 'main')
-
-  page({ title: tr('Private recording studio'), back: '/' },
-    quiet('Saved on this browser only. Never uploaded.'),
-    h('section', { class: 'panel soft' },
-      h('h2', {}, tr('Record a story')),
-      h('div', { class: 'row' }, hiChip, urChip),
-      titleEl,
-      speakerEl,
-      textEl,
-      h('div', { class: 'row' }, recBtn),
-      h('label', {}, tr('Import audio'), fileEl),
-      draftBox,
-      statusEl,
-      saveBtn),
-    h('h2', {}, tr('Saved on this device only')),
-    listBox)
-  await drawStories()
-  // Coming from the steps of somebody's story, to keep the new words in it.
-  const wanted = new URLSearchParams(location.search).get('story'), found = wanted && listBox.querySelector(`[data-story-id="${CSS.escape(wanted)}"]`)
-  if (found) { found.querySelector('details').open = true; setTimeout(() => found.scrollIntoView()) }
+  const mine = here(), signal = coming.signal; let mod
+  try { mod = await import(A.studio) } catch { return mine === here() && pointAgain(tr('Private recording studio'), '/', studioPage) }
+  if (mine === here() && !signal.aborted) return mod.studioPage({ tr, quiet, page, button, link, chip, web, here, askHere, signal })
 }
 
 // ---- Local-only sketch-anchored personal life stories (IndexedDB, zero network uploads).
 async function sketchesPage() {
-  const mine = here(), signal = coming.signal
-  const [skMod] = await Promise.all([import(A.sketches), loadLifePrompts()])
-  if (mine !== here() || signal.aborted) return
-  const prompts = web.lifePrompts()
-  const urls = []
-  const revokeAll = () => { while (urls.length) { try { URL.revokeObjectURL(urls.pop()) } catch {} } }
-  let activeRec = null, activeStream = null
-  const stopRec = () => { if (activeRec && activeRec.state !== 'inactive') { try { activeRec.stop() } catch {} } activeRec = null; activeStream?.getTracks().forEach(t => t.stop()); activeStream = null }
-  signal.addEventListener('abort', () => { stopRec(); revokeAll() })
-
-  const asked = new URLSearchParams(location.search).get('q')
-  let selectedPrompt = prompts.find(p => p.id === asked) || prompts[0] || null
-  let mode = selectedPrompt?.mode || 'live'
-  let activeColor = 0, activeFrame = 0, frameCount = 4
-  let strokes = [], pins = [], draftStroke = null
-  let draftBlob = null, draftName = '', recOn = false, recStartMs = 0
-
-  const promptBox = h('div', { class: 'row' })
-  const promptCard = h('section', { class: 'panel soft' })
-  const modeBox = h('div', { class: 'row' })
-  const subBox = h('div', { class: 'row' })
-  const pinInput = h('input', { type: 'text', maxlength: '24', 'aria-label': tr('Pin label'), placeholder: tr('Pin label') })
-  const pinRow = h('div', { class: 'row' })
-  const colorBox = h('div', { class: 'row' })
-  const canvas = h('canvas', { class: 'sketch-canvas', width: '640', height: '480' })
-  const titleEl = h('input', { type: 'text', maxlength: '80', 'aria-label': tr('Story title'), placeholder: tr('Story title') })
-  const speakerEl = h('input', { type: 'text', maxlength: '40', 'aria-label': tr('Speaker'), placeholder: tr('Speaker') })
-  const fileEl = h('input', { type: 'file', accept: 'audio/*', 'aria-label': tr('Choose audio file') })
-  const draftAudioBox = h('div', { class: 'play' })
-  const statusEl = h('p', { class: 'quiet', role: 'status' })
-  const savedBox = h('div', { class: 'play' })
-
-  const sketchObj = () => ({ mode, promptId: selectedPrompt?.id || '', frameCount, strokes, pins })
-  const repaint = () => skMod.renderSketchCanvas(canvas, sketchObj(), -1, { interactive: true, activeFrame, draftStroke })
-
-  function drawControls() {
-    promptBox.replaceChildren(...prompts.map(p => {
-      const s = web.settings(), label = s.ur && !s.hindiFirst ? p.line.ur : p.line.hi
-      const b = chip(label, selectedPrompt?.id === p.id, () => {
-        selectedPrompt = p; mode = p.mode || 'live'
-        if (mode === 'map' && !pins.length) pins = skMod.MAP_TEMPLATES.home.map(x => ({ ...x }))
-        drawControls(); repaint()
-      }, s.ur && !s.hindiFirst ? 'ur' : 'hi')
-      b.setAttribute('data-prompt-id', p.id)
-      return b
-    }))
-    promptCard.replaceChildren(...(selectedPrompt ? [
-      scripts(selectedPrompt.line, { en: !web.settings().only }),
-      ...selectedPrompt.cues.map(c => scripts(c, { en: false })),
-    ] : []))
-    modeBox.replaceChildren(
-      chip(tr('Draw as you go'), mode === 'live', () => { mode = 'live'; drawControls(); repaint() }),
-      chip(tr('Story frames'), mode === 'frames', () => { mode = 'frames'; drawControls(); repaint() }),
-      chip(tr('Setting map'), mode === 'map', () => {
-        mode = 'map'
-        if (!pins.length) pins = skMod.MAP_TEMPLATES.home.map(x => ({ ...x }))
-        drawControls(); repaint()
-      }),
-    )
-    if (mode === 'frames') {
-      subBox.replaceChildren(...Array.from({ length: frameCount }, (_, i) =>
-        chip(String(i + 1), activeFrame === i, () => { activeFrame = i; drawControls(); repaint() })))
-      pinRow.replaceChildren()
-      colorBox.replaceChildren(
-        chip(tr('Ink blue'), activeColor === 0, () => { activeColor = 0; drawControls() }),
-        chip(tr('Clay red'), activeColor === 1, () => { activeColor = 1; drawControls() }),
-        chip(tr('Leaf green'), activeColor === 2, () => { activeColor = 2; drawControls() }),
-      )
-    } else if (mode === 'map') {
-      subBox.replaceChildren(
-        ...[['home', 'Home'], ['bazaar', 'Bazaar'], ['village', 'Village']].map(([k, l]) =>
-          button(tr(l), () => { pins = skMod.MAP_TEMPLATES[k].map(x => ({ ...x })); repaint() }, 'edge')))
-      pinRow.replaceChildren(pinInput)
-      colorBox.replaceChildren()
-    } else {
-      subBox.replaceChildren()
-      pinRow.replaceChildren()
-      colorBox.replaceChildren(
-        chip(tr('Ink blue'), activeColor === 0, () => { activeColor = 0; drawControls() }),
-        chip(tr('Clay red'), activeColor === 1, () => { activeColor = 1; drawControls() }),
-        chip(tr('Leaf green'), activeColor === 2, () => { activeColor = 2; drawControls() }),
-      )
-    }
-  }
-
-  function normPt(e) {
-    const r = canvas.getBoundingClientRect()
-    const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)))
-    const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)))
-    if (mode === 'frames') {
-      const cols = frameCount > 4 ? 3 : 2, cw = 1 / cols, ch = 0.5
-      const fc = activeFrame % cols, fr = Math.floor(activeFrame / cols)
-      return [Math.max(0, Math.min(1, (nx - fc * cw) / cw)), Math.max(0, Math.min(1, (ny - fr * ch) / ch))]
-    }
-    return [nx, ny]
-  }
-  let drawingOn = false
-  canvas.addEventListener('pointerdown', e => {
-    if (mode === 'map') {
-      const r = canvas.getBoundingClientRect()
-      const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)))
-      const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)))
-      const hit = pins.find(p => Math.hypot(p.x - nx, p.y - ny) <= 0.1)
-      const atMs = recOn ? Math.max(1, Date.now() - recStartMs) : 0
-      if (hit && recOn) { hit.atMs = atMs; repaint() }
-      else if (pinInput.value.trim()) {
-        pins = [...pins, { id: `pin_${Date.now()}_${pins.length}`, label: pinInput.value.trim(), x: nx, y: ny, atMs }]
-        pinInput.value = ''; repaint()
-      }
-      return
-    }
-    drawingOn = true
-    canvas.setPointerCapture?.(e.pointerId)
-    const atMs = recOn ? Math.max(0, Date.now() - recStartMs) : 0
-    draftStroke = { color: activeColor, frame: activeFrame, atMs, points: [normPt(e)] }
-    repaint()
-  })
-  canvas.addEventListener('pointermove', e => {
-    if (!drawingOn || !draftStroke) return
-    draftStroke.points.push(normPt(e))
-    repaint()
-  })
-  const endStroke = () => {
-    if (!drawingOn) return
-    drawingOn = false
-    if (draftStroke && draftStroke.points.length) strokes = [...strokes, draftStroke]
-    draftStroke = null
-    repaint()
-  }
-  canvas.addEventListener('pointerup', endStroke)
-  canvas.addEventListener('pointercancel', endStroke)
-
-  fileEl.addEventListener('change', () => {
-    const f = fileEl.files?.[0]
-    if (f) { draftBlob = f; draftName = f.name; drawDraftAudio() }
-  })
-  function drawDraftAudio() {
-    if (!draftBlob) { draftAudioBox.replaceChildren(); return }
-    const u = URL.createObjectURL(draftBlob); urls.push(u)
-    draftAudioBox.replaceChildren(h('p', { class: 'quiet' }, draftName || tr('Import audio')), h('audio', { controls: true, src: u }))
-  }
-  const recBtn = button(tr('Record a story'), async () => {
-    if (recOn) { stopRec(); return }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      const chunks = []
-      activeStream = stream
-      const mr = new MediaRecorder(stream)
-      activeRec = mr; recOn = true; recStartMs = Date.now()
-      mr.ondataavailable = e => { if (e.data?.size) chunks.push(e.data) }
-      mr.onstop = () => {
-        recOn = false; stream.getTracks().forEach(t => t.stop())
-        if (signal.aborted) return
-        const b = new Blob(chunks, { type: mr.mimeType || 'audio/webm' })
-        if (b.size > 0) { draftBlob = b; draftName = ''; statusEl.textContent = '' } else statusEl.textContent = tr('Nothing was recorded this time.')
-        recBtn.textContent = tr('Record a story'); drawDraftAudio()
-      }
-      recBtn.textContent = tr('Stop recording'); mr.start()
-    } catch {
-      recOn = false; statusEl.textContent = tr('Could not open the microphone.')
-    }
-  }, 'tonal', 'mic')
-
-  async function drawSaved() {
-    const rows = await skMod.listSketches()
-    if (mine !== here() || signal.aborted) return
-    if (!rows.length) { savedBox.replaceChildren(quiet('No sketches saved here yet.')); return }
-    savedBox.replaceChildren(...rows.map(item => {
-      const cv = h('canvas', { class: 'sketch-canvas', width: '640', height: '480' })
-      skMod.renderSketchCanvas(cv, item.sketch, -1)
-      let audio = null
-      if (item.blob) {
-        const u = URL.createObjectURL(item.blob); urls.push(u)
-        audio = h('audio', { controls: true, src: u })
-        audio.addEventListener('timeupdate', () => skMod.renderSketchCanvas(cv, item.sketch, audio.currentTime * 1000))
-        audio.addEventListener('ended', () => skMod.renderSketchCanvas(cv, item.sketch, -1))
-      }
-      return h('section', { class: 'panel', 'data-sketch-id': item.id },
-        h('h3', {}, item.title),
-        item.speaker && h('p', { class: 'quiet' }, item.speaker),
-        cv,
-        audio,
-        button(tr('Delete sketch'), async () => { await skMod.deleteSketch(item.id); drawSaved() }, 'danger'))
-    }))
-  }
-
-  const saveBtn = button(tr('Save sketch story'), async () => {
-    const t = titleEl.value.trim()
-    if (!t || (!draftBlob && !strokes.length && !pins.length)) {
-      statusEl.textContent = tr('Please enter a title and draw or add audio.')
-      return
-    }
-    await skMod.saveSketch({
-      id: `private_sk_${Date.now()}_${Math.random().toString(16).slice(2, 8)}`,
-      title: t,
-      speaker: speakerEl.value.trim(),
-      promptId: selectedPrompt?.id || '',
-      blob: draftBlob,
-      mimeType: draftBlob?.type || 'audio/webm',
-      createdAt: Date.now(),
-      sketch: sketchObj(),
-    })
-    web.finished('sketched', selectedPrompt?.id || 'own')
-    strokes = []; pins = []; draftBlob = null; draftName = ''; titleEl.value = ''; speakerEl.value = ''; fileEl.value = ''; statusEl.textContent = ''
-    drawDraftAudio(); repaint(); await drawSaved()
-  }, 'main')
-
-  page({ title: tr('Sketch a life story'), back: '/' },
-    quiet('Saved on this browser only. Never uploaded.'),
-    h('h2', {}, tr('Choose a story prompt')),
-    promptBox,
-    promptCard,
-    modeBox,
-    subBox,
-    pinRow,
-    colorBox,
-    canvas,
-    h('div', { class: 'row' },
-      button(tr('Undo'), () => { if (mode === 'map') pins = pins.slice(0, -1); else strokes = strokes.slice(0, -1); repaint() }, 'edge'),
-      button(tr('Clear'), () => { if (mode === 'map') pins = []; else strokes = []; repaint() }, 'edge')),
-    h('section', { class: 'panel soft' },
-      titleEl,
-      speakerEl,
-      h('div', { class: 'row' }, recBtn),
-      h('label', {}, tr('Import audio'), fileEl),
-      draftAudioBox,
-      statusEl,
-      saveBtn),
-    h('h2', {}, tr('Saved on this device only')),
-    savedBox)
-  drawControls(); repaint(); await drawSaved()
+  const mine = here(), signal = coming.signal; let mod
+  try { [mod] = await Promise.all([import(A.sketches), loadLifePrompts()]) } catch { return mine === here() && pointAgain(tr('Sketch a life story'), '/', sketchesPage) }
+  if (mine === here() && !signal.aborted) return mod.sketchPage({ tr, quiet, page, button, chip, scripts, web, here, signal })
 }
 
 // ---- Phase 3A-4 structured interviews, reminiscing, tours, and observation guides.
@@ -2727,6 +2325,7 @@ function route() {
   else if (p === '/point') return pointList()
   else if (p.startsWith('/point/')) return pointSession(arg)
   else if (p === '/yesno') return yesNo()
+  else if (p === '/sessions' || p === '/sessions/all' || p.startsWith('/session/')) return sessionPage()
   else if (p === '/when' || p.startsWith('/when/')) return whenPage(arg)
   else if (p === '/do') return doList()
   else if (p.startsWith('/do/')) return doRoutine(arg)

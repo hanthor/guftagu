@@ -1,0 +1,64 @@
+// Forty planned sessions for a learner and a guide (docs/spec/phase-1.md, P1-27). The rules are in Sessions.kt. The order is our own: it goes by what the app has and by what leans on what.
+//
+// A line is the number of a session, what is new in it, its sound work, and its everyday situation:
+//   2 | point:table si:pronoun_actions | voiceless_asp | chai_stall
+// What is new is named as the app names its pages: point: a picture pack, do: a routine, si: a set to listen and point, put: a board, when: days and clock, way: a map, busy: a busy picture to talk about.
+// Anything with a place of its own on the way through the level (Road.kt) can go in under its page: yesno, refresh, bingo, questions, youask, market, market:two, acting. And partner: is a game of half the facts each.
+// With a stroke between them, as in si:hello_namaste/hello_salaam, the first that suits how the learner speaks is taken. Hellos at the start, and what comes back from last time, are in every session and not written here.
+// To fit in something new, add it to a session that comes after whatever it needs. A session can hold four new things. SessionsTest says what is wrong.
+
+# sessions
+1 | point:people do:body si:hello_namaste/hello_salaam | retro_dental | farewell
+2 | point:table point:eating | voiceless_asp | chai_stall
+3 | point:sky si:pronoun_actions do:head | length_doubles | guest
+4 | point:room point:animals | nasal_vowels | rain
+5 | point:moving si:who_speaks yesno | voiced_asp | spill
+6 | point:face point:open do:room | retro_dental | powercut
+7 | point:family si:thanks_sorry refresh | urdu_sounds/voiceless_asp | slip
+8 | point:desk do:book si:negation_pairs | length_doubles | borrow
+9 | point:furniture si:to_from_spatial | voiceless_asp | wake_up
+10 | point:ten point:fruit | voiced_asp | bazaar
+11 | point:kitchen si:want_things | nasal_vowels | too_spicy
+12 | point:colours si:whose_is_it put:room | retro_dental | shoes
+13 | point:body si:mine_yours | urdu_sounds/retro_dental | doctor
+14 | point:doing point:count yesno | length_doubles | lost_key
+15 | point:food point:tastes si:which_you refresh | voiced_asp | more_food
+16 | point:clothes si:done_to do:then | voiceless_asp | compliment
+17 | point:market point:sizes put:market | nasal_vowels | heavy_bag
+18 | point:wearing si:given_to busy:kitchen | retro_dental | birthday
+19 | point:house point:feelings si:polite_offers | length_doubles | introduce
+20 | point:teens si:me_or_you bingo | urdu_sounds/voiced_asp | wrong_number
+21 | point:road point:places si:question_words | voiced_asp | directions
+22 | point:vegetables point:rupees si:want_to_do | voiceless_asp | hawker
+23 | point:tools point:small do:dont questions | nasal_vowels | broken_phone
+24 | point:rooms si:left_out put:town refresh | retro_dental | noise
+25 | point:tens si:can_cannot when:parts | length_doubles | exam
+26 | point:prices way:near market | urdu_sounds/nasal_vowels | change
+27 | point:work si:must_neednt when:days acting | voiced_asp | barber
+28 | point:outside when:weather si:if_weather | voiceless_asp | washing
+29 | point:shops point:beaks youask | retro_dental | tailor
+30 | point:traffic si:because_why when:hours | nasal_vowels | puncture
+31 | point:shopping when:near way:river market:two | length_doubles | bill
+32 | point:wild si:before_after refresh | urdu_sounds/retro_dental | dog_scare
+33 | point:jobs point:at_work partner:draw | voiced_asp | parcel
+34 | point:rides when:halves way:city | voiceless_asp | platform
+35 | point:town si:one_then_other busy:station | retro_dental | ticket
+36 | point:land point:n21 when:months | nasal_vowels | photo
+37 | point:wear si:neither_both point:n31 when:minutes | length_doubles | wedding
+38 | point:insects si:ifthen_choices point:n41 when:daytimes | voiced_asp | quarrel
+39 | point:games point:n51 point:n61 when:dates | urdu_sounds/voiceless_asp | first_day
+40 | si:one_who point:n71 point:n81 point:n91 | retro_dental | goodnight
+
+// What the guide reads before each kind of thing. They may know no English.
+# guide
+start | آج کا سارا کام نیچے ترتیب سے لکھا ہے۔ ایک ایک چیز کھولیے۔ جہاں جی چاہے رک جائیے، باقی اگلی بار۔ | आज का सारा काम नीचे क्रम से लिखा है। एक-एक चीज़ खोलिए। जहाँ जी चाहे रुक जाइए, बाक़ी अगली बार। | aaj ka saara kaam neeche tarteeb se likha hai. ek ek cheez kholiye. jahaan ji chaahe ruk jaaiye, baaqi agli baar. | Everything for today is set out below, in order. Open one thing after another. Stop wherever you like: the rest can wait for next time.
+phone | یہاں فون بولے گا۔ اس کے بعد وہی بات آپ اپنی آواز میں کہیے۔ جواب وہ خود دیں گے۔ | यहाँ फ़ोन बोलेगा। उसके बाद वही बात आप अपनी आवाज़ में कहिए। जवाब वे ख़ुद देंगे। | yahaan fon bolega. us ke baad vahi baat aap apni aavaaz mein kahiye. jawaab vo khud denge. | Here the phone does the talking. After it, say the same thing in your own voice. They answer by themselves.
+sounds | یہاں دو ملتی جلتی آوازیں پہچاننی ہیں۔ فون کے بعد وہی لفظ آپ بھی دو بار کہیے۔ | यहाँ दो मिलती-जुलती आवाज़ें पहचाननी हैं। फ़ोन के बाद वही शब्द आप भी दो बार कहिए। | yahaan do milti julti aavaazen pehchaanni hain. fon ke baad vahi lafz aap bhi do baar kahiye. | Here they tell two similar sounds apart. After the phone, say the same word twice yourself.
+game | یہ کھیل آپ دونوں کا ہے۔ جو بھی کہنا ہو، اپنی زبان میں کہیے۔ | यह खेल आप दोनों का है। जो भी कहना हो, अपनी भाषा में कहिए। | yeh khel aap donon ka hai. jo bhi kehna ho, apni zabaan mein kahiye. | This game is for both of you. Whatever you want to say, say it in your language.
+
+// What the guide says and does when something is shown for the first time. @ is the sentence.
+# say
+show | خود کر کے دکھائیے اور ساتھ ساتھ کہیے: @ پھر ایک بار مل کر کیجیے۔ | ख़ुद करके दिखाइए और साथ-साथ कहिए: @ फिर एक बार मिलकर कीजिए। | khud kar ke dikhaaiye aur saath saath kahiye: @ phir ek baar mil kar keejiye. | Do it yourself and say as you do: @ Then do it once together.
+watch | دیکھیے، سنیے، اور ساتھ ساتھ کیجیے۔ | देखिए, सुनिए, और साथ-साथ कीजिए। | dekhiye, suniye, aur saath saath keejiye. | Watch and listen, and do it along with them.
+which | کہیے: @ وہ صحیح تصویر پر انگلی رکھیں گے۔ | कहिए: @ वे सही तस्वीर पर उँगली रखेंगे। | kahiye: @ vo sahi tasveer par ungli rakhenge. | Say: @ They will point at the right picture.
+greet | کہیے: @ پھر خود ہی جواب دیجیے: # | कहिए: @ फिर ख़ुद ही जवाब दीजिए: # | kahiye: @ phir khud hi jawaab deejiye: # | Say: @ Then answer it yourself: #
