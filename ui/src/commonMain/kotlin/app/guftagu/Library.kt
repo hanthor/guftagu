@@ -44,7 +44,7 @@ class Room(val id: String, val title: String, val picture: String, val route: St
  */
 val LIBRARY = listOf(
     Room("voices", "Real voices", "voices"), Room("films", "Videos", "world"), Room("books", "Picture books", "rain"), Room("strips", "Everyday scenes", "bazaar", "strips"),
-    Room("stories", "Stories", "stories"), Room("world", "Shows and podcasts", "city"), Room("phrases", "Phrases", "phrases"), Room("dictionary", "Dictionary", "language", "look"),
+    Room("stories", "Stories", "stories"), Room(Reads.PAGE, "Something to read", "newspaper", Reads.PAGE), Room("world", "Shows and podcasts", "city"), Room("phrases", "Phrases", "phrases"), Room("dictionary", "Dictionary", "language", "look"),
     Room(RECORDINGS, "Recordings and stories", "friends", RECORDINGS),
 )
 val PRACTISE = listOf(
@@ -94,6 +94,7 @@ val PRACTISE = listOf(
                     "books" -> tr("Books: %d", c.books.size)
                     "strips" -> tr("Scenes: %d", c.strips.size)
                     "stories" -> tr("Stories: %d", c.allStories.size)
+                    Reads.PAGE -> tr("For grown-ups, from easy to hard")
                     "world" -> tr("Shows: %d", c.shows.size)
                     "phrases" -> tr("Phrases: %d", c.decks.sumOf { it.phrases.size })
                     RECORDINGS -> env.privateLibrary.clips.size.let { if (it == 0) tr("Yours, and only here") else count(it) }
@@ -151,6 +152,7 @@ val PRACTISE = listOf(
         add(3 to { MeetingEntry(env, open) })
         add(5 to { GroupsEntry(env, open) })
         add(3 to { TalesEntry(env, open) })
+        add(4 to { PassOnEntry(env, open) })
         add(5 to { StretchEntry(env, open) })
         add(5 to { WaysEntry(env, open) })
         add(3 to { ListsEntry(env, open) })

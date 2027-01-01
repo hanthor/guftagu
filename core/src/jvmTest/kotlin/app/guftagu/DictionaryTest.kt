@@ -29,9 +29,15 @@ class DictionaryTest {
             for (p in h.parts) { assertTrue(p.kind in kinds, "${h.id} ${p.kind}"); assertTrue(p.gender in setOf("", "m", "f", "mf"), h.id); assertTrue(p.senses.isNotEmpty() && p.senses.all { it.text.isNotBlank() && it.label in labels }, h.id) }
         }
         // Our own entries stay few beside Wiktionary's 12,000, and everything rude in English carries a label.
-        assertTrue(book.heads.count { it.ours } < 340)
+        assertTrue(book.heads.count { it.ours } < 480)
         val rude = Regex("\\b(fuck|cunt|whore|slut|bastard|arse|shit|faggot|nigger)\\b", RegexOption.IGNORE_CASE)
         assertEquals(emptyList(), book.heads.filter { h -> h.parts.any { p -> p.senses.any { rude.containsMatchIn(it.text) && !it.rude } } }.map { it.id })
+    }
+
+    /** A tap on any word of the texts for adults has to lead somewhere. The one without an entry is the letter T, in G.T. Road. */
+    @Test fun everyWordToReadIsInIt() {
+        val lost = Reads.all.flatMap { r -> (r.lines + r.title).flatMap { l -> Follow.words(l.hi).filter { at -> l.hi.substring(at).any { it in '\u0900'..'\u0963' } }.map { Follow.cut(l, Follow.range(l.hi, l.ur, it.first)!!) } } }.filter { book.find(it) == null }
+        assertEquals(listOf("टी"), lost.map { it.hi })
     }
 
     @Test fun formsLeadToTheirHeadword() {
