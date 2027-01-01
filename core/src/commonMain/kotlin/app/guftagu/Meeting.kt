@@ -89,6 +89,8 @@ object Meeting {
     /** Those of [all] on [turn], counted from 0: a few, then a few others, and round again. None comes twice in one turn. */
     fun <T> few(all: List<T>, turn: Int): List<T> = List(minOf(AT_ONCE, all.size)) { all[(turn * AT_ONCE + it) % all.size] }
 
-    /** The easiest first, from core/src/texts/meeting.txt. */
-    val IDEAS: List<MeetingIdea> by lazy { HeldTexts("meeting.txt").all("idea").map { (id, l) -> MeetingIdea(id, l[0][0].split(' ').map { w -> Living.entries.first { it.wire == w } }.toSet(), l[1].line(0), l[2].line(0)) } }
+    /** The file in core/src/texts, which the web version fetches when a page needs it. */
+    const val TEXTS = "meeting.txt"
+    /** The easiest first. The file calls the first one "guide", but phones have saved it as "helper", so it keeps that id. */
+    val IDEAS: List<MeetingIdea> by lazy { HeldTexts(TEXTS).of("ideas").map { i -> MeetingIdea(if (i[0] == "guide") "helper" else i[0], i[1].split(' ').map { w -> Living.entries.first { it.wire == w } }.toSet(), i.line(2), i.line(6)) } }
 }
