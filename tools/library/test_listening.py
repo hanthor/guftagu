@@ -1,3 +1,7 @@
+import json
+import re
+import shutil
+import subprocess
 import zipfile
 
 import pytest
@@ -141,6 +145,45 @@ def test_page_writes_html_and_audio_and_hides_what_is_flagged(tmp_path):
     assert 'سلام دوستو' in page and 'नमस्ते' in page and 'Q &lt;b&gt;' in page and 'Ask &amp; tell' in page, 'the transcript, escaped'
     assert page.index('<details>') < page.index('سلام دوستو') < page.index('</details>')
     assert 'Travel' in page and 'x-6' in page and '1:15' in page and 'src="audio/a.ogg"' in page
+
+
+# Just enough of a browser for the page's script: its articles, their radios, localStorage and the export.
+BROWSER = r"""
+const {script, sheet, stored, pick, verdicts} = JSON.parse(require('fs').readFileSync(0, 'utf8'))
+const store = {listening: JSON.stringify(stored)}, els = {count: {}, export: {}}
+const articles = Object.entries(sheet).map(([id, given]) => {
+  const inputs = verdicts.map(value => ({value, checked: value === given}))
+  return {id, querySelectorAll: () => inputs, querySelector: () => inputs.find(i => i.checked) || null}
+})
+let lines = []
+const document = {querySelectorAll: () => articles, getElementById: id => els[id], createElement: () => ({click() {}})}
+const localStorage = {getItem: k => store[k], setItem: (k, v) => store[k] = v}
+new Function('document', 'localStorage', 'Blob', 'URL', script)(document, localStorage, function (l) { lines = l }, {createObjectURL: () => ''})
+for (const [id, v] of Object.entries(pick)) {
+  const a = articles.find(a => a.id === id)
+  a.querySelectorAll().forEach(i => i.checked = i.value === v)
+  a.oninput()
+}
+els.export.onclick()
+console.log(JSON.stringify({stored: JSON.parse(store.listening), exported: lines.join('')}))
+"""
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='needs node')
+def test_page_restores_a_saved_choice_only_while_the_sheet_says_the_same(tmp_path):
+    script = re.search(r'<script>(.*)</script>', l.PAGE, re.S)[1]
+
+    def visit(sheet, stored, pick={}):
+        given = json.dumps({'script': script, 'sheet': sheet, 'stored': stored, 'pick': pick, 'verdicts': l.VERDICTS})
+        return json.loads(subprocess.run(['node', '-e', BROWSER], input=given, capture_output=True, text=True, check=True).stdout)
+
+    first = visit({'a': '', 'b': 'fine'}, {}, {'a': 'cut off', 'b': 'bad sound'})
+    assert first['exported'] == 'a | cut off\nb | bad sound\n'
+    assert visit({'a': '', 'b': 'fine'}, first['stored'])['exported'] == first['exported'], 'carries on where it stopped'
+    later = visit({'a': 'fine', 'b': 'not suitable'}, first['stored'])
+    assert later['exported'] == 'a | fine\nb | not suitable\n', 'a newer verdict on the sheet wins'
+    odd = {'a': 'cut off', 'b': None, 'c': {'was': 'fine'}, 'd': 7}
+    assert visit({'a': '', 'b': '', 'c': 'fine', 'd': ''}, odd)['exported'] == 'c | fine\n'
 
 
 def test_page_leaves_out_what_is_not_in_the_packs(tmp_path):

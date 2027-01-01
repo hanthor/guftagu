@@ -119,8 +119,10 @@ const all = [...document.querySelectorAll('article')], saved = JSON.parse(localS
 const choice = a => a.querySelector('input:checked')?.value
 const count = () => document.getElementById('count').textContent = all.filter(choice).length + ' of ' + all.length + ' decided'
 for (const a of all) {
-  if (saved[a.id]) a.querySelectorAll('input').forEach(i => i.checked = i.value === saved[a.id])
-  a.oninput = () => { saved[a.id] = choice(a); localStorage.setItem('listening', JSON.stringify(saved)); count() }
+  const original = choice(a) || ''  // what the sheet says; a choice saved against something else is out of date
+  const kept = saved[a.id]?.was === original && [...a.querySelectorAll('input')].find(i => i.value === saved[a.id].v)
+  if (kept) a.querySelectorAll('input').forEach(i => i.checked = i === kept)
+  a.oninput = () => { saved[a.id] = {v: choice(a), was: original}; localStorage.setItem('listening', JSON.stringify(saved)); count() }
 }
 document.getElementById('export').onclick = () => {
   const lines = all.filter(choice).map(a => a.id + ' | ' + choice(a) + '\n')
