@@ -201,7 +201,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     Market.KEY -> MarketScreen(env, arg, go)
                     RolePlay.KIND -> env.content.rolePlays.find { it.id == arg }?.let { RolePlayScreen(env, it) } ?: RolePlaysScreen(env, go)
                     Swaps.PAGE -> SwapsScreen(env, go)
-                    Swaps.ONE -> arg.split(':').let { a -> env.content.rolePlays.find { it.id == a[0] }?.let { r -> if (a.size == 3) SwapStepScreen(env, r, a[1].toInt(), EventStep.entries[a[2].toInt()], go) else SwapScreen(env, r, go) } } ?: SwapsScreen(env, go)
+                    Swaps.ONE -> arg.split(':').let { a -> Weeks.play(a[0], env.store, env.content)?.let { r -> if (a.size == 3) SwapStepScreen(env, r, a[1].toInt(), EventStep.entries[a[2].toInt()], go) else SwapScreen(env, r, go) } } ?: SwapsScreen(env, go)
                     Films.PAGE -> arg.split(':').let { a -> Films.find(a[0])?.let { f -> a.getOrNull(1)?.toIntOrNull().let { n -> if (n == null) FilmScreen(env, f, go) else if (n in f.scenes.indices) FilmSceneScreen(env, f, n, go) else FilmWholeScreen(env, f, go) } } } ?: FilmsScreen(env, go)
                     Reads.PAGE -> Reads.find(arg)?.let { key(arg) { ReadScreen(env, it, go) } } ?: ReadsScreen(env, go)
                     "interviews" -> InterviewsListScreen(env, go)
@@ -239,6 +239,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     Events.STEP -> Lists.guide(arg.substringBefore(':'), env.store, env.content)?.let { g -> arg.substringAfter(':', "").toIntOrNull()?.let { EventStepScreen(env, g, EventStep.entries[it], go) } ?: EventScreen(env, g, go) } ?: ListsScreen(env, go)
                     Ratings.PAGE -> RateScreen(env)
                     "sprints" -> SprintScreen(env, go)
+                    Weeks.PAGE -> if (arg in env.store.weeks) WeeksPlanScreen(env, arg, go) else WeeksScreen(env, go)
+                    Weeks.TELL -> Weeks.asked(Weeks.round(arg), env.store, env.content)?.let { TellScreen(env, remember { Weeks.last(env.store, arg) }, go, it) } ?: WeeksScreen(env, go)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                 }
             }

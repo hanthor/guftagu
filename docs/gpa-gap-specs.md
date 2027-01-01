@@ -259,6 +259,7 @@ Current bundled offline Phase 1–2 picture-book audio is **9.6 min** (audit tar
 - Update `ramp_audit.py` so `L08` clears each item that includes a non-empty `preview`.
 
 ### 4.2 Phase 6 Needs Matrix & Stage A→B Sprints — Built (Wave 7B)
+- **Since then:** the two stages to tick off gave way to `Weeks.kt` (P6-03), whose steps open the activities themselves.
 - **Implemented:** `Sprints.kt` (`SprintDomain`, `DomainRating`, `SprintState`, `Sprints`), `Store.sprint` (backwards-compatible optional JSON key in `export()`/`load()`/`merge()`), `SprintScreen.kt`, Web `/sprints`, plus Phase 3A–4 `interviews.txt` (12 structured guides), `Interviews.kt`, `InterviewScreen.kt`, and Web `/interviews`.
 - **Needs Matrix ("What do you need most?"):** Simple interactive card rating 6–10 real-life domains (work meetings, healthcare, family banter, literature, news, bureaucracy, humor) on:
   - `Frequency` (1–5)

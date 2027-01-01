@@ -27,11 +27,10 @@ Situations rated by how often they come up, how much they matter, and how well o
 The car mechanic, the hairdresser, a wedding speech. Learner first, then guide, then the real thing.
 - Must: a plan for one situation: words, the steps of it, a role-play in both parts, going there, talking it over.
 - Must: it uses activities from earlier phases and doesn't repeat them.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P3-02, P3-05
-- Have: ui/src/commonMain/kotlin/app/guftagu/SprintScreen.kt
-- Gap: Two stages can be ticked off; they don't open the activities.
+- Have: core/src/commonMain/kotlin/app/guftagu/Weeks.kt#object Weeks, core/src/texts/weeks.txt, ui/src/commonMain/kotlin/app/guftagu/WeeksScreen.kt, web/src/weeks.js, core/src/commonTest/kotlin/app/guftagu/WeeksTest.kt, web/test/weeks.test.mjs
 - Audit: phase6_sprints_media_lifestyle
 - Source: Phase 6 guide, worked examples
 
