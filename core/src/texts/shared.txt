@@ -1,0 +1,34 @@
+// "Remember when we…": what a learner and a guide could do together, what to say while they're at it, and what to ask about a photo afterwards.
+// Lines go Urdu | Devanagari | roman | English. The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+
+# ideas
+مل کر کھانا بنانا | मिलकर खाना बनाना | milkar khaana banaana | Cooking a meal together
+بازار میں سبزی خریدنا | बाज़ार में सब्ज़ी ख़रीदना | bazaar mein sabzi khareedna | Buying vegetables at the market
+کسی نئے محلے میں ٹہلنا | किसी नए मोहल्ले में टहलना | kisi naye mohalle mein tahalna | Walking round a part of town that's new to you
+پارک میں پکنک | पार्क में पिकनिक | paark mein picnic | A picnic in the park
+ساتھ بیٹھ کر میچ دیکھنا | साथ बैठकर मैच देखना | saath baithkar match dekhna | Watching a match together
+مٹھائی کی دکان پر جانا | मिठाई की दुकान पर जाना | mithaai ki dukaan par jaana | Going to a sweet shop
+کسی کے گھر ملنے جانا | किसी के घर मिलने जाना | kisi ke ghar milne jaana | Visiting somebody at home
+گھر کی کوئی چیز ٹھیک کرنا | घर की कोई चीज़ ठीक करना | ghar ki koi cheez theek karna | Mending something at home
+پودے لگانا | पौधे लगाना | paudhe lagaana | Planting something
+میلے میں گھومنا | मेले में घूमना | mele mein ghoomna | Going round a fair
+کوئی تہوار منانا | कोई त्योहार मनाना | koi tyohaar manaana | Celebrating a festival
+کوئی پرانی عمارت دیکھنا | कोई पुरानी इमारत देखना | koi puraani imaarat dekhna | Looking round an old building
+بس یا ٹرین سے کہیں جانا | बस या ट्रेन से कहीं जाना | bus ya train se kaheen jaana | Going somewhere by bus or train
+ویڈیو کال پر ایک ہی کھانا بنانا | वीडियो कॉल पर एक ही खाना बनाना | video call par ek hi khaana banaana | Cooking the same dish on a video call
+
+# during
+اب کیا کریں؟ | अब क्या करें? | ab kya karein? | What shall we do now?
+اسے کیا کہتے ہیں؟ | इसे क्या कहते हैं? | ise kya kehte hain? | What is this called?
+یہ کیسے کرتے ہیں؟ ذرا دکھائیے۔ | यह कैसे करते हैं? ज़रा दिखाइए। | yeh kaise karte hain? zara dikhaaiye. | How do you do this? Show me.
+وہ لوگ کیا کر رہے ہیں؟ | वे लोग क्या कर रहे हैं? | wo log kya kar rahe hain? | What are those people doing?
+ابھی انہوں نے کیا کہا؟ | अभी उन्होंने क्या कहा? | abhi unhone kya kaha? | What did they say just now?
+اس کی ایک تصویر لے لیں؟ | इसकी एक तस्वीर ले लें? | iski ek tasveer le lein? | Shall we take a photo of this?
+
+# photo
+یہاں کیا ہو رہا ہے؟ | यहाँ क्या हो रहा है? | yahaan kya ho raha hai? | What is happening here?
+اس سے ذرا پہلے کیا ہوا تھا؟ | इससे ज़रा पहले क्या हुआ था? | isse zara pehle kya hua tha? | What had happened just before this?
+اس وقت کون کیا کہہ رہا تھا؟ | उस वक़्त कौन क्या कह रहा था? | us waqt kaun kya keh raha tha? | Who was saying what just then?
+تصویر کے باہر کون تھا؟ | तस्वीर के बाहर कौन था? | tasveer ke baahar kaun tha? | Who was there, outside the photo?
+یہ تصویر کس نے لی تھی، اور کیوں؟ | यह तस्वीर किसने ली थी, और क्यों? | yeh tasveer kisne li thi, aur kyon? | Who took this photo, and why?
+اس کے بعد ہم نے کیا کیا؟ | इसके बाद हमने क्या किया? | iske baad hum ne kya kiya? | What did we do after this?

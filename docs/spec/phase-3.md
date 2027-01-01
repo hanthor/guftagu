@@ -33,10 +33,10 @@ Buying bread, seeing a doctor, catching a train: told step by step by someone wh
 ### P3-03 · Remember when we…
 - Must: steps for doing something together, and talking it over next time: what happened, in order, and then recorded by the guide.
 - Must: photos from the day can be used as pictures for the story.
-- Status: partial
+- Status: built
 - Owner: code
-- Have: app/src/main/assets/languages/ur/interviews.txt#reminisce
-- Gap: Questions to ask, but no photos.
+- Needs: P3-02, P3-09
+- Have: core/src/commonMain/kotlin/app/guftagu/Shared.kt#object Shared, core/src/texts/shared.txt, app/src/main/assets/languages/ur/interviews.txt#reminisce, ui/src/commonMain/kotlin/app/guftagu/RememberScreen.kt#RememberScreen, app/src/main/java/app/guftagu/PhotoFiles.kt, web/src/remember.js, web/src/photos.js, core/src/commonTest/kotlin/app/guftagu/RememberTest.kt#photosFollowTheVoice, ui/src/jvmTest/kotlin/app/guftagu/RememberScreensTest.kt#fromTheDayItselfToTheLearnersOwnTelling, app/src/test/java/app/guftagu/PhotoFilesTest.kt, web/test/remember.test.mjs
 - Audit: scripts_and_reminiscing_3a
 - Source: Phase 3 guide, reminiscing
 

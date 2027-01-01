@@ -28,7 +28,8 @@ private fun Env.listed() = Lists.all(content, store, privateLibrary.stories, sto
     val all = env.listed()
     val next = Lists.next(all, s.chosen).firstOrNull()
     Page("Lists to draw on", env, bottom = if (next == null) null else { {
-        Primary(Lists.step(next.kind, next.next ?: next.kind.first).label) { open("${Events.STEP}:${next.id}:${(next.next ?: next.kind.first).ordinal}") }
+        val say = Shared.next(next, s.event(next.id))
+        Primary(say) { open("${Events.STEP}:${next.id}" + if (say == Shared.DO) "" else ":${(next.next ?: next.kind.first).ordinal}") }
     } }) {
         Quiet("Keep these lists with your guide. Whenever something comes to mind, put it down, and you'll always have something to do together.")
         if (next != null) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
@@ -69,11 +70,12 @@ private fun Env.listed() = Lists.all(content, store, privateLibrary.stories, sto
         }
         if (kind == ListKind.EVENTS) OutlinedButton({ open(Events.PAGE) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Choose from everyday events")) }
         if (kind == ListKind.PLACES || kind == ListKind.THINGS) OutlinedButton({ open(Familiar.PAGE) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Choose from places and things")) }
+        if (kind == ListKind.DAYS) OutlinedButton({ open(Shared.PAGE) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Ideas, and how it goes")) }
         // What is left to do comes first.
         all.sortedBy { it.told }.forEach { l -> Panel(onClick = { open("${Events.STEP}:${l.id}") }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) { Name(env, l) }
-                IconButton({ if (l.begun || l.told) going = l.id else s.unlist(l.id) }) { Icon(Icons.Filled.Close, tr("Remove")) }
+                IconButton({ if (l.begun || l.told || env.photos.of(l.id).isNotEmpty()) going = l.id else s.unlist(l.id) }) { Icon(Icons.Filled.Close, tr("Remove")) }
             }
             Marks(l.marks)
             if (l.id == next?.id) Text(tr("This is next"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
@@ -86,12 +88,12 @@ private fun Env.listed() = Lists.all(content, store, privateLibrary.stories, sto
         }
         Quiet("The lists stay with your progress on this phone and in your backups. Leave out names and anything private.")
     }
-    if (going.isNotEmpty()) AlertDialog({ going = "" }, title = { Text(tr("Take it off the list?")) }, text = { Text(tr("What you put down about it goes too. A recording of it stays.")) },
-        confirmButton = { TextButton({ s.unlist(going); going = "" }) { Text(tr("Remove")) } },
+    if (going.isNotEmpty()) AlertDialog({ going = "" }, title = { Text(tr("Take it off the list?")) }, text = { Text(tr("What you put down about it goes too. A recording of it stays.") + if (env.photos.of(going).isEmpty()) "" else " " + tr("Its photos go from Guftagu. Your own copies stay where they are.")) },
+        confirmButton = { TextButton({ env.dropPhotos(going); s.unlist(going); going = "" }) { Text(tr("Remove")) } },
         dismissButton = { TextButton({ going = "" }) { Text(tr("Cancel")) } })
 }
 
-@Composable private fun Name(env: Env, l: OnList) = if (Lists.own(l.id)) Written(l.guide.line.en) else Text(env.gist(l.guide.line), style = MaterialTheme.typography.titleMedium)
+@Composable internal fun Name(env: Env, l: OnList) = if (Lists.plain(l.guide.line)) Written(l.guide.line.en) else Text(env.gist(l.guide.line), style = MaterialTheme.typography.titleMedium)
 
 private val OnList.marks get() = listOf("Recorded" to recorded, "Cleared up" to cleared, "Told back" to told)
 
