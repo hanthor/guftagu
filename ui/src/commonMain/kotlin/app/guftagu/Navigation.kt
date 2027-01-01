@@ -225,6 +225,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     Week.PAGE -> WeekPart.entries.find { it.wire == arg }?.let { WeekPartScreen(env, it, go) } ?: WeekScreen(env, go)
                     Week.ROOM -> RoomScreen(env, go)
                     Week.ONE -> env.week.changes.find { it.id == arg.toIntOrNull() }?.let { WeekChangeScreen(env, it) } ?: WeekScreen(env, go)
+                    Writing.PAGE -> if (arg.isEmpty()) WritingScreen(env, go) else WriteScreen(env, arg.toIntOrNull()?.takeIf { env.journal.of(it) != null }, go)
+                    Writing.ONE -> arg.substringBefore(':').toIntOrNull()?.takeIf { env.journal.of(it) != null }?.let { if (arg.endsWith(":${Writing.READ}")) ReadPennedScreen(env, it) else PennedScreen(env, it, go) } ?: WritingScreen(env, go)
                     Groups.PAGE -> Groups.kind(arg)?.let { FindGroupScreen(env, it, go) } ?: GroupsScreen(env, go)
                     Groups.ONE -> env.groups.all.find { it.id == arg.toIntOrNull() }?.let { GroupScreen(env, it.id, go) } ?: GroupsScreen(env, go)
                     Newer.PAGE -> if (arg == Newer.ASK) AskSpeakerScreen(env, go) else arg.toIntOrNull()?.takeIf { it in Newer.LEVELS }?.let { NewerLevelScreen(env, it, go) } ?: NewerScreen(env, go)
