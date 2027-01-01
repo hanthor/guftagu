@@ -72,6 +72,21 @@ test('two people bargain with a card each, and then swap', async t => {
   await p.tap1('Finish'); await p.waitForURL('**/market'); assert.ok(await done(p, 'two'))
 })
 
+test('a price the customer cannot pay is faded, and the page says why', async t => {
+  const p = await person(t, IPHONE); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
+  await p.addInitScript(() => { Math.random = () => 7.5 / 2 ** 31 }) // A table where this happens (MarketTest finds many).
+  await p.goto(U + '/market?n=two'); for (const b of ['The customer', 'Hide it and pass the phone', 'मेरा कार्ड दिखाइए', 'छिपाइए और शुरू कीजिए']) await p.tap1(b)
+  const why = p.getByText("The customer doesn't have enough left for the faded prices."); let k = 1
+  for (; k <= 4; k++) {
+    await p.tap1(`Picture ${k}`); await p.locator('.prices').waitFor(); if (await why.count()) break
+    const price = (await p.locator('.prices button').allInnerTexts()).at(-1); await p.tap1(price); await pay(p, +price); await p.tap1('Hand it over')
+    const back = p.locator('main h3', { hasText: 'They give you' }); if (await back.count()) { const [given, due] = sums(await back.innerText()); await count(p, given - due); await p.tap1('Hand it over') }
+  }
+  assert.equal(await why.count(), 1); assert.equal(await p.getByText('जो दाम धुँधले हैं, उतने पैसे गाहक के पास नहीं बचे।').count(), 1)
+  const able = await p.locator('.prices button').evaluateAll(all => all.map(b => !b.disabled)); assert.ok(able.includes(false)); assert.ok(!able.slice(able.indexOf(false)).includes(true), 'only the highest are out of reach')
+  await drawn(p); await p.shot('market-short'); await p.tap1('Not this one after all'); await p.getByText('गाहक क्या ले रहे हैं?').waitFor()
+})
+
 test('the market fits a small screen with large text, and has no Latin letters without English', async t => {
   const p = await person(t, SMALL); await speaks(p, undefined, 1); await p.goto(U)
   await p.getByRole('button', { name: 'हिन्दी', exact: true }).click(); await p.locator('.pick').nth(2).click(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*')

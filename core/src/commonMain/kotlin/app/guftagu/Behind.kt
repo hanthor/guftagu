@@ -14,13 +14,13 @@ enum class BehindSide(val wire: String, val label: String) { WHO("who", "Who are
 class BehindAsk(val id: String, val side: BehindSide, val line: Line)
 
 /** What somebody told the learner about it, and on which day. */
-data class Explained(val day: Long, val text: String)
+data class FriendSaid(val day: Long, val text: String)
 
 /**
  * Something that only a person can explain, kept to ask a friend: a question from the set by its id in [ask], or else what the learner put down in [note].
  * [recording] is where it came up, or "" for something heard elsewhere, and [at] the second in it, or below 0. It was kept on [day], comes up again from the day [next], and [clear] is set once it makes sense.
  */
-data class ToAsk(val id: Int, val recording: String, val ask: String, val note: String, val at: Float, val day: Long, val next: Long, val said: List<Explained> = emptyList(), val clear: Boolean = false) {
+data class ToAsk(val id: Int, val recording: String, val ask: String, val note: String, val at: Float, val day: Long, val next: Long, val said: List<FriendSaid> = emptyList(), val clear: Boolean = false) {
     val placed get() = at >= 0
     /** What is played so that the place makes sense by itself. */
     val from get() = maxOf(0f, at - LifeTalk.BEFORE)
@@ -73,7 +73,7 @@ object Behind {
     }
     fun note(store: Store, id: Int, note: String) = change(store, id) { it.copy(note = note.take(LETTERS)) }
     /** Somebody explained it. Unless that made it clear, it comes up again, for somebody else may see it differently. */
-    fun told(store: Store, id: Int, text: String) { val t = text.trim().take(LETTERS); if (t.isNotEmpty()) change(store, id) { it.copy(said = it.said + Explained(store.day(), t), next = store.day() + REST) } }
+    fun told(store: Store, id: Int, text: String) { val t = text.trim().take(LETTERS); if (t.isNotEmpty()) change(store, id) { it.copy(said = it.said + FriendSaid(store.day(), t), next = store.day() + REST) } }
     fun clear(store: Store, id: Int, clear: Boolean) = change(store, id) { it.copy(clear = clear, next = if (clear) it.next else store.day() + 1) }
     fun later(store: Store, id: Int) = change(store, id) { it.copy(next = store.day() + REST) }
     private fun change(store: Store, id: Int, f: (ToAsk) -> ToAsk) { store.toAsk[id]?.let { store.toAsk(f(it)) } }

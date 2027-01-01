@@ -69,7 +69,7 @@ class BehindScreensTest {
         // Nothing comes up on the same day. On the next, Today does.
         go(Behind.ASK); assertTrue(shows("Nobody has explained it yet")); shot("list")
         today++; go("${Behind.ASK}:2"); assertTrue(shows("Something they said at 0:07")); assertTrue(shows("Play them this place")); tap("Play"); assertEquals(1f to 10f, player.what.second to player.to); shot("one")
-        ui.onAllNodes(hasSetTextAction())[1].performTextInput("They're teasing him"); tap("Add it"); assertEquals(listOf(Explained(101, "They're teasing him")), store.toAsk.getValue(2).said); assertTrue(shows("Ask somebody else too"))
+        ui.onAllNodes(hasSetTextAction())[1].performTextInput("They're teasing him"); tap("Add it"); assertEquals(listOf(FriendSaid(101, "They're teasing him")), store.toAsk.getValue(2).said); assertTrue(shows("Ask somebody else too"))
         tap("It's clear now"); assertTrue(store.toAsk.getValue(2).clear); assertFalse(shows("Ways to ask")); shot("clear"); tap("Remove"); assertEquals(3, store.toAsk.size, "asked first"); tap("Tap again to remove it"); assertEquals(setOf(1, 3), store.toAsk.keys.toSet())
     }
 

@@ -3,8 +3,10 @@
  *
  *   POST /votes    {"phone": 32 hex digits, "votes": [{"id", "felt"?, "sounded"?, "fault"?, "right", "asked", "done", "plays", "level", "again"?}]}
  *   POST /feedback {"phone": 32 hex digits, "feedback": {"kind", "target", "tags"?, "note"?, "phase"?, "spectrum"?, "app"?, "surface"?}}
+ *   POST /activities {"phone": 32 hex digits, "activities": [{"id", "vote"?, "why"?, "done"?}]}
  *   POST /delete   {"phone": 32 hex digits}
  *   GET  /summary  counts for each recording, and the ones set aside
+ *   GET  /activities  how many would keep, improve or drop each activity, and why
  *   GET  /triage   authenticated anonymous trend feed for GitHub issue triage (no hashes or IPs)
  */
 
@@ -24,6 +26,17 @@ const MAX_FEEDBACK_TAGS = 4;
 const PHONE_FEEDBACK = 20;
 const ALL_FEEDBACK = 500;
 const CORS_ORIGIN = /^(?:https:\/\/guftagu\.org|https:\/\/guftagu-web(?:\.[a-z0-9-]+)?\.workers\.dev|http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?)$/;
+
+/** What people say of an activity. The ids are those of RoadItem in core's Road.kt, such as "P1-10:yesno", and the words those of Ratings.kt. */
+const VERDICTS = ['keep', 'improve', 'drop'];
+const REASONS = ['confusing', 'too_hard', 'too_easy', 'dull', 'too_long', 'unnatural', 'broken', 'useless'];
+const ACTIVITY = /^P[1-6]-\d{2}:[A-Za-z0-9_-]{1,40}(?::[A-Za-z0-9_-]{1,40})?$/;
+/** A day's limits for these, from one phone and in all. */
+const PHONE_ACTIVITIES = 300, ALL_ACTIVITIES = 3000;
+/** People who must have voted, all first seen before today, before the totals suggest what to do. */
+const ENOUGH = 5;
+/** How long totals are kept before they are worked out again, in milliseconds. */
+const FRESH = 600000;
 
 const MOST_BYTES = 16384;
 const MOST_VOTES = 50;
@@ -185,7 +198,7 @@ function corsHeaders(request) {
   if (!CORS_ORIGIN.test(origin)) return {};
   return {
     'access-control-allow-origin': origin,
-    'access-control-allow-methods': 'POST, OPTIONS',
+    'access-control-allow-methods': 'GET, POST, OPTIONS',
     'access-control-allow-headers': 'content-type',
     vary: 'Origin',
   };
@@ -221,6 +234,68 @@ async function submitFeedback(request, env) {
     env.DB.prepare('DELETE FROM feedback_signals WHERE day < ?1').bind(day - 45),
   ]);
   return json({ saved: true });
+}
+
+/** What one person says of one activity. With nothing but an id, they take it back. */
+function opinionOf(a) {
+  only(a, ['id', 'vote', 'why', 'done']);
+  if (typeof a.id !== 'string' || !ACTIVITY.test(a.id)) throw new Refused(400, 'Bad id.');
+  if (Object.keys(a).length === 1) return { id: a.id, gone: true };
+  if (!VERDICTS.includes(a.vote)) throw new Refused(400, 'Bad vote.');
+  const why = a.why ?? [], done = a.done ?? 0;
+  if (!Array.isArray(why) || why.some((w) => !REASONS.includes(w)) || new Set(why).size !== why.length || (a.vote === 'keep' && why.length)) throw new Refused(400, 'Bad why.');
+  if (!Number.isInteger(done) || done < 0 || done > 9) throw new Refused(400, 'Bad done.');
+  return { id: a.id, vote: a.vote, why, done };
+}
+
+async function submitActivities(request, env) {
+  await calm(env.WRITES, request);
+  const body = await read(request);
+  only(body, ['phone', 'activities']);
+  const id = phoneOf(body);
+  if (!Array.isArray(body.activities) || body.activities.length < 1 || body.activities.length > MOST_VOTES) throw new Refused(400, 'Bad activities.');
+  const said = body.activities.map(opinionOf), n = said.length;
+  if (new Set(said.map((a) => a.id)).size !== n) throw new Refused(400, 'The same activity twice.');
+  const phone = await hash(id), day = today();
+  const [seen, total] = await env.DB.batch([
+    env.DB.prepare('SELECT day, count FROM feedback_reporters WHERE phone = ?').bind(phone),
+    env.DB.prepare('SELECT count FROM activity_days WHERE day = ?').bind(day),
+  ]);
+  const old = seen.results[0];
+  if ((old?.day === day ? old.count : 0) + n > PHONE_ACTIVITIES) throw new Refused(429, 'Enough for today.');
+  if ((total.results[0]?.count ?? 0) + n > ALL_ACTIVITIES) throw new Refused(503, 'Full for today. Try tomorrow.');
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO feedback_reporters (phone, first, last, day, count) VALUES (?1, ?2, ?2, ?2, ?3) ON CONFLICT (phone) DO UPDATE SET last = ?2, count = CASE WHEN day = ?2 THEN count + ?3 ELSE ?3 END, day = ?2').bind(phone, day, n),
+    env.DB.prepare('INSERT INTO activity_days (day, count) VALUES (?1, ?2) ON CONFLICT (day) DO UPDATE SET count = count + ?2').bind(day, n),
+    ...said.map((a) => a.gone
+      ? env.DB.prepare('DELETE FROM activity_votes WHERE phone = ? AND activity = ?').bind(phone, a.id)
+      : env.DB.prepare('INSERT OR REPLACE INTO activity_votes (phone, activity, vote, why, done, day) VALUES (?1, ?2, ?3, ?4, ?5, ?6)').bind(phone, a.id, a.vote, JSON.stringify(a.why), a.done, day)),
+  ]);
+  return json({ saved: said.filter((a) => !a.gone).length });
+}
+
+/** Keep, improve or drop, once enough people have said something: dropping takes more than half of them, and so does changing anything. */
+const advise = (keep, improve, drop) => {
+  const n = keep + improve + drop;
+  return n < ENOUGH ? null : drop * 2 > n ? 'drop' : (improve + drop) * 2 > n ? 'improve' : 'keep';
+};
+
+/** Totals for each activity, from the first vote on: they hold no text and nothing about who voted. */
+async function activities(request, env) {
+  await calm(env.READS, request);
+  const now = Date.now(), kept = await env.DB.prepare('SELECT at, body FROM activity_totals WHERE one = 1').first();
+  if (kept && now - kept.at < FRESH && now >= kept.at) return json(kept.body, 200, { 'cache-control': 'public, max-age=300' });
+  const [votes, reasons] = await env.DB.batch([
+    env.DB.prepare(`SELECT a.activity, ${VERDICTS.map((v) => `SUM(a.vote = '${v}') AS "${v}", SUM(a.vote = '${v}' AND r.first < ?1) AS old_${v}`).join(', ')}, SUM(a.done > 0) AS tried
+      FROM activity_votes a JOIN feedback_reporters r ON r.phone = a.phone GROUP BY a.activity ORDER BY a.activity LIMIT 500`).bind(today()),
+    env.DB.prepare('SELECT a.activity, w.value AS why, COUNT(*) AS n FROM activity_votes a, json_each(a.why) w GROUP BY a.activity, w.value ORDER BY a.activity, n DESC, w.value'),
+  ]);
+  const all = {};
+  for (const r of votes.results) all[r.activity] = { keep: r.keep, improve: r.improve, drop: r.drop, tried: r.tried, why: {}, advice: advise(r.old_keep, r.old_improve, r.old_drop) };
+  for (const r of reasons.results) if (all[r.activity]) all[r.activity].why[r.why] = r.n;
+  const body = JSON.stringify({ format: 1, enough: ENOUGH, activities: all });
+  await env.DB.prepare('INSERT INTO activity_totals (one, at, body) VALUES (1, ?1, ?2) ON CONFLICT (one) DO UPDATE SET at = ?1, body = ?2').bind(now, body).run();
+  return json(body, 200, { 'cache-control': 'public, max-age=300' });
 }
 
 async function triage(request, env) {
@@ -290,6 +365,7 @@ async function forget(request, env) {
     env.DB.prepare('DELETE FROM wishes WHERE phone = ?').bind(phone),
     env.DB.prepare('DELETE FROM feedback_signals WHERE feedback_id IN (SELECT id FROM feedback WHERE phone = ?)').bind(phone),
     env.DB.prepare('DELETE FROM feedback WHERE phone = ?').bind(phone),
+    env.DB.prepare('DELETE FROM activity_votes WHERE phone = ?').bind(phone),
     env.DB.prepare('DELETE FROM feedback_reporters WHERE phone = ?').bind(phone),
     env.DB.prepare('DELETE FROM phones WHERE id = ?').bind(phone),
   ]);
@@ -352,11 +428,11 @@ async function summary(request, env) {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    const cors = pathname === '/feedback' || pathname === '/delete' ? corsHeaders(request) : {};
-    if (request.method === 'OPTIONS' && (pathname === '/feedback' || pathname === '/delete')) {
+    const open = ['/feedback', '/activities', '/delete'].includes(pathname), cors = open ? corsHeaders(request) : {};
+    if (request.method === 'OPTIONS' && open) {
       return new Response(null, { status: 204, headers: cors });
     }
-    const routes = { 'POST /votes': submit, 'POST /feedback': submitFeedback, 'POST /delete': forget, 'GET /summary': summary, 'GET /triage': triage };
+    const routes = { 'POST /votes': submit, 'POST /feedback': submitFeedback, 'POST /activities': submitActivities, 'GET /activities': activities, 'POST /delete': forget, 'GET /summary': summary, 'GET /triage': triage };
     const run = routes[`${request.method} ${pathname}`];
     if (!run) return withCors(no(Object.keys(routes).some((r) => r.endsWith(' ' + pathname)) ? 405 : 404, 'Nothing here.'), cors);
     try { return withCors(await run(request, env), cors); } catch (e) {

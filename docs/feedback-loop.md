@@ -26,6 +26,12 @@ This system turns that feedback into GitHub issues automatically while ensuring 
    - **Daily circuit breaker:** creates at most **3 new issues per run**.
    - **Post-close suppression:** once a target's issue is closed, only feedback arriving on days **after** `closedAt` counts toward reopening a new issue.
 
+## Votes on the activities
+
+Learners and guides can say **Keep it**, **Improve it** or **Drop it** for each activity, with reasons from a fixed list. They find it under **Vote on the activities** (from a level's activities, and under You), at the top of the feedback box on an activity's own page, and now and then on Today, for an activity they have done at least twice and at most once in three days.
+
+The same daily workflow keeps one GitHub issue, "Activities to improve or drop, by vote", from the public totals (`tools/library/activity_votes.py`). That step needs no secret. The issue is labelled `hive-lite/hold`: it is for deciding, and starts nothing. See [votes/README.md](../votes/README.md#votes-on-the-activities).
+
 ## One-Time Secret Setup
 
 Until `TRIAGE_TOKEN` and `GUFTAGU_TRIAGE_TOKEN` are set, `/triage` returns `404` and the workflow safely exits `0` with a setup notice.

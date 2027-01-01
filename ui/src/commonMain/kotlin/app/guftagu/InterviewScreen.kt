@@ -35,6 +35,7 @@ private fun guides(env: Env) = env.content.interviews.filter { !it.stepped }
                 Text(tr(heading), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
                 if (heading == InterviewKind.WORK.label) Quiet(WORK_SUB)
                 if (heading == InterviewKind.LISTS.label) LifeListsEntry(env, open)
+                if (list.first().kind == InterviewKind.OBSERVE) NoticingEntry(env, open)
                 list.forEach { g ->
                     Entry(
                         env.gist(g.line),

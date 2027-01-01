@@ -14,6 +14,8 @@ interface Posting {
     fun no()
     fun forget()
     fun sendFeedback(note: FeedbackNote): Boolean = false
+    /** Sends what they said of the activities since the last time. Called on leaving a page, so that several taps go together. */
+    fun sendRatings() {}
 }
 
 /**
@@ -43,4 +45,5 @@ class Post(override val votes: Votes, private val store: Store, private val at: 
     override fun no() { votes.no(); store.crowd = votes.crowd }
     override fun forget() { votes.forget(); store.crowd = votes.crowd; go() }
     override fun sendFeedback(note: FeedbackNote): Boolean = if (!open) false else votes.addFeedback(note).also { if (it) go() }
+    override fun sendRatings() { if (votes.ratings.left > 0) go() }
 }

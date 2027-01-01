@@ -1,0 +1,48 @@
+// Six sessions for somebody who comes back to the language after a long break, for the level they start again from (docs/spec/phase-6.md, P6-04). The rules are in Comeback.kt. The choice and the order are our own.
+//
+// A line is one session: something to remember, something to take in, and something to use it in, with bars between them.
+// Each of these names activities by their entry and page in Road.kt, as P2-07:unseen. The first that suits is taken: one that needs a guide is passed over for somebody who learns alone, one that is spoken for somebody who only listens, and one that goes over old ground while there is none.
+// So the last in each place has to be something that anybody can do alone without speaking. ComebackTest says what is wrong.
+// "shelf" is the listening shelf, which has no place of its own in Road.kt.
+// From the third level on they begin with picture stories and everyday events again: these bring the most new words, however well somebody talks.
+// Somebody at the sixth level has the sessions of the fifth.
+
+# level 1
+P1-14:refresh P1-02:point | P1-13:watching | P1-12:together P1-06:do
+P1-14:refresh P1-02:point | P1-13:part:books | P1-16:say P1-10:yesno P1-07:put
+P1-14:refresh P1-02:point | P1-19:strips | P1-12:together P1-07:put
+P2-11:snags P1-14:refresh P1-02:point | P1-13:watching | P1-24:market
+P1-14:refresh P1-02:point | P1-21:questions | P1-20:together P1-22:when
+P1-14:refresh P1-02:point | P1-13:part:books | P1-12:together P1-16:say P1-23:way
+
+# level 2
+P1-14:refresh P1-02:point | P2-07:unseen | P2-01:together P1-19:strips
+shelf P1-14:refresh P1-02:point | P2-07:part:books | P2-09:routines
+P1-14:refresh P1-02:point | P1-19:strips | P2-01:together P2-05:stories3 P1-24:market
+P2-11:snags P1-14:refresh P1-02:point | P2-08:part:stories | P2-10:roles P2-14:keep
+shelf P1-14:refresh P1-02:point | P2-07:unseen | P2-01:together P2-09:routines
+P1-14:refresh P1-02:point | P2-07:part:books | P2-10:roles P2-05:stories3 P1-23:way
+
+# level 3
+shelf P1-14:refresh P2-07:part:books | P2-07:unseen | P2-01:together P4-08:tell P3-07:forms
+P1-14:refresh shelf P2-07:part:books | P3-02:events P3-01:part:stories | P3-05:part:talks P1-19:strips
+shelf P1-14:refresh P2-07:part:books | P3-10:part:stories | P2-01:together P3-04:silents P2-09:routines
+P2-11:snags shelf P1-14:refresh P2-07:part:books | P3-06:known P2-07:unseen | P3-05:swaps P3-13:things P3-07:forms
+shelf P1-14:refresh P2-07:part:books | P2-06:part:voices | P3-03:remember P4-08:tell P2-14:keep
+P1-14:refresh shelf P2-07:part:books | P3-02:events P3-10:part:stories | P3-16:tales P2-05:stories3 P2-09:routines
+
+# level 4
+shelf P1-14:refresh P2-07:part:books | P2-07:unseen | P2-01:together P4-08:tell P4-11:acts
+P1-14:refresh shelf P2-07:part:books | P3-02:events P3-10:part:stories | P3-05:swaps P3-13:things P3-07:forms
+shelf P1-14:refresh P2-07:part:books | P3-01:part:stories | P3-03:remember P3-04:silents P2-14:keep
+P2-11:snags shelf P1-14:refresh P2-07:part:books | P3-06:known P4-12:part:voices | P2-01:together P4-08:tell P4-11:acts
+shelf P1-14:refresh P2-07:part:books | P4-12:part:voices | P4-01:asking P2-05:stories3 P3-07:forms
+shelf P1-14:refresh P2-07:part:books | P4-04:interviews P3-10:part:stories | P4-01:asking P4-08:tell P4-11:acts
+
+# level 5
+shelf P1-14:refresh P2-07:part:books | P3-01:part:stories | P2-01:together P4-08:tell P4-11:acts
+shelf P1-14:refresh P2-07:part:books | P3-02:events P3-10:part:stories | P4-01:asking P3-13:things P5-09:ways
+shelf P1-14:refresh P2-07:part:books | P5-10:reads | P5-08:stretch P4-08:tell P5-07:sayings
+P2-11:snags shelf P1-14:refresh P2-07:part:books | P5-04:cinema P5-01:part:world | P3-16:tales P3-13:things P5-09:ways
+shelf P1-14:refresh P2-07:part:books | P5-01:part:voices | P4-01:asking P4-08:tell P4-11:acts
+shelf P1-14:refresh P2-07:part:books | P5-01:part:world | P5-08:stretch P2-05:stories3 P5-07:sayings

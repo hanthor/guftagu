@@ -31,7 +31,7 @@ class BehindTest {
 
     @Test fun itComesUpUntilItIsClear() {
         val id = Behind.keep(store, "xa", at = 42f)!!.id; val b = Behind.keep(store, "xa", note = "why so cross?")!!.id; today++
-        Behind.told(store, id, "  "); assertEquals(id, due()); Behind.told(store, id, " They're cousins. "); assertEquals(listOf(Explained(101, "They're cousins.")), store.toAsk.getValue(id).said); assertEquals(b, due())
+        Behind.told(store, id, "  "); assertEquals(id, due()); Behind.told(store, id, " They're cousins. "); assertEquals(listOf(FriendSaid(101, "They're cousins.")), store.toAsk.getValue(id).said); assertEquals(b, due())
         today += Behind.REST; assertEquals(listOf(b, id), Behind.due(store.toAsk.values, today).map { it.id }, "what nobody has explained comes first")
         Behind.clear(store, b, true); assertEquals(id, due()); Behind.clear(store, id, true); assertNull(due()); assertEquals(listOf(id, b), Behind.order(store.toAsk.values).map { it.id })
         Behind.clear(store, id, false); assertNull(due()); today++; assertEquals(id, due())

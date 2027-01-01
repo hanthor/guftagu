@@ -102,4 +102,20 @@ class MarketTest {
         }
         assertNotEquals(MarketTable(market, 1, 0).stall, MarketTable(market, 1, 1).stall)
     }
+
+    /** Buys the first two things, or as many as it takes, at the highest price that can be paid, until a price is out of reach. */
+    private fun untilShort(t: MarketTable): Boolean {
+        for (i in t.offers.indices) { t.pick(i); if (t.beyond.isNotEmpty()) return true
+            t.agree(t.now!!.prices.last()); val price = t.price; pay(Beat(TradeAsk.PAY, t.now!!.good, emptyList(), money = t.purse, price = price)).forEach(t::money); t.hand()
+            if (t.at == AtTable.CHANGE) { Money.of(t.paid.sum() - price).forEach(t::money); t.hand() } }
+        return false
+    }
+
+    @Test fun aPriceBeyondThePurseIsNamedAndCannotBeAgreed() {
+        val short = (0 until 400).map { MarketTable(market, it, 0) }.filter(::untilShort); assertTrue(short.isNotEmpty())
+        for (t in short) { val left = t.purse.sum(); assertEquals(t.now!!.prices.filter { it > left }.toSet(), t.beyond)
+            t.beyond.forEach(t::agree); assertEquals(AtTable.PRICE, t.at, "nothing out of reach is agreed on")
+            t.now!!.prices.firstOrNull { it <= left }?.let { t.agree(it); assertEquals(it, t.price); assertTrue(t.beyond.isEmpty()) } }
+        assertTrue(MarketTable(market, 1, 0).let { t -> t.offers.indices.all { t.pick(it); t.beyond.isEmpty().also { t.leave() } } }, "a full purse reaches every price")
+    }
 }

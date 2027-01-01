@@ -203,7 +203,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         val scripts = Script.entries.filter { c.lessons[it].orEmpty().isNotEmpty() }
         val routes = buildList {
             addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", RECORDINGS, "flow", "track", "stories3", TOGETHER, "asking", "keep", "acts", "forms", "sayings",
-                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", GuideStories.PAGE, ToFriend.PAGE, GuideStories.HERE, GuideStories.AWAY, "interviews", Events.PAGE, Familiar.PAGE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, "${Meeting.ONE}:0", Week.PAGE, Week.ROOM, "${Week.PAGE}:home", PassOn.PAGE, Writing.PAGE, "${Writing.PAGE}:new", LifeLists.PAGE, Groups.PAGE, "${Groups.PAGE}:sport", Alone.PAGE, "roles", Swaps.PAGE, Bingo.KEY, Acting.KEY, Market.KEY, "${Market.KEY}:sell:ear", "${Market.KEY}:buy:say", "${Market.KEY}:${Market.TWO}", YesNo.KEY, Questions.KEY, Questions.GAME, Snags.KEY, Refresh.KEY, "${Refresh.KEY}:${Refresh.TWO}", Sayable.PAGE, "sprints",
+                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", Ratings.PAGE, "placement", Comeback.PAGE, "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", GuideStories.PAGE, ToFriend.PAGE, GuideStories.HERE, GuideStories.AWAY, "interviews", Events.PAGE, Familiar.PAGE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, "${Meeting.ONE}:0", Week.PAGE, Week.ROOM, "${Week.PAGE}:home", PassOn.PAGE, Writing.PAGE, "${Writing.PAGE}:new", LifeLists.PAGE, Weeks.PAGE, Noticing.PAGE, Groups.PAGE, "${Groups.PAGE}:sport", Newer.PAGE, "${Newer.PAGE}:1", "${Newer.PAGE}:${Newer.ASK}", Alone.PAGE, "roles", Swaps.PAGE, Bingo.KEY, Acting.KEY, Market.KEY, "${Market.KEY}:sell:ear", "${Market.KEY}:buy:say", "${Market.KEY}:${Market.TWO}", YesNo.KEY, Questions.KEY, Questions.GAME, Snags.KEY, Refresh.KEY, "${Refresh.KEY}:${Refresh.TWO}", Sayable.PAGE, "sprints", Growing.PAGE,
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
             addAll(listOf(Reads.PAGE, Reads.all.first().key, Reads.find("waternews")!!.key, Reads.find("ghalib")!!.key))
             addAll(listOf(Ways.PAGE, Ways.all.first().key) + TalkSetting.entries.map { it.key })
@@ -263,7 +263,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         for (r in listOf("review", "day", "talk:${c.dialogues[0].id}", "story:${c.stories[0].id}", "story:${c.longer.last().id}", "book:${c.books[0].id}", "watching", "watch:${c.watch[0].video}", "videos",
             "scene:${store.scenes.keys.first()}", "clip:xa", "clip:xb", "clip:${c.clips[0].id}", "show:${c.shows[0].id}", "word:${store.kept.keys.first()}", "${script.id}:0", "letters:$script", "lines:$script",
             "topic:0", "tell", "told:1", "tell-prompt:${Telling.PROMPTS[0].id}", "life:${Life.STORIES[0].id}", "ask:day", "look", "shelf", "flow", "track", TOGETHER, "make:chai:teach", "strip:${c.strips[0].id}",
-            "phonemes:${c.phonemes[0].id}", "si:${c.structuredInput[0].id}", "placement", "check:2", "phase", "nurturer", "sketch", GuideStories.HERE, "silent:${c.silentVideos[0].id}", "interview:${c.interviews.first { it.kind != InterviewKind.ROUTINE }.id}", "interview:${c.interviews.first { it.kind == InterviewKind.WORK }.id}", Events.PAGE, "interview:${c.interviews[0].id}", "sprints", "deck:${c.decks[0].id}")) {
+            "phonemes:${c.phonemes[0].id}", "si:${c.structuredInput[0].id}", "placement", "check:2", "phase", Ratings.PAGE, "nurturer", "sketch", GuideStories.HERE, "silent:${c.silentVideos[0].id}", "interview:${c.interviews.first { it.kind != InterviewKind.ROUTINE }.id}", "interview:${c.interviews.first { it.kind == InterviewKind.WORK }.id}", Events.PAGE, "interview:${c.interviews[0].id}", "sprints", "deck:${c.decks[0].id}")) {
             go(r); press(r); env.asked.clear()
         }
     }
@@ -351,6 +351,13 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         welcomed(); voice = true; val l = LifeLists.begin("کھانے کے بعد", "step", 1L, emptyList())!!; store.lifeList(l); go(LifeLists.PAGE); look("the lists of life"); go("${LifeLists.ONE}:1"); look("a new list")
         store.lifeList(l.add("چائے", 0).add("تاش", 0).ask("پڑوسی").add("ریڈیو", 1).add("سیر", 1)); go(LifeLists.PAGE); go("${LifeLists.ONE}:1"); look("a list with two people on it")
         store.lifeList(store.lifeLists.getValue(1).name("شام کے کام").name("فرصت")); look("a list with its name"); go(LifeLists.PAGE); look("the lists, one of them named")
+        store.weeks(Weeks.begin(Weeks.picks[0], 1L)); store.weeks(Weeks.begin("سائیکل بیچنا", 2L, store.weeks.values)!!); go(Weeks.PAGE); look("weeks on one thing"); go("${Weeks.PAGE}:${Weeks.picks[0].id}"); look("one plan"); go("${Swaps.ONE}:w2"); look("acting out their own")
+    }
+
+    @Test fun `what is watched and then explained`() = walk {
+        welcomed(); voice = true; val names = listOf(Shared.name("aaaaaa")); phone.picked = names; val id = env.sights.begin("چائے کی دکان", day)!!.id; fun page(what: String) { go(Noticing.PAGE); go("${Noticing.PAGE}:$id"); look(what) }
+        page("nothing noted"); env.sights.note(id, NoteSort.SEEN, "ایک آدمی آیا"); env.sights.note(id, NoteSort.WONDER, "کیوں؟"); env.sights.note(id, NoteSort.VOICE, Noticing.sound(id, 3), 4f); env.sights.note(id, NoteSort.PHOTO, names[0]); page("notes"); go("${Noticing.ASK}:$id"); look("describing it")
+        env.sights.explained(id, "سلیم", "private_1", day); page("one explained it"); go("${Noticing.ASK}:$id"); look("describing it again"); env.sights.explained(id, "ندا", "", day); page("two explained it"); go(Noticing.PAGE); look("places watched")
     }
 
     @Test fun `one thing said to four people`() = walk {

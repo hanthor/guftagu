@@ -47,7 +47,8 @@ private fun Env.toAsk() = Behind.order(store.toAsk.values)
     Text(tr("You followed the words. Now talk about the people: your guide or a friend knows things that no dictionary has."), style = MaterialTheme.typography.bodyLarge)
     if (s.toAsk.isNotEmpty()) Entry("What to ask a friend", null, tr("To ask a friend: %d", s.toAsk.values.count { !it.clear }), s.toAsk.values.all { it.clear }, Pic(env, "friends")) { open(Behind.ASK) }
     Heading("Recordings you've heard")
-    val recent = Behind.recent(s.finished) { id -> !NewWords.mine(id) && !Retellings.mine(id) && env.clip(id) != null }.mapNotNull(env::clip)
+    val noticed = env.sights.stories()
+    val recent = Behind.recent(s.finished) { id -> id !in noticed && !NewWords.mine(id) && !Retellings.mine(id) && env.clip(id) != null }.mapNotNull(env::clip)
     if (recent.isEmpty()) Quiet("Once you've heard a recording to the end, you can talk it over here.")
     recent.forEach { c -> key(c.id) { Entry(called(c), null, tr(Behind.kind(c).label) + " · " + clock(c.seconds), Behind.key(c.id) in s.finished) { open(Behind.key(c.id)) } } }
     Heading("Something you heard elsewhere")
