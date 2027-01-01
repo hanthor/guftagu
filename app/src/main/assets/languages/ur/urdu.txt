@@ -4966,6 +4966,24 @@ At school | اسکول میں | स्कूल में
 At work | کام پر | काम पर
 At an office, a bank or the police | دفتر، بینک یا تھانے میں | दफ़्तर, बैंक या थाने में
 Answering an interviewer | سوالوں کے جواب دیتے ہوئے | सवालों के जवाब देते हुए
+Make up a story by turns | باری باری کہانی بنائیے | बारी-बारी कहानी बनाइए
+A sentence each, until it has an ending | ایک ایک جملہ، یہاں تک کہ کہانی پوری ہو جائے | एक-एक जुमला, जब तक कहानी पूरी न हो जाए
+A sentence each, until it has an ending. Then your guide tells all of it. | ایک ایک جملہ، یہاں تک کہ کہانی پوری ہو جائے۔ پھر آپ کے رہنما پوری کہانی سناتے ہیں۔ | एक-एक जुमला, जब तक कहानी पूरी न हो जाए। फिर आपके रहनुमा पूरी कहानी सुनाते हैं।
+Make it up | کہانی بنائیے | कहानी बनाइए
+One of you says a sentence, and the other goes on from there. Nobody knows how it will end. Two learners can do it too, with a guide beside them. | ایک شخص ایک جملہ کہتا ہے اور دوسرا وہیں سے آگے بڑھتا ہے۔ کسی کو نہیں پتا کہ کہانی کہاں پہنچے گی۔ دو سیکھنے والے بھی یہ کر سکتے ہیں، جب رہنما ساتھ ہوں۔ | एक शख़्स एक जुमला कहता है और दूसरा वहीं से आगे बढ़ता है। किसी को नहीं पता कि कहानी कहाँ पहुँचेगी। दो सीखने वाले भी यह कर सकते हैं, जब रहनुमा साथ हों।
+Said it | کہہ دیا | कह दिया
+It begins like this | کہانی یوں شروع ہوتی ہے | कहानी यूँ शुरू होती है
+Your guide's turn | آپ کے رہنما کی باری | आपके रहनुमा की बारी
+You could begin with this: | آپ یوں شروع کر سکتے ہیں: | आप यूँ शुरू कर सकते हैं:
+Or think about this: | یا یہ سوچیے: | या यह सोचिए:
+They begin the story with one sentence. | وہ ایک جملے سے کہانی شروع کرتے ہیں۔ | वे एक जुमले से कहानी शुरू करते हैं।
+They go on from your sentence with one of their own. | وہ آپ کے جملے سے آگے اپنا ایک جملہ کہتے ہیں۔ | वे आपके जुमले से आगे अपना एक जुमला कहते हैं।
+A few words to remember it by, if you like | چاہیں تو یاد رکھنے کے لیے دو چار لفظ | चाहें तो याद रखने के लिए दो-चार लफ़्ज़
+That's a long story! Bring it to its end. | یہ تو لمبی کہانی ہو گئی! اب اسے آخر تک پہنچائیے۔ | यह तो लंबी कहानी हो गई! अब इसे आख़िर तक पहुँचाइए।
+It can end once there are %d sentences. | %d جملوں کے بعد کہانی ختم ہو سکتی ہے۔ | %d जुमलों के बाद कहानी ख़त्म हो सकती है।
+The story so far | اب تک کی کہانی | अब तक की कहानी
+Take back the last sentence | آخری جملہ واپس لیجیے | आख़िरी जुमला वापस लीजिए
+Tell all of it yourself | اب پوری کہانی آپ سنائیے | अब पूरी कहानी आप सुनाइए
 Talks that stretch you | لمبی بات، کھل کر | लंबी बात, खुलकर
 Argue for a view, explain your work, give a short talk | اپنی رائے منوائیے، اپنا کام سمجھائیے، چھوٹی سی تقریر کیجیے | अपनी राय मनवाइए, अपना काम समझाइए, छोटी-सी तक़रीर कीजिए
 Give this twenty or thirty minutes each time you meet. Keep two or three subjects going, and come back to them for days: each day has a new question about them. | ہر ملاقات میں بیس تیس منٹ اسے دیجیے۔ دو تین موضوع ساتھ ساتھ چلائیے اور کئی دن تک انہی پر لوٹیے: ہر دن ان پر ایک نیا سوال ہے۔ | हर मुलाक़ात में बीस-तीस मिनट इसे दीजिए। दो-तीन मौज़ू साथ-साथ चलाइए और कई दिन तक उन्हीं पर लौटिए: हर दिन उन पर एक नया सवाल है।

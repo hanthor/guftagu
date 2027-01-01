@@ -11,8 +11,8 @@ class TalesTest {
     /** Goes through the whole of the part it is at. */
     private fun Store.through(id: String, note: String = "", day: Long = 1L) { val st = story("private_$id-${tales.getValue(id).parts.size}").id; part(id) { TalePart(true, note, st, true, day) } }
 
-    @Test fun thereAreFiveThingsToTell() {
-        assertEquals(5, TaleKind.entries.count { !it.stretch }); assertEquals(listOf(TaleKind.PARTS, TaleKind.NEWS), TaleKind.entries.filter { it.more && !it.stretch })
+    @Test fun thereAreSixThingsToTell() {
+        assertEquals(6, TaleKind.entries.count { !it.stretch }); assertEquals(listOf(TaleKind.PARTS, TaleKind.NEWS), TaleKind.entries.filter { it.more && !it.stretch })
         val s = Store(null, { 1L }) {}
         assertEquals(TaleKind.entries.size, TaleKind.entries.map { s.new(it) }.distinct().size, "begun in one moment, and still apart")
         assertNull(Tales.new(TaleKind.LIFE, "  ", "", 1L, emptyList()))

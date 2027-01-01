@@ -75,7 +75,7 @@ export default function pages(kit, bits) {
   }
 
   // ---- Telling a helper something at length.
-  const TALES = '/tales', STRETCH = '/stretch', loadTales = () => Promise.all(['stories', 'bridge', 'tales', 'stretch'].map(x => kit.load[x]()))
+  const TALES = '/tales', STRETCH = '/stretch', loadTales = () => Promise.all(['stories', 'bridge', 'tales', 'stretch', 'turns'].map(x => kit.load[x]()))
   async function tales() {
     const q = at(), mine = location.href; await Promise.all([hold(), loadTales()]); if (mine !== location.href) return
     if (q.get('n')) return tale(q.get('n')); if (q.get('kind')) return taleKind(q.get('kind'))
@@ -102,19 +102,32 @@ export default function pages(kit, bits) {
     const t = own().tale(id); if (!t) return lost()
     const TOP = t.stretch ? STRETCH : TALES
     const signal = kit.signal(), [time, to] = timed(), again = () => tale(id), step = f => to(f), news = t.kind === 'news', sound = r => r && rows.get(r.id)?.blob && play(rows.get(r.id).blob, signal, { seconds: r.seconds }); kit.leave(time)
-    const WAYS = { TELL: () => tellPart(id), RECORD: record, CLEAR: clear }
-    function record() { recording({ title: tr('Your guide tells it'), back: TOP, called: t.called, ask: t.retell, how: tr("Let them say it the way they'd say it to anyone. Don't stop them. You can ask about it afterwards."), apart: 'tale', keep: s => { own().taleKept(id, s); step(again) } }) }
+    const WAYS = { TELL: () => t.turns ? turnsPart(id) : tellPart(id), RECORD: record, CLEAR: clear }
+    function record() { recording({ title: tr('Your guide tells it'), back: TOP, called: t.called, ask: t.retell, how: tr("Let them say it the way they'd say it to anyone. Don't stop them. You can ask about it afterwards."), cues: t.turns?.cues, apart: 'tale', keep: s => { own().taleKept(id, s); step(again) } }) }
     function clear() {
-      const signal = kit.signal(), s = t.parts.at(-1).story
+      const signal = kit.signal(), s = t.parts.at(-1).story, row = rows.get(s.id), cues = t.turns?.cues ?? [], whole = play(row.blob, signal, { seconds: s.seconds })
       page({ title: tr('Clear it up'), back: TOP, bottom: button(tr("It's all clear now"), () => { own().taleClear(id); step(again) }, 'main') }, quiet("You know what it's about: it's your own story, or one you've just talked over. Listen for how your guide says the things that were hard for you."),
-        h('div', { class: 'look panel' }, h('h3', {}, tr('The whole recording')), play(rows.get(s.id).blob, signal, { seconds: s.seconds })), oneOf(own().unclear()))
+        h('div', { class: 'look panel' }, h('h3', {}, tr('The whole recording')), whole), cues.length > 1 && row.pieces?.length === cues.length && h('div', { class: 'pieces' }, row.pieces.map((x, i) => h('button', { type: 'button', class: 'pick', onclick: () => whole.play(x.from, x.to) }, h('span', { class: 'row' }, icon('play'), h('b', { dir: 'auto' }, `${i + 1}. ${cues[i]}`))))), oneOf(own().unclear()))
     }
     const parts = t.parts.map((p, i) => h('div', { class: 'panel' + (i === t.parts.length - 1 && t.step ? ' soft' : ''), 'data-part': p.n }, h('div', { class: 'row' }, h('h3', { class: 'grow', dir: 'auto' }, t.stretch ? tr('Day %d', p.n) : t.more ? tr('Part %d', p.n) : t.name), p.whole && h('span', { class: 'fit' }, tr('Done'))),
-      p.ask && quiet_(p.ask), p.told ? quiet_(p.when) : quiet('Not told yet'), p.note && [quiet('It stopped here:'), written(p.note)], p.story && [quiet_([tr("Your guide's telling"), p.story.speaker].filter(Boolean).join(' · ')), sound(p.story)], p.mine && [link(`${t.stretch ? tr('Listen to yourself and mark it') : tr('Your own telling')} · ${p.mine.when}`, `/told?n=${p.mine.id}`), t.stretch && link(tr('Give it again'), `/tell?again=${p.mine.id}`, 'edge', 'mic')],
+      p.ask && quiet_(p.ask), p.told ? quiet_(p.when) : quiet('Not told yet'), p.told && t.turns && turnList(t.turns), p.note && [quiet('It stopped here:'), written(p.note)], p.story && [quiet_([tr("Your guide's telling"), p.story.speaker].filter(Boolean).join(' · ')), sound(p.story)], p.mine && [link(`${t.stretch ? tr('Listen to yourself and mark it') : tr('Your own telling')} · ${p.mine.when}`, `/told?n=${p.mine.id}`), t.stretch && link(tr('Give it again'), `/tell?again=${p.mine.id}`, 'edge', 'mic')],
       i === t.parts.length - 1 && p.told && h('div', { class: 'row' }, t.kind === 'parts' && button(p.note ? tr('Change where it stopped') : tr('Write down where it stopped'), () => step(WAYS.TELL)), p.story && button(tr('Record your guide again'), () => step(record))))).reverse()
     page({ title: t.name, back: TOP, bottom: t.step ? button(t.next, () => step(WAYS[t.step]), 'main') : t.goesOn && button(news ? tr("What's new about it?") : t.stretch ? tr('Go on with the next question') : tr('Tell the next part'), () => { own().taleOn(id); step(() => tellPart(id)) }, 'main') },
       quiet_(t.label), t.over && (t.stretch ? quiet("You've finished with this subject.") : quiet('This story is finished.')), parts, t.goesOn && button(news ? tr('Nobody talks about it any more') : t.stretch ? tr("We've finished with this subject") : tr('That was the end of the story'), () => { own().taleOver(id, true); step(again) }, 'edge'), t.over && button(tr("There's more to it after all"), () => { own().taleOver(id, false); step(again) }, 'edge'),
-      (t.done || t.goesOn) && link(tr('Now tell it to someone else too. It gets better every time.'), `/passon?n=tale:${id}`, 'edge'), surely(tr('Remove'), tr('What you put down about it goes. The recordings stay.'), tr('Remove'), () => { own().untale(id); go(TOP, true) }))
+      t.turns && !t.step && link(tr('Tell all of it yourself'), `/tell?q=${encodeURIComponent(t.round)}`, 'edge', 'mic'), (t.done || t.goesOn) && link(tr('Now tell it to someone else too. It gets better every time.'), `/passon?n=tale:${id}`, 'edge'), surely(tr('Remove'), tr('What you put down about it goes. The recordings stay.'), tr('Remove'), () => { own().untale(id); go(TOP, true) }))
+  }
+  /** What was said in a story made up by turns, and by whom. */
+  const turnList = s => h('div', { class: 'part' }, s.all.map((x, i) => h('div', { 'data-turn': i + 1 }, quiet_(`${i + 1} · ${x.mine ? tr('You') : tr('Your guide')}`), x.words && written(x.words))))
+  /** The two of them make up a story, a sentence each: whose turn it is, and a few words for each sentence if they like. */
+  async function turnsPart(id) {
+    const mine = location.href; await hold(); if (mine !== location.href) return
+    const t = own().tale(id), s = t.turns, [time, to] = timed(), again = () => to(() => turnsPart(id)); kit.leave(time)
+    const words = h('input', { type: 'text', dir: 'auto', maxlength: t.most }), said = () => own().turnSaid(id, words.value), hint = h('div', { class: 'part' }); let more = 0
+    const draw = () => { const [way, ask] = s.hint(more); hint.replaceChildren(quiet('You could begin with this:'), scripts(way), quiet('Or think about this:'), scripts(ask), speak(ask), button(tr('Another idea'), () => { hush(); more++; draw() })) }; if (s.mine && !s.full) draw()
+    page({ title: tr('Make it up'), back: TALES, bottom: h('div', { class: 'play' }, !s.full && button(tr('Said it'), () => { said(); again() }, 'main'), s.canEnd && button(tr('That was the end of the story'), () => { if (words.value.trim()) said(); own().taleTold(id); to(() => tale(id)) }, 'edge')) },
+      !s.all.length && [quiet_(t.how), h('h3', {}, tr('For your guide')), say(t.help)], s.first && [h('h3', {}, tr('It begins like this')), say(s.first)],
+      s.full ? quiet("That's a long story! Bring it to its end.") : h('div', { class: 'panel' }, h('h2', {}, s.mine ? tr('Your turn') : tr("Your guide's turn")), s.mine ? hint : !s.all.length && !s.first ? quiet('They begin the story with one sentence.') : quiet('They go on from your sentence with one of their own.'), h('label', {}, tr('A few words to remember it by, if you like'), words)),
+      !s.canEnd && quiet_(tr('It can end once there are %d sentences.', s.least)), s.all.length > 0 && [h('h3', {}, tr('The story so far')), turnList(s), button(tr('Take back the last sentence'), () => { own().turnUndo(id); again() })])
   }
   /** The learner tells it, face to face. Recording themselves is up to them. */
   async function tellPart(id) {
