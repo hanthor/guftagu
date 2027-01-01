@@ -246,9 +246,10 @@ From meeting 31 each session opens with the day, the time and the weather.
 Shops, rooms, places in the neighbourhood, transport, directions, jobs and what is done there.
 - Must: a map game: go, turn, stop, past, across, as far as.
 - Must: packs for places, jobs and transport join the pointing packs.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P1-04, P1-07
+- Have: app/src/main/assets/languages/ur/maps.txt, app/src/main/assets/languages/ur/pointing.txt#at_work, tools/art/town.py, core/src/commonMain/kotlin/app/guftagu/Maps.kt#class WayRun, core/src/commonTest/kotlin/app/guftagu/MapsTest.kt#whatIsSaidMeansOneThing, ui/src/commonMain/kotlin/app/guftagu/WayScreen.kt, web/src/way.js, web/test/way.test.mjs
 - Source: Phase 1 guide, meetings 18–37
 
 ### P1-24 · Buying and selling

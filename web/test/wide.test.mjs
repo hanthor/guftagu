@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { LAPTOP, IPHONE, person, speaks, begin, inSight, large, U } from './people.mjs'
 
 const box = async found => { await found.waitFor(); return found.boundingBox() }
-const ACTIVITIES = [['/si/who_speaks', '.whiches'], ['/point/sky', '.whiches'], ['/put/room', '.board'], ['/do/body', '.deeds'], ['/book/goat', '.leaf'], ['/strip/rain', '.leaf'], ['/story/barish', '.front'], ['/talk/chai_shop', '.front'], ['/role/bag', '.leaf'], ['/sketches', '.sketch-canvas']]
+const ACTIVITIES = [['/si/who_speaks', '.whiches'], ['/point/sky', '.whiches'], ['/put/room', '.board'], ['/way/near', '.board'], ['/do/body', '.deeds'], ['/book/goat', '.leaf'], ['/strip/rain', '.leaf'], ['/story/barish', '.front'], ['/talk/chai_shop', '.front'], ['/role/bag', '.leaf'], ['/sketches', '.sketch-canvas']]
 
 test('on a laptop the picture is on one side, whole and large, with the rest beside it', async t => {
   const p = await person(t, LAPTOP); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])

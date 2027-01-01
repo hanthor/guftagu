@@ -55,6 +55,7 @@ object Shelf {
             content.pointing.map { p -> item(p.key, p.title, "First words, one at a time") { p.items.map { it.name() } } },
             content.routines.map { r -> item(r.key, r.title, "Hear it and do it") { r.commands.map { it.line } } },
             content.boards.map { b -> item(b.key, b.title, "Put it there") { b.lines } },
+            content.maps.map { m -> item(m.key, m.title, "Find the way") { m.lines } },
             content.strips.map { st -> item("strip:${st.id}", st.title, "Everyday situations") { st.panels.map { it.line } } },
             content.structuredInput.map { x -> item("si:${x.id}", x.title, "Listen and point") { x.items.map { it.line } } },
             content.makes.map { m -> item(m.finishKey("do"), m.label, "Routines") { m.steps.map { it.told } } },

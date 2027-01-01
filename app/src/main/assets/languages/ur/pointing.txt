@@ -122,6 +122,15 @@
 = dustbin | کوڑے دان | कूड़ेदान | koore-daan | a dustbin
 = garden | باغ | बाग़ | baagh | a garden
 
+# rooms | The rooms of a house | Where people cook, sleep and wash
+= kitchen_room | باورچی خانہ | बावर्चीख़ाना | baawarchi-khaana | a kitchen
+= bedroom | سونے کا کمرہ | सोने का कमरा | sone ka kamra | a bedroom
+= sitting_room | بیٹھک | बैठक | baithak | a sitting room
+= bathroom | غسل خانہ | ग़ुसलख़ाना | ghusl-khaana | a bathroom
+= toilet | ٹوائلٹ | टॉयलेट | toilet | a toilet
+= courtyard | آنگن | आँगन | aangan | a courtyard
+= veranda | برآمدہ | बरामदा | baraamda | a veranda
+
 # market | At the market | What the shops sell
 = mango | آم | आम | aam | a mango
 = apple | سیب | सेब | seb | an apple
@@ -477,6 +486,18 @@
 = customer | گاہک | ग्राहक | graahak | a customer
 = stamp | ڈاک ٹکٹ | डाक टिकट | daak tikat | a postage stamp
 
+# shops | Shops | What each of them sells
+= grocery | کرانے کی دکان | किराने की दुकान | kiraane ki dukaan | a grocery
+= pharmacy | دوا کی دکان | दवा की दुकान | dawa ki dukaan | a pharmacy
+= butchers | گوشت کی دکان | गोश्त की दुकान | gosht ki dukaan | a butcher's shop
+= bakery | بیکری | बेकरी | bekari | a bakery
+= bookshop | کتابوں کی دکان | किताबों की दुकान | kitaabon ki dukaan | a bookshop
+= cloth_shop | کپڑوں کی دکان | कपड़ों की दुकान | kapron ki dukaan | a clothes shop
+= shoe_shop | جوتوں کی دکان | जूतों की दुकान | jooton ki dukaan | a shoe shop
+= sweet_shop | مٹھائی کی دکان | मिठाई की दुकान | mithaai ki dukaan | a sweet shop
+= tea_stall | چائے کی دکان | चाय की दुकान | chaai ki dukaan | a tea stall
+= fruit_shop | پھلوں کی دکان | फलों की दुकान | phalon ki dukaan | a fruit shop
+
 # road | On the road | Ways to get about, and who comes along
 = taxi | گاڑی | गाड़ी | gaari | a car
 = bus | بس | बस | bus | a bus
@@ -497,6 +518,18 @@
 = wheel | پہیہ | पहिया | pahiya | a wheel
 = ticket | ٹکٹ | टिकट | tikat | a ticket
 
+# traffic | In the traffic | From the horse cart to the metro
+= taxi_cab | ٹیکسی | टैक्सी | taiksi | a taxi
+= scooter | اسکوٹر | स्कूटर | skootar | a scooter
+= van | وین | वैन | vain | a van
+= cycle_rickshaw | سائیکل رکشا | साइकिल रिक्शा | saikil riksha | a cycle rickshaw
+= horse_cart | تانگا | ताँगा | taanga | a horse cart
+= police_car | پولیس کی گاڑی | पुलिस की गाड़ी | pulis ki gaari | a police car
+= fire_engine | آگ بجھانے والی گاڑی | आग बुझाने वाली गाड़ी | aag bujhaane waali gaari | a fire engine
+= metro | میٹرو | मेट्रो | metro | a metro train
+= helicopter | ہیلی کاپٹر | हेलिकॉप्टर | helikaaptar | a helicopter
+= barrow | ٹھیلا | ठेला | thela | a barrow
+
 # places | Around town | Places to go and to meet
 = street | سڑک | सड़क | sarak | a road
 = hospital | ہسپتال | अस्पताल | aspataal | a hospital
@@ -514,6 +547,18 @@
 = fort | قلعہ | क़िला | qila | a fort
 = city | شہر | शहर | shahar | a city
 = village | گاؤں | गाँव | gaaon | a village
+
+# town | More places in town | For work, for travel and for a day out
+= market_street | بازار | बाज़ार | bazaar | a market
+= crossing | چوراہا | चौराहा | chauraaha | a crossroads
+= police_station | تھانہ | थाना | thaana | a police station
+= bus_station | بس اڈا | बस अड्डा | bus adda | a bus station
+= hotel | ہوٹل | होटल | hotal | a hotel
+= library | لائبریری | लाइब्रेरी | laaibreri | a library
+= office | دفتر | दफ़्तर | daftar | an office
+= factory | کارخانہ | कारख़ाना | kaarkhaana | a factory
+= museum | عجائب گھر | अजायबघर | ajaayab-ghar | a museum
+= zoo | چڑیا گھر | चिड़ियाघर | chidiya-ghar | a zoo
 
 # outside | Out in the open | Hills, water and weather
 = river | ندی | नदी | nadi | a river
@@ -555,6 +600,32 @@
 = labourer | مزدور | मज़दूर | mazdoor | a labourer
 = barber | نائی | नाई | naai | a barber
 = gardener | مالی | माली | maali | a gardener
+
+# jobs | More people at work | In the shop, on the ladder and at the gate
+= nurse | نرس | नर्स | nars | a nurse
+= butcher | قصائی | क़साई | qasaai | a butcher
+= baker | نان بائی | नानबाई | naan-baai | a baker
+= fruit_seller | پھل والا | फलवाला | phal-waala | a fruit seller
+= waiter | بیرا | बैरा | baira | a waiter
+= carpenter | بڑھئی | बढ़ई | barhai | a carpenter
+= shoemaker | موچی | मोची | mochi | a shoemaker
+= washerman | دھوبی | धोबी | dhobi | a washerman
+= plumber | پلمبر | प्लंबर | plambar | a plumber
+= electrician | بجلی والا | बिजलीवाला | bijli-waala | an electrician
+= mechanic | مستری | मिस्त्री | mistri | a mechanic
+= watchman | چوکیدار | चौकीदार | chaukidaar | a watchman
+
+# at_work | What they do at work | A job, and what is done there
+= does_doctor | ڈاکٹر دوا دے رہی ہے | डॉक्टर दवा दे रही है | daaktar dawa de rahi hai | the doctor is giving medicine | doing
+= does_teacher | ٹیچر بچوں کو پڑھا رہی ہے | टीचर बच्चों को पढ़ा रही है | teechar bachchon ko parha rahi hai | the teacher is teaching children | doing
+= does_tailor | درزی کپڑے سی رہا ہے | दर्ज़ी कपड़े सी रहा है | darzi kapre si raha hai | the tailor is sewing clothes | doing
+= does_farmer | کسان کھیت میں کام کر رہا ہے | किसान खेत में काम कर रहा है | kisaan khet mein kaam kar raha hai | the farmer is working in the field | doing
+= does_cook | باورچی کھانا پکا رہا ہے | बावर्ची खाना पका रहा है | baawarchi khaana paka raha hai | the cook is making food | doing
+= does_postman | ڈاکیا خط دے رہا ہے | डाकिया ख़त दे रहा है | daakiya khat de raha hai | the postman is delivering a letter | doing
+= does_driver | ڈرائیور بس چلا رہا ہے | ड्राइवर बस चला रहा है | draaivar bus chala raha hai | the driver is driving a bus | doing
+= does_barber | نائی بال کاٹ رہا ہے | नाई बाल काट रहा है | naai baal kaat raha hai | the barber is cutting hair | doing
+= does_shopkeeper | دکان دار پھل بیچ رہا ہے | दुकानदार फल बेच रहा है | dukaandaar phal bech raha hai | the shopkeeper is selling fruit | doing
+= does_gardener | مالی پودوں کو پانی دے رہا ہے | माली पौधों को पानी दे रहा है | maali paudhon ko paani de raha hai | the gardener is watering the plants | doing
 
 # games | Things to play with | Games, music and presents
 = ball | گیند | गेंद | gend | a ball

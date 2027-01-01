@@ -49,7 +49,7 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
         'status': 'partial',
-        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (54 packs, 568 items, with colours, sizes, numbers to a hundred and prices), PointScreen, Web /point; places.txt (3 boards, a room, a market and a town), PlacesScreen, Web /put',
+        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (60 packs, 627 items, with colours, sizes, numbers to a hundred and prices), PointScreen, Web /point; places.txt (3 boards, a room, a market and a town), PlacesScreen, Web /put; maps.txt (3 maps to find the way on), WayScreen, Web /way',
         'gap_note': 'Have a native speaker check the names, and record them.',
     },
     {
@@ -1064,7 +1064,7 @@ def run_lints(ctx):
         ('स्वास्थ्य', 'sehat'), ('चिकित्सक', 'doctor'), ('दवाइयाँ', 'adwiyaat'),
         ('क्रिया', 'fel'),
     )
-    for fn in ('strips.txt', 'pointing.txt', 'commands.txt', 'places.txt', 'halves.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt', 'role_plays.txt'):
+    for fn in ('strips.txt', 'pointing.txt', 'commands.txt', 'places.txt', 'maps.txt', 'halves.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt', 'role_plays.txt'):
         txt = read_optional(fn) or ''
         for idx, line in enumerate(txt.splitlines(), 1):
             if '|' not in line or (line.startswith('#') and fn != 'role_plays.txt') or (fn not in ('interviews.txt', 'role_plays.txt') and line.startswith('@')):
@@ -1258,6 +1258,16 @@ def audit(lang='ur'):
             expected_meta_keys.add(f'put:{h[0]}')
             m = meta_entries.get(f'put:{h[0]}')
             add('places', 1, m['register'] if m else range(0, 5), '1A', ['solo_input', 'nurturer_1phone'], 'dirty_dozen')
+
+    # maps.txt (Phase 1B maps to find the way on, alone or with a guide)
+    maps_txt = read_optional('maps.txt', lang)
+    if maps_txt:
+        # The lines above the first map are what is said on every map.
+        maps_txt = ''.join(l for l in maps_txt.splitlines(True) if not l.startswith('//'))
+        for h, _ in blocks(maps_txt[maps_txt.index('# '):]):
+            expected_meta_keys.add(f'way:{h[0]}')
+            m = meta_entries.get(f'way:{h[0]}')
+            add('maps', 1, m['register'] if m else range(0, 5), '1B', ['solo_input', 'nurturer_1phone'], 'dirty_dozen')
 
     # structured_input.txt (Phase 1B-2A Listen and point sets)
     si_txt = read_optional('structured_input.txt', lang)
@@ -1677,6 +1687,8 @@ def audit(lang='ur'):
         p1_scan_files['commands.txt'] = commands_txt
     if places_txt:
         p1_scan_files['places.txt'] = places_txt
+    if maps_txt:
+        p1_scan_files['maps.txt'] = maps_txt
     if interviews_txt is not None:
         p1_scan_files['interviews.txt'] = interviews_txt
 

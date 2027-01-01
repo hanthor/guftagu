@@ -139,6 +139,15 @@ class YesNo(packs: List<PointPack>) {
             farmer: gardener labourer
             gardener: farmer labourer
             labourer: farmer
+            bathroom: toilet
+            toilet: bathroom
+            courtyard: veranda
+            veranda: courtyard
+            bakery: sweet_shop
+            sweet_shop: bakery
+            electrician: mechanic plumber
+            mechanic: electrician plumber
+            plumber: electrician mechanic
             bat: ball
             toys: doll ball
             si_both_eat: si_boy_eat si_girl_eat
