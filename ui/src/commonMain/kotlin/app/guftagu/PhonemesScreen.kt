@@ -43,29 +43,16 @@ import kotlin.random.Random
     val s = env.store
     val seed = rememberSaveable(pack.id) { Random.nextInt() }
     val earOnly = s.settings.noReading
-    val steps = remember(pack.id, seed, earOnly) { pack.session(seed, earOnly) }
+    // Taken once and kept, since every answer changes what was missed.
+    val first = rememberSaveable(pack.id) { Snags.first(s, pack).joinToString("\n") }
+    val steps = remember(pack.id, seed, earOnly) { pack.session(seed, earOnly, first.split("\n")) }
     var at by rememberSaveable(pack.id) { mutableIntStateOf(0) }
     var pick by rememberSaveable(pack.id, at) { mutableStateOf(-1) }
     var results by rememberSaveable(pack.id) { mutableStateOf("") }
     val step = steps.getOrNull(at)
 
-    fun speak(line: Line) {
-        env.clips.stop()
-        env.speaker.say(line)
-    }
-
-    fun speakBoth(a: Line, b: Line) {
-        env.clips.stop()
-        env.speaker.sayAll(listOf(a, b))
-    }
-
     LaunchedEffect(pack.id) { env.told = null }
-    LaunchedEffect(pack.id, at) {
-        if (!env.speaker.audible || step == null) return@LaunchedEffect
-        val second = step.second
-        if (step.kind == PhonemeKind.SAME_DIFF && second != null) speakBoth(step.first, second)
-        else speak(step.first)
-    }
+    LaunchedEffect(pack.id, at) { if (env.speaker.audible && step != null) step.say(env) }
     DisposableEffect(Unit) { onDispose { env.speaker.stop() } }
     CountTime(s, at, 90)
     BackHandler(at > 0 && step != null) { env.speaker.stop(); at-- }
@@ -100,92 +87,104 @@ import kotlin.random.Random
             Text(tr("You heard %d of %d right", rightCount, steps.size), style = MaterialTheme.typography.titleLarge)
             Quiet(pack.cue)
         } else {
-            val prompt = when (step.kind) {
-                PhonemeKind.SAME_DIFF -> "Are these two the same sound or different?"
-                PhonemeKind.SORT -> "Which sound did you hear?"
-                PhonemeKind.PICK -> "Which word did you hear?"
-            }
-            Text(tr(prompt), style = MaterialTheme.typography.titleLarge)
-            Text(tr("%d of %d", at + 1, steps.size), style = MaterialTheme.typography.titleMedium)
+            SoundAsk(env, pack, step, pick, { Text(tr("%d of %d", at + 1, steps.size), style = MaterialTheme.typography.titleMedium) }) { pick = it; s.snag(step.key, it == step.answerIndex) }
+        }
+    }
+}
 
-            val second = step.second
-            if (step.kind == PhonemeKind.SAME_DIFF && second != null) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilledTonalButton({ speakBoth(step.first, second) }) {
-                        Icon(Icons.Filled.PlayArrow, null)
-                        Text(tr("Play both"))
-                    }
-                    OutlinedButton({ speak(step.first) }) { Text(tr("Play first")) }
-                    OutlinedButton({ speak(second) }) { Text(tr("Play second")) }
-                }
-            } else {
-                FilledTonalButton({ speak(step.first) }) {
-                    Icon(Icons.Filled.PlayArrow, null)
-                    Text(tr("Listen"))
-                }
-            }
+private fun Env.speak(vararg lines: Line) { clips.stop(); if (lines.size == 1) speaker.say(lines[0]) else speaker.sayAll(lines.toList()) }
+/** Says what a question is about: one word, or both. */
+internal fun PhonemeStep.say(env: Env) { val b = second; if (kind == PhonemeKind.SAME_DIFF && b != null) env.speak(first, b) else env.speak(first) }
 
-            if (step.kind == PhonemeKind.SAME_DIFF) {
-                val options = listOf("Same", "Different")
-                options.forEachIndexed { idx, label ->
-                    val chosen = pick == idx
-                    val isRight = idx == step.answerIndex
-                    val border = if (pick >= 0 && isRight) BorderStroke(3.dp, MaterialTheme.colorScheme.secondary) else null
-                    val color = if (pick >= 0 && chosen && !isRight) MaterialTheme.colorScheme.errorContainer
-                    else if (pick >= 0 && isRight) MaterialTheme.colorScheme.secondaryContainer
-                    else MaterialTheme.colorScheme.surfaceContainerLow
-                    Surface(
-                        onClick = { pick = idx },
-                        enabled = pick < 0,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        color = color,
-                        border = border,
-                    ) {
-                        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(tr(label), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                            if (pick >= 0 && isRight) Icon(Icons.Filled.Check, tr("Correct"), tint = MaterialTheme.colorScheme.secondary)
-                        }
-                    }
-                }
-            } else {
-                val sides = if (step.kind == PhonemeKind.SORT) listOf(pack.sideA, pack.sideB) else listOf(step.pair.a, step.pair.b)
-                val showEn = step.kind == PhonemeKind.PICK && !s.settings.urduOnly
-                sides.forEachIndexed { idx, line ->
-                    val chosen = pick == idx
-                    val isRight = idx == step.answerIndex
-                    val border = if (pick >= 0 && isRight) BorderStroke(3.dp, MaterialTheme.colorScheme.secondary) else null
-                    val color = if (pick >= 0 && chosen && !isRight) MaterialTheme.colorScheme.errorContainer
-                    else if (pick >= 0 && isRight) MaterialTheme.colorScheme.secondaryContainer
-                    else MaterialTheme.colorScheme.surfaceContainerLow
-                    Surface(
-                        onClick = { pick = idx },
-                        enabled = pick < 0,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        color = color,
-                        border = border,
-                    ) {
-                        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.weight(1f)) { Scripts(line, s.settings, big = false, english = showEn) }
-                            if (pick >= 0 && isRight) Icon(Icons.Filled.Check, tr("Correct"), tint = MaterialTheme.colorScheme.secondary)
-                        }
-                    }
+/** One question about two sounds, and what was said once there is a [pick]. [count] goes under the question. */
+@Composable internal fun ColumnScope.SoundAsk(env: Env, pack: PhonemePack, step: PhonemeStep, pick: Int, count: @Composable () -> Unit, choose: (Int) -> Unit) {
+    val s = env.store
+    fun speak(line: Line) { env.speak(line) }
+    fun speakBoth(a: Line, b: Line) { env.speak(a, b) }
+    val prompt = when (step.kind) {
+        PhonemeKind.SAME_DIFF -> "Are these two the same sound or different?"
+        PhonemeKind.SORT -> "Which sound did you hear?"
+        PhonemeKind.PICK -> "Which word did you hear?"
+    }
+    Text(tr(prompt), style = MaterialTheme.typography.titleLarge)
+    count()
+
+    val second = step.second
+    if (step.kind == PhonemeKind.SAME_DIFF && second != null) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilledTonalButton({ speakBoth(step.first, second) }) {
+                Icon(Icons.Filled.PlayArrow, null)
+                Text(tr("Play both"))
+            }
+            OutlinedButton({ speak(step.first) }) { Text(tr("Play first")) }
+            OutlinedButton({ speak(second) }) { Text(tr("Play second")) }
+        }
+    } else {
+        FilledTonalButton({ speak(step.first) }) {
+            Icon(Icons.Filled.PlayArrow, null)
+            Text(tr("Listen"))
+        }
+    }
+
+    if (step.kind == PhonemeKind.SAME_DIFF) {
+        val options = listOf("Same", "Different")
+        options.forEachIndexed { idx, label ->
+            val chosen = pick == idx
+            val isRight = idx == step.answerIndex
+            val border = if (pick >= 0 && isRight) BorderStroke(3.dp, MaterialTheme.colorScheme.secondary) else null
+            val color = if (pick >= 0 && chosen && !isRight) MaterialTheme.colorScheme.errorContainer
+            else if (pick >= 0 && isRight) MaterialTheme.colorScheme.secondaryContainer
+            else MaterialTheme.colorScheme.surfaceContainerLow
+            Surface(
+                onClick = { choose(idx) },
+                enabled = pick < 0,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                color = color,
+                border = border,
+            ) {
+                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(tr(label), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                    if (pick >= 0 && isRight) Icon(Icons.Filled.Check, tr("Correct"), tint = MaterialTheme.colorScheme.secondary)
                 }
             }
-
-            if (pick >= 0) {
-                val ok = pick == step.answerIndex
-                Text(tr(if (ok) "Correct" else "Not quite"), style = MaterialTheme.typography.titleMedium)
-                Quiet(pack.cue)
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Panel(Modifier.weight(1f), onClick = { speak(step.pair.a) }) {
-                        Scripts(step.pair.a, s.settings, big = false, english = !s.settings.urduOnly)
-                    }
-                    Panel(Modifier.weight(1f), onClick = { speak(step.pair.b) }) {
-                        Scripts(step.pair.b, s.settings, big = false, english = !s.settings.urduOnly)
-                    }
+        }
+    } else {
+        val sides = if (step.kind == PhonemeKind.SORT) listOf(pack.sideA, pack.sideB) else listOf(step.pair.a, step.pair.b)
+        val showEn = step.kind == PhonemeKind.PICK && !s.settings.urduOnly
+        sides.forEachIndexed { idx, line ->
+            val chosen = pick == idx
+            val isRight = idx == step.answerIndex
+            val border = if (pick >= 0 && isRight) BorderStroke(3.dp, MaterialTheme.colorScheme.secondary) else null
+            val color = if (pick >= 0 && chosen && !isRight) MaterialTheme.colorScheme.errorContainer
+            else if (pick >= 0 && isRight) MaterialTheme.colorScheme.secondaryContainer
+            else MaterialTheme.colorScheme.surfaceContainerLow
+            Surface(
+                onClick = { choose(idx) },
+                enabled = pick < 0,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                color = color,
+                border = border,
+            ) {
+                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) { Scripts(line, s.settings, big = false, english = showEn) }
+                    if (pick >= 0 && isRight) Icon(Icons.Filled.Check, tr("Correct"), tint = MaterialTheme.colorScheme.secondary)
                 }
+            }
+        }
+    }
+
+    if (pick >= 0) {
+        val ok = pick == step.answerIndex
+        Text(tr(if (ok) "Correct" else "Not quite"), style = MaterialTheme.typography.titleMedium)
+        Quiet(pack.cue)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Panel(Modifier.weight(1f), onClick = { speak(step.pair.a) }) {
+                Scripts(step.pair.a, s.settings, big = false, english = !s.settings.urduOnly)
+            }
+            Panel(Modifier.weight(1f), onClick = { speak(step.pair.b) }) {
+                Scripts(step.pair.b, s.settings, big = false, english = !s.settings.urduOnly)
             }
         }
     }

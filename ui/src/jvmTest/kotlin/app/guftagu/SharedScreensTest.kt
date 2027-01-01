@@ -289,6 +289,26 @@ class SharedScreensTest {
         onNodeWithText("Go on with the review").performClick(); assertTrue(here("Listen, then tap this picture"))
     }
 
+    @Test fun `what was missed comes back mixed, and each answer is kept`() = runComposeUiTest {
+        val sounds = content.phonemes.first(); val scenes = content.structuredInput.first { it.id == "to_from_spatial" }
+        setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) {
+            var on by remember { mutableStateOf(false) }; if (on) SnagsScreen(env) {} else PhonemesScreen(env, sounds); androidx.compose.material3.TextButton({ on = true }) { androidx.compose.material3.Text("go") } } } } }
+        fun here(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        fun press(m: SemanticsMatcher) { onAllNodes(m and hasClickAction())[0].run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
+        // Two of four are the same, so one answer for all of them misses some. They are kept though the round is left halfway.
+        repeat(4) { press(hasText("Same")); press(hasText("Next")) }; assertEquals(2, env.store.snags.size); assertTrue(env.store.snags.keys.all { it.startsWith("phonemes:retro_dental:") })
+        scenes.items.take(3).forEach { env.store.snag(scenes.key(it), false) }; press(hasText("go"))
+        assertTrue(here("What you missed comes back")); var steps = 0; val seen = mutableSetOf<String>()
+        while (!here("Finish")) { val kind = listOf("Are these two the same sound or different?", "Which word did you hear?", "Tap the picture that matches what you hear").single(::here); seen += kind
+            if (kind.startsWith("Tap")) press(hasContentDescription("Picture 1")) else if (kind.startsWith("Are")) press(hasText("Same")) else press(SemanticsMatcher("a word") { n -> n.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() }.any { t -> sounds.pairs.any { it.a.hi == t.text || it.b.hi == t.text } } })
+            press(hasText("Next")); assertTrue(++steps < 60, "never ends") }
+        assertTrue(seen.size >= 2); assertTrue(Snags.KEY in env.store.finished); assertTrue(here("Hear these once more")); assertTrue(here("Not settled yet: ${env.store.snags.size}. They come back by themselves over the next days."))
+    }
+
+    @Test fun `with nothing missed there is a way to the games`() = runComposeUiTest {
+        show { SnagsScreen(env) { opened += it } }; tap("Train your ear"); assertEquals("phonemes", opened.last())
+    }
+
     @Test fun `two players race for the pictures`() = runComposeUiTest {
         env.store.meet(content.pointing.take(3).flatMap { it.items }.map { it.picture })
         setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { RefreshScreen(env, true) {} } } } }

@@ -156,6 +156,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     When.KIND -> if (arg == When.TODAY) TodayScreen(env) else When.find(arg)?.let { WhenScreen(env, it) } ?: WhenListScreen(env, go)
                     Questions.KEY -> QuestionsScreen(env, go)
                     Questions.GAME -> AskGameScreen(env)
+                    Snags.KEY -> SnagsScreen(env, go)
                     Refresh.KEY -> RefreshScreen(env, arg == Refresh.TWO, go)
                     PointPack.BOOK -> PictureBookScreen(env, go)
                     Sayable.PAGE -> SayScreen(env, go)

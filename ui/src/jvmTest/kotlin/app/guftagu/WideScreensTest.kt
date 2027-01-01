@@ -79,6 +79,13 @@ class WideScreensTest {
         go(Refresh.KEY); shot("refresh-phone")
     }
 
+    @Test fun whatWasMissedComesBackOnTabletsAndPhones() {
+        language.content.structuredInput.filter { it.id in listOf("who_speaks", "can_cannot", "done_to") }.forEach { s -> s.items.take(3).forEach { store.snag(s.key(it), false) } }
+        mount(1280, 800); go(Snags.KEY); assertTrue(at(hasText("Tap the picture that matches what you hear")).left >= at(picture).right); shot(Snags.KEY)
+        size = 360 to 760; ui.waitForIdle(); shot("${Snags.KEY}-phone"); ui.onAllNodes(picture)[0].performClick(); ui.waitForIdle(); shot("${Snags.KEY}-phone-answer")
+        store.snags.clear(); language.content.phonemes[2].let { p -> p.pairs.take(3).forEach { store.snag(p.key(it), false) } }; go("library"); go(Snags.KEY); shot("${Snags.KEY}-phone-sound"); store.snags.clear(); go("library"); go(Snags.KEY); shot("${Snags.KEY}-phone-none")
+    }
+
     @Test fun onATabletThePictureIsBesideTheRest() {
         mount(1280, 800)
         for ((route, words) in pages) {
