@@ -19,7 +19,7 @@ test('a guide draws and tells, and the learner hears it and tells it back', asyn
   await p.getByText('watch the drawing grow', { exact: false }).waitFor(); await p.shot('theirs-hear', true)
   const ink = () => p.locator('canvas.sketch-canvas').evaluate(c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 128) n++; return n })
   const whole = await ink(); await p.locator('.tape .tonal').click(); await p.waitForTimeout(150); assert.ok(await ink() < whole, 'the drawing starts again with the voice'); await p.locator('.tape .tonal:has-text("Listen"), .tape .tonal:has-text("Play")').first().waitFor(); assert.equal(await ink(), whole)
-  await main(p).click(); await p.getByText('so say "they"', { exact: false }).waitFor(); assert.equal(await ink(), whole, 'the drawing is there to tell it from'); await p.shot('theirs-tell', true)
+  await main(p).click(); await p.getByText('so say “they”', { exact: false }).waitFor(); assert.equal(await ink(), whole, 'the drawing is there to tell it from'); await p.shot('theirs-tell', true)
   await main(p).click(); await p.waitForTimeout(1200); await main(p).click(); await p.locator('h1', { hasText: 'Listen back' }).waitFor()
   await p.goto(U + '/theirs'); await p.locator('.list a', { hasText: 'The flood' }).getByText('Finished').waitFor(); await p.shot('theirs-list')
   await p.locator('.list a', { hasText: 'The flood' }).click(); await p.getByRole('link', { name: /^Your own telling/ }).waitFor()

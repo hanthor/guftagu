@@ -90,7 +90,7 @@ internal fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.second
         if (failed) Quiet("Nothing was recorded. Try again, and check that no other app is using the microphone.")
         if (running) Panel { Scripts(line, s.settings, big = false) }
         if (pages.isNotEmpty()) StoryPages(env, pages)
-        if (drawn != null) { Look(4f / 3) { SketchCanvas(drawn, interactive = false) }; Quiet("It happened to your guide, so say \"they\", not \"I\".") }
+        if (drawn != null) { Look(4f / 3) { SketchCanvas(drawn, interactive = false) }; Quiet("It happened to your guide, so say “they”, not “I”.") }
         Quiet(if (back && again == null) "Tell it your own way, with the words you have. It needn't sound like your guide's." else if (again != null) tr("Last time you talked for %s. Tell it again, as if to someone new.", clock(again.seconds)) else if (long) "Take five or ten minutes, or up to fifteen. If you don't know a word, say it another way, or say it in English and go on." else "A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on.")
         if (meant != null) Meant(env, meant, "This time, say it like this", hear = !running)
         if (words.isNotEmpty()) { Text(tr("Words the others used"), style = MaterialTheme.typography.titleMedium); Chips(words.map(env::face)) }
