@@ -116,13 +116,13 @@ class SharedScreensTest {
         val c = content
         for ((part, title, to) in listOf(
             Triple("talks", c.dialogues[0].title, "talk:${c.dialogues[0].id}"), Triple("stories", c.stories[0].title, "story:${c.stories[0].id}"),
-            Triple("phrases", c.decks[0].title, "deck:${c.decks[0].id}"), Triple("books", c.books[0].title, "book:${c.books[0].id}"),
+            Triple("stories", "Know the plot first", Plots.PAGE), Triple("phrases", c.decks[0].title, "deck:${c.decks[0].id}"), Triple("books", c.books[0].title, "book:${c.books[0].id}"),
             Triple("films", "Videos for beginners", "watching"), Triple("films", "Wordless shorts to narrate", "silents"), Triple("films", "Clips from YouTube", "videos"),
             Triple("world", c.shows[0].title, "show:${c.shows[0].id}"), Triple("reading", "Something to read", Reads.PAGE), Triple("ear", "First words, one at a time", "point"), Triple("ear", "Yes or no?", YesNo.KEY), Triple("ear", "Who, where, when, why?", Questions.KEY), Triple("ear", "Now you ask", Questions.GAME), Triple("ear", "Heard first, seen later", Unseen.KIND), Triple("ear", "Hear it and do it", "do"), Triple("ear", "Put it there", "put"), Triple("ear", "Find the way", "way"), Triple("ear", "Days, the clock and the weather", When.KIND), Triple("ear", "Train your ear", "phonemes"), Triple("ear", "Listen and point", "si"), Triple("ear", "At the market", Market.KEY),
             Triple("together", "Practise with someone", TOGETHER), Triple("together", "Half the facts each", "partner"), Triple("together", "Role-plays for two", "roles"), Triple("together", "Be me for a while", Swaps.PAGE), Triple("together", "Watch a film together", Films.PAGE), Triple("together", "Number bingo", "bingo"), Triple("together", "Act it out", Acting.KEY), Triple("together", "At the market", Market.KEY), Triple("together", "Who finds it first?", "refresh:two"), Triple("together", "I'm helping someone learn", "nurturer"),
             Triple("speaking", "Say what you know by ear", Sayable.PAGE), Triple("speaking", "Start talking", "tell"), Triple("speaking", "Routines", "routines"), Triple("speaking", "Things to talk about", "things"),
             Triple("speaking", "Three stories from your life", "stories3"), Triple("speaking", "Sketch a life story", "sketch"), Triple("speaking", "Ask someone about their life", "asking"),
-            Triple("speaking", "Tell it to your guide", Tales.PAGE), Triple("speaking", "Tell it to many people", PassOn.PAGE), Triple("speaking", Noticing.TITLE, Noticing.PAGE), Triple("speaking", "Talks that stretch you", Tales.STRETCH_PAGE), Triple("speaking", "One thing, four ways", Ways.PAGE), Triple("speaking", "Sentence by sentence", Sentences.PAGE), Triple("speaking", "Lists to draw on", Lists.PAGE), Triple("speaking", "How a day goes", Events.PAGE), Triple("speaking", "Places and things we both know", Familiar.PAGE), Triple("speaking", "Interviews & walk-of-life tours", "interviews"), Triple("speaking", "Keep the talk going", "keep"), Triple("speaking", "Ten real lines", "forms"), Triple("speaking", "Sorry, please, would you mind", "acts"),
+            Triple("speaking", "Tell it to your guide", Tales.PAGE), Triple("speaking", "Tell it to many people", PassOn.PAGE), Triple("speaking", Noticing.TITLE, Noticing.PAGE), Triple("speaking", "Lists of life", LifeLists.PAGE), Triple("speaking", "Talks that stretch you", Tales.STRETCH_PAGE), Triple("speaking", "One thing, four ways", Ways.PAGE), Triple("speaking", "Sentence by sentence", Sentences.PAGE), Triple("speaking", "Lists to draw on", Lists.PAGE), Triple("speaking", "Follow a news story", News.PAGE), Triple("world", "Follow a news story", News.PAGE), Triple("speaking", "How a day goes", Events.PAGE), Triple("speaking", "Places and things we both know", Familiar.PAGE), Triple("speaking", "Interviews & walk-of-life tours", "interviews"), Triple("speaking", "Keep the talk going", "keep"), Triple("speaking", "Ten real lines", "forms"), Triple("speaking", "Sorry, please, would you mind", "acts"),
             Triple("speaking", "A proverb for the moment", "sayings"), Triple("speaking", "Focus sprints & lifestyle", "sprints"),
         )) runComposeUiTest {
             opened.clear(); show { PartScreen(env, part, { opened += it }) {} }; tap(title); assertEquals(listOf(to), opened, "$part: $title")
@@ -343,11 +343,11 @@ class SharedScreensTest {
     @Test fun `a longer story names who made it, in every mode`() {
         val t = content.tales.first { it.credit!!.english.isNotEmpty() && it.credit!!.english != it.credit!!.author }; val c = t.credit!!
         runComposeUiTest {
-            show { StoryScreen(env, t) }
+            show { StoryScreen(env, t) {} }
             onNodeWithText("By ${c.author}. Hindi by ${c.hindi}. English by ${c.english}. Published by Pratham Books on StoryWeaver under CC BY 4.0.", substring = true).assertExists()
         }
         store.update { it.copy(urduOnly = true) }
-        runComposeUiTest { show { StoryScreen(env, t) }; onNodeWithText("A story from Pratham Books. See the original and who made it").assertExists(); onNodeWithText(c.author, substring = true).assertDoesNotExist() }
+        runComposeUiTest { show { StoryScreen(env, t) {} }; onNodeWithText("A story from Pratham Books. See the original and who made it").assertExists(); onNodeWithText(c.author, substring = true).assertDoesNotExist() }
     }
 
     @Test fun `a card is answered and remembered`() = runComposeUiTest {
@@ -583,7 +583,7 @@ class SharedScreensTest {
         for (enabled in listOf(true, false)) {
             store.update { it.copy(scenePics = enabled) }
             runComposeUiTest {
-                show { StoryScreen(voicedEnv, story) }
+                show { StoryScreen(voicedEnv, story) {} }
                 if (enabled) {
                     onNodeWithText("Scene 1 of 3").assertExists()
                     tap("2")
@@ -593,7 +593,7 @@ class SharedScreensTest {
                 }
             }
             runComposeUiTest {
-                show { StoryScreen(env, story) }
+                show { StoryScreen(env, story) {} }
                 onNodeWithText("Words to keep").assertExists()
             }
             runComposeUiTest {

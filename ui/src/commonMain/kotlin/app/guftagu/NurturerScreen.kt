@@ -44,6 +44,7 @@ private object NurturerCopy {
     val CONNECTING = Line("جڑ رہا ہے…", "जुड़ रहा है…", "Jud raha hai…", "Connecting…")
     val PRACTISE_TOGETHER = Line("دو فون کے ساتھ مل کر مشق کریں", "दो फ़ोन के साथ मिलकर अभ्यास करें", "Do phone ke saath milkar abhyaas karein", "Practise together (2 phones)")
     val JOIN_LIVE = Line("جاری سیشن میں شامل ہوں", "चल रहे सत्र में जुड़ें", "Chal rahe session mein judein", "Join live session")
+    val TO_FRIEND = Line("یہی کہانی کسی دوست کو سنائیے", "यही कहानी किसी दोस्त को सुनाइए", "Yahi kahaani kisi dost ko sunaaiye", "Tell this story to a friend too")
     val SKETCH_STORY = Line("خاکہ بنا کر کہانی سنائیے", "ख़ाका बनाकर कहानी सुनाइए", "Khaaka banaa kar kahaani sunaaiye", "Sketch & tell a story")
 
     fun of(line: Line, script: String): String = when (script) {
@@ -224,6 +225,7 @@ private object NurturerCopy {
                             }) { Text(say(NurturerCopy.SEND_NOW)) }
                         }
                     }
+                    if (env.storyRecorder.available && st.friend.isEmpty() && st.discussion == null && ToFriend.tellings(lib.stories, st.id).isEmpty()) TextButton({ open("${ToFriend.key(st.id)}:${ToFriend.AWAY}") }) { Text(say(NurturerCopy.TO_FRIEND)) }
                 }
             }
         } else if (outbox.isEmpty()) {

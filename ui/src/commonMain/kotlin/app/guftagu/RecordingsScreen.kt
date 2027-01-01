@@ -26,6 +26,7 @@ internal val Env.gathers get() = storyRecorder.available || phone.canImportAudio
         SketchEntry(env, open)
     }
     GuideStoriesEntry(env, open)
+    if (env.privateLibrary.stories.isNotEmpty()) ToFriendEntry(env, open)
     ImportButton(env, open)
     Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false, Pic(env, "speaking")) { open("asking") }
     AskMoreEntry(env, open)
@@ -44,6 +45,7 @@ internal val Env.gathers get() = storyRecorder.available || phone.canImportAudio
     NewWords.sets(stories).forEach { NewWordsEntry(env, it, open) }
     Retellings.sets(stories).forEach { RetoldEntry(env, it, open) }
     env.privateLibrary.clips.filterNot { NewWords.mine(it.id) || Retellings.mine(it.id) }.forEach { c ->
+        env.privateLibrary.story(c.id)?.let { ToFriend.first(stories, it) }?.let { first -> Entry(c.title, null, c.who + " · " + clock(c.seconds), ToFriend.done(first.id, env.store), Pic(env, "friends")) { open(ToFriend.key(first.id)) }; return@forEach }
         env.privateLibrary.story(c.id)?.takeIf { it.discussion != null }?.let { DiscussedEntry(env, it, open); return@forEach }
         if (env.privateLibrary.story(c.id)?.let(GuideStories::mine) == true) { GuideStoryEntry(env, env.privateLibrary.story(c.id)!!, open); return@forEach }
         Entry(c.title, null, c.sub, "clip:${c.id}" in env.store.finished, Pic(env, "voices")) { open("clip:${c.id}") }

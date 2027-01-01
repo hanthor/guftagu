@@ -241,7 +241,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
             Act.HEAR, Act.AGAIN -> env.clip(id)?.let { x -> task(if (i.kind == Act.HEAR) "Real voices" else "Hear it again", called(x), clock(x.seconds) + " · " + tr(x.sub), "") }
             Act.VOICES -> c.prompts.find { it.id == id }?.let { task("One question, several voices", null, env.gist(env.you(it.line)), "Hear how different people answer it, then answer it yourself") }
             Act.BOOK -> c.books.find { it.id == id }?.let { task("Picture book", it.title, it.sub, "Look and listen. The pictures tell you what the words mean.") }
-            Act.STORY -> c.allStories.find { it.id == id }?.let { task("Listen and read", it.title, it.sub, "Listen first, and then see how it's written.") }
+            Act.STORY -> c.allStories.find { it.id == id }?.let { task("Listen and read", it.title, it.sub, if (Plots.on(set) && Plots.known(id, s)) "You know what happens. Now hear it." else "Listen first, and then see how it's written.") }
             Act.CONVERSE -> c.dialogues.find { it.id == id }?.let { task("Converse", it.title, it.sub, "Answer aloud before you look. That's what makes it stick.") }
             Act.SPEAK -> c.topics.getOrNull(id.toInt())?.let { task("Speak at length", null, env.gist(it.line), "The same story three times, so that it comes more easily.") }
             Act.RETELL -> told?.let { task("Say it again", null, env.gist(env.about(it)), "You talked about this last time. Tell it once more, and then hear both.") }
@@ -258,6 +258,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
             Act.STRIP -> c.strips.find { it.id == id }?.let { task("Everyday situations", it.title, "Four pictures, listened to by ear before seeing the words", "Listen first, put the four pictures in order, then read along.") }
             Act.UNSEEN -> Unseen.find(id)?.let { if (i.key == it.first) task("Heard first, seen later", it.title, "A story for your ears. The pictures come afterwards.", "Listen without seeing anything. Then find the picture each part belongs to.")
                 else task("Heard first, seen later", it.title, "Now the whole story, told in the past", "You know what happens. Listen to how it's said now that it's over.") }
+            Act.PLOT -> id.substringBefore(':').let { x -> if (Plots.on(set)) c.allStories.find { it.id == x } else null }?.let { task("Know the plot first", it.title, Plots.find(it.id)?.let { p -> tr("Part %d of %d", id.substringAfter(':').toInt() + 1, p.parts.size) }.orEmpty(), "A few lines a day. When you hear the story, you'll already know what happens.") }
             Act.PHONEMES -> c.phonemes.find { it.id == id }?.let { task("Train your ear", it.title, it.cue, "Hear two sounds, sort them, and match them by ear.") }
             Act.POINT -> c.pointing.find { it.id == id }?.let { task("First words, one at a time", it.title, it.sub, "Two pictures to begin with. Another joins when you know them by ear.") }
             Act.DO -> c.routines.find { it.id == id }?.let { task("Hear it and do it", it.title, it.sub, "Hear a command and do it. The body remembers what the ear alone forgets.") }

@@ -54,6 +54,12 @@ fun phoneGroups(): MyGroups {
     return MyGroups(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
 }
 
+/** The learner's journal, each page written to somebody, kept in the same way. */
+fun phoneJournal(): MyJournal {
+    val file = outOfBackup("journal") / "journal.json"
+    return MyJournal(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
+}
+
 /** What the learner noted while they watched something, kept in the same way. */
 fun phoneSights(): Sights {
     val file = outOfBackup("noticing") / "noticing.json"

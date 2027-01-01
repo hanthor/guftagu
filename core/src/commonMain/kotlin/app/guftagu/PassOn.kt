@@ -93,7 +93,7 @@ object PassOn {
     fun all(store: Store, stories: Collection<PrivateStory>, passed: PassedOn): List<Tellable> {
         val used = store.events.values.mapTo(HashSet()) { it.story }; store.tales.values.forEach { t -> t.parts.mapTo(used) { it.story } }
         return store.tales.values.sortedByDescending { it.at }.map { t -> key(t).let { Tellable(it, t, null, passed.of(it)) } } +
-            stories.filter { it.id !in used && it.newWord == null && it.retold == null && it.discussion == null && (it.source != StorySource.NURTURER || it.sent) }
+            stories.filter { it.id !in used && it.newWord == null && it.retold == null && it.discussion == null && it.friend.isEmpty() && (it.source != StorySource.NURTURER || it.sent) }
                 .sortedByDescending { it.createdAt }.map { s -> key(s.id).let { Tellable(it, null, s, passed.of(it)) } }
     }
 

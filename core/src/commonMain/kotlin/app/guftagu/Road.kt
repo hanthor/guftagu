@@ -4,11 +4,11 @@ package app.guftagu
  * One activity on the way through a level. [entry] is what the specification in docs/spec calls it, and [title] and [sub] are what the learner sees.
  * [page] opens it in the app and [web] on the web, where it is "" for what only the app has. For sets of "Listen and point", [ids] are those that belong to it, and both open the next of them.
  * It counts as done after [enough] different ones, or as many days, by [count]. With 0 there is nothing to tick: it's there for whenever it suits.
- * [helper] needs somebody else and [free] is for those who want it, so the end of a level waits for neither. [speaks] is left out while someone only listens.
+ * [helper] needs somebody else and [free] is for those who want it, so the end of a level waits for neither. [speaks] is left out while someone only listens, and [english] for someone who wants to see no English.
  */
 class RoadItem(
     val entry: String, val title: String, val sub: String, val picture: String, private val page: String, private val web: String, val enough: Int = 1,
-    val helper: Boolean = false, val speaks: Boolean = false, val free: Boolean = false, private val ids: List<String> = emptyList(), val count: Tally.() -> Int = { 0 },
+    val helper: Boolean = false, val speaks: Boolean = false, val free: Boolean = false, val english: Boolean = false, private val ids: List<String> = emptyList(), val count: Tally.() -> Int = { 0 },
 ) {
     /** The level it belongs to: "P3-02" is in the third. */
     val phase get() = entry[1].digitToInt()
@@ -49,6 +49,8 @@ class Tally(val content: Content, library: List<Clip>, val store: Store) {
     fun recordings(phase: Int) = done.count { k -> k.startsWith("clip:") && clips[k.substringAfter(':')]?.let { Curriculum.clipPhase(it, content.common, content.pace) == phase } == true }
     /** Scenes of films gone through with a helper. A whole film has a name of its own, without the scene. */
     fun scenes() = done.count { it.startsWith("${Films.PAGE}:") && it.count { c -> c == ':' } == 2 }
+    /** Plots read to the end. A part of one has a name of its own, with its number. */
+    fun plots() = done.count { it.startsWith("${Plots.KIND}:") && it.count { c -> c == ':' } == 1 }
     /** Programmes heard, up to the fifth level or beyond it. */
     fun shows(beyond: Boolean) = done.count { it.startsWith("show:") && (Curriculum.showPhase(it.substringAfter(':'), content.metadata) > 5) == beyond }
 }
@@ -124,7 +126,7 @@ object Road {
 
         // ---- Level 3
         RoadItem("P3-01", "Familiar stories", "Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening.", "tale", "part:stories", "/stories", 4) { of("story", content.bridge.map { it.id }) },
-        RoadItem("P3-02", "How a day goes", "Buying bread, catching a bus: told step by step by someone who does it", "bazaar", Events.PAGE, "/events", 3, helper = true) { told("event-", "event-place_", "event-way_", "event-thing_") },
+        RoadItem("P3-02", "How a day goes", "Buying bread, catching a bus: told step by step by someone who does it", "bazaar", Events.PAGE, "/events", 3, helper = true) { told("event-", "event-place_", "event-way_", "event-thing_", "event-plot-") },
         RoadItem("P3-03", "Remember when we…", "Do something together, and next time tell each other what happened", "friends", Shared.PAGE, "/remember", 2, helper = true) { store.ideas.values.count { it.kind == ListKind.DAYS && Events.key(it.id) in store.finished } },
         RoadItem("P3-04", "Wordless shorts to narrate", "Wordless CC-BY shorts to narrate live or retell smoothly", "world", "silents", "/silent", 3, speaks = true) { of("silent:") },
         RoadItem("P3-05", "Be me for a while", "Hear what you could say, then say it yourself", "speaking", Swaps.PAGE, "/swaps", 3, helper = true, speaks = true) { of("${Swaps.ONE}:") },
@@ -133,9 +135,13 @@ object Road {
         RoadItem("P3-07", "Ten real lines", "Hear one form in lines people really said, then tell something with it", "language", "forms", "/forms", 4) { of("form:") },
         RoadItem("P3-08", "Make up a story by turns", "A sentence each, until it has an ending", "tale", "${Tales.PAGE}:${TaleKind.TURNS.wire}", "/tales?kind=turns", 2, helper = true, speaks = true) { store.tales.values.count { t -> t.kind == TaleKind.TURNS && t.part.told } },
         RoadItem("P3-09", "Lists to draw on", "Events, days, places, things and situations for the two of you", "friends", Lists.PAGE, "/lists", 1, helper = true) { store.ideas.size },
+        RoadItem("P3-10", "Know the plot first", "A little of it each day in English, and then the story itself", "tale", Plots.PAGE, "/plots", 2, free = true, english = true) { plots() },
         RoadItem("P3-10", "Stories", "To hear and to read", "stories", "part:stories", "/stories", 4) { of("story", (content.stories + content.longer).map { it.id }) },
         RoadItem("P3-12", "Meet new people", "A few ideas at a time, for where you live", "welcome", Meeting.PAGE, "/meeting", 0),
         RoadItem("P3-13", "Things to talk about", "A question, and your own answer", "speaking", "things", "/topics", 3, speaks = true) { of("topic:") },
+        RoadItem("P3-14", "Plots of films and books", "A film or a book you both know: your guide tells what happens in it.", "poetry", "${Lists.PAGE}:${ListKind.PLOTS.wire}", "/lists?kind=${ListKind.PLOTS.wire}", 2, helper = true) { store.ideas.values.count { it.kind == ListKind.PLOTS && Events.key(it.id) in store.finished } },
+        RoadItem("P3-14", "Follow a news story", "The same story for several days, until its words are yours", "radio", News.PAGE, "/news", 1, free = true) { of("${News.PAGE}:") },
+        RoadItem("P3-15", ToFriend.TITLE, ToFriend.SUB, "friends", ToFriend.PAGE, "/friend", 1, helper = true) { of("${ToFriend.PAGE}:") },
         RoadItem("P3-16", "Tell it to your guide", "Your stories, your weekend, a long story in parts", "stories", Tales.PAGE, "/tales", 2, helper = true, speaks = true) { store.tales.values.count { t -> !t.kind.stretch && t.kind != TaleKind.TURNS && t.parts.any { it.told } } },
         RoadItem("P3-17", "Learn to read", "A few letters at a time", "poetry", "part:reading", "/reading", 5, free = true) { Script.entries.sumOf { of("${it.id}:") } },
 
@@ -144,11 +150,12 @@ object Road {
         RoadItem("P4-02", "What to ask more about", "Your plan for the weeks ahead, from what people told you", "other", AskMore.PAGE, "/askmore", 3, helper = true) { store.lives.values.sumOf { l -> l.more.count { it.story.isNotEmpty() } } },
         RoadItem("P4-03", "Talk about the recording", "Talk about it, and record the talk", "talks", RECORDED, "/recordings", 0, helper = true),
         RoadItem("P4-04", "A day in someone's work", GUIDES, "city", "interviews", "/interviews", 3, helper = true) { of("interview:work_") + of("interview:grand_workday") },
-        RoadItem("P4-05", "Lists of life", GUIDES, "tale", "interviews", "/interviews", 1, helper = true) { of("interview:lists_") },
+        RoadItem("P4-05", "Lists of life", "What else do people do after supper? And what is all of it called?", "people", LifeLists.PAGE, "/lifelists", 2, helper = true) { store.lifeLists.values.count { it.did(ListStep.OTHERS) } + of("interview:lists_") },
         RoadItem("P4-06", Noticing.TITLE, Noticing.SUB, "bazaar", Noticing.PAGE, "/noticing", 3, helper = true, speaks = true) { days(Noticing.PAGE) + of("interview", listOf("observe_market", "triangulate_topic")) },
         RoadItem("P4-08", "Tell me about your day", "Talk for a minute or two, listen back, and get help from any AI assistant if you like.", "speaking", "tell", "/tell", 4, speaks = true) { store.told.values.count { it.first == 0 } },
         RoadItem("P4-08", "Sentence by sentence", "Hear yourself with a guide, and how they'd say it", "voices", Sentences.PAGE, "/sentences", 1, helper = true, speaks = true) { store.told.values.count { it.said.isNotEmpty() } },
         RoadItem("P4-09", "Tell it to many people", "The same story gets better with every person you tell", "friends", PassOn.PAGE, "/passon", 3, helper = true, speaks = true) { days(PassOn.PAGE) },
+        RoadItem("P4-10", "Write to someone", "A journal for somebody you know, with room for their answer", "letter", Writing.PAGE, "/writing", 3, helper = true, speaks = true) { days(Writing.PAGE) },
         RoadItem("P4-11", "Sorry, please, would you mind", "Hear how people ask, agree, say no, apologise and promise, and how it changes with who they're talking to", "pl_bump_sorry", "acts", "/acts", 3) { of("act:") },
         RoadItem("P4-12", "Real voices", "People talking about their lives and work", "voices", "part:voices", "/all", 8) { recordings(4) },
         RoadItem("P4-13", "Your week in the language", "Home, work, friends: small changes you choose", "clock", Week.PAGE, "/week", 0),
@@ -175,7 +182,8 @@ object Road {
     val ASIDE = mapOf(
         "P1-01" to "the drawings", "P1-03" to "how every sentence is made", "P1-04" to "the packs of P1-02",
         "P2-04" to "opens each session with a guide",
-        "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
+        "P3-18" to "what comes after the small talk in a session with a guide",
+        "P3-11" to "how the next recording is chosen",
         "P4-07" to "the films of P3-04",
         "P5-02" to "how each recording is worked through",
         "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far",
@@ -189,9 +197,9 @@ object Road {
     /** The files with the stories that level [phase] counts, by the names the web knows them by. */
     fun files(phase: Int): List<String> = when (phase) { 2 -> listOf("tales"); 3 -> listOf("bridge", "stories", "tales"); else -> emptyList() }
 
-    /** The activities of level [phase] in order. Speaking is left out for someone who only listens for now, and on the [web] what only the app has. */
+    /** The activities of level [phase] in order. Speaking is left out for someone who only listens for now, English for whoever wants to see none, and on the [web] what only the app has. */
     fun of(phase: Int, tally: Tally, web: Boolean = false): List<RoadMark> =
-        ALL.filter { it.phase == phase && !(it.speaks && tally.store.settings.listenOnly) && (it.onWeb || !web) }.map { RoadMark(it, it.count(tally)) }
+        ALL.filter { it.phase == phase && !(it.speaks && tally.store.settings.listenOnly) && !(it.english && !Plots.on(tally.store.settings)) && (it.onWeb || !web) }.map { RoadMark(it, it.count(tally)) }
 
     /** What to go on with: the first thing not tried yet, or else the first with more to do. Whoever has no helper isn't sent to look for one. */
     fun next(road: List<RoadMark>): RoadMark? = road.filter { it.step.needed && !it.enough }.let { open -> open.firstOrNull { it.n == 0 } ?: open.firstOrNull() }

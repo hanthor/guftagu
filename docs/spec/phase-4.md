@@ -55,11 +55,10 @@ A driver, a nurse, a shopkeeper: "tell me about a normal day". Then smaller and 
 "What else do people do after supper?" "What do you call all of these?"
 - Must: a learner can start a list from something heard, add to it with several people, and ask for its name.
 - Must: ways in which things belong together: kinds, parts, steps, reasons, uses, causes, places.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P4-02
-- Have: core/src/commonMain/kotlin/app/guftagu/Interviews.kt#LISTS
-- Gap: One set of questions; lists can't be kept.
+- Have: core/src/commonMain/kotlin/app/guftagu/LifeLists.kt#class LifeList, core/src/texts/lifelists.txt#more place, core/src/commonTest/kotlin/app/guftagu/LifeListsTest.kt#severalPeopleAddToItAndThenNameIt, ui/src/commonMain/kotlin/app/guftagu/LifeListsScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/LifeListsScreensTest.kt#fromSomethingHeardToItsName, web/src/lifelists.js, web/test/lifelists.test.mjs
 - Source: Phase 4 guide, lists of life
 
 ### P4-06 · Look closely, then talk it over
@@ -105,9 +104,11 @@ The same story told to a fifth person is much better than to the first.
 
 ### P4-10 · Writing to someone
 - Must: a journal in either script, written to a real person, with room for their answer.
-- Status: missing
+- Must: it stays on the device, out of every backup, and the learner decides who sees a page and how.
+- Status: built
 - Owner: code
 - Needs: P3-17
+- Have: core/src/commonMain/kotlin/app/guftagu/Writing.kt#class MyJournal, core/src/texts/writing.txt#reader, core/src/commonTest/kotlin/app/guftagu/WritingTest.kt#aPageIsWrittenToSomebodyAndAnswered, ui/src/commonMain/kotlin/app/guftagu/WritingScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/WritingScreensTest.kt#aPageIsWrittenShownAndAnswered, web/src/writing.js, web/test/writing.test.mjs
 - Source: Phase 4 guide, writing
 
 ### P4-11 · Sorry, please, would you mind
