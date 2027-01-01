@@ -1,0 +1,60 @@
+// What to ask when keeping a list of things that belong together in somebody's life (LifeLists.kt).
+// Lines go Urdu | Devanagari | roman | English. The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+//
+// "# ties" are the ways in which things can belong together: an id, its name, and an example. Names and examples need a line in urdu.txt. Lists are kept with the id: never rename one.
+// "# more" and such an id: how to ask for more of them.
+// "# first" begins with whoever mentioned them, and "# again" with somebody who hasn't heard the list. "# name" asks what all of it is called, and "# differ" goes further into what is on it.
+// No line shows whether the speaker is a man or a woman.
+
+# ties
+kind | Kinds of something | Breads, or what people do after supper: each is one of them.
+part | Parts of something | A wheel, a seat, a bell: each belongs to the whole.
+step | Steps, one after another | First this, then that, until it's done.
+reason | Reasons for doing something | Why people fast, or move to the city.
+use | What something is used for | One cloth, and everything people do with it.
+cause | What makes something happen | Why the lights go out, or a child falls ill.
+place | Places where something is done | Where people sit and talk in the evening.
+
+# more kind
+اس کے علاوہ اور کون کون سے ہوتے ہیں؟ | इसके अलावा और कौन-कौन से होते हैं? | iske alaawa aur kaun-kaun se hote hain? | What others are there?
+کیا یہ بھی انہی میں آتا ہے؟ | क्या यह भी इन्हीं में आता है? | kya yeh bhi inhi mein aata hai? | Does this one belong with them too?
+
+# more part
+اس میں اور کیا کیا ہوتا ہے؟ | इसमें और क्या-क्या होता है? | ismein aur kya-kya hota hai? | What else is there in it?
+اس کے ہر حصے کو کیا کہتے ہیں؟ | इसके हर हिस्से को क्या कहते हैं? | iske har hisse ko kya kehte hain? | What is each part of it called?
+
+# more step
+اس کے بعد کیا ہوتا ہے؟ | इसके बाद क्या होता है? | iske baad kya hota hai? | What happens after this?
+اس سے پہلے کیا کرنا پڑتا ہے؟ | इससे पहले क्या करना पड़ता है? | isse pehle kya karna padta hai? | What has to be done before this?
+
+# more reason
+لوگ اور کس کس وجہ سے ایسا کرتے ہیں؟ | लोग और किस-किस वजह से ऐसा करते हैं? | log aur kis-kis wajah se aisa karte hain? | For what other reasons do people do it?
+کوئی اور وجہ بھی ہو سکتی ہے؟ | कोई और वजह भी हो सकती है? | koi aur wajah bhi ho sakti hai? | Could there be another reason too?
+
+# more use
+یہ اور کس کس کام آتا ہے؟ | यह और किस-किस काम आता है? | yeh aur kis-kis kaam aata hai? | What else is it used for?
+لوگ اس سے اور کیا کیا کرتے ہیں؟ | लोग इससे और क्या-क्या करते हैं? | log isse aur kya-kya karte hain? | What else do people do with it?
+
+# more cause
+ایسا اور کس کس وجہ سے ہوتا ہے؟ | ऐसा और किस-किस वजह से होता है? | aisa aur kis-kis wajah se hota hai? | What else makes it happen?
+ایسا ہونے سے پہلے کیا ہوتا ہے؟ | ऐसा होने से पहले क्या होता है? | aisa hone se pehle kya hota hai? | What goes on before it happens?
+
+# more place
+یہ اور کہاں کہاں ہوتا ہے؟ | यह और कहाँ-कहाँ होता है? | yeh aur kahaan-kahaan hota hai? | Where else does it happen?
+اس کے لیے لوگ اور کہاں جاتے ہیں؟ | इसके लिए लोग और कहाँ जाते हैं? | iske liye log aur kahaan jaate hain? | Where else do people go for it?
+
+# first
+ابھی آپ نے ان کا ذکر کیا۔ اور کیا کیا ہے؟ | अभी आपने इनका ज़िक्र किया। और क्या-क्या है? | abhi aapne inka zikr kiya. aur kya-kya hai? | You just mentioned these. What else is there?
+
+# again
+اور لوگوں نے مجھے یہ سب بتایا ہے۔ اس میں کیا رہ گیا؟ | और लोगों ने मुझे यह सब बताया है। इसमें क्या रह गया? | aur logon ne mujhe yeh sab bataaya hai. ismein kya reh gaya? | Other people have told me all this. What is missing?
+اس میں سے کوئی چیز یہاں نہیں ہونی چاہیے؟ | इसमें से कोई चीज़ यहाँ नहीं होनी चाहिए? | ismein se koi cheez yahaan nahin honi chaahiye? | Is there anything here that doesn't belong?
+
+# name
+ان سب کو ملا کر کیا کہتے ہیں؟ | इन सबको मिलाकर क्या कहते हैं? | in sabko milaakar kya kehte hain? | What do you call all of these together?
+یہ سب کس چیز کی مثالیں ہیں؟ | ये सब किस चीज़ की मिसालें हैं? | ye sab kis cheez ki misaalein hain? | What are all these examples of?
+اس کا کوئی ایک نام نہ ہو تو کیا کہنا ٹھیک رہے گا؟ | इसका कोई एक नाम न हो तो क्या कहना ठीक रहेगा? | iska koi ek naam na ho to kya kehna theek rahega? | If there's no one name for it, what would be a good way to say it?
+
+# differ
+ان دونوں میں کیا فرق ہے؟ | इन दोनों में क्या फ़र्क़ है? | in donon mein kya farq hai? | What's the difference between these two?
+ان میں سب سے عام کون سا ہے؟ | इनमें सबसे आम कौन सा है? | inmein sabse aam kaun sa hai? | Which of these is the most common?

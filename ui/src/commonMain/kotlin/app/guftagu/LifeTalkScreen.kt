@@ -123,7 +123,7 @@ internal fun question(t: LifeTalk) = Asking.OPENERS.find { it.first == t.ask }?.
             LifeStep.AGAIN -> {
                 Text(tr("Now that it's clear, hear all of it again without stopping. Notice how much more you follow."), style = MaterialTheme.typography.bodyLarge)
                 val all = t.recordings.mapNotNull { lib.story(it)?.toClip() }
-                all.forEach { c -> Panel { Text(c.title, style = MaterialTheme.typography.titleMedium); PlayBar(env, c, alone = true); AskHere(env, c) } }
+                all.forEach { c -> Panel { Text(c.title, style = MaterialTheme.typography.titleMedium); PlayBar(env, c, alone = true); AskHere(env, c); ListHere(env, c, open) } }
                 if (all.isEmpty()) Quiet("Play it wherever you kept it.") else Quiet("From here on they're on your listening shelf too.")
             }
             LifeStep.TELL -> {

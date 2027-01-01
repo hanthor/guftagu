@@ -5,7 +5,7 @@ import * as tape from './tape.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js) and those for recording and playing (own.js). */
 export default function pages(kit, bits) {
-  const { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, FAILED, NOTHING, FULL } = bits
+  const { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, listHere, FAILED, NOTHING, FULL } = bits
   const { tr, quiet, page, button, chip, scripts, speak, lost, go, timed, hush } = kit
   const part = (s, player) => button(`${s.label} · ${s.long}`, () => player.play(s.from, s.to), 'edge', 'play')
 
@@ -73,7 +73,7 @@ export default function pages(kit, bits) {
     draw()
     const gone = async all => { for (const x of [...all ? own().talksWith(id) : [], id]) { await studio.deleteStory(x); own().passForget(x) } go('/recordings', true) }
     page({ title: d.it.title, back: '/recordings' }, at().get('full') && h('p', {}, tr('A recording can be half an hour long. This one is full and is kept. Start another, and go on talking.')),
-      h('div', { class: 'look part' }, h('div', { class: 'panel' }, p, tap, going)), problem, d.of && list([entry(d.ofTalk ? `/discussed?n=${d.of.id}` : '/studio', d.of.title, tr('This talk is about it'))]),
+      h('div', { class: 'look part' }, h('div', { class: 'panel' }, p, tap, going, listHere(id, p))), problem, d.of && list([entry(d.ofTalk ? `/discussed?n=${d.of.id}` : '/studio', d.of.title, tr('This talk is about it'))]),
       h('h2', {}, tr('Stories inside')), box, talkAbout(id), quiet('The talk stays in this browser only, with the names you give the stories.'),
       own().talksWith(id).length ? [surely(tr('Delete recording'), tr('Pieces of it can still be heard in the talks you recorded about it.'), tr('Delete only this'), () => gone(false)), surely(tr('Delete it and the talks about it'), tr('They will be removed from this browser.'), tr('Delete'), () => gone(true))]
         : surely(tr('Delete recording'), tr('It will be removed from this browser.'), tr('Delete'), () => gone(false)))
