@@ -1,0 +1,129 @@
+// Maps to find the way on by ear, alone or with a toy car and a guide (docs/spec/phase-1.md, P1-23). The rules are in Maps.kt.
+// First what is said, for every map. @ is a place:
+//   ! past | @ سے آگے جائیے | @ से आगे जाइए | @ se aage jaaiye | Go past @
+// A map begins with its id, title, what is on it, what to have at hand with a guide, and a drawing for lists. Then come:
+//   ~ 5FA0B8 0 box 54,0 10,80                       a shape behind everything, as in drawings.txt
+//   . a 8 23                                        somewhere the car can stop, and where it is. Two of them stand at least 15 apart
+//   - a b c                                         a road, which is straight, with all its stops in order
+//   ^ c d                                           a bridge on a road, between two stops
+//   = school | b | 34 17 16 | اسکول | स्कूल | school | the school      a place: its drawing, the stop in front of it, its middle, floor and height, and its name as it is before "tak"
+//   > b east                                        where the car starts, and where it is heading
+//   * to past right                                 what is learned on this map, in this order. "to" comes first, because everything else can be reached with it
+// The map is 120 wide and 80 high, with north at the top.
+! to | @ تک جائیے | @ तक जाइए | @ tak jaaiye | Go as far as @
+! past | @ سے آگے جائیے | @ से आगे जाइए | @ se aage jaaiye | Go past @
+! stop | @ کے سامنے رکیے | @ के सामने रुकिए | @ ke saamne rukiye | Stop in front of @
+! right | دائیں مڑیے | दाएँ मुड़िए | daayen muriye | Turn right
+! left | بائیں مڑیے | बाएँ मुड़िए | baayen muriye | Turn left
+! straight | سیدھے چلیے | सीधे चलिए | seedhe chaliye | Go straight on
+! cross | چوراہا پار کیجیے | चौराहा पार कीजिए | chauraaha paar keejiye | Go across the crossroads
+! bridge | پل پار کیجیے | पुल पार कीजिए | pul paar keejiye | Go across the bridge
+
+# near | In the neighbourhood | The school, the mosque, the temple and the bakery | A toy car, and a big sheet of paper with these roads and six places drawn on it | school
+. a 8 23
+. b 34 23
+. c 60 23
+. d 86 23
+. e 112 23
+. f 8 49
+. g 34 49
+. h 60 49
+. i 86 49
+. j 112 49
+. k 8 75
+. l 34 75
+. m 60 75
+. n 86 75
+. o 112 75
+- a b c d e
+- f g h i j
+- k l m n o
+- a f k
+- c h m
+- e j o
+= school | b | 34 17 16 | اسکول | स्कूल | school | the school
+= mosque | d | 86 17 16 | مسجد | मस्जिद | masjid | the mosque
+= bakery | g | 34 43 16 | بیکری | बेकरी | bekari | the bakery
+= tea_stall | i | 86 43 16 | چائے کی دکان | चाय की दुकान | chaai ki dukaan | the tea stall
+= temple | l | 34 69 16 | مندر | मंदिर | mandir | the temple
+= house | n | 86 69 16 | گھر | घर | ghar | the house
+> l east
+* to past right left stop cross straight
+
+# river | Over the bridge | The bank, the post office and the hospital, on two sides of a river | A toy car, and a big sheet of paper with a river, a bridge, these roads and six places drawn on it | low_bridge
+~ 5FA0B8 0 M54,0Q58,20 54,40T54,80H64Q68,60 64,40T64,0Z
+. a 8 23
+. b 28 23
+. c 48 23
+. d 72 23
+. e 92 23
+. f 112 23
+. g 8 49
+. h 28 49
+. i 48 49
+. j 72 49
+. k 92 49
+. l 112 49
+. m 8 75
+. n 28 75
+. o 48 75
+. p 72 75
+. q 92 75
+. r 112 75
+- a b c
+- d e f
+- g h i
+- j k l
+- m n o p q r
+- a g m
+- c i o
+- d j p
+- f l r
+^ o p
+= bank | b | 28 17 16 | بینک | बैंक | baink | the bank
+= hospital | e | 92 17 16 | ہسپتال | अस्पताल | aspataal | the hospital
+= post_office | h | 28 43 16 | ڈاک خانے | डाकख़ाने | daak-khaane | the post office
+= hotel | k | 92 43 16 | ہوٹل | होटल | hotal | the hotel
+= sweet_shop | n | 28 69 16 | مٹھائی کی دکان | मिठाई की दुकान | mithaai ki dukaan | the sweet shop
+= fort | q | 92 69 16 | قلعے | क़िले | qile | the fort
+> b west
+* to left right past bridge stop straight
+
+# city | Across the city | The bus station, the police station and the museum | A toy car, and a big sheet of paper with a river, a bridge, two crossroads and six places drawn on it | crossing
+~ 5FA0B8 0 M54,0Q58,20 54,40T54,80H64Q68,60 64,40T64,0Z
+. a 8 23
+. b 28 23
+. c 48 23
+. d 72 23
+. e 92 23
+. f 112 23
+. g 8 49
+. h 28 49
+. i 48 49
+. j 72 49
+. k 92 49
+. l 112 49
+. m 8 75
+. n 28 75
+. o 48 75
+. p 72 75
+. q 92 75
+. r 112 75
+- a b c
+- d e f
+- g h i j k l
+- m n o
+- p q r
+- a g m
+- c i o
+- d j p
+- f l r
+^ i j
+= bus_station | b | 28 17 16 | بس اڈے | बस अड्डे | bus adde | the bus station
+= museum | e | 92 17 16 | عجائب گھر | अजायबघर | ajaayab-ghar | the museum
+= library | h | 28 43 16 | لائبریری | लाइब्रेरी | laaibreri | the library
+= pharmacy | k | 92 43 16 | دوا کی دکان | दवा की दुकान | dawa ki dukaan | the pharmacy
+= police_station | n | 28 69 16 | تھانے | थाने | thaane | the police station
+= market_street | q | 92 69 16 | بازار | बाज़ार | bazaar | the market
+> n west
+* to right past left cross bridge stop straight
