@@ -47,6 +47,18 @@ After a book, the learner can open it and hear how it tells the story. The stori
 
 **A learner who knows nothing yet** gets a session of their own: four pictures they meet first, with the word and its meaning, then those same four to point at, three things to do, and a first hello and name instead of a picture to talk about. A few phrases to say when stuck stay on screen. This is the default for someone at the first level until they have done one session.
 
+## Forty planned sessions
+
+**A learner and a guide can open one page and have an hour laid out.** "Forty sessions with a guide" goes from a first hello to telling a story from pictures. Each session has hellos or small talk, something from last time, one to four new things, a pair of sounds to tell apart, and an everyday situation. Every picture pack, command routine, board, map, clock set and everyday game of the first level has its place in one of them.
+
+**New words, commands and sentences come from the guide's mouth.** The page says what to say, and the learner points, acts or listens. Things that have a page of their own, such as the maps or the sounds, open from the session after a word to the guide, and are ticked when the pair comes back.
+
+**Missing or repeating one does no harm,** because nothing goes by the calendar. What comes back is what the pair did last, never what an earlier session should have held. A session can be left halfway and gone on with, ended early, skipped or held again. Words already met are asked for again rather than introduced twice. If nothing is behind the pair yet, today's words come back at the end instead.
+
+**It grows with the learner.** For fifteen sessions they only listen and answer hellos. From the sixteenth they name a few things known from another day, and talk about the situations. From the thirty-third they retell each one. From the thirty-sixth on the pair chooses what goes in. Someone who only listens is never asked to speak.
+
+The order is our own, and no teacher has tried it yet. It is in [`sessions.txt`](../core/src/texts/sessions.txt), one line for each session, and the rules are in [`Sessions.kt`](../core/src/commonMain/kotlin/app/guftagu/Sessions.kt). To fit in a new activity, add the name of its page to a line.
+
 ## Today comes first
 
 **From level 2 on, a session opens with the day, the date, the time and the weather,** on this month's calendar and a clock. So does a session at level 1 once the learner has done one set of "Days, the clock and the weather". The one who speaks the language asks, the learner answers by pointing or with a word, and then hears the whole answer.

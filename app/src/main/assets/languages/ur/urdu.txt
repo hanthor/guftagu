@@ -4929,6 +4929,30 @@ More people at work | کام کرنے والے اور لوگ | काम कर�
 In the shop, on the ladder and at the gate | دکان میں، سیڑھی پر اور دروازے پر | दुकान में, सीढ़ी पर और दरवाज़े पर
 What they do at work | وہ کام پر کیا کرتے ہیں | वे काम पर क्या करते हैं
 A job, and what is done there | ایک کام، اور اس میں کیا کیا جاتا ہے | एक काम, और उसमें क्या किया जाता है
+One thing, four ways | ایک بات، چار انداز | एक बात, चार अंदाज़
+Say it to a child, a friend, an elder and an official | بچے سے، دوست سے، بزرگ سے اور افسر سے کہیے | बच्चे से, दोस्त से, बुज़ुर्ग से और अफ़सर से कहिए
+You wouldn't talk to a child the way you talk to a bank manager. Hear one thing said to four people, work out who is listening, then say it to each of them yourself. | بچے سے اس طرح بات نہیں کرتے جیسے بینک کے مینیجر سے۔ ایک ہی بات چار لوگوں سے سنیے، پہچانیے کہ کس سے کہی گئی، پھر خود ان میں سے ہر ایک سے کہیے۔ | बच्चे से उस तरह बात नहीं करते जैसे बैंक के मैनेजर से। एक ही बात चार लोगों से कही हुई सुनिए, पहचानिए कि किससे कही गई, फिर ख़ुद उनमें से हर एक से कहिए।
+Recordings by setting | ریکارڈنگیں، جگہ کے حساب سے | रिकॉर्डिंगें, जगह के हिसाब से
+Real people, grouped by where they are talking. Hear one from each, and compare. | اصلی لوگ، اس حساب سے کہ وہ کہاں بات کر رہے ہیں۔ ہر جگہ کی ایک سنیے، اور ملا کر دیکھیے۔ | असली लोग, इस हिसाब से कि वे कहाँ बात कर रहे हैं। हर जगह की एक सुनिए, और मिलाकर देखिए।
+Some settings have no recordings on this phone yet. | کچھ جگہوں کی ریکارڈنگ ابھی اس فون پر نہیں ہے۔ | कुछ जगहों की रिकॉर्डिंग अभी इस फ़ोन पर नहीं है।
+A recording is marked only when it shows by itself where it is. The rest carry no mark. | نشان صرف اس ریکارڈنگ پر ہے جس کی اپنی باتوں سے جگہ پتا چلتی ہے۔ باقی پر کوئی نشان نہیں۔ | निशान सिर्फ़ उस रिकॉर्डिंग पर है जिसकी अपनी बातों से जगह पता चलती है। बाक़ी पर कोई निशान नहीं।
+Real lines from these calls, to bosses, friends and strangers | انہی باتوں کے اصلی جملے، مالک سے، دوست سے اور اجنبی سے | इन्हीं बातों के असली जुमले, मालिक से, दोस्त से और अजनबी से
+Now you say it | اب آپ کہیے | अब आप कहिए
+Who are they talking to? | یہ کس سے کہہ رہے ہیں؟ | ये किससे कह रहे हैं?
+What changed? | کیا بدلا؟ | क्या बदला?
+Say it to each of them | ان میں سے ہر ایک سے کہیے | इनमें से हर एक से कहिए
+Any way of saying it is fine, as long as it suits the person. | جیسے چاہیں کہیے، بس سامنے والے کے لحاظ سے ٹھیک ہو۔ | जैसे चाहें कहिए, बस सामने वाले के लिहाज़ से ठीक हो।
+What to listen for | کیا سننا ہے | क्या सुनना है
+Setting: %s | جگہ: %s | जगह: %s
+A close friend | پکا دوست | पक्का दोस्त
+An elder | کوئی بزرگ | कोई बुज़ुर्ग
+An official | کوئی افسر | कोई अफ़सर
+Friends and neighbours | دوست اور پڑوسی | दोस्त और पड़ोसी
+At a shop, or asking for a service | دکان پر، یا کوئی کام کراتے ہوئے | दुकान पर, या कोई काम कराते हुए
+At school | اسکول میں | स्कूल में
+At work | کام پر | काम पर
+At an office, a bank or the police | دفتر، بینک یا تھانے میں | दफ़्तर, बैंक या थाने में
+Answering an interviewer | سوالوں کے جواب دیتے ہوئے | सवालों के जवाब देते हुए
 Talks that stretch you | لمبی بات، کھل کر | लंबी बात, खुलकर
 Argue for a view, explain your work, give a short talk | اپنی رائے منوائیے، اپنا کام سمجھائیے، چھوٹی سی تقریر کیجیے | अपनी राय मनवाइए, अपना काम समझाइए, छोटी-सी तक़रीर कीजिए
 Give this twenty or thirty minutes each time you meet. Keep two or three subjects going, and come back to them for days: each day has a new question about them. | ہر ملاقات میں بیس تیس منٹ اسے دیجیے۔ دو تین موضوع ساتھ ساتھ چلائیے اور کئی دن تک انہی پر لوٹیے: ہر دن ان پر ایک نیا سوال ہے۔ | हर मुलाक़ात में बीस-तीस मिनट इसे दीजिए। दो-तीन मौज़ू साथ-साथ चलाइए और कई दिन तक उन्हीं पर लौटिए: हर दिन उन पर एक नया सवाल है।
@@ -5099,6 +5123,38 @@ Sold for %d | %d میں بکا | %d में बिका
 First price %d, lowest %d | پہلا دام %d، سب سے کم %d | पहला दाम %d, सबसे कम %d
 The two things came to %d. The customer wanted to pay %d at most. | دونوں چیزیں %d کی پڑیں۔ گاہک زیادہ سے زیادہ %d دینا چاہتے تھے۔ | दोनों चीज़ें %d की पड़ीं। गाहक ज़्यादा से ज़्यादा %d देना चाहते थे।
 Talk about what was hard to say. | بات کیجیے کہ کیا کہنا مشکل تھا۔ | बात कीजिए कि क्या कहना मुश्किल था।
+Forty sessions with a guide | رہنما کے ساتھ چالیس ملاقاتیں | रहनुमा के साथ चालीस मुलाक़ातें
+An hour each, laid out for the two of you | ہر ملاقات ایک گھنٹے کی، آپ دونوں کے لیے ترتیب سے | हर मुलाक़ात एक घंटे की, आप दोनों के लिए क्रम से
+Next: session %d of %d | اگلی ملاقات: %d، کل %d | अगली मुलाक़ात: %d, कुल %d
+Session %d of %d | ملاقات %d، کل %d | मुलाक़ात %d, कुल %d
+Session %d | ملاقات %d | मुलाक़ात %d
+Session | ملاقات | मुलाक़ात
+Open session %d | ملاقات %d کھولیے | मुलाक़ात %d खोलिए
+Hold this session again | یہ ملاقات پھر سے کیجیے | यह मुलाक़ात फिर से कीजिए
+Leave the rest and end it here | باقی چھوڑ دیجیے، یہیں ختم کیجیے | बाक़ी छोड़ दीजिए, यहीं ख़त्म कीजिए
+What you left out isn't missed. The next session goes by what you did. | جو رہ گیا، اس کی فکر نہ کیجیے۔ اگلی ملاقات اسی پر چلے گی جو آپ نے کیا۔ | जो रह गया, उसकी फ़िक्र न कीजिए। अगली मुलाक़ात उसी पर चलेगी जो आपने किया।
+The next session brings some of this back, in other words. | اگلی ملاقات میں اس میں سے کچھ دوسرے لفظوں میں پھر آئے گا۔ | अगली मुलाक़ात में इसमें से कुछ दूसरे शब्दों में फिर आएगा।
+About an hour, with the phone between you. Stop wherever you like, and go on another day. | تقریباً ایک گھنٹہ، فون آپ دونوں کے بیچ میں۔ جہاں جی چاہے رک جائیے، اور کسی اور دن آگے بڑھیے۔ | लगभग एक घंटा, फ़ोन आप दोनों के बीच में। जहाँ जी चाहे रुक जाइए, और किसी और दिन आगे बढ़िए।
+Choose what goes in | چنیے کہ اس میں کیا ہو | चुनिए कि इसमें क्या हो
+From here on, the two of you decide. | اب سے آپ دونوں طے کیجیے۔ | अब से आप दोनों तय कीजिए।
+All forty sessions | پوری چالیس ملاقاتیں | पूरी चालीस मुलाक़ातें
+They build on each other, but any order works. One you missed can stay missed, and one you liked can be held again. | ایک ملاقات دوسری پر بنتی ہے، مگر ترتیب کوئی بھی چلے گی۔ جو چھوٹ گئی اسے رہنے دیجیے، اور جو پسند آئی اسے پھر کیجیے۔ | एक मुलाक़ात दूसरी पर बनती है, मगर क्रम कोई भी चलेगा। जो छूट गई उसे रहने दीजिए, और जो पसंद आई उसे फिर कीजिए।
+This isn't in the session any more. | یہ اب اس ملاقات میں نہیں ہے۔ | यह अब इस मुलाक़ात में नहीं है।
+We've done this | یہ ہم کر چکے | यह हम कर चुके
+Back to the session | واپس ملاقات پر | वापस मुलाक़ात पर
+Hellos and something from last time always stay. What you haven't done yet comes first. | سلام دعا اور پچھلی بار کی کچھ باتیں ہمیشہ رہتی ہیں۔ جو ابھی نہیں کیا، وہ پہلے آتا ہے۔ | दुआ-सलाम और पिछली बार की कुछ बातें हमेशा रहती हैं। जो अभी नहीं किया, वह पहले आता है।
+Up to %d | زیادہ سے زیادہ %d | ज़्यादा से ज़्यादा %d
+Say hello | سلام دعا | दुआ-सलाम
+From last time | پچھلی بار سے | पिछली बार से
+New today | آج نیا | आज नया
+Sounds to tell apart | آوازوں کی پہچان | आवाज़ों की पहचान
+An everyday situation | روزمرہ کی ایک صورت حال | रोज़मर्रा की एक स्थिति
+Hello, and your names | سلام، اور آپ کے نام | नमस्ते, और आपके नाम
+The day, and a question | آج کا دن، اور ایک سوال | आज का दिन, और एक सवाल
+What you heard last time | جو پچھلی بار سنا | जो पिछली बार सुना
+What you heard last time, now to say too | جو پچھلی بار سنا، اب کہنا بھی ہے | जो पिछली बार सुना, अब कहना भी है
+Today's once more, in other words | آج کی باتیں ایک بار پھر، دوسرے لفظوں میں | आज की बातें एक बार फिर, दूसरे शब्दों में
+Back to session %d | واپس ملاقات %d پر | वापस मुलाक़ात %d पर
 Heard first, seen later | پہلے سنیے، پھر دیکھیے | पहले सुनिए, फिर देखिए
 A story for your ears. The pictures come afterwards. | کانوں کے لیے ایک کہانی۔ تصویریں بعد میں آئیں گی۔ | कानों के लिए एक कहानी। तस्वीरें बाद में आएँगी।
 Listen without seeing anything. Then find the picture each part belongs to. | کچھ دیکھے بغیر سنیے۔ پھر ہر حصے کی تصویر ڈھونڈیے۔ | कुछ देखे बिना सुनिए। फिर हर हिस्से की तस्वीर ढूँढिए।

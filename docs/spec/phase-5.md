@@ -87,11 +87,12 @@ Twenty to thirty minutes in every session: argue for a view, explain one's work,
 ### P5-09 · The right way of speaking for the moment
 - Must: the same thing said to a child, a friend, an elder and an official.
 - Must: recordings are marked by setting, so a learner can compare them.
-- Status: partial
+- Check: ways_of_speaking >= 12
+- Check: recordings_by_setting >= 400
+- Status: built
 - Owner: content
 - Needs: P4-11
-- Have: core/src/commonMain/kotlin/app/guftagu/Phase.kt#Spectrum, app/src/main/assets/languages/ur/metadata.txt
-- Gap: Hindi and Urdu ends are marked; settings are not.
+- Have: core/src/texts/ways.txt, core/src/commonMain/kotlin/app/guftagu/Ways.kt#enum class TalkSetting, core/src/commonTest/kotlin/app/guftagu/WaysTest.kt#whatDoesNotShowItsSettingStaysUnmarked, ui/src/commonMain/kotlin/app/guftagu/WaysScreen.kt#fun WayScreen, ui/src/jvmTest/kotlin/app/guftagu/WaysScreensTest.kt#recordingsAreMarkedAndComparedBySetting, web/src/more.js#async function ways
 - Source: Phase 5 guide, other issues in talking
 
 ### P5-10 · Reading a lot, alone

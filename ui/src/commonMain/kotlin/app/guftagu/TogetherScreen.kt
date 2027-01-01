@@ -38,26 +38,41 @@ internal object Say {
         "shukriya! aap ke saath das minute baat karna kisi kitaab se behtar hai. jo lafz abhi nahin aae, vo neeche likhe hain. unhen baaton baaton mein phir kahiyega.", "Thank you! Ten minutes of talk with you is better than any book. The words that didn't stick are below. Use them again as you chat.")
     val TOLD = SittingSay.TOLD; val RECAP = SittingSay.RECAP
 }
+internal const val EAR = "ear"
+/** The letters the guide reads, unless they said otherwise those that lead. By ear, it is what stands on the buttons. */
+internal fun guideLetters(set: Settings) = set.guideReads.takeIf { it.isNotEmpty() && it != EAR && !(it == "ro" && set.urduOnly) } ?: if (set.hindiFirst) "hi" else "ur"
+/** Asks how the guide reads, and keeps the answer. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable internal fun GuideReads(env: Env, hear: Line) = Panel { Text(tr("Your guide reads"), style = MaterialTheme.typography.titleMedium); val set = env.settings
+    val ear = set.guideReads == EAR; val now = guideLetters(set); fun to(k: String) = env.store.update { it.copy(guideReads = k) }
+    val letters = if (set.hindiFirst) listOf("hi" to "हिन्दी", "ur" to "اردو", "ro" to "Roman") else listOf("ur" to "اردو", "hi" to "हिन्दी", "ro" to "Roman")
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        letters.filter { !set.urduOnly || it.first != "ro" }.forEach { (k, l) -> FilterChip(!ear && now == k, { to(k) }, { Text(l) }) }
+        FilterChip(ear, { to(if (ear) "" else EAR); if (!ear && env.speaker.available) env.speaker.say(hear) }, { Text(tr("By ear (no reading)")) }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(18.dp)) })
+    } }
 /** Whether its one picture is shown in its own shape, and not cut to a square. */
 internal val TogetherStep.whole get() = pages.singleOrNull()?.let { it.startsWith("covers/") || it.startsWith("${Busy.KIND}/") } == true
 internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi; else -> ro }
 
+/** One part of a planned session, gone through on this screen: what [plan] makes of it each time round, and where what came of it goes. */
+class TogetherPart(val title: String, val plan: Together, val keep: (Together) -> Unit)
+
 /** A session with somebody who speaks the language: the phone lies between the two, and tells each what to do. */
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun TogetherScreen(env: Env, open: (String) -> Unit) {
+@Composable fun TogetherScreen(env: Env, part: TogetherPart? = null, open: (String) -> Unit) {
     val s = env.store; val set = s.settings
     // Which letters the helper reads: often not the ones the learner does.
-    var reads by rememberSaveable { mutableStateOf(if (set.hindiFirst) "hi" else "ur") }
-    var audioFirst by rememberSaveable { mutableStateOf(false) }
-    var round by rememberSaveable { mutableIntStateOf(0) }; var taps by rememberSaveable { mutableStateOf("") }; var begun by rememberSaveable { mutableStateOf(false) }; var kept by rememberSaveable { mutableStateOf(false) }
+    val reads = guideLetters(set)
+    val audioFirst = set.guideReads == EAR; val title = part?.title ?: "Practise with someone"
+    var round by rememberSaveable { mutableIntStateOf(0) }; var taps by rememberSaveable { mutableStateOf("") }; var begun by rememberSaveable { mutableStateOf(part != null) }; var kept by rememberSaveable { mutableStateOf(false) }
     // Someone who only just began may not know a single word.
-    var none by rememberSaveable { mutableStateOf(set.effectivePhase == 1 && TOGETHER !in s.finished) }; var meaning by remember(taps, round) { mutableStateOf(false) }
+    var none by rememberSaveable { mutableStateOf(part == null && set.effectivePhase == 1 && TOGETHER !in s.finished) }; var meaning by remember(taps, round) { mutableStateOf(false) }
     /** The story, strip ("strip:<id>") or busy picture ("busy:<id>") they talk about, or empty for pointing, doing and naming. */
-    var tale by rememberSaveable { mutableStateOf("") }; var look by remember(taps, round) { mutableStateOf(false) }
+    var tale by rememberSaveable { mutableStateOf(part?.plan?.tale ?: "") }; var look by remember(taps, round) { mutableStateOf(false) }
     val isStrip = tale.startsWith("strip:"); val isBusy = tale.startsWith("${Busy.KIND}:")
     fun busy() = "${Busy.KIND}:" + Busy.next(s.finished)
     // Each meeting opens with small talk, and another round is still the same meeting. Someone who knows nothing yet has the hellos instead.
-    var opened by rememberSaveable { mutableStateOf(false) }; val small = !none && !opened
+    var opened by rememberSaveable { mutableStateOf(part != null) }; val small = !none && !opened
     val stripId = tale.removePrefix("strip:")
     // Flat cache key (no '/') so optional helper audio stays on-device and outside backups.
     val noteKey = if (tale.isNotEmpty()) "together-${tale.replace(':', '-')}" else ""
@@ -77,7 +92,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
     // Kept as it was through a turn of the phone and what it teaches.
     val seed = rememberSaveable(round) { s.helped }; val about = rememberSaveable(round) { Together.choose(s, seed).joinToString(" ") }
     val say = rememberSaveable(round) { Sayable.things(s, env.content.pointing, seed).joinToString(" ") }
-    val plan = remember(about, say, none, tale, set.listenOnly) {
+    val plan = part?.plan ?: remember(about, say, none, tale, set.listenOnly) {
         when {
             tale.isEmpty() -> Together.plan(about.split(" "), seed, none, listenOnly = set.listenOnly, say = say.split(" "))
             tale.startsWith("strip:") -> Together.situation(tale.removePrefix("strip:"), listenOnly = set.listenOnly)
@@ -97,7 +112,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             env.speaker.say(now.helper ?: if (tale.isEmpty() || isBusy) Say.THANKS else Say.TOLD)
         }
     }
-    if (step == null) LaunchedEffect(round) { if (!kept) { kept = true; now.keep(s, env.content.common) } }
+    if (step == null) LaunchedEffect(round) { if (!kept) { kept = true; if (part != null) part.keep(now) else now.keep(s, env.content.common) } }
 
     if (!begun) { Page("Practise with someone", env, bottom = { Primary("Start") { begun = true } }) {
         Text(tr("Sit down with someone who speaks it: a teacher, a friend, a relative. The app tells each of you what to do."), style = MaterialTheme.typography.bodyLarge)
@@ -111,20 +126,8 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
                 FilterChip(tale.isNotEmpty() && !isStrip && !isBusy, { tale = Together.nextTale(s.finished) }, { Text(tr("Make up a story from pictures")) })
                 FilterChip(isStrip, { tale = "strip:" + Together.nextStrip(s.finished) }, { Text(tr("Everyday situations")) })
             } }
-        Panel { Text(tr("Your guide reads"), style = MaterialTheme.typography.titleMedium)
-            val scriptChips = if (set.hindiFirst) listOf("hi" to "हिन्दी", "ur" to "اردو", "ro" to "Roman") else listOf("ur" to "اردو", "hi" to "हिन्दी", "ro" to "Roman")
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                scriptChips.filter { !set.urduOnly || it.first != "ro" }.forEach { (k, l) -> FilterChip(reads == k && !audioFirst, { reads = k; audioFirst = false }, { Text(l) }) }
-                FilterChip(
-                    audioFirst,
-                    {
-                        audioFirst = !audioFirst
-                        if (audioFirst && env.speaker.available) env.speaker.say(Say.HELLO)
-                    },
-                    { Text(tr("By ear (no reading)")) },
-                    leadingIcon = { Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(18.dp)) },
-                )
-            } }
+        GuideReads(env, Say.HELLO)
+        SessionsEntry(env, open)
         Panel(color = MaterialTheme.colorScheme.primaryContainer) { Quiet("Show them this, or let them hear it:"); Helper(Say.HELLO, reads, false); if (env.speaker.voice == Voice.HINDI || env.speaker.voice == Voice.URDU) Helper(Say.HEAR, reads, false); Hear(env, Say.HELLO, reads) }
         if (env.phone.canPair) Panel {
             Text(tr("Two phones"), style = MaterialTheme.typography.titleMedium)
@@ -147,6 +150,12 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
     }; return }
     if (small) { SmallTalkScreen(env, "Practise with someone", reads, audioFirst) { opened = true }; return }
 
+    if (step == null && part != null) { Page(title, env, bottom = { Primary("Back to the session", onClick = env.back) }) {
+        Text(tr("Well done, both of you."), style = MaterialTheme.typography.headlineSmall)
+        if (noteKey.isNotEmpty()) Panel { HelperVoiceNote(env, noteKey, hasNote) { hasNote = it } }
+        if (now.notYet.isNotEmpty()) Panel { Text(tr("To practise again"), style = MaterialTheme.typography.titleMedium); now.notYet.forEach { w -> Scripts(w, set, big = false); Listen(env, w) } }
+        if (now.knew.isNotEmpty()) Panel { Text(tr("You knew these"), style = MaterialTheme.typography.titleMedium); now.knew.forEach { Scripts(it, set, big = false) } }
+    }; return }
     if (step == null) { Page("Practise with someone", env, bottom = { val free = wording == 0; Primary("Finish", enabled = free, onClick = env.back); TextButton({ taps = ""; kept = false; if (isStrip) tale = "strip:" + Together.nextStrip(s.finished) else if (isBusy) tale = busy() else if (tale.isNotEmpty()) tale = Together.nextTale(s.finished); round++ }, Modifier.fillMaxWidth(), enabled = free) { Text(tr("Another round")) } }) {
         Text(tr("Well done, both of you."), style = MaterialTheme.typography.headlineSmall)
         Panel(color = MaterialTheme.colorScheme.primaryContainer) { val thanks = if (tale.isEmpty() || isBusy) Say.THANKS else Say.TOLD; Helper(thanks, reads, false); Hear(env, thanks, reads) }
@@ -280,7 +289,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             two.forEachIndexed { i, p -> Photo(env, p, Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(14.dp)), tr("Picture %d", row * 2 + i + 1)) }
             if (two.size == 1 && step.pages.size > 1) Spacer(Modifier.weight(1f)) } }
     }
-    Page("Practise with someone", env, now.done.toFloat() / total, bottom = {
+    Page(title, env, now.done.toFloat() / total, bottom = {
         if (now.trying) Rungs(reads) { take(it.mark) } else if (!step.part.checked || step.part == Doing.NAME) Button({ tap(true) }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Helper(Say.NEXT, reads, false, false) } else {
             Helper(Say.TAP, reads, false)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -301,7 +310,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
         Panel {
             Text(tr("You"), style = MaterialTheme.typography.labelLarge); Text(env.gist(now.learner!!), style = MaterialTheme.typography.titleMedium)
             // What they are to say themselves, and for a new word its meaning too. Elsewhere the meaning waits until they ask, so that they listen first.
-            if (step.part == Doing.MEET || none && step.part == Doing.TALK) { Scripts(step.said, set, english = true); Listen(env, step.said) }
+            if (step.part == Doing.MEET || (none || part != null && tale.isEmpty()) && step.part == Doing.TALK) { Scripts(step.said, set, english = true); Listen(env, step.said) }
             else if (step.part != Doing.TELL && step.part != Doing.RECALL) { if (meaning) Scripts(step.said, set, big = false) else TextButton({ meaning = true }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (!step.part.checked) "What did they ask?" else "I'm lost: what does it mean?")) } }
             if (!wide) pictures()
             if (step.part == Doing.RECALL && !look) TextButton({ look = true }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (step.pages.size == 1) "Show the picture" else "Show the pictures")) }
