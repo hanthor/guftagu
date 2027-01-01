@@ -110,6 +110,7 @@ object Road {
         RoadItem("P2-02", RETOLD, "The same pictures, and how the story sounds once it is over.", "tale", RECORDED, "/recordings", 1, helper = true) { told("past:") },
         RoadItem("P2-03", "New words from a picture story", "Hear them again after the story, one at a time.", "words", RECORDED, "/recordings", 6, helper = true) { of("newword:") },
         RoadItem("P2-05", "Three stories from your life", "Tell each one now, and again every three months", "speaking", "stories3", "/life", 3, speaks = true) { told("life-") },
+        RoadItem("P2-05", "A short look back", "After a session: what went well, what next, and now and then a minute of you", "friends", LookBack.PAGE, "/lookback", 3, helper = true) { days(LookBack.PAGE) },
         RoadItem("P2-06", "Real voices", "Short recordings of real people", "voices", "part:voices", "/all", 5) { recordings(2) },
         RoadItem("P2-07", "Heard first, seen later", "A story for your ears. The pictures come afterwards.", "ear", Unseen.KIND, "/unseen", 4) { of("${Unseen.KIND}:") },
         RoadItem("P2-07", "Picture books", "The pictures tell you what the words mean", "rain", "part:books", "/books", 4) { books(second = true) },
@@ -145,6 +146,7 @@ object Road {
         RoadItem("P4-06", "Observation & gaps", GUIDES, "bazaar", "interviews", "/interviews", 1, helper = true) { of("interview", listOf("observe_market", "triangulate_topic")) },
         RoadItem("P4-08", "Tell me about your day", "Talk for a minute or two, listen back, and get help from any AI assistant if you like.", "speaking", "tell", "/tell", 4, speaks = true) { store.told.values.count { it.first == 0 } },
         RoadItem("P4-08", "Sentence by sentence", "Hear yourself with a guide, and how they'd say it", "voices", Sentences.PAGE, "/sentences", 1, helper = true, speaks = true) { store.told.values.count { it.said.isNotEmpty() } },
+        RoadItem("P4-09", "Tell it to many people", "The same story gets better with every person you tell", "friends", PassOn.PAGE, "/passon", 3, helper = true, speaks = true) { days(PassOn.PAGE) },
         RoadItem("P4-11", "Sorry, please, would you mind", "Hear how people ask, agree, say no, apologise and promise, and how it changes with who they're talking to", "pl_bump_sorry", "acts", "/acts", 3) { of("act:") },
         RoadItem("P4-12", "Real voices", "People talking about their lives and work", "voices", "part:voices", "/all", 8) { recordings(4) },
         RoadItem("P4-13", "Your week in the language", "Home, work, friends: small changes you choose", "clock", Week.PAGE, "/week", 0),
@@ -164,6 +166,7 @@ object Road {
         // ---- Level 6
         RoadItem("P6-02", "Focus sprints & lifestyle", "Rate real-life domains and track two-stage sprints", "world", "sprints", "/sprints", 1) { of("sprint:") + of("un6:") },
         RoadItem("P6-05", "Shows and podcasts", "Listen there, come back, and talk about it here.", "city", "part:world", "/shows", 4) { shows(beyond = true) },
+        RoadItem("P6-06", "Making room in the week", "Bigger changes, one at a time: for you, your family or your team", "family", Week.ROOM, "/room", 0),
     )
 
     /** What is built, wholly or in part, and has no step of its own, with the reason. */
@@ -174,6 +177,8 @@ object Road {
         "P4-07" to "the films of P3-04",
         "P5-02" to "how each recording is worked through",
         "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far", "P6-06" to "the week of P4-13 so far",
+        "P5-02" to "how each recording is worked through", "P5-10" to "the dictionary so far",
+        "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far",
     )
 
     /** The page that keeps what helpers recorded. */

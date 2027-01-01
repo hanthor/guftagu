@@ -71,7 +71,7 @@ export default function pages(kit, bits) {
         h('div', { class: 'row' }, button(tr('Begin a little earlier'), () => { p.stop(); change('earlier', 0, s.n) }), button(tr('End a little later'), () => { p.stop(); change('later', d.it.seconds, s.n) }), button(tr('Remove the mark'), () => { p.stop(); change('drop', 0, s.n) }))) }) : [quiet('None marked yet. Where they begin a story of their own, tap “A story begins here”.')])
     }
     draw()
-    const gone = async all => { for (const x of [...all ? own().talksWith(id) : [], id]) await studio.deleteStory(x); go('/recordings', true) }
+    const gone = async all => { for (const x of [...all ? own().talksWith(id) : [], id]) { await studio.deleteStory(x); own().passForget(x) } go('/recordings', true) }
     page({ title: d.it.title, back: '/recordings' }, at().get('full') && h('p', {}, tr('A recording can be half an hour long. This one is full and is kept. Start another, and go on talking.')),
       h('div', { class: 'look part' }, h('div', { class: 'panel' }, p, tap, going)), problem, d.of && list([entry(d.ofTalk ? `/discussed?n=${d.of.id}` : '/studio', d.of.title, tr('This talk is about it'))]),
       h('h2', {}, tr('Stories inside')), box, talkAbout(id), quiet('The talk stays in this browser only, with the names you give the stories.'),

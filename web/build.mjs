@@ -55,13 +55,15 @@ for (const p of JSON.parse(readFileSync(join(TOP, 'library/catalog.json'))).pack
     index.push(l); texts.set(id, blocks.get(id)); spoken.set(id, times[id] || ''); topics.set(id, l.split('|')[3]); writeFileSync(join(OUT, `audio/${id}.ogg`), files[`${id}.ogg`]())
   }
 }
+// Where a recording was made is a line of its own in its text, so that the page of one needn't fetch all of ways.txt.
+const marked = new Map(readFileSync(join(TOP, 'core/src/texts/ways.txt'), 'utf8').split(/^# /m).filter(p => p.startsWith('in ')).flatMap(p => [...p.matchAll(/^clips \| (.+)$/gm)].flatMap(m => m[1].trim().split(/\s+/)).map(id => [id, p.match(/^in (\w+)/)[1]])))
 // After each recording's text come its word times, so that they are fetched, kept and removed with it, and a few short others on other topics, for the wrong answers to "Which of these did you hear?".
 const held = new Set(titles.split('\n').filter(l => l.split('|')[1]?.includes('!')).map(l => l.split('|')[0].trim()))
 const pool = [...texts].filter(([i, t]) => !held.has(i) && t.length < 5000 && t.split('\n').filter(l => l[0] === '=').length >= 4).map(([i]) => i)
 for (const [id, t] of texts) {
   let n = parseInt(sha(id).slice(0, 8), 16); const others = []
   for (let k = 0; k < pool.length && others.length < 3; k++, n += 7) { const o = pool[n % pool.length]; if (topics.get(o) !== topics.get(id) && !others.includes(o)) others.push(o) }
-  writeFileSync(join(OUT, `t/${id}.txt`), t + spoken.get(id) + others.map(o => texts.get(o)).join(''))
+  writeFileSync(join(OUT, `t/${id}.txt`), t + (marked.has(id) ? `%${marked.get(id)}\n` : '') + spoken.get(id) + others.map(o => texts.get(o)).join(''))
 }
 put('index', 'txt', index.join('\n') + '\n'); put('all', 'txt', [...texts.values()].join('')); // A column at a time, because like packs well with like. Web.kt makes rows of it again.
 const titleRows = titles.split('\n').filter(l => l.trim() && l[0] !== '#').map(l => l.split('|').map(x => x.trim())); if (titleRows.some(r => r.length !== 5)) die('Each line of titles.txt has five parts.')
@@ -115,7 +117,7 @@ put('planned', 'js', await bundle(join(HERE, 'src/sessions.js')))
 put('own', 'js', await bundle(join(HERE, 'src/own.js')))
 put('pairwasm', 'wasm', readFileSync(join(HERE, 'pair/made/pair_bg.wasm')), 'pair')
 put('pair', 'js', await bundle(join(HERE, 'src/pair.js')))
-put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder', 'studio', 'sketches', 'partner', 'way', 'days', 'planned', 'own', 'pair', 'pairwasm'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), PHASES: JSON.stringify(phases()), SPECTRA: JSON.stringify(spectra()), PICS: JSON.stringify(PICS), BOOKS: JSON.stringify(BOOKS), STRIPS: JSON.stringify(STRIPS), WORDLESS: JSON.stringify(WORDLESS), SCENES: JSON.stringify(SCENES), BUSY: JSON.stringify(BUSY), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
+put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder', 'studio', 'sketches', 'partner', 'way', 'days', 'planned', 'own', 'pair', 'pairwasm'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), MARKS: JSON.stringify(Object.fromEntries(own.filter(i => marked.has(i)).map(i => [i, marked.get(i)]))), LEVELS: JSON.stringify(levels()), PHASES: JSON.stringify(phases()), SPECTRA: JSON.stringify(spectra()), PICS: JSON.stringify(PICS), BOOKS: JSON.stringify(BOOKS), STRIPS: JSON.stringify(STRIPS), WORDLESS: JSON.stringify(WORDLESS), SCENES: JSON.stringify(SCENES), BUSY: JSON.stringify(BUSY), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
 for (const f of ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'preview.png']) copyFileSync(join(HERE, 'pictures', f), join(OUT, 'a', f))
 writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({ name: 'Guftagu', short_name: 'Guftagu', id: '/', start_url: '/', scope: '/', display: 'standalone', background_color: '#faf6ee', theme_color: '#1f3a4d', description: 'Real people talking in everyday Hindi and Urdu',
   icons: [{ src: '/a/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/a/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/a/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }))
@@ -145,8 +147,10 @@ page('smalltalk.html', '/smalltalk', 'What you\'ve learned about people · Gufta
 page('say.html', '/say', 'Say what you know by ear · Guftagu', 'Say Hindi and Urdu words you know by ear, up to three tries each, and hear yourself beside a speaker. The recording never leaves the page.', 'Say what you know by ear')
 page('meeting.html', '/meeting', 'Meet new people · Guftagu', 'Ideas for meeting people who speak Hindi or Urdu, for where you live, and something to say.', 'Meet new people')
 page('alone.html', '/alone', 'Learning on your own · Guftagu', 'What takes the place of a guide at each level of Hindi and Urdu, and how to find people to talk to.', 'Learning on your own')
+page('passon.html', '/passon', 'Tell it to many people · Guftagu', 'Tell the same story in Hindi or Urdu to one person after another, and keep track of who has heard it.', 'Tell it to many people')
 page('groups.html', '/groups', 'Join a group · Guftagu', 'How to find a group that does something you like in Hindi or Urdu, and take part: first listening, then small jobs, then talking.', 'Join a group')
 page('week.html', '/week', 'Your week in the language · Guftagu', 'See which parts of your week could be lived in Hindi or Urdu, and choose small changes to try.', 'Your week in the language')
+page('room.html', '/room', 'Making room in the week · Guftagu', 'Ideas for giving Hindi or Urdu more of your week, at home, at work, in your studies and with friends: for you, your family or your team.', 'Making room in the week')
 page('partner.html', '/partner', 'Half the facts each · Guftagu', 'Each person sees half the facts on their own screen, with no login or install.', 'Half the facts each')
 for (const [p, title, about] of [['tell', 'Tell me about your day', 'Talk for a minute or two in Hindi or Urdu, listen back, and say one thing better. The recording stays in your browser.'], ['told', 'Recordings of you', 'What you have told in Hindi and Urdu, kept only in this browser.'], ['topics', 'Things to talk about', 'Tell the same story three times in Hindi or Urdu, and hear it get easier.'],
   ['life', 'Three stories from your life', 'Three stories to tell now and again every three months, to hear how far you have come.'], ['asking', 'Ask someone about their life', 'Questions that open up a life story in Hindi or Urdu, and the way through the answer, one step at a time.'],
@@ -164,6 +168,8 @@ page('studio.html', '/studio', 'Private recording studio · Guftagu', 'Record or
 page('sketches.html', '/sketches', 'Sketch a life story · Guftagu', 'Draw scenes, story frames, or a quick map while recording a personal story, stored only in this browser.', 'Sketch a life story')
 page('interviews.html', '/interviews', 'Interviews & walk-of-life tours · Guftagu', 'Guided routines, shared memories, walk-of-life tours, and field listening in Hindi and Urdu.', 'Interviews & walk-of-life tours')
 for (const g of web.interviews()) page(`interview/${g.id}.html`, `/interview/${g.id}`, `${g.title} · Guftagu`, `${g.kindLabel}. Questions to ask and listen for, in everyday Hindi and Urdu.`, g.title)
+page('lookback.html', '/lookback', 'A short look back · Guftagu', 'The last five minutes of a session with someone who speaks Hindi or Urdu: what went well, and what to do next time.', 'A short look back')
+page('minutes.html', '/minutes', 'A minute of you, over the months · Guftagu', 'The same question in Hindi or Urdu every few sessions, kept only in this browser, to hear how far you have come.', 'A minute of you, over the months')
 page('acting.html', '/acting', 'Act it out · Guftagu', 'Charades in Hindi and Urdu for two: one of you acts out a feeling, a taste or a small action, and the other says what is happening.', 'Act it out')
 page('bingo.html', '/bingo', 'Number bingo · Guftagu', 'Number bingo in Hindi and Urdu for two or more people: listen for your numbers and fill your card first.', 'Number bingo')
 page('roles.html', '/roles', 'Role-plays for two · Guftagu', 'Everyday situations for two people to act out in Hindi and Urdu, each with a secret card.', 'Role-plays for two')
@@ -210,6 +216,6 @@ writeFileSync(join(OUT, 'sw.js'), await bundle(join(HERE, 'src/sw.js'), { FILES:
 copyFileSync(join(HERE, 'src/_headers'), join(OUT, '_headers'))
 
 // ---- Checks.
-const need = [...said(app), ...said(src('sessions.js')), ...said(src('sketches.js')), ...said(src('studio.js')), ...said(src('own.js')), ...said(src('partner.js')), ...said(src('way.js')), ...said(src('days.js')), ...said(src('asks.js')), ...said(src('sentences.js')), ...said(src('discuss.js')), ...said(src('helper.js')), ...said(src('pictures.js')), ...said(src('swaps.js')), ...said(src('market.js')), ...said(src('more.js')), ...said(src('play.js')), ...said(src('questions.js')), ...said(src('unseen.js')), ...said(src('acting.js')), ...said(src('groups.js')), ...said(src('snags.js')), ...said(src('pair.js')), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))], none = [...new Set(need.filter(k => !word.has(k) && k !== 'Roman'))]
+const need = [...said(app), ...said(src('sessions.js')), ...said(src('sketches.js')), ...said(src('studio.js')), ...said(src('own.js')), ...said(src('partner.js')), ...said(src('way.js')), ...said(src('days.js')), ...said(src('asks.js')), ...said(src('sentences.js')), ...said(src('discuss.js')), ...said(src('passon.js')), ...said(src('helper.js')), ...said(src('pictures.js')), ...said(src('swaps.js')), ...said(src('market.js')), ...said(src('more.js')), ...said(src('play.js')), ...said(src('questions.js')), ...said(src('unseen.js')), ...said(src('acting.js')), ...said(src('groups.js')), ...said(src('lookback.js')), ...said(src('snags.js')), ...said(src('pair.js')), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))], none = [...new Set(need.filter(k => !word.has(k) && k !== 'Roman'))]
 if (none.length) die('These texts have no line in urdu.txt:\n' + none.join('\n'))
 console.log(`${ids.length} recordings, ${readdirSync(join(OUT, 'audio')).length} sound files, for ${SITE}`)

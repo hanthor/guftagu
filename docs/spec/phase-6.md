@@ -56,11 +56,11 @@ The car mechanic, the hairdresser, a wedding speech. Learner first, then guide, 
 
 ### P6-06 · Making room in the week
 - Must: ideas for home, work, study and friends, for one person or a family or a team, one at a time.
-- Status: partial
+- Must: what they take up joins the changes they're trying in their week (P4-13), with no score.
+- Status: built
 - Owner: content
 - Needs: P4-13
-- Have: core/src/commonMain/kotlin/app/guftagu/Sprints.kt
-- Gap: A short list, for one person living abroad.
+- Have: app/src/main/assets/languages/ur/week.txt#family-guest, core/src/commonMain/kotlin/app/guftagu/Week.kt#enum class RoomFor, ui/src/commonMain/kotlin/app/guftagu/WeekScreen.kt#fun RoomScreen, core/src/commonTest/kotlin/app/guftagu/WeekTest.kt#roomIsMadeOneIdeaAtATime, ui/src/jvmTest/kotlin/app/guftagu/WeekScreensTest.kt#aFamilyMakesRoomOneIdeaAtATime, web/test/week.test.mjs
 - Source: Phase 6 guide, a hundred waking hours
 
 ### P6-07 · Becoming someone's guide

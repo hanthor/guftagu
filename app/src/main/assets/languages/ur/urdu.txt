@@ -4615,6 +4615,19 @@ It's part of my week now | اب یہ میرے ہفتے کا حصہ ہے | अब
 How is it going? | کیسا چل رہا ہے؟ | कैसा चल रहा है?
 What was easy, what was hard, who was there | کیا آسان تھا، کیا مشکل، ساتھ کون تھا | क्या आसान था, क्या मुश्किल, साथ कौन था
 Let it go | اسے چھوڑ دیجیے | इसे छोड़ दीजिए
+Making room in the week | ہفتے میں جگہ نکالنا | हफ़्ते में जगह निकालना
+Bigger changes, one at a time: for you, your family or your team | بڑی تبدیلیاں، ایک وقت میں ایک: آپ کے، گھر والوں یا ساتھیوں کے لیے | बड़े बदलाव, एक समय में एक: आपके, घरवालों या साथियों के लिए
+You're awake for about a hundred hours a week. One change can give a few more of them to the language, and to the people who speak it. | آپ ہفتے میں کوئی سو گھنٹے جاگتے ہیں۔ ایک تبدیلی سے ان میں سے کچھ اور گھنٹے اس زبان اور اس کے بولنے والوں کو مل سکتے ہیں۔ | आप हफ़्ते में कोई सौ घंटे जागते हैं। एक बदलाव से उनमें से कुछ और घंटे इस भाषा और उसे बोलनेवालों को मिल सकते हैं।
+Whose week is it? | کس کا ہفتہ؟ | किसका हफ़्ता?
+Just me | بس میرا | बस मेरा
+My team | میرے ساتھ کام کرنے والوں کا | मेरे साथ काम करनेवालों का
+Where could there be room? | جگہ کہاں نکل سکتی ہے؟ | जगह कहाँ निकल सकती है?
+Anywhere in the week | ہفتے میں کہیں بھی | हफ़्ते में कहीं भी
+Study | پڑھائی | पढ़ाई
+Friends | دوست | दोस्त
+The first step | پہلا قدم | पहला क़दम
+Another idea | کوئی اور خیال | कोई और ख़याल
+You've taken up everything here. Look at another part of the week, or come back later. | یہاں کی ہر بات آپ نے چن لی ہے۔ ہفتے کا کوئی اور حصہ دیکھیے، یا بعد میں آئیے۔ | यहाँ की हर बात आपने चुन ली है। हफ़्ते का कोई और हिस्सा देखिए, या बाद में आइए।
 
 # a picture story told in the past
 A picture story, told in the past | تصویروں کی کہانی، شروع سے آخر تک | तस्वीरों की कहानी, शुरू से आख़िर तक
@@ -5229,6 +5242,39 @@ They come back in Recall, each with the line you read it in. | یہ ”یاد ک
 Something easier | کچھ آسان | कुछ आसान
 More like this | ایسا ہی کچھ اور | ऐसा ही कुछ और
 Something harder | کچھ مشکل | कुछ मुश्किल
+Tell it to many people | بہت سے لوگوں کو سنائیے | बहुत से लोगों को सुनाइए
+The same story gets better with every person you tell | ایک ہی بات ہر نئے شخص کو سنانے سے بہتر ہوتی جاتی ہے | एक ही बात हर नए व्यक्ति को सुनाने से बेहतर होती जाती है
+Tell this to someone new | یہ کسی نئے شخص کو سنائیے | यह किसी नए व्यक्ति को सुनाइए
+Tell a story to a friend, then to a neighbour, then to someone at work. By the fifth person it comes easily. | کوئی بات پہلے ایک دوست کو سنائیے، پھر پڑوسی کو، پھر کام پر کسی کو۔ پانچویں شخص تک وہ آسانی سے نکلنے لگتی ہے۔ | कोई बात पहले एक दोस्त को सुनाइए, फिर पड़ोसी को, फिर काम पर किसी को। पाँचवें व्यक्ति तक वह आसानी से निकलने लगती है।
+Your own stories | آپ کی اپنی کہانیاں | आपकी अपनी कहानियाँ
+A story you'd like to tell | کوئی بات جو آپ سنانا چاہیں | कोई बात जो आप सुनाना चाहें
+Stories people told you | جو باتیں لوگوں نے آپ کو سنائیں | जो बातें लोगों ने आपको सुनाईं
+None of these is suggested until you've said that you may tell it. | جب تک آپ نہ کہیں کہ یہ سنائی جا سکتی ہے، ان میں سے کوئی تجویز نہیں کی جاتی۔ | जब तक आप न कहें कि यह सुनाई जा सकती है, इनमें से कोई सुझाई नहीं जाती।
+May you pass this on? | کیا یہ آگے سنائی جا سکتی ہے؟ | क्या यह आगे सुनाई जा सकती है?
+Private | نجی | निजी
+People who've heard it: %d | جتنے لوگ سن چکے ہیں: %d | जितने लोग सुन चुके हैं: %d
+Would they mind if others heard this? | اگر اور لوگ یہ سنیں تو کیا انھیں برا لگے گا؟ | अगर और लोग यह सुनें तो क्या उन्हें बुरा लगेगा?
+It's their story. Ask them, and if you aren't sure, keep it private. | یہ ان کی بات ہے۔ ان سے پوچھیے، اور یقین نہ ہو تو اسے نجی رکھیے۔ | यह उनकी बात है। उनसे पूछिए, और यक़ीन न हो तो इसे निजी रखिए।
+What you'll call it, with no names in it | آپ اسے کیا کہیں گے، بغیر کسی نام کے | आप इसे क्या कहेंगे, बिना किसी नाम के
+Their name is in that. Leave it out. | اس میں ان کا نام ہے۔ اسے نکال دیجیے۔ | इसमें उनका नाम है। उसे निकाल दीजिए।
+I may tell it, without names | نام لیے بغیر سنائی جا سکتی ہے | नाम लिए बिना सुनाई जा सकती है
+Keep it private | اسے نجی رکھیے | इसे निजी रखिए
+This one is private, so it's never suggested. | یہ نجی ہے، اس لیے کبھی تجویز نہیں کی جاتی۔ | यह निजी है, इसलिए कभी सुझाई नहीं जाती।
+It isn't private after all | یہ اصل میں نجی نہیں ہے | यह असल में निजी नहीं है
+Leave out names and places, and don't tell it to anyone who could guess whose it is. | نام اور جگہیں مت بتائیے، اور کسی ایسے شخص کو مت سنائیے جو سمجھ جائے کہ یہ کس کی بات ہے۔ | नाम और जगहें मत बताइए, और किसी ऐसे व्यक्ति को मत सुनाइए जो समझ जाए कि यह किसकी बात है।
+Five people have heard it, and it's really yours now. Tell it whenever you like. | پانچ لوگ یہ سن چکے ہیں، اور اب یہ سچ مچ آپ کی ہو گئی ہے۔ جب جی چاہے سنائیے۔ | पाँच लोग यह सुन चुके हैं, और अब यह सचमुच आपकी हो गई है। जब जी चाहे सुनाइए।
+To begin with | شروع میں | शुरू में
+And afterwards | اور بعد میں | और बाद में
+Who did you tell? | آپ نے کس کو سنایا؟ | आपने किसको सुनाया?
+I've told them | میں نے سنا دیا | मैंने सुना दिया
+They haven't heard it yet: | انھوں نے ابھی نہیں سنا: | इन्होंने अभी नहीं सुना:
+Yesterday | کل | कल
+Who has heard it | کس کس نے سنا ہے | किस-किसने सुना है
+Your guide heard it first. | سب سے پہلے آپ کے رہنما نے سنا۔ | सबसे पहले आपके रहनुमा ने सुना।
+Practise it with your guide | رہنما کے ساتھ اس کی مشق کیجیے | रहनुमा के साथ इसका अभ्यास कीजिए
+Tell it, and hear how they'd tell it | سنائیے، اور سنیے کہ وہ اسے کیسے سناتے ہیں | सुनाइए, और सुनिए कि वे इसे कैसे सुनाते हैं
+Hear it again first | پہلے پھر سے سنیے | पहले फिर से सुनिए
+Who has heard what stays on this device only, and out of every backup. | کس نے کیا سنا، یہ صرف اسی آلے پر رہتا ہے اور کسی بیک اپ میں نہیں جاتا۔ | किसने क्या सुना, यह सिर्फ़ इसी डिवाइस पर रहता है और किसी बैकअप में नहीं जाता।
 Join a group | کسی گروپ میں شامل ہوں | किसी ग्रुप में शामिल हों
 Find people who do what you like, and become one of them | جو آپ کو پسند ہے وہی کرنے والے ڈھونڈیے، اور ان میں شامل ہو جائیے | जो आपको पसंद है वही करनेवाले ढूँढिए, और उनमें शामिल हो जाइए
 Your groups: %d | آپ کے گروپ: %d | आपके ग्रुप: %d
@@ -5271,3 +5317,23 @@ A school, a clinic, food for those who need it | اسکول، کلینک، ضر�
 The news, old friends, the same table each day | خبریں، پرانے دوست، روز وہی میز | ख़बरें, पुराने दोस्त, रोज़ वही मेज़
 Films, games, cars, cats: whatever it is | فلمیں، کھیل، گاڑیاں، بلیاں: جو بھی ہو | फ़िल्में, खेल, गाड़ियाँ, बिल्लियाँ: जो भी हो
 How was it this time? | اس بار کیسا رہا؟ | इस बार कैसा रहा?
+A short look back | آخر میں دو باتیں | आख़िर में दो बातें
+Look back together | آج کی ملاقات پر دو باتیں | आज की मुलाक़ात पर दो बातें
+After a session: what went well, what next, and now and then a minute of you | ملاقات کے بعد: کیا اچھا رہا، آگے کیا کریں، اور کبھی کبھی آپ کی ایک منٹ کی ریکارڈنگ | मुलाक़ात के बाद: क्या अच्छा रहा, आगे क्या करें, और कभी-कभी आपकी एक मिनट की रिकॉर्डिंग
+Use any language you both know. | جو زبان آپ دونوں جانتے ہوں، اس میں بات کیجیے۔ | जो भाषा आप दोनों जानते हों, उसमें बात कीजिए।
+Five minutes at most. Left: %s | زیادہ سے زیادہ پانچ منٹ۔ باقی: %s | ज़्यादा से ज़्यादा पाँच मिनट। बाक़ी: %s
+That's five minutes. Finish here, or go back to the language. | پانچ منٹ ہو گئے۔ یہیں ختم کیجیے، یا پھر اسی زبان میں بات کیجیے جو آپ سیکھ رہے ہیں۔ | पाँच मिनट हो गए। यहीं ख़त्म कीजिए, या फिर उसी भाषा में बात कीजिए जो आप सीख रहे हैं।
+You'll see it when you next sit down together. | جب آپ دونوں پھر بیٹھیں گے تو یہ سامنے ہوگا۔ | जब आप दोनों फिर बैठेंगे तो यह सामने होगा।
+Your guide says it for you. One or two things are enough. | آپ کے رہنما وہ بات کہہ کر سنائیں گے۔ ایک دو باتیں کافی ہیں۔ | आपके रहनुमा वह बात कहकर सुनाएँगे। एक-दो बातें काफ़ी हैं।
+Last time you wanted to do this next | پچھلی بار آپ نے سوچا تھا کہ اب یہ کریں گے | पिछली बार आपने सोचा था कि अब यह करेंगे
+A minute of you | آپ کا ایک منٹ | आपका एक मिनट
+A minute of you, over the months | آپ کا ایک منٹ، مہینہ بہ مہینہ | आपका एक मिनट, महीना-दर-महीना
+The same question each time, to hear how far you've come | ہر بار وہی سوال، تاکہ سن سکیں کہ آپ کہاں تک پہنچے | हर बार वही सवाल, ताकि सुन सकें कि आप कहाँ तक पहुँचे
+Every few sessions, the same question. Months from now you'll hear how far you've come. | ہر چند ملاقاتوں کے بعد وہی سوال۔ کچھ مہینوں بعد آپ سنیں گے کہ کہاں تک پہنچے۔ | हर कुछ मुलाक़ातों के बाद वही सवाल। कुछ महीनों बाद आप सुनेंगे कि कहाँ तक पहुँचे।
+Record your minute | اپنا ایک منٹ ریکارڈ کیجیے | अपना एक मिनट रिकॉर्ड कीजिए
+The latest | سب سے نئی | सबसे नई
+In between | بیچ کی | बीच की
+Listen closely, or delete it | غور سے سنیے، یا مٹا دیجیے | ग़ौर से सुनिए, या मिटा दीजिए
+Listen for what comes more easily now. No score, just you. | سنیے کہ اب کیا زیادہ آسانی سے آتا ہے۔ کوئی نمبر نہیں، بس آپ۔ | सुनिए कि अब क्या ज़्यादा आसानी से आता है। कोई नंबर नहीं, बस आप।
+After a few more sessions there's another, and you can hear both. | چند اور ملاقاتوں کے بعد ایک اور ہوگی، پھر دونوں سن سکیں گے۔ | कुछ और मुलाक़ातों के बाद एक और होगी, फिर दोनों सुन सकेंगे।
+Nothing here yet. At the end of a session with your guide, you talk for a minute. | ابھی یہاں کچھ نہیں۔ رہنما کے ساتھ ملاقات کے آخر میں آپ ایک منٹ بولیں گے۔ | अभी यहाँ कुछ नहीं। रहनुमा के साथ मुलाक़ात के आख़िर में आप एक मिनट बोलेंगे।

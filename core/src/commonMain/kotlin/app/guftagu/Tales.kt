@@ -115,7 +115,7 @@ object Tales {
         else -> "Tell all of it, the hard parts too. Where a word is missing, find it together and go on."
     }
     /** How long the answer to [round] may be recorded for, in seconds. */
-    fun most(round: String, store: Store) = if (round.startsWith(ROUND) && store.tales[round.removePrefix(ROUND).substringBefore('-')]?.kind?.stretch == true) TALK_MOST else Telling.MOST
+    fun most(round: String, store: Store) = if (round.startsWith(ROUND) && store.tales[round.removePrefix(ROUND).substringBefore('-')]?.kind?.stretch == true) TALK_MOST else if (round == LookBack.ASK.id) LookBack.MINUTE else Telling.MOST
 
     /** What the learner is asked at the start of part [n], for a kind whose questions don't depend on the subject. */
     fun ask(kind: TaleKind, n: Int) = when (kind) {

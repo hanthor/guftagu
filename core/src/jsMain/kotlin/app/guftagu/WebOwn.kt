@@ -8,7 +8,7 @@ import kotlin.js.json
  * The sound itself is in the browser's own storage and never comes through here: [holds] only says which recordings there are.
  */
 @JsExport
-class WebOwn internal constructor(private val store: Store, private val content: Content, private val say: (String, Array<Any>) -> String) {
+class WebOwn internal constructor(private val store: Store, private val content: Content, private val people: () -> People, private val passed: () -> PassedOn, private val say: (String, Array<Any>) -> String) {
     private val set get() = store.settings
     private fun tr(en: String, vararg args: Any) = say(en, arrayOf(*args))
     private fun Line.data(): dynamic = json("ur" to ur, "hi" to hi, "ro" to ro, "en" to en, "man" to man)
@@ -32,7 +32,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
     private fun Held.data(): dynamic = json("id" to id, "title" to title, "speaker" to speaker, "seconds" to seconds)
 
     // ---- Telling something oneself.
-    private fun asked(id: String?): Prompt? = content.prompts.find { it.id == id } ?: Life.STORIES.find { it.id == id } ?: content.real.prompts.find { it.id == id } ?: Telling.PROMPTS.find { it.id == id }
+    private fun asked(id: String?): Prompt? = content.prompts.find { it.id == id } ?: Life.STORIES.find { it.id == id } ?: LookBack.ASK.takeIf { it.id == id } ?: content.real.prompts.find { it.id == id } ?: Telling.PROMPTS.find { it.id == id }
         ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Retellings.asked(id) ?: Tales.asked(id.orEmpty(), store, content)
     private fun about(t: Telling): Line = you((asked(t.round)?.line) ?: (content.topics.getOrNull(t.topic) ?: Telling.DAY).line)
     private fun whenSaid(t: Telling) = store.day().let { today -> (if (today - t.day in 1..6) tr(WEEK[((t.day + 3) % 7).toInt()]) else ago(t.day)) + " · " + clock(t.seconds) }
@@ -76,8 +76,8 @@ class WebOwn internal constructor(private val store: Store, private val content:
             "slips" to Slip.entries.data { json("id" to it.name, "label" to tr(it.label)) },
             "first" to first?.let { short(it) }, "later" to later?.let { short(it) }, "meant" to meant(Sentences.meant(all, t, before = true)), "ready" to Sentences.ready(t), "sentences" to (if (t.said.isNotEmpty()) 2 else if (t.far > 0) 1 else 0), "over" to Sentences.over(t),
             // Said once and with nothing to mend, it can still be told again on a later day; the three stories wait their three months.
-            "again" to (latest && t.day < store.day() && !Sentences.ready(t) && !life),
-            "hope" to if (first != null || later != null || Sentences.ready(t)) "" else tr(if (life) "In three months you can tell it again, and hear both." else "Tell it again to hear both."))
+            "again" to (latest && t.day < store.day() && !Sentences.ready(t) && !life && !LookBack.holds(t)),
+            "hope" to if (first != null || later != null || Sentences.ready(t)) "" else tr(if (LookBack.holds(t)) "After a few more sessions there's another, and you can hear both." else if (life) "In three months you can tell it again, and hear both." else "Tell it again to hear both."))
     }
     /** The sound that a helper made of [x], as the browser keeps it, or null if they made none. */
     private fun sound(t: Telling, x: Sentence): dynamic = if (x.voice > 0) json("file" to Sentences.file(t, x), "day" to x.day.toDouble(), "seconds" to x.voice) else null
@@ -126,6 +126,21 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun topic(n: Int): dynamic = content.topics.getOrNull(n)?.let { json("line" to you(it.line).data(), "helpers" to it.helpers.data { h -> tr(h) }) }
     fun topicDone(n: Int) = store.finish("topic:$n")
     fun prompts(): Array<Any?> = Telling.PROMPTS.data { json("id" to it.id, "gist" to gist(it.line), "done" to ("tell-prompt:${it.id}" in store.finished)) }
+
+    // ---- The end of a session: what went well and what next, and now and then a minute of the learner.
+    fun looked() = LookBack.done(store)
+    /** What the pair wanted to do this time, or "". */
+    fun wanted() = LookBack.wanted(store)
+    /** For the page where they look back. The two have sat down together, whatever comes of it. */
+    fun lookBack(): dynamic { LookBack.met(store); val l = store.looks[store.day()]
+        return json("guide" to LookBack.GUIDE.data(), "asks" to LookBack.QUESTIONS.data { (id, q) -> json("id" to id, "gist" to gist(q), "line" to q.data()) }, "well" to l?.well.orEmpty(), "next" to l?.next.orEmpty(),
+            "most" to LookBack.MOST, "letters" to LookBack.LETTERS, "minute" to (LookBack.due(store) || LookBack.today(store) != null)) }
+    fun lookKept(well: String, next: String) = LookBack.keep(store, well, next)
+    fun lookDone() = LookBack.finish(store)
+    /** What to talk about for a minute, every minute so far with the earliest first, today's if there is one, and the name for the next one's sound. */
+    fun minutes(): dynamic = LookBack.today(store).let { now -> json("line" to you(LookBack.ASK.line).data(), "gist" to gist(you(LookBack.ASK.line)), "most" to LookBack.MINUTE, "all" to LookBack.minutes(store).data { short(it) }, "today" to now?.let { short(it) }, "file" to (now?.file ?: nextFile())) }
+    /** Keeps the minute just recorded, whose sound is already stored. Another try on the same day takes the place of the first. */
+    fun minute(seconds: Double) { val new = LookBack.minute(store, seconds.toFloat()); store.tell(LookBack.today(store)?.copy(seconds = new.seconds, marks = emptyList(), text = "", byPhone = false, fixes = emptyList(), said = emptyList(), far = 0f) ?: new); store.finish("tell") }
 
     // ---- Three stories from the learner's life.
     fun life(): Array<Any?> = Life.STORIES.data { p -> val last = Life.last(store.told.values, p); val wait = Life.wait(store.told.values, p, store.day()).toInt()
@@ -280,7 +295,33 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun taleClear(id: String) { store.tales[id]?.part?.story?.takeIf { it in held }?.let { store.finish("clip:$it") }; store.part(id) { it.copy(clear = true) } }
     fun taleOn(id: String) { store.tales[id]?.let { if (Tales.goesOn(it, stories)) store.tale(Tales.goOn(it)) } }
     fun taleOver(id: String, over: Boolean) { store.tales[id]?.let { store.tale(it.copy(over = over)) } }
-    fun untale(id: String) = store.untale(id)
+    fun untale(id: String) { store.untale(id); passed().forget("tale:$id") }
+
+    // ---- The same story for one person after another.
+    private fun tellable() = PassOn.all(store, stories.filter { held[it.id]?.apart != true }, passed())
+    private fun called(t: Tellable) = if (t.theirs && t.open) t.going.name else t.tale?.let(::titled) ?: t.story!!.toClip().title
+    private fun Tellable.row(): dynamic = json("key" to key, "name" to called(this), "enough" to (people >= PassOn.PEOPLE), "sub" to
+        if (private) tr("Private") else if (undecided) tr("May you pass this on?") else if (people == 0) tr("Not told yet") else tr("People who've heard it: %d", people) + (last?.let { " · " + ago(it) } ?: ""))
+    fun passOn(): dynamic { val all = tellable(); val due = PassOn.due(all, store.day()).firstOrNull(); val rest = all - setOfNotNull(due)
+        return json("due" to due?.row(), "mine" to rest.filter { !it.theirs }.data { it.row() }, "theirs" to rest.filter { it.theirs }.data { it.row() }, "most" to Tales.LETTERS) }
+    /** Whether Today may suggest something. If so, [passToday] says what, or null, once the recordings are known. */
+    fun passTime() = PassOn.time(store) && (store.tales.isNotEmpty() || passed().all.isNotEmpty())
+    fun passToday(): dynamic = PassOn.today(tellable(), store)?.row()
+    fun passLater() = store.pass(PassOn.PAGE)
+    fun passOne(key: String): dynamic = tellable().find { it.key == key }?.let { t ->
+        json("key" to key, "name" to called(t), "private" to t.private, "undecided" to t.undecided, "theirs" to t.theirs, "enough" to (t.people >= PassOn.PEOPLE), "guided" to t.guided, "tale" to t.tale?.id,
+            "begin" to you(if (t.theirs) PassOn.THEIRS else PassOn.MINE).data(), "after" to PassOn.AFTER.data(), "others" to PassOn.others(t, people(), passed()).take(6).toTypedArray(),
+            "told" to t.going.told.withIndex().sortedByDescending { it.value.day }.data { (n, h) -> json("n" to n, "who" to h.who, "when" to ago(h.day)) }, "most" to Tales.LETTERS, "long" to Meeting.WHO)
+    }
+    private fun teller(key: String) = held[key.removePrefix("story:")]?.speaker.orEmpty()
+    fun passNames(key: String, name: String) = PassOn.names(name, teller(key))
+    fun passAllow(key: String, name: String) = passed().allow(key, name, teller(key))
+    fun passClose(key: String) = passed().close(key)
+    fun passReopen(key: String) = passed().reopen(key)
+    fun passTold(key: String, who: String, daysAgo: Int) = PassOn.told(key, who, store.day() - daysAgo, passed(), store)
+    fun passUntold(key: String, n: Int) = passed().untold(key, n)
+    /** A recording was deleted, and what was decided about it goes too. */
+    fun passForget(recording: String) = passed().forget(PassOn.key(recording))
 
     // ---- Everyday events, and the lists a pair keeps to choose from.
     private fun row(l: OnList): dynamic = json("id" to l.id, "name" to if (Lists.own(l.id)) l.guide.line.en else gist(l.guide.line), "told" to l.told, "begun" to l.begun, "list" to tr(l.kind.label), "step" to (l.next ?: l.kind.first).name, "next" to tr(Lists.step(l.kind, l.next ?: l.kind.first).label),

@@ -125,6 +125,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     "stories3" -> LifeScreen(env, go)
                     "life" -> Life.STORIES.first { it.id == arg }.let { p -> TellScreen(env, remember { Life.last(env.store.told.values, p) }, go, p) }
                     TOGETHER -> TogetherScreen(env, open = go)
+                    LookBack.PAGE -> LookBackScreen(env, arg == LookBack.TWO, go)
+                    LookBack.MINUTES -> MinutesScreen(env, go)
                     Sessions.PAGE -> if (arg == "all") SessionListScreen(env, go) else SessionScreen(env, null, go)
                     Sessions.ONE -> arg.substringBefore(':').toIntOrNull()?.takeIf { it in 1..Sessions.COUNT }.let { n -> val part = arg.substringAfter(':', "")
                         if (n == null || part.isEmpty()) SessionScreen(env, n, go) else if (part == CHOOSE) SessionChoiceScreen(env, n) else SessionPartScreen(env, n, part, go) }
@@ -205,12 +207,14 @@ import androidx.compose.ui.unit.LayoutDirection
                     Ways.SETTING -> SettingScreen(env, Ways.setting(arg) ?: TalkSetting.SHOP, go)
                     Tales.PAGE -> TaleKind.entries.find { it.wire == arg }?.let { TaleKindScreen(env, it, go) } ?: TalesScreen(env, go)
                     Tales.ONE -> if (arg.endsWith(":${Tales.SELF}")) env.store.tales[arg.substringBefore(':')]?.let { Tales.prompt(it, env.content) }?.let { TellScreen(env, null, go, it) } ?: TalesScreen(env, go) else TaleScreen(env, arg.substringBefore(':'), TaleStep.entries.getOrNull(arg.substringAfter(':', "").toIntOrNull() ?: -1), go)
+                    PassOn.PAGE -> if (arg.isEmpty()) PassOnScreen(env, go) else PassOneScreen(env, arg, go)
                     SmallTalk.PAGE -> SmallNotesScreen(env)
                     Meeting.PAGE -> MeetingScreen(env, go)
                     Alone.PAGE -> AloneScreen(env, go)
                     "part" -> PartScreen(env, arg, go, env.back)
                     Meeting.ONE -> MetScreen(env, arg.toIntOrNull() ?: 0)
                     Week.PAGE -> WeekPart.entries.find { it.wire == arg }?.let { WeekPartScreen(env, it, go) } ?: WeekScreen(env, go)
+                    Week.ROOM -> RoomScreen(env, go)
                     Week.ONE -> env.week.changes.find { it.id == arg.toIntOrNull() }?.let { WeekChangeScreen(env, it) } ?: WeekScreen(env, go)
                     Groups.PAGE -> Groups.kind(arg)?.let { FindGroupScreen(env, it, go) } ?: GroupsScreen(env, go)
                     Groups.ONE -> env.groups.all.find { it.id == arg.toIntOrNull() }?.let { GroupScreen(env, it.id, go) } ?: GroupsScreen(env, go)

@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 
-private fun Env.asked(id: String?) = content.prompts.find { it.id == id } ?: Life.STORIES.find { it.id == id } ?: content.real.prompts.find { it.id == id } ?: Telling.PROMPTS.find { it.id == id }
+private fun Env.asked(id: String?) = content.prompts.find { it.id == id } ?: Life.STORIES.find { it.id == id } ?: LookBack.ASK.takeIf { it.id == id } ?: content.real.prompts.find { it.id == id } ?: Telling.PROMPTS.find { it.id == id }
     ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Retellings.asked(id) ?: Tales.asked(id.orEmpty(), store, content)
 internal fun Env.about(t: Telling?) = you(asked(t?.round)?.line ?: (content.topics.getOrNull(t?.topic ?: -1) ?: Telling.DAY).line)
 /** "Mon · 1:20" for the past week, and how long ago for older ones. */
@@ -33,7 +33,7 @@ internal fun Env.about(t: Telling?) = you(asked(t?.round)?.line ?: (content.topi
 /** The learner's recording as a clip, so that the same player can play it. */
 internal fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.seconds, emptyList(), emptyList(), emptyList(), emptyList(), file = voiceNote.path(t.file))
 
-@Composable private fun Mine(env: Env, t: Telling) =
+@Composable internal fun Mine(env: Env, t: Telling) =
     if (env.voiceNote.has(t.file)) PlayBar(env, remember(t.id, t.seconds) { env.clip(t) }) else Quiet("This recording isn't on the phone any more.")
 
 /** The card for this in the Library, with what has been recorded so far. */
@@ -178,9 +178,9 @@ private const val TELL = "tell"
         }
         if (first != null) Quiet("Listen for what came more easily this time, and for one thing you'd still say better.")
         if (later != null) Panel { Text(tr("When you said it again"), style = MaterialTheme.typography.titleMedium); Quiet(whenSaid(env, later)); Mine(env, later) }
-        else if (first == null && !Sentences.ready(t)) Quiet(if (Life.holds(t)) "In three months you can tell it again, and hear both." else if (t.day == s.day()) "Tomorrow you can tell it again from the Today page, and hear both." else "Tell it again to hear both.")
+        else if (first == null && !Sentences.ready(t)) Quiet(if (LookBack.holds(t)) "After a few more sessions there's another, and you can hear both." else if (Life.holds(t)) "In three months you can tell it again, and hear both." else if (t.day == s.day()) "Tomorrow you can tell it again from the Today page, and hear both." else "Tell it again to hear both.")
         if (latest) Mend(env, t.fixes, t.id, { s.tell(t.copy(fixes = it)) }, Telling.FIXES - t.said.count { it.next }) { env.clips.stop(); open("look") }
-        if (latest && t.day < s.day() && !Sentences.ready(t) && !Life.holds(t)) OutlinedButton({ again() }) { Text(tr("Tell it again")) }
+        if (latest && t.day < s.day() && !Sentences.ready(t) && !Life.holds(t) && !LookBack.holds(t)) OutlinedButton({ again() }) { Text(tr("Tell it again")) }
         TextButton({ sure = true }) { Text(tr("Delete this recording")) }
     }
     if (sure) AlertDialog({ sure = false }, title = { Text(tr("Delete this recording?")) }, text = { Text(tr("What you wrote down for it goes too.")) },
@@ -260,6 +260,7 @@ private const val TELL = "tell"
 /** Everything the learner has recorded about their days, newest first. */
 @Composable fun TellingsScreen(env: Env, open: (String) -> Unit) = Page("Recordings of you", env) {
     val all = env.store.told.values.sortedByDescending { it.id }
+    if (all.any(LookBack::holds)) MinutesEntry(env, open)
     if (all.isEmpty()) Quiet("Nothing here yet.")
     else Quiet("They stay on this phone until you delete them, and phone backups leave them out.")
     all.forEach { t -> Entry(env.gist(env.about(t)), null, whenSaid(env, t) + if (t.first > 0) " · " + tr("told again") else "", false) { open("told:${t.id}") } }

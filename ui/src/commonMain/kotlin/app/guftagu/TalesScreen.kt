@@ -13,7 +13,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 
 /** What [t] is called: in the pair's own words, or in the language of the app. */
-@Composable private fun titled(env: Env, t: Tale): String = Tales.story(t, env.content)?.let { tr(it.title) } ?: Tales.title(t, env.content)?.let { env.gist(env.you(it)) } ?: tr(t.kind.label)
+@Composable internal fun titled(env: Env, t: Tale): String = Tales.story(t, env.content)?.let { tr(it.title) } ?: Tales.title(t, env.content)?.let { env.gist(env.you(it)) } ?: tr(t.kind.label)
 /** What to do next with it, or how it stands when there is nothing. */
 @Composable private fun standing(env: Env, t: Tale): String {
     val stories = env.privateLibrary.stories
@@ -160,11 +160,11 @@ private fun Env.stretching() = store.tales.values.filter { it.kind.stretch || it
         if (t.kind.stretch && next == TaleStep.RECORD) TextButton({ s.part(t.id) { it.copy(clear = true) } }) { Text(tr("Go on without a recording")) }
         if (goesOn) OutlinedButton({ s.tale(t.copy(over = true)) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr(if (news) "Nobody talks about it any more" else if (t.kind.stretch) "We've finished with this subject" else "That was the end of the story")) }
         if (t.over) OutlinedButton({ s.tale(t.copy(over = false)) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("There's more to it after all")) }
-        if (Tales.done(t, stories) || goesOn) Quiet("Now tell it to someone else too. It gets better every time.")
+        if (Tales.done(t, stories) || goesOn) Entry("Now tell it to someone else too. It gets better every time.", null, "", false) { open("${PassOn.PAGE}:${PassOn.key(t)}") }
         TextButton({ going = true }) { Text(tr("Remove")) }
     }
     if (going) AlertDialog({ going = false }, title = { Text(tr("Remove this?")) }, text = { Text(tr("What you put down about it goes. The recordings stay.")) },
-        confirmButton = { TextButton({ going = false; s.untale(t.id); env.back() }) { Text(tr("Remove")) } },
+        confirmButton = { TextButton({ going = false; s.untale(t.id); env.passed.forget(PassOn.key(t)); env.back() }) { Text(tr("Remove")) } },
         dismissButton = { TextButton({ going = false }) { Text(tr("Cancel")) } })
 }
 
