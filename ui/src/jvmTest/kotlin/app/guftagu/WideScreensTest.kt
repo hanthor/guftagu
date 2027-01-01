@@ -60,6 +60,14 @@ class WideScreensTest {
         size = 360 to 760; ui.waitForIdle(); assertTrue(at(hasText("Is that true?")).top >= at(picture).bottom); shot("${YesNo.KEY}-phone")
     }
 
+    @Test fun questionsHaveTheirPicturesBesideThem() {
+        val journey = SemanticsMatcher("a journey") { n -> n.config.getOrElse(SemanticsProperties.ContentDescription) { emptyList() }.any { it.startsWith("Journey") } }
+        mount(1280, 800); go(Questions.KEY); assertTrue(at(hasText("A question, and its answer")).left >= at(picture).right); shot(Questions.KEY)
+        go(Questions.GAME); assertTrue(at(hasText("Which journey is it? Ask.")).left >= at(journey).right); shot(Questions.GAME)
+        size = 360 to 760; ui.waitForIdle(); assertTrue(at(hasText("Which journey is it? Ask.")).top >= at(journey).bottom); shot("${Questions.GAME}-phone")
+        go(Questions.KEY); shot("${Questions.KEY}-phone")
+    }
+
     @Test fun theBigReviewFitsTabletsAndPhones() {
         store.meet(language.content.pointing.take(3).flatMap { it.items }.map { it.picture })
         val both = SemanticsMatcher("both players' pictures") { n -> n.config.getOrElse(SemanticsProperties.ContentDescription) { emptyList() }.any { it.startsWith("Player") } }

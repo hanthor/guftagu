@@ -4888,6 +4888,28 @@ About this scene | اس منظر کے بارے میں | इस सीन के 
 Tell your guide the whole story, from beginning to end, as if they hadn't seen it. | اپنے رہنما کو شروع سے آخر تک پوری کہانی سنائیے، جیسے انھوں نے دیکھی ہی نہ ہو۔ | अपने रहनुमा को शुरू से आख़िर तक पूरी कहानी सुनाइए, जैसे उन्होंने देखी ही न हो।
 Then talk about it | پھر اس پر بات کیجیے | फिर उस पर बात कीजिए
 We wrote these questions from published accounts of each story, not while watching. If a scene is different, trust the film. | یہ سوال ہم نے ہر کہانی کے شائع شدہ خلاصوں سے لکھے ہیں، فلم دیکھتے ہوئے نہیں۔ منظر الگ ہو تو فلم کی مانیے۔ | ये सवाल हमने हर कहानी के छपे हुए सारांशों से लिखे हैं, फ़िल्म देखते हुए नहीं। सीन अलग हो तो फ़िल्म की मानिए।
+Who, where, when, why? | کون، کہاں، کب، کیوں؟ | कौन, कहाँ, कब, क्यों?
+Somebody is going somewhere. Hear a question, and tap its answer. | کوئی کہیں جا رہا ہے۔ سوال سنیے، اور اس کے جواب کی تصویر دبائیے۔ | कोई कहीं जा रहा है। सवाल सुनिए, और उसके जवाब की तस्वीर दबाइए।
+Two question words to begin with, then one more at a time. | پہلے دو سوال، پھر ایک ایک کر کے اور۔ | पहले दो सवाल, फिर एक-एक करके और।
+Now you ask | اب آپ پوچھیے | अब आप पूछिए
+Six journeys, and one of them is meant. Ask until you know which. | چھ سفر ہیں، اور بات ایک ہی کی ہے۔ پوچھتے جائیے، جب تک پتا نہ چل جائے۔ | छह सफ़र हैं, और बात एक ही की है। पूछते जाइए, जब तक पता न चल जाए।
+No one question is enough. Listen to each answer, and see which pictures it leaves. | ایک سوال کافی نہیں۔ ہر جواب سنیے، اور دیکھیے کہ کون سی تصویریں بچتی ہیں۔ | एक सवाल काफ़ी नहीं। हर जवाब सुनिए, और देखिए कि कौन-सी तस्वीरें बचती हैं।
+Which picture is the answer? | جواب کس تصویر میں ہے؟ | जवाब किस तस्वीर में है?
+A question, and its answer | ایک سوال، اور اس کا جواب | एक सवाल, और उसका जवाब
+Not quite. This is the answer: | ایسا نہیں ہے۔ جواب یہ ہے: | ऐसा नहीं है। जवाब यह है:
+Say this aloud, and point at the pictures as you go. | یہ بول کر سنائیے، اور ساتھ ساتھ تصویروں پر انگلی رکھتے جائیے۔ | यह बोलकर सुनाइए, और साथ-साथ तस्वीरों पर उँगली रखते जाइए।
+Journey %d | سفر %d | सफ़र %d
+That's the one! | یہی ہے! | यही है!
+Is it this one? | کیا یہی ہے؟ | क्या यही है?
+Ask your guide | اپنے رہنما سے پوچھیے | अपने रहनुमा से पूछिए
+Which journey is it? Ask. | کون سا سفر ہے؟ پوچھیے۔ | कौन-सा सफ़र है? पूछिए।
+Your guide says whether it's the one. | آپ کے رہنما بتائیں گے کہ یہی ہے یا نہیں۔ | आपके रहनुमा बताएँगे कि यही है या नहीं।
+Your guide picks a journey and tells nobody. Ask in your own voice, and tap the picture once you're sure. Tap a question to hear how it's said. | آپ کے رہنما دل میں ایک سفر چن لیں اور کسی کو نہ بتائیں۔ آپ خود پوچھیے، اور جب یقین ہو جائے تو تصویر دبائیے۔ سوال کیسے کہتے ہیں، یہ سننے کے لیے اسے دبائیے۔ | आपके रहनुमा मन में एक सफ़र चुन लें और किसी को न बताएँ। आप ख़ुद पूछिए, और जब यक़ीन हो जाए तो तस्वीर दबाइए। सवाल कैसे कहते हैं, यह सुनने के लिए उसे दबाइए।
+Tap a question to hear it asked and answered. Once you're sure, tap the picture. | سوال دبائیے، تو سوال اور جواب دونوں سنائی دیں گے۔ جب یقین ہو جائے تو تصویر دبائیے۔ | सवाल दबाइए, तो सवाल और जवाब दोनों सुनाई देंगे। जब यक़ीन हो जाए तो तस्वीर दबाइए।
+Say the question aloud, then tap it to hear the answer. Once you're sure, tap the picture. | سوال خود بول کر پوچھیے، پھر اسے دبا کر جواب سنیے۔ جب یقین ہو جائے تو تصویر دبائیے۔ | सवाल ख़ुद बोलकर पूछिए, फिर उसे दबाकर जवाब सुनिए। जब यक़ीन हो जाए तो तस्वीर दबाइए।
+You found all %d by asking. | آپ نے پوچھ پوچھ کر سب %d ڈھونڈ لیے۔ | आपने पूछ-पूछकर सब %d ढूँढ लिए।
+Questions it took: %s | کتنے سوال لگے: %s | कितने सवाल लगे: %s
+Hear the questions again | سوال پھر سے سنیے | सवाल फिर से सुनिए
 Talks that stretch you | لمبی بات، کھل کر | लंबी बात, खुलकर
 Argue for a view, explain your work, give a short talk | اپنی رائے منوائیے، اپنا کام سمجھائیے، چھوٹی سی تقریر کیجیے | अपनी राय मनवाइए, अपना काम समझाइए, छोटी-सी तक़रीर कीजिए
 Give this twenty or thirty minutes each time you meet. Keep two or three subjects going, and come back to them for days: each day has a new question about them. | ہر ملاقات میں بیس تیس منٹ اسے دیجیے۔ دو تین موضوع ساتھ ساتھ چلائیے اور کئی دن تک انہی پر لوٹیے: ہر دن ان پر ایک نیا سوال ہے۔ | हर मुलाक़ात में बीस-तीस मिनट इसे दीजिए। दो-तीन मौज़ू साथ-साथ चलाइए और कई दिन तक उन्हीं पर लौटिए: हर दिन उन पर एक नया सवाल है।
