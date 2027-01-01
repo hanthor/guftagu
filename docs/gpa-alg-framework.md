@@ -86,7 +86,7 @@ IDs below match `ARCHETYPES` in [`tools/library/ramp_audit.py`](../tools/library
 | 17 | `3A` | `silent_cartoon_3a` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 7 | **Built** | `silent_videos.txt` (7 CC-BY Blender Studio shorts), `SilentVideoScreen` (YouTube consent + local narration + Iroh send), Web `/silent` | Optional helper live-transcription cues |
 | 18 | `3A` | `role_plays_3a` | `solo_active`, `ai_rehearsal`, `nurturer_1phone` | 16 | **Built** | `dialogues.txt` (10), `role_plays.txt` (12), `SwapScreen` (helper first, both rounds recorded), Web `/roles` and `/swaps`, AI `sla_you_play_me` | — |
 | 19 | `3A` | `input_output_flooding_3a` | `solo_input`, `solo_active` | 15 | **Built** | `real.txt` (`# form` 14 sets, `# talk` 7 sets, `# act` 5 sets); `Reach.kt` offers the forms a learner tries and misses | Have a native speaker hear the six newest sets |
-| 20 | `3B` | `host_stories_3b` | `solo_input` | 46 | Partial | `stories.txt` (9), Pratham `tales.txt` (22), `watch.txt` P3 (112 videos) | Optional multi-day English plot-preview mode before first audio listen |
+| 20 | `3B` | `host_stories_3b` | `solo_input` | 46 | Built | `stories.txt` (9), `tales.txt` (30), `watch.txt` P3 (112 videos), `core/src/texts/plots.txt` (39 plots) | Each local story's plot can be read in English, a part a day, before the story is heard |
 | 21 | `3C` | `expository_and_speed_3c` | `solo_input`, `solo_active` | 68 | **Built** | `rounds.txt` (61 prompts), P3 `voices.txt`, concrete `topics.txt` (5) | Curated 3C expository/news/movie-plot summary prompts & native-speed retell templates |
 | 22 | `4` | `life_story_conversations_4` | `world_bridge`, `nurturer_1phone`, `ai_rehearsal` | 1 | Partial | `Life.kt` (Asking + 3 stories), `LifeTalk.kt` (guided steps, and a growing list of what to ask more about), AI `sla_prepare_for_real` | `Together` Stage 4 |
 | 23 | `4` | `walk_of_life_tours_4` | `world_bridge`, `solo_input`, `nurturer_1phone` | 35 | **Built** | `interviews.txt` (14 walks of life and one for any other work, 3 Grand/Mini-Tour & 2 Lists guides), `InterviewScreen`, Web `/interviews`, `shows.txt`, P4 `voices.txt` (6) | Checked clips for `home`, `friends`, `language`, and `farewell` units |
@@ -123,7 +123,7 @@ Running `python3 tools/library/ramp_audit.py --full` audits the live repo across
 *(Interactive runtime tools such as `BarrierScreen` / Web `/partner` and `StoryStudioScreen` / Web `/studio` operate across `nurturer_2phone` and `1B`/`2B` independently of static text-item counts above.)*
 
 ### Dimension 2 — 28-archetype scorecard
-**Summary (`28` total):** `built=22` · `partial=6` · `spec=0` · `missing=0`.
+**Summary (`28` total):** `built=23` · `partial=5` · `spec=0` · `missing=0`.
 
 ### Dimension 3 — Lexical, structural, pragmatic & unit coverage
 - **Phase 1 concrete domains (`Together.kt`):** `body_actions` (19), `food_drink` (15), `home_objects` (13), `spatial_numbers` (13), `weather_nature_health` (10), `transport_places` (9), `people_social` (3). Total: **48** drawings + **32** commands + **2** greetings + **16** rescue lines.

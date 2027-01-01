@@ -6,17 +6,21 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
 /**
  * The first minutes of a meeting: today's date, time and weather, then a new question for both, whose answer the learner notes, and then an older one, if one is due.
  * [reads] is how the helper reads, or null when they have a phone of their own. It is then told what is being asked through [changed]: the question, and whether it comes again; blank at the end.
+ * With [more] they chat on, and have had the date and the weather already.
  */
-@Composable internal fun SmallTalkScreen(env: Env, title: String, reads: String?, audioFirst: Boolean = false, listenOnly: Boolean = env.settings.listenOnly, changed: (String, Boolean) -> Unit = { _, _ -> }, done: () -> Unit) {
+@Composable internal fun SmallTalkScreen(env: Env, title: String, reads: String?, audioFirst: Boolean = false, listenOnly: Boolean = env.settings.listenOnly, more: Boolean = false, changed: (String, Boolean) -> Unit = { _, _ -> }, done: () -> Unit) {
     val s = env.store; val notes = env.smallNotes
     // Before anything else, what day it is.
-    var today by rememberSaveable { mutableStateOf(When.opens(s) && env.content.numbers.isNotEmpty()) }
+    var today by rememberSaveable { mutableStateOf(!more && When.opens(s) && env.content.numbers.isNotEmpty()) }
     if (today) return TodayOpening(env, title, reads, audioFirst, listenOnly, { changed(it, false) }) { today = false }
     var ask by rememberSaveable { mutableStateOf(SmallTalk.next(s)) }
     // Chosen before anything is noted today.
@@ -30,6 +34,9 @@ import kotlinx.coroutines.delay
     var drawing by rememberSaveable { mutableStateOf(false) }
     var meaning by remember(ask, again) { mutableStateOf(false) }; var look by rememberSaveable(again) { mutableStateOf(false) }
     val id = if (again) older else ask
+    // A few minutes, and then something to do. Both questions share them, and nothing is cut off.
+    val since = rememberSaveable { now() }; var long by rememberSaveable { mutableStateOf(false) }
+    if (AfterChat.due(s) && !long) LaunchedEffect(Unit) { delay((AfterChat.CHAT * 1000L - (now() - since)).coerceAtLeast(0)); long = true }
     val question = SmallTalk.question(id)!!
     val helper = SmallTalk.helper(id, again, listenOnly)!!
 
@@ -52,6 +59,7 @@ import kotlinx.coroutines.delay
         Primary("Next", onClick = ::next)
         if (!again) TextButton({ env.speaker.stop(); SmallTalk.use(ask, s); notes.forget(ask); note = ""; drawn = ""; drawing = false; ask = SmallTalk.next(s) }, Modifier.fillMaxWidth()) { Text(tr("Another question")) }
     }) {
+        if (long) Panel(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, MaterialTheme.colorScheme.secondaryContainer) { Text(tr("That's five minutes of chat. Tap Next when you're ready: there's something to do.")) }
         if (reads != null) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(Say.HELPER.read(reads), style = MaterialTheme.typography.labelLarge)
             Helper(helper, reads, true)

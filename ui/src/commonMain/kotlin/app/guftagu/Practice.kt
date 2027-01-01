@@ -229,7 +229,7 @@ import kotlinx.coroutines.delay
 
 // ---------------------------------------------------------------- Stories
 
-@Composable fun StoryScreen(env: Env, st: Story) {
+@Composable fun StoryScreen(env: Env, st: Story, open: (String) -> Unit) {
     val s = env.store
     val voice = env.speaker.available
     val beats = remember(st.id) { env.content.sceneArt.forItem("story", st.id) }
@@ -278,6 +278,8 @@ import kotlinx.coroutines.delay
                     if (preview.isNotBlank()) Panel {
                         Text(tr("Before you listen"), style = MaterialTheme.typography.titleSmall)
                         Text(preview, style = MaterialTheme.typography.bodyMedium)
+                        // Where the plot is known already, as in the familiar stories, there is nothing to read first.
+                        Plots.find(st.id)?.let { p -> if (Plots.known(st.id, s) || "story:${st.id}" !in s.finished) TextButton({ open(p.key) }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (Plots.known(st.id, s)) "Read the plot again" else "Read the whole plot first, a little each day")) } }
                     }
                 }
                 Primary("Play the story", Icons.Filled.PlayArrow) { env.speaker.sayAll(st.lines) }

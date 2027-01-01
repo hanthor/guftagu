@@ -107,10 +107,9 @@ When a learner is reaching for a form, flood them with it.
 Local stories become shared ones by learning what happens beforehand, in a language the learner knows.
 - Must: every local story has a short account of its plot.
 - Must: a learner can read it over several days, a part at a time, before hearing the story.
-- Status: partial
+- Status: built
 - Owner: code
-- Have: app/src/main/assets/languages/ur/tales.txt, app/src/main/assets/languages/ur/metadata.txt
-- Gap: The plots are there; spreading them over days is not.
+- Have: core/src/texts/plots.txt, core/src/commonMain/kotlin/app/guftagu/Plots.kt#object Plots, ui/src/commonMain/kotlin/app/guftagu/PlotsScreen.kt, web/src/plots.js, core/src/commonTest/kotlin/app/guftagu/PlotsTest.kt, ui/src/jvmTest/kotlin/app/guftagu/PlotsScreensTest.kt, web/test/plots.test.mjs
 - Audit: host_stories_3b
 - Source: Phase 3 guide, 3B
 
@@ -149,11 +148,10 @@ Explanations are harder than stories, unless the subject is yours.
 ### P3-14 · Films, books and news in short
 - Must: a guide is asked for the plot of a film or book both know, and it's recorded and cleared up.
 - Must: steps for following one news story over several days, with links to news in Hindi and Urdu.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P3-09
-- Have: app/src/main/assets/languages/ur/shows.txt
-- Gap: Programmes to listen to, but nothing yet for plots or for news.
+- Have: core/src/commonMain/kotlin/app/guftagu/Lists.kt#PLOTS, core/src/texts/known_plots.txt, core/src/commonMain/kotlin/app/guftagu/News.kt, core/src/texts/news.txt, docs/news-links.md, ui/src/commonMain/kotlin/app/guftagu/NewsScreen.kt, web/src/news.js
 - Source: Phase 3 guide, 3C
 
 ### P3-15 · The same story told to a friend
@@ -186,7 +184,8 @@ Reading starts with stories already known by ear.
 ### P3-18 · Not only small talk
 Chatting only repeats what one can say already.
 - Must: guide sessions from Phase 3 keep a few minutes for chat and then offer an activity.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P2-04, P3-09
+- Have: core/src/commonMain/kotlin/app/guftagu/AfterChat.kt, core/src/commonTest/kotlin/app/guftagu/AfterChatTest.kt#itBeginsAtTheThirdLevel, core/src/texts/sittings.txt#after chat, ui/src/commonMain/kotlin/app/guftagu/AfterChatScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/SmallTalkScreensTest.kt#laterOnSomethingToDoComesAfterTheChat, web/src/afterchat.js, web/test/afterchat.test.mjs
 - Source: Phase 3 guide, a warning on small talk

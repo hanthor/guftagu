@@ -48,7 +48,7 @@ test('one form in several people\'s lines, and then a telling that needs it', as
 })
 
 test('a show opens in another tab, and is talked about here', async t => {
-  const p = await talker(t); await p.goto(U + '/shows'); await p.shot('shows'); await p.locator('.list a').first().click(); const out = p.getByRole('link', { name: 'Open it' }); assert.match(await out.getAttribute('href'), /^https:/); assert.equal(await out.getAttribute('rel'), 'noopener noreferrer'); await p.shot('show')
+  const p = await talker(t); await p.goto(U + '/shows'); await p.shot('shows'); await p.locator('.list a[href^="/shows?"]').first().click(); const out = p.getByRole('link', { name: 'Open it' }); assert.match(await out.getAttribute('href'), /^https:/); assert.equal(await out.getAttribute('rel'), 'noopener noreferrer'); await p.shot('show')
   await p.tap1("I've listened. Ask me about it"); await answers(p); await p.shot('show-question'); for (let i = 0; i < 8 && await p.getByRole('button', { name: 'Next', exact: true }).count(); i++) await p.tap1('Next')
   await p.getByText('Tell the whole thing again in one minute').waitFor(); await p.tap1('Finish'); await p.locator('.list a').getByText('Finished').waitFor()
 })

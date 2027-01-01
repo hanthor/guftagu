@@ -58,7 +58,7 @@ private object LiveCopy {
 }
 
 /** What opens a session, for the one who speaks the language: today, or small talk. */
-private fun opening(env: Env, it: PairProtocol.ControlFrame.SmallAsk, listenOnly: Boolean) = When.Opening.of(it.ask)?.guide(env.content.numbers, listenOnly) ?: SmallTalk.helper(it.ask, it.again, listenOnly)
+private fun opening(env: Env, it: PairProtocol.ControlFrame.SmallAsk, listenOnly: Boolean) = When.Opening.of(it.ask)?.guide(env.content.numbers, listenOnly) ?: if (it.ask == AfterChat.ASK) AfterChat.guide(two = true) else SmallTalk.helper(it.ask, it.again, listenOnly)
 
 /**
  * Split-role live two-phone Together screen (Phase 2 of docs/nurturer-pairing.md).
@@ -117,6 +117,8 @@ private fun opening(env: Env, it: PairProtocol.ControlFrame.SmallAsk, listenOnly
     val pageTitle = if (isNurturer) nSay(LiveCopy.TITLE) else "Two phones"
     // Whether this meeting has had its small talk; another round doesn't begin it again.
     var opened by rememberSaveable { mutableStateOf(false) }
+    // From the third level on something to do is offered once they have chatted.
+    var offering by rememberSaveable { mutableStateOf(false) }; var more by rememberSaveable { mutableStateOf(false) }
 
     // ── Setup state (before SessionStart) ───────────────────────────────────────────
     if (session == null) {
@@ -420,17 +422,26 @@ private fun opening(env: Env, it: PairProtocol.ControlFrame.SmallAsk, listenOnly
         return
     }
 
+    /** Tells the other phone what is being asked, or with "" that the session goes on. */
+    fun asks(ask: String, again: Boolean) {
+        val frame = PairProtocol.ControlFrame.SmallAsk(session.sessionId, ask, again)
+        env.liveSession = env.liveSession?.let { PairedSession.apply(it, frame) }
+        transport.sendControl(frame)
+    }
+
     // ── Small talk to open with ─────────────────────────────────────────────────────
     if (isNurturer) session.small?.let { small ->
         SmallTalkHelper(env, pageTitle, opening(env, small, session.listenOnly)!!, script, nSay(LiveCopy.END)) { env.endPairedSession(sendEnd = true); env.back() }
         return
     }
     if (!isNurturer && !session.none && !opened && session.stepIndex == 0) {
-        SmallTalkScreen(env, pageTitle, null, listenOnly = session.listenOnly, changed = { ask, again ->
-            val frame = PairProtocol.ControlFrame.SmallAsk(session.sessionId, ask, again)
-            env.liveSession = env.liveSession?.let { PairedSession.apply(it, frame) }
-            transport.sendControl(frame)
-        }) { opened = true }
+        SmallTalkScreen(env, pageTitle, null, listenOnly = session.listenOnly, more = more, changed = ::asks) { opened = true; offering = AfterChat.due(env.store) }
+        return
+    }
+    if (!isNurturer && offering && session.stepIndex == 0) {
+        // The other phone waits, and says so, until they go on with the session or end it here.
+        LaunchedEffect(session.sessionId) { asks(AfterChat.ASK, false) }
+        AfterChatScreen(env, pageTitle, null, false, roundOf(session.mode), session.mode != "point", open, chat = { offering = false; more = true; opened = false }, end = { env.endPairedSession(sendEnd = true); env.back() }) { asks("", false); offering = false }
         return
     }
 
