@@ -65,7 +65,7 @@ class NewsTest {
         val a = begin("سیلاب \"دو\""); val b = begin("match", "", 1L); assertNotEquals(a, b, "begun in one moment, and still apart")
         News.follow(store, a, "jang", "پانی\nشہر"); store.news(story(b).copy(over = true))
         val again = Store(saved, { today }) {}; assertEquals(store.news.toMap(), again.news.toMap())
-        again.unfollow(a); assertEquals(setOf(b), again.news.keys); assertEquals(2, store.news.size)
+        again.unfollow(a); assertEquals(setOf(b), again.news.keys.toSet()); assertEquals(2, store.news.size)
     }
 
     private fun whole(l: Line, where: String) { listOf(l.ur, l.hi, l.ro, l.en).forEach { assertTrue(it.isNotBlank(), where) }; assertFalse(Regex("[A-Za-z]").containsMatchIn(l.ur + l.hi), "$where: ${l.ur} ${l.hi}") }
