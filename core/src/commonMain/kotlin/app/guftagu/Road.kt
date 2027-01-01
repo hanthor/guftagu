@@ -95,6 +95,7 @@ object Road {
         RoadItem("P1-21", "Now you ask", "Six journeys, and one of them is meant. Ask until you know which.", "on_foot", Questions.GAME, "/youask", 2) { days(Questions.GAME) },
         RoadItem("P1-22", "Days, the clock and the weather", "Hear a day, a time or the weather, and find it on a calendar or a clock.", "clock", When.KIND, "/when", 5) { of("${When.KIND}:") },
         sets("P1-25", "Can they or can't they?", POINT, "gr_can_reach", 6, GRAMMAR),
+        RoadItem("P1-26", "Act it out", "One of you acts without a word, and the other says what's happening.", "feel_surprised", Acting.KEY, "/acting", 2, helper = true, speaks = true) { days(Acting.KEY) },
 
         // ---- Level 2
         RoadItem("P2-01", "Make up a story from pictures", "A story in pictures, and the words are yours", "stories", TOGETHER, "/pictures", 4, helper = true) { of("$TOGETHER:", "$TOGETHER:strip:", "$TOGETHER:${Busy.KIND}:") },

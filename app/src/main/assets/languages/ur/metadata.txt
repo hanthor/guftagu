@@ -270,7 +270,7 @@ phoneme:nasal_vowels | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nur
 phoneme:urdu_sounds | 1 | 1B | 2..4 | Lucknow,Pakistan | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
 phoneme:length_doubles | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
 
-# ---- First words, one at a time: picture packs (51)
+# ---- First words, one at a time: picture packs (54)
 point:people | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
 point:sky | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
 point:animals | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
@@ -298,6 +298,9 @@ point:tools | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone 
 point:eating | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
 point:moving | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
 point:doing | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:feelings | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:tastes | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:small | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
 point:open | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
 point:insects | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
 point:ten | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |

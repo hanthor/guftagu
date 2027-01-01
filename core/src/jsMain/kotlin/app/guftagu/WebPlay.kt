@@ -106,6 +106,21 @@ class WebPlay internal constructor(private val store: Store, private val content
             "point" to { c: Int -> g.point(c) }, "say" to { yes: Boolean -> g.say(yes) }, "goOn" to { g.goOn() }, "keep" to { g.keep(store) })
     }
 
+    // ---- Charades for two. They need acting.txt, the picture packs and the routines.
+    /** What both of them are asked, and what the guide reads. */
+    fun actingWords(): dynamic = json("asked" to Acting.asked.data(), "look" to Acting.guide("look").data(), "show" to Acting.guide("show").data(), "hide" to Acting.guide("hide").data(), "how" to Acting.guide("how").data())
+    /** The packs whose words the cards use. */
+    fun actingPacks(): Array<Any?> = Acting.PACKS.mapNotNull { id -> content.pointing.find { it.id == id } }.data { json("id" to it.id, "title" to tr(it.title), "sub" to tr(it.sub), "pic" to it.cover, "done" to (it.key in store.finished)) }
+    /** One game: step() is where they are, or null at the end. [woman] is whether the guide is one. */
+    fun acting(seed: Int, woman: Boolean): dynamic {
+        val g = ActGame(seed, PictureBook.items(content, store).map { it.picture }.toSet())
+        fun gist(l: Line) = if (!set.urduOnly) l.en else if (set.appInHi) l.hi else l.ur
+        fun feminine(learner: Boolean) = if (learner) set.feminine else woman
+        return json("most" to g.most, "points" to { g.points }, "progress" to { g.progress }, "missed" to { g.missed.data { (c, mine) -> json("pic" to c.picture, "you" to c.you(feminine(mine)).data()) } },
+            "step" to { g.card?.let { c -> val f = feminine(g.learnerActs); json("step" to g.step.name, "learner" to g.learnerActs, "pic" to c.picture, "gist" to gist(c.me(f)), "you" to c.you(f).data(), "me" to c.me(f).data()) } },
+            "goOn" to { g.goOn() }, "again" to { g.again() }, "settle" to { points: Int -> g.settle(Guess.entries[points]) }, "keep" to { g.keep(store, content.common, Ladder.aim(content, library(), store).words, woman) })
+    }
+
     // ---- The short checks.
     /** Which level is next, when practice says someone may be ready for it: the first two are offered after enough listening, and the later ones are there to be tried. */
     fun offer(): dynamic { val s = PhaseEngine.status(content, library(), store, record = true); val n = s.current.number; val next = s.readyFor

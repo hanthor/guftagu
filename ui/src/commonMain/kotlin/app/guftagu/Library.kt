@@ -188,6 +188,7 @@ val PRACTISE = listOf(
             SwapsEntry(env, open)
             FilmsEntry(env, open)
             BingoEntry(env, open)
+            ActingEntry(env, open)
             RefreshGameEntry(env, open)
             AloneEntry(env, open)
             Entry("I'm helping someone learn", null, tr("For the person who already speaks the language"), false, Pic(env, "welcome")) { open("nurturer") }
