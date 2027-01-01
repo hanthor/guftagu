@@ -140,7 +140,7 @@ class StripAndRecapScreensTest {
     private val packs = Packs(File("build/no-packs-m1").toOkioPath()) { throw okio.IOException("offline") }
 
     private fun makeEnv(
-        store: Store = Store(null, { 100L }) {}.apply { update { it.copy(welcomed = true, level = 2) } },
+        store: Store = Store(null, { 100L }) {}.apply { update { it.copy(welcomed = true, level = 2, phase = 2) } },
         lib: PrivateLibrary = NoPrivateLibrary,
         transport: PeerTransport = NoPeerTransport,
         recorder: StoryAudioRecorder = NoStoryAudioRecorder,
@@ -208,7 +208,7 @@ class StripAndRecapScreensTest {
     }
 
     @Test fun listeningOnlyEndsWithTheStory() {
-        val env = makeEnv(Store(null, { 100L }) {}.apply { update { it.copy(welcomed = true, level = 2, listenOnly = true) } })
+        val env = makeEnv(Store(null, { 100L }) {}.apply { update { it.copy(welcomed = true, level = 2, phase = 2, listenOnly = true) } })
         show(env) { StripScreen(env, content.strips.first()) }
         byEar()
         ui.onNodeWithText("What would they say?").assertDoesNotExist()
@@ -234,7 +234,7 @@ class StripAndRecapScreensTest {
     }
 
     @Test fun nimbuMakeScreenShowsListenOnlyHintAndFinishes() {
-        val store = Store(null, { 100L }) {}.apply { update { it.copy(welcomed = true, level = 2, listenOnly = true) } }
+        val store = Store(null, { 100L }) {}.apply { update { it.copy(welcomed = true, level = 2, phase = 2, listenOnly = true) } }
         val env = makeEnv(store)
         val nimbu = content.make("nimbu")
         var part by mutableStateOf<String?>(null)
@@ -459,7 +459,7 @@ class StripAndRecapScreensTest {
     @Test fun aLearnerWhoOnlyListensIsNotAskedToTell() {
         val lib = RecapMemoryLibrary(); val page = Together.story("croc").pages[0]
         lib.saveStory(PrivateStory(Retellings.id("s", Way.FLOW), "x", "Dadi", StorySource.NURTURER, "/tmp/x.m4a", seconds = 9f, segments = emptyList(), retold = Retold("s", page, Way.FLOW)))
-        val store = Store(null, { 100L }) {}.apply { update { it.copy(welcomed = true, level = 2, listenOnly = true) } }
+        val store = Store(null, { 100L }) {}.apply { update { it.copy(welcomed = true, level = 2, phase = 2, listenOnly = true) } }
         val env = makeEnv(store, lib)
         show(env) { RetoldScreen(env, "s") {} }
         ui.onAllNodesWithText("Now tell it yourself").assertCountEquals(0); tap("Finish")
