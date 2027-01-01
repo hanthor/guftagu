@@ -1,0 +1,46 @@
+// Questions for talking over a recording (Behind.kt; docs/spec/phase-5.md, P5-06). They are our own, and so are the lines under "asking".
+// The parts called "story", "talk" and "speech" have an id, the side it looks from (who, why, right or you), and the question as Urdu | Devanagari | roman | English.
+// Ids stay as they are, because what people keep to ask a friend is kept by them.
+// "asking" has things to say when bringing something to a friend, in the same four.
+// The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+
+# story
+s_teller | who | یہ کون سنا رہے ہیں، اور کس کو؟ | यह कौन सुना रहे हैं, और किसको? | yeh kaun suna rahe hain, aur kisko? | Who is telling this, and to whom?
+s_people | who | اس میں کون کون لوگ ہیں؟ وہ ایک دوسرے کے کیا لگتے ہیں؟ | इसमें कौन-कौन लोग हैं? वे एक-दूसरे के क्या लगते हैं? | ismein kaun kaun log hain? woh ek doosre ke kya lagte hain? | Who are the people in it? What are they to each other?
+s_guess | who | ان کے بارے میں کون سی بات بتائی نہیں گئی، پر سمجھ میں آ جاتی ہے؟ | उनके बारे में कौन-सी बात बताई नहीं गई, पर समझ में आ जाती है? | unke baare mein kaun si baat bataai nahin gai, par samajh mein aa jaati hai? | What can you tell about them that nobody says?
+s_words | why | انہوں نے یہ بات اسی طرح کیوں کہی؟ | उन्होंने यह बात इसी तरह क्यों कही? | unhon ne yeh baat isi tarah kyon kahi? | Why did they put it just like that?
+s_other | why | آپ یہی بات کسی بزرگ سے کیسے کہیں گے؟ اور کسی دوست سے؟ | आप यही बात किसी बुज़ुर्ग से कैसे कहेंगे? और किसी दोस्त से? | aap yahi baat kisi buzurg se kaise kahenge? aur kisi dost se? | How would you say the same thing to an elder? And to a friend?
+s_moment | why | یہ قصہ انہوں نے ابھی کیوں سنایا؟ | यह क़िस्सा उन्होंने अभी क्यों सुनाया? | yeh qissa unhon ne abhi kyon sunaaya? | Why did they tell this story just then?
+s_right | right | جو ہوا، کیا وہ ٹھیک ہوا؟ کیوں؟ | जो हुआ, क्या वह ठीक हुआ? क्यों? | jo hua, kya woh theek hua? kyon? | Was it right, what happened? Why?
+s_family | right | آپ کے گھر والے یہ سن کر کیا کہتے؟ | आपके घरवाले यह सुनकर क्या कहते? | aapke gharwaale yeh sunkar kya kehte? | What would your family say if they heard this?
+s_you | you | آپ ان کی جگہ ہوتے تو کیا کرتے؟ | आप उनकी जगह होते तो क्या करते? | aap unki jagah hote to kya karte? | What would you have done in their place?
+s_yours | you | کیا آپ کے ساتھ کبھی ایسا کچھ ہوا ہے؟ | क्या आपके साथ कभी ऐसा कुछ हुआ है? | kya aapke saath kabhi aisa kuchh hua hai? | Has anything like this ever happened to you?
+
+# talk
+t_who | who | یہ کون لوگ ہیں، اور ایک دوسرے کو کیسے جانتے ہیں؟ | ये कौन लोग हैं, और एक-दूसरे को कैसे जानते हैं? | yeh kaun log hain, aur ek doosre ko kaise jaante hain? | Who are these people, and how do they know each other?
+t_how | who | یہ آپ کو کس بات سے پتا چلا؟ | यह आपको किस बात से पता चला? | yeh aapko kis baat se pata chala? | What told you that?
+t_say | who | ان میں کس کی زیادہ چلتی ہے؟ | इनमें किसकी ज़्यादा चलती है? | inmein kiski zyaada chalti hai? | Who has more of a say here?
+t_you | why | وہ ایک دوسرے کو آپ کہتے ہیں، تم یا تو؟ کیوں؟ | वे एक-दूसरे को आप कहते हैं, तुम या तू? क्यों? | woh ek doosre ko aap kehte hain, tum ya tu? kyon? | Do they call each other aap, tum or tu? Why?
+t_round | why | کون سی بات گھما پھرا کر کہی گئی؟ سیدھی کیوں نہیں کہی؟ | कौन-सी बात घुमा-फिराकर कही गई? सीधी क्यों नहीं कही? | kaun si baat ghuma phira kar kahi gai? seedhi kyon nahin kahi? | What did they say in a roundabout way? Why not straight out?
+t_want | why | دونوں اصل میں کیا چاہتے ہیں؟ | दोनों असल में क्या चाहते हैं? | donon asal mein kya chaahte hain? | What does each of them really want?
+t_side | right | آپ کو کس کی بات زیادہ ٹھیک لگی؟ کیوں؟ | आपको किसकी बात ज़्यादा ठीक लगी? क्यों? | aapko kiski baat zyaada theek lagi? kyon? | Who do you think was more in the right? Why?
+t_rude | right | کیا کسی کی بات بری لگ سکتی تھی؟ | क्या किसी की बात बुरी लग सकती थी? | kya kisi ki baat buri lag sakti thi? | Could anything they said have given offence?
+t_answer | you | ان کی جگہ آپ کیا جواب دیتے؟ | उनकी जगह आप क्या जवाब देते? | unki jagah aap kya jawaab dete? | What would you have answered in their place?
+t_next | you | آپ کے خیال میں اس کے بعد کیا ہوا ہوگا؟ | आपके ख़याल में इसके बाद क्या हुआ होगा? | aapke khayaal mein iske baad kya hua hoga? | What do you think happened afterwards?
+
+# speech
+p_who | who | یہ کون بول رہے ہیں؟ لوگ انہیں کیسے جانتے ہیں؟ | यह कौन बोल रहे हैं? लोग इन्हें कैसे जानते हैं? | yeh kaun bol rahe hain? log inhein kaise jaante hain? | Who is speaking? How do people know them?
+p_crowd | who | سننے والے کون ہیں؟ وہ کیا سننے آئے ہیں؟ | सुननेवाले कौन हैं? वे क्या सुनने आए हैं? | sunne waale kaun hain? woh kya sunne aae hain? | Who is listening? What have they come to hear?
+p_behalf | who | یہ کن لوگوں کی طرف سے بول رہے ہیں؟ | यह किन लोगों की तरफ़ से बोल रहे हैं? | yeh kin logon ki taraf se bol rahe hain? | Whom are they speaking for?
+p_want | why | یہ سننے والوں سے کیا چاہتے ہیں؟ | यह सुननेवालों से क्या चाहते हैं? | yeh sunne waalon se kya chaahte hain? | What do they want from those listening?
+p_words | why | کون سا لفظ بار بار آتا ہے؟ یہی لفظ کیوں چنا؟ | कौन-सा लफ़्ज़ बार-बार आता है? यही लफ़्ज़ क्यों चुना? | kaun sa lafz baar baar aata hai? yahi lafz kyon chuna? | Which word keeps coming back? Why did they choose that one?
+p_left | why | کس بات کا ذکر نہیں کیا؟ | किस बात का ज़िक्र नहीं किया? | kis baat ka zikr nahin kiya? | What did they leave out?
+p_true | right | کیا یہ سب سچ ہے؟ کیسے پتا چلے گا؟ | क्या यह सब सच है? कैसे पता चलेगा? | kya yeh sab sach hai? kaise pata chalega? | Is all of it true? How could we find out?
+p_against | right | کن لوگوں کو یہ بات پسند نہیں آئے گی؟ کیوں؟ | किन लोगों को यह बात पसंद नहीं आएगी? क्यों? | kin logon ko yeh baat pasand nahin aaegi? kyon? | Who won't like this? Why?
+p_matter | you | آپ کے لیے یہ بات کتنی اہم ہے؟ | आपके लिए यह बात कितनी अहम है? | aapke liye yeh baat kitni aham hai? | How much does this matter to you?
+p_ask | you | موقع ملے تو آپ ان سے کیا پوچھیں گے؟ | मौक़ा मिले तो आप इनसे क्या पूछेंगे? | mauqa mile to aap inse kya poochhenge? | What would you ask them if you had the chance?
+
+# asking
+ذرا یہ سنیے۔ یہاں اصل میں کیا بات ہو رہی ہے؟ | ज़रा यह सुनिए। यहाँ असल में क्या बात हो रही है? | zara yeh suniye. yahaan asal mein kya baat ho rahi hai? | Listen to this for a moment. What's really going on here?
+لفظ تو سمجھ میں آ گئے، پر بات سمجھ میں نہیں آئی۔ | लफ़्ज़ तो समझ में आ गए, पर बात समझ में नहीं आई। | lafz to samajh mein aa gae, par baat samajh mein nahin aai. | I understood the words, but not what they meant by them.
+کیا یہاں سب لوگ ایسا ہی کرتے ہیں؟ | क्या यहाँ सब लोग ऐसा ही करते हैं? | kya yahaan sab log aisa hi karte hain? | Does everyone here do that?

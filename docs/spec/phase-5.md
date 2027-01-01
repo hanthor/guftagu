@@ -57,8 +57,9 @@ New words are kept as short conversations about them. As each gets easy it is dr
 After a recording, questions to talk over: who are they to each other, why say it like that, was it right, what would you have done?
 - Must: a set of questions for stories, for conversations and for speeches.
 - Must: "ask a friend" keeps whatever only a person can explain, and brings it up later.
-- Status: missing
+- Status: built
 - Owner: code
+- Have: core/src/texts/behind.txt, core/src/commonMain/kotlin/app/guftagu/Behind.kt#object Behind, core/src/commonTest/kotlin/app/guftagu/BehindTest.kt#aGuideIsAskedWhatWasKept, ui/src/commonMain/kotlin/app/guftagu/BehindScreen.kt#fun BehindTalkScreen, ui/src/jvmTest/kotlin/app/guftagu/BehindScreensTest.kt#aConversationIsTalkedOverAndAFriendExplainsTheRest, web/src/behind.js#async function talk
 - Audit: cultural_talk_and_reading_5
 - Source: Phase 5 guide, keeping it interesting
 

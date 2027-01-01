@@ -165,6 +165,7 @@ object Road {
         RoadItem("P5-03", "Recordings and stories", "Record someone you know, or bring in what you have", "friends", RECORDED, "/recordings", 0),
         RoadItem("P5-04", "Watch a film together", "Films and serials, one scene at a time", "poetry", Films.PAGE, "/cinema", 4, helper = true) { scenes() },
         RoadItem("P5-05", "Words that shrink away", "Hear them in real lines, and take out each one as it gets easy", "words", "track", "", 3, free = true) { days("track") },
+        RoadItem("P5-06", "What was really going on?", "Talk over a recording: who they are, why they say it like that, and what you'd have done", "voices", Behind.PAGE, "/behind", 3, free = true) { of("${Behind.PAGE}:") },
         RoadItem("P5-07", "A proverb for the moment", "Six moments, and what people say in them", "poetry", "sayings", "/sayings", 4) { of("say:") },
         RoadItem("P5-08", "Talks that stretch you", "Argue for a view, explain your work, give a short talk", "opinion", Tales.STRETCH_PAGE, "/stretch", 3, helper = true, speaks = true) { store.tales.values.count { t -> t.kind.stretch && t.parts.any { it.told } } },
         RoadItem("P5-09", "One thing, four ways", "Say it to a child, a friend, an elder and an official", "people", Ways.PAGE, "/ways", 6) { of("${Ways.ONE}:") },

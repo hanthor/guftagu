@@ -5512,3 +5512,39 @@ It's in this browser already | یہ اس براؤزر میں پہلے سے ہے 
 Record it here | یہیں ریکارڈ کیجیے | यहीं रिकॉर्ड कीजिए
 Lend them this screen for it. It's best if you aren't there, or they'll go slowly for you again. | اس کے لیے انہیں یہ سکرین دے دیجیے۔ اچھا ہو کہ آپ وہاں نہ ہوں، ورنہ وہ پھر آپ کے لیے آہستہ سنائیں گے۔ | इसके लिए उन्हें यह स्क्रीन दे दीजिए। अच्छा हो कि आप वहाँ न हों, वरना वे फिर आपके लिए धीरे सुनाएँगे।
 If they send you a recording some other way, bring it in under “Recordings and stories” and then choose it here. | اگر وہ کسی اور طرح ریکارڈنگ بھیجیں تو اسے «ریکارڈنگ اور کہانیاں» میں لائیے، پھر یہاں چنیے۔ | अगर वे किसी और तरह रिकॉर्डिंग भेजें तो उसे “रिकॉर्डिंग और कहानियाँ” में लाइए, फिर यहाँ चुनिए।
+What was really going on? | اصل میں بات کیا تھی؟ | असल में बात क्या थी?
+Talk over a recording: who they are, why they say it like that, and what you'd have done | کسی ریکارڈنگ پر بات کیجیے: وہ کون ہیں، ایسے کیوں کہتے ہیں، اور آپ کیا کرتے | किसी रिकॉर्डिंग पर बात कीजिए: वे कौन हैं, ऐसे क्यों कहते हैं, और आप क्या करते
+A conversation | بات چیت | बातचीत
+A speech | تقریر | भाषण
+Somebody tells what happened | کوئی بتاتا ہے کہ کیا ہوا | कोई बताता है कि क्या हुआ
+People talk to each other | لوگ آپس میں بات کرتے ہیں | लोग आपस में बात करते हैं
+Somebody speaks to many people | کوئی بہت سے لوگوں سے خطاب کرتا ہے | कोई बहुत-से लोगों के सामने बोलता है
+Who are they? | وہ کون ہیں؟ | वे कौन हैं?
+Why do they say it like that? | وہ ایسے کیوں کہتے ہیں؟ | वे ऐसे क्यों कहते हैं?
+Was it right? | کیا وہ ٹھیک تھا؟ | क्या वह ठीक था?
+And you? | اور آپ؟ | और आप?
+Nobody has explained it yet | ابھی کسی نے نہیں سمجھایا | अभी किसी ने नहीं समझाया
+Somebody has explained it | کسی نے سمجھایا ہے | किसी ने समझाया है
+Something you heard elsewhere | کہیں اور سنی ہوئی بات | कहीं और सुनी हुई बात
+A recording that isn't here any more | ایک ریکارڈنگ جو اب یہاں نہیں ہے | एक रिकॉर्डिंग जो अब यहाँ नहीं है
+To ask a friend: %d | دوست سے پوچھنی ہیں: %d | दोस्त से पूछनी हैं: %d
+Ask a friend | کسی دوست سے پوچھیے | किसी दोस्त से पूछिए
+What to ask a friend | دوست سے کیا پوچھنا ہے | दोस्त से क्या पूछना है
+You kept something that only a person can explain. | آپ نے ایک بات رکھی تھی جو کوئی انسان ہی سمجھا سکتا ہے۔ | आपने एक बात रखी थी जो कोई इंसान ही समझा सकता है।
+You followed the words. Now talk about the people: your guide or a friend knows things that no dictionary has. | لفظ تو سمجھ میں آ گئے۔ اب لوگوں کے بارے میں بات کیجیے: آپ کے رہنما یا کوئی دوست وہ باتیں جانتے ہیں جو کسی لغت میں نہیں ہیں۔ | लफ़्ज़ तो समझ में आ गए। अब लोगों के बारे में बात कीजिए: आपके रहनुमा या कोई दोस्त वे बातें जानते हैं जो किसी शब्दकोश में नहीं हैं।
+Recordings you've heard | جو ریکارڈنگ آپ سن چکے ہیں | जो रिकॉर्डिंग आप सुन चुके हैं
+Once you've heard a recording to the end, you can talk it over here. | جب آپ کوئی ریکارڈنگ آخر تک سن لیں تو یہاں اس پر بات کر سکتے ہیں۔ | जब आप कोई रिकॉर्डिंग आख़िर तक सुन लें तो यहाँ उस पर बात कर सकते हैं।
+In a film, on the radio, or from people beside you on the bus. | کسی فلم میں، ریڈیو پر، یا بس میں ساتھ بیٹھے لوگوں سے۔ | किसी फ़िल्म में, रेडियो पर, या बस में साथ बैठे लोगों से।
+Ask a friend about this place | اس جگہ کے بارے میں دوست سے پوچھنا ہے | इस जगह के बारे में दोस्त से पूछना है
+What did you hear, and where? | آپ نے کیا سنا، اور کہاں؟ | आपने क्या सुना, और कहाँ?
+Take the questions that suit it and leave the rest. On your own, say aloud what you think, and keep what you can't know for a friend. | جو سوال مناسب لگیں وہ لیجیے، باقی چھوڑ دیجیے۔ اکیلے ہوں تو اپنی رائے اونچی آواز میں کہیے، اور جو بات آپ کو پتا نہ ہو اسے کسی دوست کے لیے رکھ لیجیے۔ | जो सवाल ठीक लगें वे लीजिए, बाक़ी छोड़ दीजिए। अकेले हों तो अपनी राय ऊँची आवाज़ में कहिए, और जो बात आपको पता न हो उसे किसी दोस्त के लिए रख लीजिए।
+Something else that only a person can explain | کوئی اور بات جو کوئی انسان ہی سمجھا سکتا ہے | कोई और बात जो कोई इंसान ही समझा सकता है
+Some things only a person can explain. They come up again on Today, and when you sit down with your guide. | کچھ باتیں کوئی انسان ہی سمجھا سکتا ہے۔ یہ «آج» پر پھر سامنے آتی ہیں، اور جب آپ اپنے رہنما کے ساتھ بیٹھتے ہیں۔ | कुछ बातें कोई इंसान ही समझा सकता है। ये “आज” पर फिर सामने आती हैं, और जब आप अपने रहनुमा के साथ बैठते हैं।
+Nothing here yet. While you talk a recording over, tap “Ask a friend” wherever neither of you knows. | ابھی یہاں کچھ نہیں ہے۔ جب آپ کسی ریکارڈنگ پر بات کر رہے ہوں اور کسی کو جواب نہ پتا ہو تو «کسی دوست سے پوچھیے» دبائیے۔ | अभी यहाँ कुछ नहीं है। जब आप किसी रिकॉर्डिंग पर बात कर रहे हों और किसी को जवाब न पता हो तो “किसी दोस्त से पूछिए” दबाइए।
+It's clear now | اب بات صاف ہے | अब बात साफ़ है
+It isn't clear after all | بات ابھی صاف نہیں ہوئی | बात अभी साफ़ नहीं हुई
+Play them this place | انہیں یہ جگہ سنائیے | उन्हें यह जगह सुनाइए
+Play it to them | انہیں یہ سنائیے | उन्हें यह सुनाइए
+Ask somebody else too. People don't always see it the same way. | کسی اور سے بھی پوچھیے۔ سب لوگ ایک ہی طرح نہیں سوچتے۔ | किसी और से भी पूछिए। सब लोग एक ही तरह नहीं सोचते।
+What they said, in a few words | انہوں نے کیا کہا، تھوڑے لفظوں میں | उन्होंने क्या कहा, थोड़े लफ़्ज़ों में
+On your list. It comes up again another day. | آپ کی فہرست میں آ گیا۔ کسی اور دن پھر سامنے آئے گا۔ | आपकी सूची में आ गया। किसी और दिन फिर सामने आएगा।

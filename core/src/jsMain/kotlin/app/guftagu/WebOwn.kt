@@ -8,7 +8,7 @@ import kotlin.js.json
  * The sound itself is in the browser's own storage and never comes through here: [holds] only says which recordings there are.
  */
 @JsExport
-class WebOwn internal constructor(private val store: Store, private val content: Content, private val pictures: () -> DayPhotos, private val people: () -> People, private val passed: () -> PassedOn, private val say: (String, Array<Any>) -> String) {
+class WebOwn internal constructor(private val store: Store, private val content: Content, private val clips: Map<String, Clip>, private val pictures: () -> DayPhotos, private val people: () -> People, private val passed: () -> PassedOn, private val say: (String, Array<Any>) -> String) {
     private val set get() = store.settings
     private fun tr(en: String, vararg args: Any) = say(en, arrayOf(*args))
     private fun Line.data(): dynamic = json("ur" to ur, "hi" to hi, "ro" to ro, "en" to en, "man" to man)
@@ -353,6 +353,41 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun newsOver(id: String, over: Boolean) { store.news[id]?.let { store.news(it.copy(over = over)) } }
     fun newsTalk(id: String, now: Double): String = store.news[id]?.let { News.talk(it, store, now.toLong()) }?.id ?: ""
     fun unfollow(id: String) = store.unfollow(id)
+
+    // ---- What was really going on in a recording, and what is kept to ask a friend. The questions need behind.txt. A recording that isn't this browser's own is named by the page.
+    private fun known(id: String) = id in clips || id in held
+    private fun secondsOf(id: String) = held[id]?.seconds ?: clips[id]?.seconds ?: 0f
+    private fun kindOf(id: String) = clips[id]?.let(Behind::kind) ?: if (id in held) BehindKind.STORY else Behind.kind(id)
+    private fun kinds() = BehindKind.entries.data { json("id" to it.wire, "label" to tr(it.label), "sub" to tr(it.sub), "key" to it.wire) }
+    private fun row(a: ToAsk): dynamic { val q = Behind.find(a.ask)
+        return json("id" to a.id, "recording" to a.recording, "title" to if (a.recording.isNotEmpty()) held[a.recording]?.title.orEmpty() else a.note.takeIf { a.ask.isNotEmpty() && it.isNotBlank() } ?: tr("Something you heard elsewhere"), "here" to known(a.recording), "own" to (a.recording in held),
+            "line" to q?.line?.data(), "about" to (q?.let { gist(it.line) } ?: a.note.ifBlank { if (a.placed) tr("Something they said at %s", clock(a.at)) else tr("Something they mentioned") }),
+            "clear" to a.clear, "how" to tr(if (a.clear) "Clear now" else if (a.said.isEmpty()) "Nobody has explained it yet" else "Somebody has explained it")) }
+    /** Whether a recording's page should lead here. */
+    fun behindHere() = set.effectivePhase >= Behind.FROM
+    /** Recordings heard lately, the kinds for what was heard elsewhere, and how many things wait for a friend. */
+    fun behind(): dynamic = json("recent" to Behind.recent(store.finished) { known(it) && held[it]?.apart != true }.data { json("id" to it, "title" to held[it]?.title.orEmpty(), "sub" to tr(kindOf(it)!!.label) + " · " + clock(secondsOf(it)), "done" to (Behind.key(it) in store.finished)) },
+        "kinds" to kinds(), "any" to store.toAsk.isNotEmpty(), "open" to store.toAsk.values.count { !it.clear })
+    /** What there is to talk over about [of], a recording's id or a kind's, or null if there is no such thing. */
+    fun behindOf(of: String): dynamic = kindOf(of)?.let { k -> json("kind" to k.wire, "kinds" to kinds(), "elsewhere" to !known(of), "own" to (of in held), "title" to held[of]?.title.orEmpty(), "seconds" to secondsOf(of), "most" to Meeting.WHO, "long" to Behind.LETTERS) }
+    /** The questions of a [kind], side by side. */
+    fun behindAsks(kind: String): Array<Any?> = Behind.kind(kind)?.let { k -> BehindSide.entries.data { s -> json("label" to tr(s.label), "asks" to Behind.asks(k, s).data { json("id" to it.id, "line" to it.line.data()) }) } } ?: emptyArray()
+    /** The number under which a question is kept already, or 0. */
+    fun askKept(recording: String, ask: String, note: String) = Behind.kept(store.toAsk.values, recording, ask, note)?.id ?: 0
+    fun askKeep(recording: String, ask: String, note: String, at: Double) = Behind.keep(store, recording, ask, note, at.toFloat()) != null
+    fun askCount(recording: String) = store.toAsk.values.count { it.recording == recording && !it.clear }
+    fun unask(id: Int) = store.unask(id)
+    fun behindDone(of: String) = store.finish(Behind.key(of))
+    fun toAsk(): Array<Any?> = Behind.order(store.toAsk.values).data { row(it) }
+    fun askOne(id: Int): dynamic = store.toAsk[id]?.let { a -> val d = row(a); val long = secondsOf(a.recording); d.note = a.note; d.placed = a.placed; d.seconds = long; d.from = if (a.placed) a.from else 0f; d.to = if (a.placed) a.to(long) else long
+        d.asking = Behind.asking.data { it.data() }; d.said = a.said.data { json("when" to ago(it.day), "text" to it.text) }; d.most = Behind.LETTERS; d }
+    fun askNote(id: Int, note: String) = Behind.note(store, id, note)
+    fun askTold(id: Int, text: String) = Behind.told(store, id, text)
+    fun askClear(id: Int, clear: Boolean) = Behind.clear(store, id, clear)
+    fun askLater(id: Int) = Behind.later(store, id)
+    /** Whether something comes up today, which needs no texts. */
+    fun askDue() = Behind.today(store) != null
+    fun askToday(): dynamic = Behind.today(store)?.let { row(it) }
 
     // ---- Everyday events, and the lists a pair keeps to choose from.
     private fun row(l: OnList): dynamic = json("id" to l.id, "name" to called(l.guide.line), "told" to l.told, "begun" to l.begun, "list" to tr(l.kind.label), "step" to (l.next ?: l.kind.first).name, "next" to tr(Shared.next(l, store.event(l.id))),

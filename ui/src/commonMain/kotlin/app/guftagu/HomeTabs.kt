@@ -445,6 +445,7 @@ private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAK
         }
         MeetingCard(env, open)
         PassOnCard(env, open)
+        AskFriendCard(env, open)
         if (set.alone) AloneEntry(env, open)
         // Early on, somebody beside you helps more than anything the app can do alone.
         else if (set.effectivePhase in 1..2 && list.none { it.item.kind == Act.TOGETHER }) Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), s.finished[TOGETHER] == s.day()) { open(TOGETHER) }
