@@ -4,10 +4,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import kotlinx.datetime.LocalDate
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.isoDayNumber
-import kotlinx.datetime.todayIn
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -21,8 +17,6 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.long
-import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 /** The level where reading starts: the Growing Participator Approach takes it up in its third phase, and Automatic Language Growth later still. */
 const val READING = 3
@@ -150,9 +144,6 @@ data class Settings(
 data class DayLog(val reviews: Int = 0, val passed: Int = 0, val fresh: Int = 0, val seconds: Int = 0, val done: Set<String> = emptySet(), val listened: Int = 0) {
     val active get() = reviews > 0 || done.isNotEmpty()
 }
-
-@OptIn(ExperimentalTime::class)
-fun deviceDay() = Clock.System.todayIn(TimeZone.currentSystemDefault()).toEpochDays()
 
 /** All progress, held in memory and written as one JSON document through [persist]. */
 class Store(initial: String?, private val today: () -> Long = ::deviceDay, private val persist: (String) -> Unit) {
@@ -454,7 +445,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
 
     /** Practice days in a row, counting back from [day], or from the day before if nothing was practised on it. Days off don't break it. */
     fun streak(day: Long = today()): Int {
-        fun off(d: Long) = LocalDate.fromEpochDays(d).dayOfWeek.isoDayNumber !in settings.nudges.days
+        fun off(d: Long) = isoWeekday(d) !in settings.nudges.days
         var d = if (log(day).active) day else day - 1
         var n = 0
         while (log(d).active || off(d)) { if (log(d).active) n++; d-- }
