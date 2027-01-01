@@ -104,7 +104,7 @@ const word = new Map(asset('urdu.txt').split('\n').filter(l => l.includes('|') &
 export const said = code => [...code.matchAll(/\b(?:tr|k|quiet)\((?:[^'"()]*\? ?)?(?:'((?:[^'\\]|\\.)+)'|"((?:[^"\\]|\\.)+)")(?: : (?:'((?:[^'\\]|\\.)+)'|"((?:[^"\\]|\\.)+)"))?/g)].flatMap(m => m.slice(1).filter(Boolean)).map(s => s.replace(/\\'/g, "'"))
 const app = src('app.js'), early = app.slice(app.indexOf('// ---- The two questions'), app.indexOf('// ---- Home.')) + app.slice(app.indexOf('const CANT'), app.indexOf('const cant'))
 const EARLY = Object.fromEntries([...said(early), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))].filter(k => word.has(k)).map(k => [k, word.get(k)]))
-const files = ['core', 'content', 'index', 'titles', 'urdu', 'hindi', 'all', 'dict', 'phrases', 'dialogues', 'lessons', 'stories', 'bridge', 'tales', 'books', 'strips', 'phonemes', 'pointing', 'commands', 'places', 'maps', 'si', 'silent_videos', 'life_prompts', 'interviews', 'role_plays', 'rounds', 'shows', 'real', 'make', 'week', 'sittings', 'frames', 'alone', 'films', 'ways', 'whenstretch', 'when', 'questions', 'halves']
+const files = ['core', 'content', 'index', 'titles', 'urdu', 'hindi', 'all', 'dict', 'phrases', 'dialogues', 'lessons', 'stories', 'bridge', 'tales', 'books', 'strips', 'phonemes', 'pointing', 'commands', 'places', 'maps', 'si', 'silent_videos', 'life_prompts', 'interviews', 'role_plays', 'rounds', 'shows', 'real', 'make', 'week', 'sittings', 'frames', 'alone', 'films', 'ways', 'when', 'stretch', 'questions', 'halves']
 put('finder', 'js', await bundle(join(HERE, 'src/finder.js')))
 put('studio', 'js', await bundle(join(HERE, 'src/studio.js')))
 put('sketches', 'js', await bundle(join(HERE, 'src/sketches.js')))
