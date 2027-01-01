@@ -354,6 +354,38 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun newsTalk(id: String, now: Double): String = store.news[id]?.let { News.talk(it, store, now.toLong()) }?.id ?: ""
     fun unfollow(id: String) = store.unfollow(id)
 
+    // ---- Lists of how life is divided up. Their ids are too long for a number here, so they go as texts.
+    private fun life(id: String) = id.toLongOrNull()?.let { store.lifeLists[it] }
+    private fun change(id: String, f: (LifeList) -> LifeList) { life(id)?.let { store.lifeList(f(it)) } }
+    private fun marks(l: LifeList) = ListStep.entries.data { json("label" to tr(it.title), "on" to l.did(it)) }
+    private fun heardIn(story: String, at: Float): dynamic = held[story]?.let { r -> val (from, to) = LifeLists.span(LifeList(0, "", "", story = story, at = at), if (r.seconds > 0) r.seconds else Float.MAX_VALUE); json("story" to r.data(), "from" to from, "to" to to) }
+    fun lifeTies(): Array<Any?> = LifeLists.ties.data { json("id" to it.id, "label" to tr(it.label), "example" to tr(it.example)) }
+    fun lifeLists(): Array<Any?> = LifeLists.order(store.lifeLists.values).data { json("id" to "${it.id}", "title" to it.title, "sub" to tr("On the list: %d", it.items.size) + " · " + tr("People asked: %d", it.people), "steps" to marks(it)) }
+    /** What [arg] says was heard, to begin a list from, or null. */
+    fun lifeHeard(arg: String): dynamic = LifeLists.source(arg, store.lives)?.let { json("about" to it.about, "heard" to heardIn(it.story, it.at)) }
+    fun lifeHere(recording: String, at: Double) = LifeLists.heard(recording, at.toFloat())
+    fun lifeLine(key: String) = LifeLists.line(key)
+    val lifeMost get() = LifeLists.LETTERS
+    fun lifeBegin(about: String, tie: String, now: Double, heard: String): String? = LifeLists.begin(about, tie, now.toLong(), store.lifeLists.values, LifeLists.source(heard, store.lives))?.let { store.lifeList(it); "${it.id}" }
+    /** One list, as person [by] is being asked about it. */
+    fun lifeList(id: String, by: Int): dynamic = life(id)?.let { l -> val who = by.coerceIn(0, l.asked.size)
+        json("title" to l.title, "about" to l.about, "steps" to marks(l), "next" to l.next?.let { tr(it.title) }, "tie" to l.tie, "heard" to heardIn(l.story, l.at), "ordered" to LifeLists.ordered(l), "who" to who,
+            "items" to l.items.data { json("text" to it.text, "by" to l.asked.getOrNull(it.by - 1)) }, "people" to (listOf(tr("Whoever brought it up")) + l.asked).toTypedArray(), "more" to LifeLists.more(l, who).data { it.data() },
+            "naming" to (l.did(ListStep.MORE) || l.did(ListStep.NAME)), "name" to LifeLists.name.data { it.data() }, "names" to l.names.sorted().toTypedArray(), "nameless" to l.nameless, "differ" to LifeLists.differ.data { it.data() })
+    }
+    fun lifeTie(id: String, tie: String) = change(id) { it.copy(tie = tie) }
+    fun lifeAdd(id: String, text: String, by: Int) = change(id) { it.add(text, by) }
+    fun lifeDrop(id: String, n: Int) = change(id) { it.drop(n) }
+    fun lifeEarlier(id: String, n: Int) = change(id) { it.earlier(n) }
+    /** Somebody else is being asked. Gives which of them it is. */
+    fun lifeAsk(id: String, who: String): Int { change(id) { it.ask(who) }; return life(id)?.asked?.size ?: 0 }
+    fun lifeUnask(id: String, by: Int) = change(id) { it.unask(by) }
+    fun lifeName(id: String, text: String) = change(id) { it.name(text) }
+    fun lifeChoose(id: String, name: String) = change(id) { it.choose(name) }
+    fun lifeUnname(id: String, name: String) = change(id) { it.unname(name) }
+    fun lifeNameless(id: String, on: Boolean) = change(id) { it.copy(nameless = on) }
+    fun lifeDelete(id: String) { id.toLongOrNull()?.let(store::unlistLife) }
+
     // ---- Everyday events, and the lists a pair keeps to choose from.
     private fun row(l: OnList): dynamic = json("id" to l.id, "name" to called(l.guide.line), "told" to l.told, "begun" to l.begun, "list" to tr(l.kind.label), "step" to (l.next ?: l.kind.first).name, "next" to tr(Shared.next(l, store.event(l.id))),
         "marks" to listOf("Recorded" to l.recorded, "Cleared up" to l.cleared, "Told back" to l.told).data { (label, done) -> json("label" to tr(label), "done" to done, "said" to tr(label) + ": " + tr(if (done) "Done" else "Not yet")) })

@@ -55,11 +55,10 @@ A driver, a nurse, a shopkeeper: "tell me about a normal day". Then smaller and 
 "What else do people do after supper?" "What do you call all of these?"
 - Must: a learner can start a list from something heard, add to it with several people, and ask for its name.
 - Must: ways in which things belong together: kinds, parts, steps, reasons, uses, causes, places.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P4-02
-- Have: core/src/commonMain/kotlin/app/guftagu/Interviews.kt#LISTS
-- Gap: One set of questions; lists can't be kept.
+- Have: core/src/commonMain/kotlin/app/guftagu/LifeLists.kt#class LifeList, core/src/texts/lifelists.txt#more place, core/src/commonTest/kotlin/app/guftagu/LifeListsTest.kt#severalPeopleAddToItAndThenNameIt, ui/src/commonMain/kotlin/app/guftagu/LifeListsScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/LifeListsScreensTest.kt#fromSomethingHeardToItsName, web/src/lifelists.js, web/test/lifelists.test.mjs
 - Source: Phase 4 guide, lists of life
 
 ### P4-06 · Look closely, then talk it over
