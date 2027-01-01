@@ -67,10 +67,9 @@ Sit at a tea stall and note everything. Describe it to someone, and find out wha
 - Must: quick notes in the field, by voice, text, drawing or photo.
 - Must: describe first and explain nothing; then the other person says what was going on, recorded.
 - Must: a reminder to ask a second and third person.
-- Status: partial
+- Status: built
 - Owner: code
-- Have: core/src/commonMain/kotlin/app/guftagu/Interviews.kt, ui/src/commonMain/kotlin/app/guftagu/InterviewScreen.kt
-- Gap: Two sets of questions; no notes in the app.
+- Have: core/src/commonMain/kotlin/app/guftagu/Noticing.kt#object Noticing, core/src/texts/noticing.txt, app/src/main/assets/languages/ur/interviews.txt#triangulate_topic, ui/src/commonMain/kotlin/app/guftagu/NoticingScreen.kt#SightScreen, web/src/noticing.js, core/src/commonTest/kotlin/app/guftagu/NoticingTest.kt#aSecondAndAThirdPersonAreRemindedOf, ui/src/jvmTest/kotlin/app/guftagu/NoticingScreensTest.kt#fourWaysToNoteAndGuessesKeptApart, ui/src/jvmTest/kotlin/app/guftagu/NoticingScreensTest.kt#describedFirstAndThenExplainedByOneAfterAnother, web/test/noticing.test.mjs
 - Audit: observation_and_holes_4
 - Source: Phase 4 guide, activity 3
 

@@ -27,15 +27,15 @@ export default function pages(kit, bits) {
   const { bits: shared, ...days } = remembering(kit, { ...bits, loadGuides, oneOf, adding })
   const cue = (n, text, off) => h('div', { class: 'row cue' }, h('b', {}, String(n)), h('p', { class: 'grow', dir: 'auto' }, text), off && button(tr('Remove'), off))
 
-  /** A helper tells something from beginning to end. [ask] is what to say to them, [how] what to know before it, [cues] are the steps they go through, if any, and [more] is what stays in sight all along. With [photos] of it, they go from one to the next instead, and the recording knows when. [keep] gets the id of what was recorded, or "" if they'd rather not be. */
-  function recording({ title, back, called, ask, how, cues = [], more = '', photos = [], apart, keep }) {
+  /** A helper tells something from beginning to end. [ask] is what to say to them, [how] what to know before it, [cues] are the steps they go through, if any, and [more] is what stays in sight all along. With [photos] of it, they go from one to the next instead, and the recording knows when. [keep] gets the id of what was recorded, or "" if they'd rather not be, and who is speaking, which [who] may have said already. */
+  function recording({ title, back, called, ask, how, cues = [], more = '', photos = [], apart, who: by = '', keep }) {
     const signal = kit.signal(), [time] = timed(), count = h('p', { class: 'clock hide', role: 'timer' }, '0:00'), problem = trouble(), steps = h('div', { class: 'part' }), done = h('div', { class: 'part' }), about = h('div', { class: 'part' }, say(ask), h('p', { class: 'quiet' }, how))
-    const face = h('div', { class: 'part' }), turns = () => (photos.length ? photos : cues).length - 1, who = h('input', { type: 'text', maxlength: 40, dir: 'auto' }), foot = h('div', { class: 'play' }); let rec = null, take = null, starts = [], busy = false; kit.leave(time)
+    const face = h('div', { class: 'part' }), turns = () => (photos.length ? photos : cues).length - 1, who = h('input', { type: 'text', maxlength: 40, dir: 'auto', value: by }), foot = h('div', { class: 'play' }); let rec = null, take = null, starts = [], busy = false; kit.leave(time)
     const draw = () => {
       steps.replaceChildren(...cues.map((c, i) => { const e = cue(i + 1, c); if (rec && !photos.length && i === starts.length) { e.classList.add('now'); e.setAttribute('aria-current', 'step') } return e }))
       if (photos.length) { const n = rec ? starts.length : 0; face.classList.toggle('hide', !!take); face.replaceChildren(shared.img(photos[n], tr('Photo %d', n + 1)), photos.length > 1 ? h('p', { class: 'quiet', role: 'status' }, tr('Photo %d of %d', n + 1, photos.length)) : '') }
       about.classList.toggle('hide', !!rec); count.classList.toggle('hide', !rec)
-      done.replaceChildren(...rec ? [photos.length > 1 ? quiet('Tap Next photo when your guide goes on to it. Then the photos can follow their voice.') : !photos.length && cues.length > 1 && quiet('Tap Next step as your guide goes on to it. Then you can listen a piece at a time.')].filter(Boolean) : take ? [h('div', { class: 'panel' }, play(take.blob, signal, { seconds: take.seconds })), h('label', {}, tr('Who is speaking?'), who)] : [button(tr("Go on without a recording"), () => keep(''))])
+      done.replaceChildren(...rec ? [photos.length > 1 ? quiet('Tap Next photo when your guide goes on to it. Then the photos can follow their voice.') : !photos.length && cues.length > 1 && quiet('Tap Next step as your guide goes on to it. Then you can listen a piece at a time.')].filter(Boolean) : take ? [h('div', { class: 'panel' }, play(take.blob, signal, { seconds: take.seconds })), h('label', {}, tr('Who is speaking?'), who)] : [button(tr("Go on without a recording"), () => keep('', by))])
       foot.replaceChildren(...(rec ? [starts.length < turns() && button(photos.length ? tr('Next photo') : tr('Next step'), () => { starts.push(rec.at()); draw() }, 'edge'), button(tr('Stop recording'), () => rec.stop(), 'main', 'stop')]
         : take ? [button(tr('Keep this recording'), save, 'main'), button(tr('Record again'), start, 'edge', 'mic')] : [button(tr('Start recording'), start, 'main', 'mic')]).filter(Boolean))
     }
@@ -48,7 +48,7 @@ export default function pages(kit, bits) {
     async function save() {
       const id = `private_${Date.now()}_${Math.random().toString(16).slice(2, 8)}`
       try { await (await kit.studio()).saveStory({ id, title: called, speaker: who.value, script: kit.web().settings().hindiFirst ? 'hi' : 'ur', blob: take.blob, mimeType: take.blob.type, seconds: take.seconds, createdAt: Date.now(), apart, pieces: own().pieces(starts, take.seconds), photos: own().photosShown(photos, starts) }) } catch { return warn(problem, FULL) }
-      await hold(); keep(id)
+      await hold(); keep(id, who.value)
     }
     page({ title, back, bottom: foot }, h('div', { class: 'look part' }, about, more, photos.length > 0 && face, steps), count, done, problem, quiet('The recording stays in this browser until you delete it.')); draw()
   }
@@ -217,5 +217,5 @@ export default function pages(kit, bits) {
         h('div', { class: 'row' }, l.id === a.next ? h('b', { class: 'grow' }, tr('This is next')) : h('span', { class: 'grow' }, !l.told && button(tr('Do this next'), () => { own().choose(l.id); draw() })), l.begun || l.told || own().photosOf(l.id).length ? surely(tr('Remove'), tr('What you put down about it goes too. A recording of it stays.') + (own().photosOf(l.id).length ? ' ' + tr('Its photos go from Guftagu. Your own copies stay where they are.') : ''), tr('Remove'), () => { shared.drop(own().unlist(l.id)); draw() }) : button(tr('Remove'), () => { own().unlist(l.id); draw() })))))),
       a.plays.length > 0 && [h('h3', {}, tr('Tap one to put it on the list')), h('div', { class: 'row' }, a.plays.map(p => button(p.name, () => { own().listPlay(p.id, Date.now()); draw() }, 'chip')))], PRIVATE())
   }
-  return { ...days, tales, stretch, events, known, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }), ...swaps(kit, { ...bits, say, recording, clearing, wording }) }
+  return { bits: { recording, oneOf, adding }, ...days, tales, stretch, events, known, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }), ...swaps(kit, { ...bits, say, recording, clearing, wording }) }
 }

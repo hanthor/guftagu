@@ -8,7 +8,7 @@ import kotlin.js.json
  * The sound itself is in the browser's own storage and never comes through here: [holds] only says which recordings there are.
  */
 @JsExport
-class WebOwn internal constructor(private val store: Store, private val content: Content, private val pictures: () -> DayPhotos, private val people: () -> People, private val passed: () -> PassedOn, private val say: (String, Array<Any>) -> String) {
+class WebOwn internal constructor(private val store: Store, private val content: Content, private val pictures: () -> DayPhotos, private val people: () -> People, private val passed: () -> PassedOn, private val noted: () -> Sights, private val say: (String, Array<Any>) -> String) {
     private val set get() = store.settings
     private fun tr(en: String, vararg args: Any) = say(en, arrayOf(*args))
     private fun Line.data(): dynamic = json("ur" to ur, "hi" to hi, "ro" to ro, "en" to en, "man" to man)
@@ -84,7 +84,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
     /** What the learner means to say better after [t]: what they wrote, and how a speaker put their sentences, as {text, sound}. */
     private fun meant(t: Telling?): Array<Any?> = if (t == null) emptyArray() else (t.fixes.map { json("text" to it, "sound" to null) } + t.said.filter { it.next }.map { json("text" to it.theirs, "sound" to sound(t, it)) }).toTypedArray()
     /** Every sound the learner's own tellings refer to, as {file, day, seconds}: the tellings themselves and what helpers said beside them. */
-    fun sounds(): Array<Any?> = store.told.values.flatMap { sounds(it) }.toTypedArray()
+    fun sounds(): Array<Any?> = (store.told.values.flatMap { sounds(it) } + noted().all.flatMap { s -> s.of(NoteSort.VOICE).map { sound(s, it) } }).toTypedArray()
     private fun sounds(t: Telling) = listOf(json("file" to t.file, "day" to t.day.toDouble(), "seconds" to t.seconds)) + t.said.mapNotNull { sound(t, it) }
     fun soundsOf(id: Int): Array<Any?> = store.told[id]?.let { sounds(it) }.orEmpty().toTypedArray()
 
@@ -329,6 +329,31 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun passUntold(key: String, n: Int) = passed().untold(key, n)
     /** A recording was deleted, and what was decided about it goes too. */
     fun passForget(recording: String) = passed().forget(PassOn.key(recording))
+
+    // ---- "Look closely, then talk it over": what the learner noted somewhere, and what people said it meant. Only [sightToday] does without noticing.txt.
+    fun sights(): dynamic = json("most" to Meeting.WHO, "places" to Noticing.places.map(::gist).toTypedArray(), "all" to noted().all.data { json("id" to it.id, "place" to it.place, "sub" to ago(it.day) + " · " + if (it.asked.isEmpty()) tr("Nobody asked yet") else tr("People asked: %d", it.people)) })
+    /** Gives its number, or 0 if [place] says nothing. */
+    fun sightBegin(place: String): Int = noted().begin(place, store.day())?.id ?: 0
+    private fun sound(s: Sight, n: SightNote): dynamic = json("file" to n.what, "day" to s.day.toDouble(), "seconds" to n.seconds)
+    private fun SightNote.data(s: Sight): dynamic = json("n" to n, "sort" to sort.wire, "what" to what, "sound" to (if (sort == NoteSort.VOICE) sound(s, this) else null))
+    fun sight(id: Int): dynamic { val s = noted().of(id) ?: return null
+        return json("place" to s.place, "day" to s.day.toDouble(), "seen" to s.seen, "people" to s.people, "between" to s.between, "next" to Noticing.next(s)?.let { tr(it) }, "most" to Meeting.LETTERS, "notes" to s.notes.data { it.data(s) },
+            "room" to json(*NoteSort.entries.map { it.wire to Noticing.room(s, it) }.toTypedArray()), "asked" to s.asked.withIndex().toList().data { (n, a) -> json("at" to n, "who" to a.who, "when" to ago(a.day), "story" to a.story) }, "others" to Noticing.others(s, noted(), people()).filter { it.length <= 40 }.take(6).toTypedArray(),
+            "watch" to Noticing.watch.data { it.data() }, "begin" to mine(Noticing.begin).data(), "describe" to Noticing.describe.data { it.data() }, "ask" to Noticing.ask.data(), "more" to Noticing.more.data { it.data() }, "compare" to Noticing.compare(content).data { it.data() }) }
+    fun sightSeconds() = Noticing.SECONDS
+    /** What the sound of the next note is called. */
+    fun sightSound(id: Int): String = Noticing.sound(id, noted().next(id))
+    /** Adds a note. A drawing comes as the page has it. False if there is nothing in it or no room. */
+    fun sightNote(id: Int, sort: String, what: String, seconds: Double): Boolean { val kind = NoteSort.entries.find { it.wire == sort } ?: return false
+        return noted().note(id, kind, if (kind == NoteSort.DRAWING) SketchData.decode(what)?.takeIf { it.strokes.isNotEmpty() }?.let(SketchData::encode).orEmpty() else what, seconds.toFloat()) != null }
+    fun sightDrop(id: Int, n: Int): dynamic { val s = noted().of(id) ?: return null; return noted().drop(id, n)?.data(s) }
+    /** Forgets it all. Gives its notes, for their sounds and photos to go too. */
+    fun sightForget(id: Int): Array<Any?> = noted().forget(id)?.let { s -> s.notes.data { it.data(s) } } ?: emptyArray()
+    fun sightAsked(id: Int, who: String, story: String): Boolean = Noticing.explained(id, who, story, noted(), store)
+    fun sightUnasked(id: Int, at: Int) = noted().unexplained(id, at)
+    fun sightCompare(id: Int, text: String) = noted().compare(id, text)
+    fun sightToday(): dynamic = Noticing.today(noted().all, store)?.let { json("id" to it.id, "place" to it.place, "next" to tr(Noticing.next(it)!!), "sub" to tr(if (it.asked.isEmpty()) "You noted what you saw. Now find out what it meant." else "Someone else may see it differently.")) }
+    fun sightLater() = store.pass(Noticing.PAGE)
 
     // ---- Everyday events, and the lists a pair keeps to choose from.
     private fun row(l: OnList): dynamic = json("id" to l.id, "name" to called(l.guide.line), "told" to l.told, "begun" to l.begun, "list" to tr(l.kind.label), "step" to (l.next ?: l.kind.first).name, "next" to tr(Shared.next(l, store.event(l.id))),

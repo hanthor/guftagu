@@ -54,6 +54,12 @@ fun phoneGroups(): MyGroups {
     return MyGroups(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
 }
 
+/** What the learner noted while they watched something, kept in the same way. */
+fun phoneSights(): Sights {
+    val file = outOfBackup("noticing") / "noticing.json"
+    return Sights(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
+}
+
 /** Posts [body] as JSON to [url], or only reads it if there is none. Gives the status and the text, or 0 for any failure. Blocks until it's over. */
 internal fun sendVotes(url: String, body: String?): Pair<Int, String> {
     val u = NSURL.URLWithString(url)

@@ -5414,3 +5414,50 @@ The drawing goes with it. What you told yourself stays. | تصویر بھی سا
 It happened to your guide, so say “they”, not “I”. | یہ رہنما کے ساتھ ہوا تھا، اس لیے «میں» نہیں، «وہ» کہیے۔ | यह रहनुमा के साथ हुआ था, इसलिए “मैं” नहीं, “वे” कहिए।
 Help with the drawing, and ask about what you see. These questions can get a story going. | تصویر بنانے میں مدد کیجیے، اور جو نظر آئے اس کے بارے میں پوچھیے۔ ان سوالوں سے کہانی شروع ہو سکتی ہے۔ | तस्वीर बनाने में मदद कीजिए, और जो दिखे उसके बारे में पूछिए। इन सवालों से कहानी शुरू हो सकती है।
 Give it a title and record the story first. | پہلے عنوان لکھیے اور کہانی ریکارڈ کیجیے۔ | पहले शीर्षक लिखिए और कहानी रिकॉर्ड कीजिए।
+Look closely, then talk it over | غور سے دیکھیے، پھر بات کیجیے | ग़ौर से देखिए, फिर बात कीजिए
+Sit at a tea stall and note everything. Then find out what it meant. | چائے کی دکان پر بیٹھیے اور سب کچھ لکھتے جائیے۔ پھر پتا کیجیے کہ اس کا مطلب کیا تھا۔ | चाय की दुकान पर बैठिए और सब कुछ लिखते जाइए। फिर पता कीजिए कि उसका मतलब क्या था।
+Tell someone what you saw | کسی کو بتائیے کہ کیا دیکھا | किसी को बताइए कि क्या देखा
+Ask a second person too | کسی دوسرے سے بھی پوچھیے | किसी दूसरे से भी पूछिए
+Ask a third person too | کسی تیسرے سے بھی پوچھیے | किसी तीसरे से भी पूछिए
+You noted what you saw. Now find out what it meant. | جو دیکھا وہ آپ نے لکھ لیا۔ اب پتا کیجیے کہ اس کا مطلب کیا تھا۔ | जो देखा वह आपने लिख लिया। अब पता कीजिए कि उसका मतलब क्या था।
+Someone else may see it differently. | ہو سکتا ہے کوئی اور اسے الگ نظر سے دیکھے۔ | हो सकता है कोई और इसे अलग नज़र से देखे।
+Sit somewhere for ten minutes and note everything you see. Describe it to someone who knows the place, and let them tell you what was going on. | کہیں دس منٹ بیٹھیے اور جو کچھ نظر آئے، لکھ لیجیے۔ پھر کسی ایسے شخص کو بتائیے جو اس جگہ کو جانتا ہو، اور ان سے سنیے کہ وہاں کیا ہو رہا تھا۔ | कहीं दस मिनट बैठिए और जो कुछ दिखे, लिख लीजिए। फिर किसी ऐसे व्यक्ति को बताइए जो उस जगह को जानता हो, और उनसे सुनिए कि वहाँ क्या हो रहा था।
+Where are you? | آپ کہاں ہیں؟ | आप कहाँ हैं?
+Nobody asked yet | ابھی کسی سے نہیں پوچھا | अभी किसी से नहीं पूछा
+People asked: %d | اتنے لوگوں سے پوچھا: %d | इतने लोगों से पूछा: %d
+Good places to sit | بیٹھنے کے لیے اچھی جگہیں | बैठने के लिए अच्छी जगहें
+Your notes, drawings and photos stay on this device only, and out of every backup. | آپ کے نوٹ، خاکے اور تصویریں صرف اسی ڈیوائس پر رہتی ہیں، کسی بیک اپ میں نہیں جاتیں۔ | आपके नोट, चित्र और तस्वीरें सिर्फ़ इसी डिवाइस पर रहती हैं, किसी बैकअप में नहीं जातीं।
+Hear your note | اپنا نوٹ سنیے | अपना नोट सुनिए
+Your photo | آپ کی تصویر | आपकी तस्वीर
+What do you notice? | آپ کو کیا نظر آ رہا ہے؟ | आपको क्या नज़र आ रहा है?
+Put down what you see and hear, and not yet what you think it means. | جو دکھائی اور سنائی دے، بس وہ لکھیے۔ اس کا مطلب کیا ہوگا، یہ ابھی نہیں۔ | जो दिखाई और सुनाई दे, बस वह लिखिए। उसका मतलब क्या होगा, यह अभी नहीं।
+What do you see or hear? | کیا دکھائی یا سنائی دیا؟ | क्या दिखाई या सुनाई दिया?
+Ask before you take a photo of anyone. If they'd rather not, draw it. | کسی کی تصویر لینے سے پہلے پوچھ لیجیے۔ وہ نہ چاہیں تو خاکہ بنا لیجیے۔ | किसी की तस्वीर लेने से पहले पूछ लीजिए। वे न चाहें तो चित्र बना लीजिए।
+Something to look for | ان باتوں پر دھیان دیجیے | इन बातों पर ध्यान दीजिए
+Something else to look for | کچھ اور دیکھنے کے لیے | कुछ और देखने के लिए
+What do you wonder about? | آپ کے دل میں کیا سوال ہیں؟ | आपके मन में क्या सवाल हैं?
+Guesses and questions go here. They stay out of the way until you've described what you saw. | اندازے اور سوال یہاں لکھیے۔ جب تک آپ دیکھی ہوئی بات بتا نہ لیں، یہ سامنے نہیں آئیں گے۔ | अंदाज़े और सवाल यहाँ लिखिए। जब तक आप देखी हुई बात बता न लें, ये सामने नहीं आएँगे।
+A guess or a question | کوئی اندازہ یا سوال | कोई अंदाज़ा या सवाल
+Delete these notes | یہ نوٹ مٹائیے | ये नोट मिटाइए
+Delete these notes? | یہ نوٹ مٹا دیں؟ | ये नोट मिटा दें?
+Your drawings and photos here go too. What people told you stays among your recordings. | یہاں کے خاکے اور تصویریں بھی مٹ جائیں گی۔ لوگوں نے جو بتایا، وہ آپ کی ریکارڈنگز میں رہے گا۔ | यहाँ के चित्र और तस्वीरें भी मिट जाएँगी। लोगों ने जो बताया, वह आपकी रिकॉर्डिंग में रहेगा।
+Say it | بول کر بتائیے | बोलकर बताइए
+What people told you | لوگوں نے آپ کو کیا بتایا | लोगों ने आपको क्या बताया
+Listen closely | غور سے سنیے | ग़ौर से सुनिए
+One person's answer is only the first. Ask another in a day or two: someone older, or from another place. | ایک شخص کا جواب تو بس پہلا ہے۔ ایک دو دن میں کسی اور سے بھی پوچھیے: کوئی بڑی عمر کے، یا کسی اور جگہ کے۔ | एक व्यक्ति का जवाब तो बस पहला है। एक-दो दिन में किसी और से भी पूछिए: कोई बड़ी उम्र के, या किसी और जगह के।
+Where do they agree, and where not? | کہاں ان کی بات ملتی ہے، اور کہاں نہیں؟ | कहाँ उनकी बात मिलती है, और कहाँ नहीं?
+Now they explain it | اب وہ سمجھاتے ہیں | अब वे समझाते हैं
+Let them say what was going on, from beginning to end. Keep your own guesses to yourself until they've finished. | انہیں شروع سے آخر تک بتانے دیجیے کہ کیا ہو رہا تھا۔ جب تک وہ بات ختم نہ کریں، اپنے اندازے نہ بتائیے۔ | उन्हें शुरू से आख़िर तक बताने दीजिए कि क्या हो रहा था। जब तक वे बात ख़त्म न करें, अपने अंदाज़े न बताइए।
+What you wondered about | آپ کے سوال اور اندازے | आपके सवाल और अंदाज़े
+To ask when they've finished | جب وہ بات ختم کریں تو پوچھیے | जब वे बात ख़त्म करें तो पूछिए
+They'd rather not be recorded | وہ ریکارڈنگ نہیں چاہتے | वे रिकॉर्डिंग नहीं चाहते
+Say what you saw | جو دیکھا، وہ بتائیے | जो देखा, वह बताइए
+I've described it | میں نے بتا دیا | मैंने बता दिया
+Describe it from beginning to end, and explain nothing. If you don't know what something is called, say what it looks like. | شروع سے آخر تک بتائیے کہ کیا دیکھا، اور کوئی وجہ نہ بتائیے۔ کسی چیز کا نام نہ آتا ہو تو بتائیے کہ وہ کیسی دکھتی ہے۔ | शुरू से आख़िर तक बताइए कि क्या देखा, और कोई वजह न बताइए। किसी चीज़ का नाम न आता हो तो बताइए कि वह कैसी दिखती है।
+Don't say what others have told you about it, or they may just agree. | دوسروں نے جو بتایا، وہ نہ بتائیے، ورنہ شاید یہ بس ہاں میں ہاں ملا دیں۔ | दूसरों ने जो बताया, वह न बताइए, वरना शायद ये बस हाँ में हाँ मिला दें।
+Who are you telling? | آپ کس کو بتا رہے ہیں؟ | आप किसको बता रहे हैं?
+What you noticed | آپ نے کیا دیکھا | आपने क्या देखा
+First note down something you saw. | پہلے کوئی دیکھی ہوئی بات لکھیے۔ | पहले कोई देखी हुई बात लिखिए।
+Ways to say it | بتانے کے طریقے | बताने के तरीक़े
+Another way to say it | کہنے کا ایک اور طریقہ | कहने का एक और तरीक़ा
+What you wonder about comes up once they've heard it all. | آپ کے سوال تب سامنے آئیں گے جب وہ سب سن چکیں۔ | आपके सवाल तब सामने आएँगे जब वे सब सुन चुकें।
