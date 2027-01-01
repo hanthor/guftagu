@@ -10,22 +10,18 @@ import androidx.compose.ui.unit.dp
 
 @Composable fun SprintsEntry(env: Env, open: (String) -> Unit) {
     val active = Sprints.activeDomain(env.store.sprint)
-    val done = env.store.finished.keys.count { it.startsWith("sprint:") }
-    val sub = if (done > 0) tr("Sprints finished: %d", done) else tr(active.title)
-    Entry("Focus sprints & lifestyle", null, sub, false, Pic(env, "world")) { open("sprints") }
+    Entry("Focus sprints & lifestyle", null, tr(active.title), false, Pic(env, "world")) { open("sprints") }
 }
 
-/** Phase 6 Needs Matrix, Stage A -> B domain sprint tracker, and living in the language. */
+/** What the learner needs most, with a way from there to a few weeks on it ([Weeks]), and living in the language. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun SprintScreen(env: Env, open: (String) -> Unit) {
     val s = env.store
     val state = s.sprint
     val ranked = Sprints.ranked(state)
     val active = Sprints.activeDomain(state)
-    val doneCount = s.finished.keys.count { it.startsWith("sprint:") }
 
     var expandedId by rememberSaveable { mutableStateOf("") }
-    var gapDraft by rememberSaveable(state.gapNote) { mutableStateOf(state.gapNote) }
     var habitDraft by rememberSaveable(state.habit) { mutableStateOf(state.habit) }
 
     Page("Focus sprints & lifestyle", env) {
@@ -84,45 +80,7 @@ import androidx.compose.ui.unit.dp
             }
         }
 
-        Text(tr("Two-stage sprint"), style = MaterialTheme.typography.titleLarge)
-        Panel {
-            Text(tr(active.title), style = MaterialTheme.typography.titleMedium)
-            if (doneCount > 0) Quiet(tr("Sprints finished: %d", doneCount))
-            Text(tr("Stage A: Listen & collect"), style = MaterialTheme.typography.titleSmall)
-            Sprints.STAGE_A_STEPS.forEachIndexed { idx, label ->
-                val checked = idx in state.stageA
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked, { on ->
-                        val next = if (on) state.stageA + idx else state.stageA - idx
-                        s.saveSprint(state.copy(activeDomain = active.id, stageA = next))
-                    })
-                    Text(tr(label), style = MaterialTheme.typography.bodyMedium)
-                }
-            }
-            Text(tr("Stage B: Retell & tighten"), style = MaterialTheme.typography.titleSmall)
-            Sprints.STAGE_B_STEPS.forEachIndexed { idx, label ->
-                val checked = idx in state.stageB
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked, { on ->
-                        val next = if (on) state.stageB + idx else state.stageB - idx
-                        s.saveSprint(state.copy(activeDomain = active.id, stageB = next))
-                    })
-                    Text(tr(label), style = MaterialTheme.typography.bodyMedium)
-                }
-            }
-            OutlinedTextField(
-                value = gapDraft,
-                onValueChange = { gapDraft = it.take(240); s.saveSprint(state.copy(gapNote = gapDraft)) },
-                label = { Text(tr("Recurring gaps to work on")) },
-                minLines = 2,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            Primary("Finish sprint") {
-                s.finish("sprint:${active.id}")
-                gapDraft = ""
-                s.saveSprint(state.copy(activeDomain = active.id, stageA = emptySet(), stageB = emptySet(), gapNote = ""))
-            }
-        }
+        WeeksEntry(env, open)
 
         Text(tr("Living in the language"), style = MaterialTheme.typography.titleLarge)
         GrowingEntry(env, open)

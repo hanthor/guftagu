@@ -187,7 +187,7 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
     fun rolePlays(): Array<Any?> = content.rolePlays.data { json("id" to it.id, "title" to gist(it.title), "pic" to it.picture, "sub" to it.parts.joinToString(" · ") { p -> gist(p.who) }, "done" to (it.key in store.finished)) }
     /** One sitting, as [RoleRun] has it. [state] is where they are, empty at the start; null when there is no such situation. The learner's side is in the app's language, and the helper's in both scripts. */
     fun roleStep(id: String, state: String): dynamic {
-        val p = content.rolePlays.find { it.id == id } ?: return null; val run = RoleRun.of(state)
+        val p = Weeks.play(id, store, content) ?: return null; val run = RoleRun.of(state)
         fun side(learner: Boolean): dynamic = json("who" to gist(run.part(p, learner).who), "gist" to run.card(p, learner).data { gist(it) }, "whoLine" to run.part(p, learner).who.data(), "card" to run.card(p, learner).data { it.data() })
         return json("title" to gist(p.title), "titleLine" to p.title.data(), "pic" to p.picture, "scene" to gist(p.scene), "sceneLine" to p.scene.data(), "step" to run.step.name, "last" to run.last, "over" to run.over,
             "parts" to p.parts.mapIndexed { i, r -> json("who" to gist(r.who), "go" to run.choose(i).text()) }.toTypedArray(),
@@ -835,17 +835,13 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
         BarrierKind.of(kindWire)?.let { Barrier.keep(store, it) }
     }
 
-    // ---- Phase 6 Needs Matrix, Stage A -> B sprints, and a note on an everyday habit.
+    // ---- What the learner needs most, and a note on an everyday habit.
     fun sprintState(): dynamic {
         val sp = store.sprint
         val active = Sprints.activeDomain(sp)
         val today = store.day()
         return json(
             "active" to active.id,
-            "doneCount" to store.finished.keys.count { it.startsWith("sprint:") },
-            "stageA" to Sprints.STAGE_A_STEPS.mapIndexed { i, label -> json("index" to i, "label" to tongue.say(label), "done" to (i in sp.stageA)) }.toTypedArray(),
-            "stageB" to Sprints.STAGE_B_STEPS.mapIndexed { i, label -> json("index" to i, "label" to tongue.say(label), "done" to (i in sp.stageB)) }.toTypedArray(),
-            "gapNote" to sp.gapNote,
             "habit" to sp.habit,
             "domains" to Sprints.ranked(sp).data { (d, r) ->
                 json(
@@ -871,24 +867,8 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
         if (Sprints.DOMAINS.none { it.id == id }) return
         store.saveSprint(store.sprint.copy(activeDomain = id))
     }
-    fun toggleSprintStep(stage: String, idx: Int, on: Boolean) {
-        val sp = store.sprint
-        val active = Sprints.activeDomain(sp).id
-        if (stage == "A") {
-            if (idx !in Sprints.STAGE_A_STEPS.indices) return
-            store.saveSprint(sp.copy(activeDomain = active, stageA = if (on) sp.stageA + idx else sp.stageA - idx))
-        } else if (stage == "B") {
-            if (idx !in Sprints.STAGE_B_STEPS.indices) return
-            store.saveSprint(sp.copy(activeDomain = active, stageB = if (on) sp.stageB + idx else sp.stageB - idx))
-        }
-    }
-    fun setSprintNotes(gapNote: String, habit: String) {
-        store.saveSprint(store.sprint.copy(gapNote = gapNote.take(240), habit = habit.take(240)))
-    }
-    fun finishSprint(domainId: String) {
-        if (Sprints.DOMAINS.none { it.id == domainId }) return
-        store.finish("sprint:$domainId")
-        store.saveSprint(store.sprint.copy(activeDomain = domainId, stageA = emptySet(), stageB = emptySet(), gapNote = ""))
+    fun setSprintHabit(habit: String) {
+        store.saveSprint(store.sprint.copy(habit = habit.take(240)))
     }
 }
 

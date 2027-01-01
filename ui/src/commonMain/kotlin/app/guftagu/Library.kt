@@ -170,6 +170,7 @@ val PRACTISE = listOf(
         add(4 to { SayingsEntry(env, open) })
         add(6 to { GrowingEntry(env, open) })
         add(6 to { SprintsEntry(env, open) })
+        add(6 to { WeeksEntry(env, open) })
         add(6 to { NewerEntry(env, open) })
     }
     if (level >= 3) TellCard(env, open)

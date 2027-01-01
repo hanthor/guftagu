@@ -3840,13 +3840,7 @@ Bazaar & errands | بازار اور روز کے کام | बाज़ार औ
 Forms & official calls | فارم اور دفتری فون کال | फ़ॉर्म और दफ़्तरी फ़ोन कॉल
 Stories & books | کہانیاں اور کتابیں | कहानियाँ और किताबें
 Humor & everyday idioms | مذاق اور عام محاورے | मज़ाक़ और आम मुहावरे
-Hear a real recording or show in this domain | اس موضوع پر کوئی اصلی ریکارڈنگ یا شو سنیں | इस विषय पर कोई असली रिकॉर्डिंग या शो सुनें
-Watch or hear a second voice on the same topic | اسی موضوع پر کسی دوسرے کی آواز سنیں یا دیکھیں | इसी विषय पर किसी दूसरे की आवाज़ सुनें या देखें
-Ask a native speaker about words or phrases that stood out | جو لفظ یا جملے خاص لگے ان کے بارے میں کسی بولنے والے سے پوچھیں | जो शब्द या वाक्य ख़ास लगे उनके बारे में किसी बोलने वाले से पूछें
-Record a retell and review what was hard | دوبارہ سنا کر ریکارڈ کریں اور مشکل حصے دیکھیں | दोबारा सुनाकर रिकॉर्ड करें और कठिन हिस्से देखें
-Retell once more fixing the main gaps | بڑی کمیاں ٹھیک کر کے ایک بار پھر سنائیں | बड़ी कमियाँ ठीक करके एक बार फिर सुनाएँ
 Focus sprints & lifestyle | خاص توجہ اور روزمرہ زندگی | ख़ास ध्यान और रोज़मर्रा ज़िंदगी
-Sprints finished: %d | پورے ہوئے دور: %d | पूरे हुए दौर: %d
 What do you need most? | آپ کو سب سے زیادہ کیا چاہیے؟ | आपको सबसे ज़्यादा क्या चाहिए?
 Rate real-life domains by how often you meet them, how much they matter, and your current comfort. | روزمرہ زندگی کے شعبوں کو اس حساب سے نمبر دیں کہ وہ کتنی بار آتے ہیں، کتنے ضروری ہیں، اور آپ کتنے آرام سے بات کرتے ہیں۔ | रोज़मर्रा ज़िंदगी के क्षेत्रों को इस हिसाब से नंबर दें कि वे कितनी बार आते हैं, कितने ज़रूरी हैं, और आप कितने आराम से बात करते हैं।
 Priority score: %d | ترجیحی نمبر: %d | प्राथमिकता स्कोर: %d
@@ -3856,11 +3850,6 @@ Frequency | کتنی بار | कितनी बार
 Importance | اہمیت | महत्व
 Current comfort | موجودہ آسانی | मौजूदा आसानी
 Focus on this domain | اس موضوع پر توجہ دیں | इस विषय पर ध्यान दें
-Two-stage sprint | دو حصوں والا دور | दो हिस्सों वाला दौर
-Stage A: Listen & collect | پہلا حصہ: سنیں اور جمع کریں | पहला हिस्सा: सुनें और इकट्ठा करें
-Stage B: Retell & tighten | دوسرا حصہ: دوبارہ سنائیں اور نکھاریں | दूसरा हिस्सा: दोबारा सुनाएँ और सुधारें
-Recurring gaps to work on | بار بار آنے والی کمیاں | बार-बार आने वाली कमियाँ
-Finish sprint | دور مکمل کریں | दौर पूरा करें
 Living in the language | زبان کے ساتھ جینا | भाषा के साथ जीना
 Everyday habit in Hindi or Urdu | ہندی یا اردو میں روز کی عادت | हिन्दी या उर्दू में रोज़ की आदत
 Firsthand routines | روز کے معمول | रोज़ के काम
@@ -4075,7 +4064,6 @@ Questions to ask | پوچھنے کے سوال | पूछने के सवा
 Follow-up probes | مزید سوال | आगे के सवाल
 Record in Studio | اسٹوڈیو میں ریکارڈ کریں | स्टूडियो में रिकॉर्ड करें
 What stood out? (optional) | کیا بات خاص لگی؟ (اختیاری) | क्या बात ख़ास लगी? (वैकल्पिक)
-Rate real-life domains and track two-stage sprints | روزمرہ کے موضوع چنیں اور دو حصوں والے دور کا حساب رکھیں | रोज़मर्रा के विषय चुनें और दो हिस्सों वाले दौर का हिसाब रखें
 Fat King, Thin Dog | موٹا بادشاہ، دبلا کتا | मोटा राजा, दुबला कुत्ता
 A chase that turns the king thin | ایک دوڑ جو بادشاہ کو دبلا کر دیتی ہے | एक दौड़ जो राजा को दुबला कर देती है
 Not Now, Not Now! | ابھی نہیں، ابھی نہیں! | अभी नहीं, अभी नहीं!
@@ -5659,6 +5647,34 @@ First note down something you saw. | پہلے کوئی دیکھی ہوئی با�
 Ways to say it | بتانے کے طریقے | बताने के तरीक़े
 Another way to say it | کہنے کا ایک اور طریقہ | कहने का एक और तरीक़ा
 What you wonder about comes up once they've heard it all. | آپ کے سوال تب سامنے آئیں گے جب وہ سب سن چکیں۔ | आपके सवाल तब सामने आएँगे जब वे सब सुन चुकें।
+A few weeks on one part of life | زندگی کے ایک کام پر چند ہفتے | ज़िंदगी के एक काम पर कुछ हफ़्ते
+The mechanic, the hairdresser, a few words at a wedding: stay with one until it's easy | گاڑی ٹھیک کروانا، بال کٹوانا، شادی میں دو لفظ کہنا: ایک ہی کام پر ٹکے رہیے، جب تک وہ آسان نہ ہو جائے | गाड़ी ठीक करवाना, बाल कटवाना, शादी में दो शब्द कहना: एक ही काम पर टिके रहिए, जब तक वह आसान न हो जाए
+Rate the parts of your life, and see where to work first | زندگی کے الگ الگ حصوں کو نمبر دیجیے، اور دیکھیے کہ پہلے کس پر کام کرنا ہے | ज़िंदगी के अलग-अलग हिस्सों को नंबर दीजिए, और देखिए कि पहले किस पर काम करना है
+Collect the words | لفظ جمع کیجیے | शब्द जमा कीजिए
+Ask different people what everything there is called, and make a list of it. | الگ الگ لوگوں سے پوچھیے کہ وہاں کی چیزوں کو کیا کہتے ہیں، اور ان کی فہرست بنائیے۔ | अलग-अलग लोगों से पूछिए कि वहाँ की चीज़ों को क्या कहते हैं, और उनकी सूची बनाइए।
+Say it your own way first | پہلے اپنے طریقے سے بولیے | पहले अपने तरीक़े से बोलिए
+Tell what you'd say there, gaps and all. Then go through it with your guide. | بتائیے کہ آپ وہاں کیا کہیں گے، چاہے کچھ لفظ نہ آتے ہوں۔ پھر رہنما کے ساتھ اسے دوبارہ دیکھیے۔ | बताइए कि आप वहाँ क्या कहेंगे, चाहे कुछ शब्द न आते हों। फिर रहनुमा के साथ उसे दोबारा देखिए।
+Hear how it goes | سنیے کہ یہ کیسے ہوتا ہے | सुनिए कि यह कैसे होता है
+Your guide tells it step by step, and you tell it back. | رہنما ایک ایک قدم بتاتے ہیں، پھر آپ انہیں سناتے ہیں۔ | रहनुमा एक-एक क़दम बताते हैं, फिर आप उन्हें सुनाते हैं।
+Act it out, in both parts | دونوں کردار ادا کیجیے | दोनों किरदार निभाइए
+First your guide is you. Then you're yourself. | پہلے رہنما آپ بنتے ہیں۔ پھر آپ خود اپنی جگہ ہوتے ہیں۔ | पहले रहनुमा आप बनते हैं। फिर आप ख़ुद अपनी जगह होते हैं।
+The real thing, with your guide beside you if they can come. | اب سچ مچ۔ رہنما آ سکیں تو انہیں ساتھ لے جائیے۔ | अब सचमुच। रहनुमा आ सकें तो उन्हें साथ ले जाइए।
+Afterwards, go back over it together: what happened, and what was said. | بعد میں ساتھ بیٹھ کر یاد کیجیے: کیا ہوا، اور کس نے کیا کہا۔ | बाद में साथ बैठकर याद कीजिए: क्या हुआ, और किसने क्या कहा।
+Go there | وہاں جائیے | वहाँ जाइए
+Choose one thing you need to do in real life, and stay with it: first on your own, then with your guide, then the real thing. | کوئی ایک کام چنیے جو آپ کو سچ مچ کرنا پڑتا ہے، اور اسی پر ٹکے رہیے: پہلے اکیلے، پھر رہنما کے ساتھ، پھر سچ مچ۔ | कोई एक काम चुनिए जो आपको सचमुच करना पड़ता है, और उसी पर टिके रहिए: पहले अकेले, फिर रहनुमा के साथ, फिर सचमुच।
+What you're working on | آپ اس پر کام کر رہے ہیں | आप इस पर काम कर रहे हैं
+You've been all the way through it. | یہ پورا ہو گیا۔ | यह पूरा हो गया।
+Or something else you need to do | یا کوئی اور کام جو آپ کو کرنا ہے | या कोई और काम जो आपको करना है
+Start with this | اسی سے شروع کیجیے | इसी से शुरू कीजिए
+What you write here stays with your progress on this phone and in your backups. Leave out names and anything private. | جو آپ یہاں لکھتے ہیں، وہ اسی فون پر آپ کی پیش رفت کے ساتھ اور آپ کے بیک اپ میں رہتا ہے۔ نام اور نجی باتیں نہ لکھیے۔ | जो आप यहाँ लिखते हैं, वह इसी फ़ोन पर आपकी प्रगति के साथ और आपके बैकअप में रहता है। नाम और निजी बातें न लिखिए।
+What you write here stays with your progress in this browser and in your backups. Leave out names and anything private. | جو آپ یہاں لکھتے ہیں، وہ اسی براؤزر میں آپ کی پیش رفت کے ساتھ اور آپ کے بیک اپ میں رہتا ہے۔ نام اور نجی باتیں نہ لکھیے۔ | जो आप यहाँ लिखते हैं, वह इसी ब्राउज़र में आपकी प्रगति के साथ और आपके बैकअप में रहता है। नाम और निजी बातें न लिखिए।
+You've been all the way through it. Do any of it again, or choose the next situation. | یہ پورا ہو گیا۔ اس میں سے کچھ بھی دوبارہ کیجیے، یا اگلا موقع چنیے۔ | यह पूरा हो गया। इसमें से कुछ भी दोबारा कीजिए, या अगला मौक़ा चुनिए।
+Take a step or two at a time, over a few weeks. The order is only a suggestion. | چند ہفتوں میں، ایک بار میں ایک دو قدم۔ ترتیب بس ایک مشورہ ہے۔ | कुछ हफ़्तों में, एक बार में एक-दो क़दम। क्रम बस एक सुझाव है।
+Go through what you said, with your guide | جو آپ نے کہا، اسے رہنما کے ساتھ دیکھیے | जो आपने कहा, उसे रहनुमा के साथ देखिए
+What still gives you trouble | اب بھی کیا مشکل لگتا ہے | अब भी क्या मुश्किल लगता है
+Remove this plan | یہ منصوبہ ہٹائیے | यह योजना हटाइए
+Remove this plan? | یہ منصوبہ ہٹا دیں؟ | यह योजना हटा दें?
+Its note goes. Your lists and recordings stay. | اس کا نوٹ مٹ جائے گا۔ آپ کی فہرستیں اور ریکارڈنگز رہیں گی۔ | इसका नोट मिट जाएगा। आपकी सूचियाँ और रिकॉर्डिंग रहेंगी।
 Am I still growing? | کیا میری زبان اب بھی بڑھ رہی ہے؟ | क्या मेरी ज़बान अब भी बढ़ रही है?
 A few quick questions, every three months | ہر تین مہینے بعد چند چھوٹے سوال | हर तीन महीने बाद कुछ छोटे सवाल
 People near you are talking to each other. Do you follow most of it? | آپ کے پاس بیٹھے لوگ آپس میں بات کر رہے ہیں۔ کیا زیادہ تر بات سمجھ میں آتی ہے؟ | आपके पास बैठे लोग आपस में बात कर रहे हैं। क्या ज़्यादातर बात समझ में आती है?

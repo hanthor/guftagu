@@ -1,0 +1,27 @@
+// Situations to spend a few weeks on (Weeks.kt). Nothing in them is new: each only names what the app has already for it.
+// Lines go Urdu | Devanagari | roman | English. The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+//
+// "# situations": an id | the part of life in Sprints.kt it belongs to | its drawing | the everyday event in interviews.txt | the role-play in role_plays.txt. Plans are kept with the id: never rename one.
+// "# own": cards for a situation that the learner put down themselves, in the order of role_plays.txt: the scene, then for each of the two people who they are, what they want, and what is true the first time and the second. They say what is wanted, never the words to say, and speak to anyone, man or woman.
+
+# situations
+mechanic | bazaar | mechanic | car_repair | gaadi
+haircut | bazaar | barber | haircut | baal
+tailor | bazaar | tailor | tailor | darzi
+doctor | health | doctor | seeing_doctor | doctor
+medicine | health | pharmacy | medicine_shop | dawa
+bank | bureaucracy | bank | bank_visit | bank
+visit | family | food | visiting_home | daawat
+speech | family | speaking | few_words | do_lafz
+meeting | work | office | work_meeting | meeting
+
+# own
+جہاں یہ سچ مچ ہوتا ہے، وہیں۔ | जहाँ यह सचमुच होता है, वहीं। | jahaan yeh sachmuch hota hai, wahin. | The place where it really happens.
+سیکھنے والا | सीखने वाला | seekhne waala | The learner
+آپ کو اپنا کام کرنا ہے۔ پہلے سوچ لیجیے کہ آپ کو کیا کیا چاہیے۔ | आपको अपना काम करना है। पहले सोच लीजिए कि आपको क्या-क्या चाहिए। | aapko apna kaam karna hai. pehle soch leejiye ki aapko kya-kya chaahiye. | You want to get something done. Think first what you need.
+آج کوئی جلدی نہیں۔ سب کچھ روز کی طرح ہے۔ | आज कोई जल्दी नहीं। सब कुछ रोज़ की तरह है। | aaj koi jaldi nahin. sab kuchh roz ki tarah hai. | There's no hurry today. Everything is as usual.
+آج آپ کے پاس وقت بہت کم ہے۔ | आज आपके पास वक़्त बहुत कम है। | aaj aapke paas waqt bahut kam hai. | You have very little time today.
+سامنے والا | सामने वाला | saamne waala | The other person
+آپ کے لیے یہ روز کی بات ہے۔ آپ کو مدد کرنی ہے، لیکن پہلے سب کچھ پوچھنا ہے۔ | आपके लिए यह रोज़ की बात है। आपको मदद करनी है, लेकिन पहले सब कुछ पूछना है। | aapke liye yeh roz ki baat hai. aapko madad karni hai, lekin pehle sab kuchh poochhna hai. | This is an everyday thing for you. You want to help, but you have to ask about everything first.
+ایک بات آپ کو صاف نہیں ہے۔ وہ پوچھنی پڑے گی۔ | एक बात आपको साफ़ नहीं है। वह पूछनी पड़ेगी। | ek baat aapko saaf nahin hai. woh poochhni padegi. | One thing isn't clear to you. You'll have to ask about it.
+کچھ گڑبڑ ہو گئی ہے۔ کیا گڑبڑ ہے، یہ آپ خود طے کیجیے۔ | कुछ गड़बड़ हो गई है। क्या गड़बड़ है, यह आप ख़ुद तय कीजिए। | kuchh gadbad ho gayi hai. kya gadbad hai, yeh aap khud tay keejiye. | Something has gone wrong. Decide for yourself what it is.

@@ -23,6 +23,7 @@ import * as photo from './photos.js'
 import passing from './passon.js'
 import penning from './writing.js'
 import belonging from './lifelists.js'
+import staying from './weeks.js'
 import looking from './noticing.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js). */
@@ -52,7 +53,7 @@ export default function pages(kit) {
   // ---- Telling something, and listening back.
   /** Has here the texts that what was told is about: an everyday event, or something told to a helper. */
   async function texts(more = '') {
-    const all = [more, ...own().rounds()], { load } = kit, need = [all.some(r => r.startsWith('event-')) && [load.interviews, load.roles, load.shared, load.knownPlots], all.some(r => r.startsWith('tale-')) && [load.stories, load.bridge, load.tales, load.stretch, load.turns], all.some(r => r.startsWith('form-')) && [load.real], all.some(r => r.startsWith('past:')) && [load.sittings]].flat().filter(Boolean)
+    const all = [more, ...own().rounds()], { load } = kit, need = [all.some(r => r.startsWith('event-')) && [load.interviews, load.roles, load.shared, load.knownPlots], all.some(r => r.startsWith('tale-')) && [load.stories, load.bridge, load.tales, load.stretch, load.turns], all.some(r => own().weeksOf(r)) && [load.interviews], all.some(r => r.startsWith('form-')) && [load.real], all.some(r => r.startsWith('past:')) && [load.sittings]].flat().filter(Boolean)
     await Promise.all(need.map(f => f())).catch(() => {})
   }
   const talking = on => document.querySelector('main')?.classList.toggle('talking', on)
@@ -79,7 +80,7 @@ export default function pages(kit) {
       if (!signal.aborted) go(`/told?n=${own().told(take.seconds, a.round, a.topic, a.first)}`, true)
     }
     kit.leave(time)
-    page({ title: a.title, back: a.life ? '/life' : a.round.startsWith('event-') ? `/events?n=${a.round.slice(6)}` : their ? `/theirs?n=${a.round.slice(7)}` : a.round.startsWith('form-') ? '/forms' : a.pages.length ? '/pictures' : a.round.startsWith('tale-') ? `/tales?n=${a.round.split('-')[1]}` : a.round ? '/topics' : '/', bottom: main },
+    page({ title: a.title, back: a.life ? '/life' : a.round.startsWith('event-') ? `/events?n=${a.round.slice(6)}` : their ? `/theirs?n=${a.round.slice(7)}` : a.round.startsWith('form-') ? '/forms' : a.pages.length ? '/pictures' : a.round.startsWith('tale-') ? `/tales?n=${a.round.split('-')[1]}` : own().weeksOf(a.round) ? `/weeks?n=${own().weeksOf(a.round)}` : a.round ? '/topics' : '/', bottom: main },
       h('div', { class: 'look part' }, h('div', { class: 'panel soft' }, scripts(a.line, { big: true }), speak(a.line)), a.pages.length > 0 && h('div', { class: 'whiches' }, a.pages.map((p, i) => h('div', { class: 'which' }, h('img', { src: kit.image(p), alt: tr('Picture %d', i + 1), class: 'leaf' })))), drawn, count, problem), their && quiet('It happened to your guide, so say “they”, not “I”.'),
       a.last ? quiet('Last time you talked for %s. Tell it again, as if to someone new.', a.last) : a.long ? quiet("Take five or ten minutes, or up to fifteen. If you don't know a word, say it another way, or say it in English and go on.") : quiet("A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on."),
       a.fixes.length > 0 && h('div', { class: 'panel soft' }, h('h3', {}, tr('This time, say it like this')), meant(a.fixes, signal)),
@@ -371,5 +372,5 @@ export default function pages(kit) {
   }
 
   const sitting = helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, talkAbout, pass, FAILED, NOTHING, FULL })
-  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...penning(kit, { at, list, typed, surely, pass }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...newcomers(kit, { at, play: () => kit.web().play, entry, list, pass }), ...following(kit, { at, entry, list, typed, surely, own, PRIVATE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, listHere, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...belonging(kit, { own, at, play, entry, list, surely, hold, says }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...looking(kit, { own, at, play, entry, list, surely, written, hold, talking, ...sitting.bits, FAILED, NOTHING, FULL }), ...guideStories(kit, { own, at, play, entry, list, surely, says }), ...plotting(kit, { at, entry, list }), ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
+  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...penning(kit, { at, list, typed, surely, pass }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...newcomers(kit, { at, play: () => kit.web().play, entry, list, pass }), ...following(kit, { at, entry, list, typed, surely, own, PRIVATE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, listHere, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...staying(kit, { own, at, entry, list, surely, hold }), ...belonging(kit, { own, at, play, entry, list, surely, hold, says }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...looking(kit, { own, at, play, entry, list, surely, written, hold, talking, ...sitting.bits, FAILED, NOTHING, FULL }), ...guideStories(kit, { own, at, play, entry, list, surely, says }), ...plotting(kit, { at, entry, list }), ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
 }

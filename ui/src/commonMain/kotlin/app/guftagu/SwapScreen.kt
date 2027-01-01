@@ -40,7 +40,7 @@ private fun label(step: EventStep) = if (step == EventStep.RECORD) "Act it out" 
     fun go(round: Int, step: EventStep) = open("${Swaps.key(play)}:$round:${step.ordinal}")
     DisposableEffect(Unit) { onDispose { env.clips.stop() } }
     Page(env.gist(play.title), env, bottom = if (next == null) null else { { Primary(label(next)) { go(at, next) } } }) {
-        Look(1.5f) { Picture(env, play.picture, Modifier.fillMaxWidth().aspectRatio(1.5f)) }
+        if (play.picture.isNotEmpty()) Look(1.5f) { Picture(env, play.picture, Modifier.fillMaxWidth().aspectRatio(1.5f)) }
         Text(env.gist(play.scene), style = MaterialTheme.typography.bodyLarge)
         // The one they are at comes first.
         ROUNDS.withIndex().sortedByDescending { it.index == at }.forEach { (round, name) ->

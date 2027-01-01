@@ -93,7 +93,7 @@ function askRating() { const at = h('div', { class: 'part' }); if (navigator.onL
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|plots|books|strips|phrases|look|shows|shelf|listen)/],
-  ['/recordings', /^\/(sketches|theirs|studio|told|pair|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|growing|tell|topics|life|asking|meeting|met|week|room|passon|lifelists|writing|noticing|explained|groups|newer|news|askmore|sentences|sayings|routines|calls|acts|forms|ways)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|snags|point|pointed|refresh|yesno|market|questions|youask|unseen|do|put|way)$|^\/when(\/|$)/], ['/practise/together', /^\/(sessions|session)(\/|$)|^\/(together|alone|smalltalk|partner|roles|bingo|acting|race|friend|tales|swaps|cinema|events|known|lists|pictures|newwords|past|recap|lookback|afterchat|minutes|remember|photos|remembered)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|theirs|studio|told|pair|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|weeks|growing|tell|topics|life|asking|meeting|met|week|room|passon|lifelists|writing|noticing|explained|groups|newer|news|askmore|sentences|sayings|routines|calls|acts|forms|ways)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|snags|point|pointed|refresh|yesno|market|questions|youask|unseen|do|put|way)$|^\/when(\/|$)/], ['/practise/together', /^\/(sessions|session)(\/|$)|^\/(together|alone|smalltalk|partner|roles|bingo|acting|race|friend|tales|swaps|cinema|events|known|lists|pictures|newwords|past|recap|lookback|afterchat|minutes|remember|photos|remembered)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -104,7 +104,7 @@ function tabs() {
 /** What goes on one side of a tablet or a laptop, with the rest of the page beside it. On a phone it stays where it stands among the rest. */
 const LOOK = ['.look', '.leaf', '.whiches', '.deeds', '.board', '.bingo', '.calendar', '.front', '.sketch-canvas'].map(c => ':scope > main > ' + c).join()
 /** Pages of cards, which stand side by side where there's room. */
-const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|sessions\/all|pair|told|topics|life|asking|askmore|lifelists|sentences|tales|stretch|swaps|cinema|events|known|lists|remember|watching|silent|books|strips|stories|plots|unseen|talks|interviews|roles|point|pointed|when|do|put|way|phonemes|si|market|phrases|look|shows|routines|calls|acts|forms|ways|reads|news)$/
+const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|sessions\/all|pair|told|topics|life|asking|askmore|lifelists|weeks|sentences|tales|stretch|swaps|cinema|events|known|lists|remember|watching|silent|books|strips|stories|plots|unseen|talks|interviews|roles|point|pointed|when|do|put|way|phonemes|si|market|phrases|look|shows|routines|calls|acts|forms|ways|reads|news)$/
 /** The way back to a planned session, on the pages of whatever was opened from it. */
 function seat() {
   const s = JSON.parse(sessionStorage.getItem('guftagu-session') || 'null'), p = here()
@@ -292,7 +292,8 @@ const PARTS = {
     ['/week', k('Your week in the language'), k('Home, work, friends: small changes you choose')],
     ['/studio', k('Private recording studio'), k('Record or import local stories with word clips, kept only in this browser')],
     ['/growing', k('Am I still growing?'), k('A few quick questions, every three months')],
-    ['/sprints', k('Focus sprints & lifestyle'), k('Rate real-life domains and track two-stage sprints')],
+    ['/sprints', k('Focus sprints & lifestyle'), k('Rate the parts of your life, and see where to work first')],
+    ['/weeks', k('A few weeks on one part of life'), k("The mechanic, the hairdresser, a few words at a wedding: stay with one until it's easy")],
     ['/newer', k("Be someone's guide"), k('Lend a hand to someone newer, and ask speakers to record')]]],
   ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/refresh', k('The big review'), k("Everything you've met so far, by ear")], ['/yesno', k('Yes or no?'), k('Hear a sentence about a picture you know. Is it true?')], ['/questions', k('Who, where, when, why?'), k('Somebody is going somewhere. Hear a question, and tap its answer.')], ['/youask', k('Now you ask'), k('Six journeys, and one of them is meant. Ask until you know which.')], ['/unseen', k('Heard first, seen later'), k('A story for your ears. The pictures come afterwards.')], ['/do', k('Hear it and do it'), k('Stand, sit, open, close: a voice says it, and you do it.')], ['/put', k('Put it there'), k('A room, a market and a town: hear where things go, and put them there.')], ['/way', k('Find the way'), k('Turn right, go past the bank: drive a car where the voice says.')], ['/when', k('Days, the clock and the weather'), k('Hear a day, a time or the weather, and find it on a calendar or a clock.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
     ['/si', k('Listen and point'), k('Hear a sentence and tap the matching picture before seeing the words')], ['/snags', k('What you missed comes back'), k('The sounds and sentences you miss most, until you have them')], ['/market', k('At the market'), k('Ask the price, bargain, pay, and count your change')]]],
@@ -653,7 +654,7 @@ function recorder(signal) {
 let ownPages = null
 async function mine(name) {
   const at = location.href
-  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, focus, studio: () => import(A.studio), sketches: () => import(A.sketches), image: p => { const [at, name] = p.split('/'); return at === 'books' ? BOOKS + name : at === 'strips' ? STRIPS + name : at === 'wordless' ? WORDLESS + name : PICS['cover-' + name.replace('.jpg', '')] }, bar, recorder, sheet, asking, pickers, teller, ask, dict: new URL(A.dict, location).href, fetched, here: () => navigator.onLine ? null : [...off.kept], name: id => web.has(id) ? web.row(id).name : null, tile: p => h('img', { src: PICS[p] || BOOKS + p.replace('books/', ''), alt: '', class: PICS[p] ? 'leaf wide' : 'leaf' }), words: pointWords, recordings: ids => list(ids.map(id => web.row(id))), soundAsk, saySound, sceneAsk, sayScene, load: { phonemes: loadPhonemes, pictures: loadPictures, week: loadWeek, sittings: loadSittings, frames: loadFrames, films: loadFilms, ways: loadWays, reads: () => holds('reads'), market: loadMarket, stretch: loadStretch, turns: loadTurns, pointing: loadPointing, routines: loadRoutines, boards: loadBoards, maps: loadMaps, alone: loadAlone, questions: loadQuestions, acting: loadActing, groups: loadGroups, newer: loadNewer, lifelists: () => holds('lifelists'), writing: () => holds('writing'), knownPlots: () => holds('known_plots'), news: () => holds('news'), shared: loadShared, noticing: () => holds('noticing'), comeback: () => holds('comeback'), strips: loadStrips, si: loadSi, talks: loadTalks, real: loadReal, makes: loadMakes, phrases: loadPhrases, shows: loadShows, books: shelf, interviews: loadInterviews, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await Promise.all([voice.ready(), ['pictures', 'newwords', 'past'].includes(name) ? loadSittings() : name === 'forms' && loadFrames(), name === 'unseen' && Promise.all([holds('unseen'), loadSittings()]), name === 'plots' && Promise.all([holds('plots'), loadStories(), tales()])]) } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
+  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, focus, studio: () => import(A.studio), sketches: () => import(A.sketches), image: p => { const [at, name] = p.split('/'); return at === 'books' ? BOOKS + name : at === 'strips' ? STRIPS + name : at === 'wordless' ? WORDLESS + name : PICS['cover-' + name.replace('.jpg', '')] }, bar, recorder, sheet, asking, pickers, teller, ask, dict: new URL(A.dict, location).href, fetched, here: () => navigator.onLine ? null : [...off.kept], name: id => web.has(id) ? web.row(id).name : null, tile: p => h('img', { src: PICS[p] || BOOKS + p.replace('books/', ''), alt: '', class: PICS[p] ? 'leaf wide' : 'leaf' }), words: pointWords, recordings: ids => list(ids.map(id => web.row(id))), soundAsk, saySound, sceneAsk, sayScene, load: { phonemes: loadPhonemes, pictures: loadPictures, week: loadWeek, sittings: loadSittings, frames: loadFrames, films: loadFilms, ways: loadWays, reads: () => holds('reads'), market: loadMarket, stretch: loadStretch, turns: loadTurns, pointing: loadPointing, routines: loadRoutines, boards: loadBoards, maps: loadMaps, alone: loadAlone, questions: loadQuestions, acting: loadActing, groups: loadGroups, newer: loadNewer, lifelists: () => holds('lifelists'), weeks: () => holds('weeks'), writing: () => holds('writing'), knownPlots: () => holds('known_plots'), news: () => holds('news'), shared: loadShared, noticing: () => holds('noticing'), comeback: () => holds('comeback'), strips: loadStrips, si: loadSi, talks: loadTalks, real: loadReal, makes: loadMakes, phrases: loadPhrases, shows: loadShows, books: shelf, interviews: loadInterviews, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await Promise.all([voice.ready(), ['pictures', 'newwords', 'past'].includes(name) ? loadSittings() : name === 'forms' && loadFrames(), name === 'unseen' && Promise.all([holds('unseen'), loadSittings()]), name === 'plots' && Promise.all([holds('plots'), loadStories(), tales()])]) } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
   if (at === location.href) return ownPages[name]()
 }
 
@@ -2272,15 +2273,12 @@ async function rolePlay(id) {
   draw()
 }
 
-// ---- Phase 6 Needs Matrix, Stage A -> B sprints, and a note on an everyday habit.
+// ---- What the learner needs most, and a note on an everyday habit.
 function sprintsPage() {
   let expandedId = ''
   function render() {
     const st = web.sprintState()
-    const active = st.domains.find(d => d.active) || st.domains[0]
-    const gapEl = h('textarea', { maxlength: '240', rows: '2', dir: 'auto', 'aria-label': tr('Recurring gaps to work on'), oninput: () => web.setSprintNotes(gapEl.value, habitEl.value) })
-    gapEl.value = st.gapNote
-    const habitEl = h('textarea', { maxlength: '240', rows: '2', dir: 'auto', 'aria-label': tr('Everyday habit in Hindi or Urdu'), oninput: () => web.setSprintNotes(gapEl.value, habitEl.value) })
+    const habitEl = h('textarea', { maxlength: '240', rows: '2', dir: 'auto', 'aria-label': tr('Everyday habit in Hindi or Urdu'), oninput: () => web.setSprintHabit(habitEl.value) })
     habitEl.value = st.habit
     const ratingsRow = (label, current, onPick) => h('div', { class: 'part' },
       h('p', { class: 'quiet' }, tr(label)),
@@ -2300,23 +2298,11 @@ function sprintsPage() {
           button(tr('Focus on this domain'), () => { web.focusSprintDomain(d.id); expandedId = ''; render() }, 'tonal'),
         ])
     })
-    const stepList = (stage, steps) => steps.map(step => h('label', { class: 'tick' },
-      h('input', { type: 'checkbox', checked: step.done, onchange: e => { web.toggleSprintStep(stage, step.index, e.target.checked); render() } }),
-      h('span', {}, step.label)))
     page({ title: tr('Focus sprints & lifestyle'), back: '/' },
       h('h2', {}, tr('What do you need most?')),
       quiet('Rate real-life domains by how often you meet them, how much they matter, and your current comfort.'),
       domainCards,
-      h('h2', {}, tr('Two-stage sprint')),
-      h('section', { class: 'panel', 'data-active-domain': active.id },
-        h('h3', {}, active.title),
-        st.doneCount > 0 && h('p', { class: 'quiet' }, tr('Sprints finished: %d', st.doneCount)),
-        h('h3', {}, tr('Stage A: Listen & collect')),
-        stepList('A', st.stageA),
-        h('h3', {}, tr('Stage B: Retell & tighten')),
-        stepList('B', st.stageB),
-        h('label', {}, tr('Recurring gaps to work on'), gapEl),
-        button(tr('Finish sprint'), () => { web.finishSprint(active.id); render() }, 'main')),
+      card('/weeks', k('A few weeks on one part of life'), k("The mechanic, the hairdresser, a few words at a wedding: stay with one until it's easy")),
       h('h2', {}, tr('Living in the language')), growingCard(), card('/week', k('Your week in the language'), k('Home, work, friends: small changes you choose')),
       h('section', { class: 'panel' },
         h('label', {}, tr('Everyday habit in Hindi or Urdu'), habitEl)))
@@ -2354,7 +2340,7 @@ function route() {
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/say') return sayAlone()
-  else if (['/alone', '/tell', '/told', '/topics', '/life', '/asking', '/week', '/room', '/writing', '/groups', '/newer', '/news', '/askmore', '/sentences', '/discuss', '/discussed', '/theirs', '/friend', '/tales', '/stretch', '/swaps', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/cinema', '/ways', '/reads', '/shelf', '/listen', '/check', '/placement', '/comeback', '/refresh', '/race', '/snags', '/market', '/path', '/growing', '/questions', '/youask', '/unseen', '/plots', '/acting', '/lookback', '/afterchat', '/minutes', '/remember', '/photos', '/remembered', '/passon', '/lifelists', '/noticing', '/explained'].includes(p)) return mine(p.slice(1))
+  else if (['/alone', '/tell', '/told', '/topics', '/life', '/asking', '/week', '/room', '/writing', '/groups', '/newer', '/news', '/askmore', '/sentences', '/discuss', '/discussed', '/theirs', '/friend', '/tales', '/stretch', '/swaps', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/cinema', '/ways', '/reads', '/shelf', '/listen', '/check', '/placement', '/comeback', '/refresh', '/race', '/snags', '/market', '/path', '/growing', '/questions', '/youask', '/unseen', '/plots', '/acting', '/lookback', '/afterchat', '/minutes', '/remember', '/photos', '/remembered', '/passon', '/lifelists', '/weeks', '/noticing', '/explained'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return sitting(tr('Practise with someone'), '/', together)
   else if (p === '/smalltalk') return sitting(tr("What you've learned about people"), '/together', smallNotes)
   else if (p === '/meeting') return openMeeting()

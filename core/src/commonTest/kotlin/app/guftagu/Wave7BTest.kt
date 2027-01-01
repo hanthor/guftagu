@@ -9,7 +9,7 @@ class Wave7BTest {
     private val content = Content { testFiles.getValue(it) }
 
     @Test fun interviewsAssetHasGuidesOfAllKinds() {
-        assertEquals(91, content.interviews.size)
+        assertEquals(94, content.interviews.size)
         val kinds = content.interviews.map { it.kind }.toSet()
         assertEquals(InterviewKind.entries.toSet(), kinds)
         content.interviews.forEach { g ->
@@ -68,8 +68,6 @@ class Wave7BTest {
             SprintState(
                 ratings = mapOf("health" to DomainRating(freq = 5, imp = 4, skill = 2)),
                 activeDomain = "health",
-                stageA = setOf(0, 2),
-                stageB = setOf(1),
                 gapNote = "need clinic words",
                 habit = "listen at breakfast",
             ),
@@ -81,12 +79,10 @@ class Wave7BTest {
         assertEquals(emptyStore.sprint, restored.sprint)
 
         val target = Store(null, { 100L }) {}
-        target.saveSprint(SprintState(ratings = mapOf("work" to DomainRating(4, 4, 2)), stageA = setOf(1)))
+        target.saveSprint(SprintState(ratings = mapOf("work" to DomainRating(4, 4, 2))))
         target.merge(saved)
         assertTrue("work" in target.sprint.ratings)
         assertTrue("health" in target.sprint.ratings)
-        assertEquals(setOf(0, 1, 2), target.sprint.stageA)
-        assertEquals(setOf(1), target.sprint.stageB)
         assertEquals("health", target.sprint.activeDomain)
         assertEquals("need clinic words", target.sprint.gapNote)
         assertEquals("listen at breakfast", target.sprint.habit)

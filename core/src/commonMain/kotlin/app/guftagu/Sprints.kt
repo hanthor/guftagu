@@ -12,17 +12,15 @@ data class DomainRating(
     val priority: Int get() = freq.coerceIn(1, 5) + imp.coerceIn(1, 5) - skill.coerceIn(1, 5)
 }
 
-/** Persistent Phase 6 Needs Matrix, Stage A -> B sprint progress, and a note on an everyday habit. */
+/** What the learner said they need most, and a note on an everyday habit. [gapNote] is from older versions: the next plan of [Weeks] takes it over. */
 data class SprintState(
     val ratings: Map<String, DomainRating> = emptyMap(),
     val activeDomain: String = "",
-    val stageA: Set<Int> = emptySet(),
-    val stageB: Set<Int> = emptySet(),
     val gapNote: String = "",
     val habit: String = "",
 ) {
     val isEmpty: Boolean
-        get() = ratings.isEmpty() && activeDomain.isEmpty() && stageA.isEmpty() && stageB.isEmpty() && gapNote.isEmpty() && habit.isEmpty()
+        get() = ratings.isEmpty() && activeDomain.isEmpty() && gapNote.isEmpty() && habit.isEmpty()
 }
 
 object Sprints {
@@ -35,17 +33,6 @@ object Sprints {
         SprintDomain("bureaucracy", "Forms & official calls", Line("کاغذات، بینک اور دفتری فون کال", "काग़ज़ात, बैंक और दफ़्तरी फ़ोन कॉल", "kaaghzaat, bank aur daftari phone call", "Forms & official calls")),
         SprintDomain("stories", "Stories & books", Line("کہانیاں، کتابیں اور لمبے قصے", "कहानियाँ, किताबें और लंबे क़िस्से", "kahaaniyaan, kitaabein aur lambe qisse", "Stories & books")),
         SprintDomain("humor", "Humor & everyday idioms", Line("مذاق، طنز اور عام محاورے", "मज़ाक़, तंज़ और आम मुहावरे", "mazaaq, tanz aur aam muhaavre", "Humor & everyday idioms")),
-    )
-
-    val STAGE_A_STEPS: List<String> = listOf(
-        "Hear a real recording or show in this domain",
-        "Watch or hear a second voice on the same topic",
-        "Ask a native speaker about words or phrases that stood out",
-    )
-
-    val STAGE_B_STEPS: List<String> = listOf(
-        "Record a retell and review what was hard",
-        "Retell once more fixing the main gaps",
     )
 
     fun ranked(state: SprintState): List<Pair<SprintDomain, DomainRating>> =

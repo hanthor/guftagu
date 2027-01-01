@@ -33,7 +33,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
 
     // ---- Telling something oneself.
     private fun asked(id: String?): Prompt? = content.prompts.find { it.id == id } ?: Life.STORIES.find { it.id == id } ?: LookBack.ASK.takeIf { it.id == id } ?: content.real.prompts.find { it.id == id } ?: Telling.PROMPTS.find { it.id == id }
-        ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Retellings.asked(id) ?: GuideStories.asked(id) ?: Tales.asked(id.orEmpty(), store, content)
+        ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Retellings.asked(id) ?: GuideStories.asked(id) ?: Tales.asked(id.orEmpty(), store, content) ?: Weeks.asked(id, store, content)
     private fun about(t: Telling): Line = you((asked(t.round)?.line) ?: (content.topics.getOrNull(t.topic) ?: Telling.DAY).line)
     private fun whenSaid(t: Telling) = store.day().let { today -> (if (today - t.day in 1..6) tr(WEEK[((t.day + 3) % 7).toInt()]) else ago(t.day)) + " · " + clock(t.seconds) }
     private fun short(t: Telling): dynamic = json("id" to t.id, "day" to t.day.toDouble(), "seconds" to t.seconds, "file" to t.file, "gist" to gist(about(t)), "when" to whenSaid(t), "again" to (t.first > 0))
@@ -488,7 +488,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun pieces(starts: Array<Double>, seconds: Double): Array<Any?> = Events.pieces(starts.map { it.toFloat() }, seconds.toFloat()).data { json("from" to it.start, "to" to it.end) }
 
     // ---- "Be me for a while": the helper plays the learner first, and then they swap.
-    private fun played(id: String) = content.rolePlays.find { it.id == id }
+    private fun played(id: String) = Weeks.play(id, store, content)
     private fun label(st: EventStep) = tr(if (st == EventStep.RECORD) "Act it out" else st.label)
     /** Every situation, with what the pair is in the middle of first. Call it once the role-plays are loaded. */
     fun swaps(): Array<Any?> = content.rolePlays.map { p -> val done = Swaps.key(p) in store.finished; Triple(p, done, !done && (0 until RolePlay.TIMES).any { store.event(Swaps.id(p, it)).done > 0 }) }.sortedByDescending { it.third }.data { (p, done, begun) ->
@@ -508,6 +508,26 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun swapKept(id: String, round: Int, recording: String) { val p = played(id) ?: return; if (recording.isEmpty()) Swaps.unrecorded(p, round, store, stories) else Swaps.recorded(p, round, recording, store) }
     fun swapOver(id: String, round: Int, step: String) { val p = played(id) ?: return; val st = EventStep.valueOf(step)
         if (st == EventStep.CLEAR) store.event(Swaps.id(p, round)).story.takeIf { it in held }?.let { store.finish("clip:$it") }; Swaps.done(p, round, st, store, stories) }
+
+    // ---- A few weeks on one situation. Each step is done in an activity from an earlier level.
+    private fun called(p: WeeksPlan) = Weeks.title(p, content)?.let { if (p.text.isEmpty()) gist(it) else p.text }.orEmpty()
+    private fun begun(p: WeeksPlan): String { store.weeks(p); if (store.sprint.gapNote.isNotEmpty()) store.saveSprint(store.sprint.copy(gapNote = "")); return p.id }
+    /** What is under way, and what there is to choose. Call it, and all below, once weeks.txt and the everyday events are loaded. */
+    fun weeks(): dynamic = json("plans" to Weeks.order(store).data { p -> json("id" to p.id, "name" to called(p), "sub" to (Weeks.next(p, store)?.let { tr("Next: %s", tr(it.title)) } ?: tr("You've been all the way through it."))) },
+        "offers" to Weeks.offers(store).mapNotNull { p -> content.interviews.find { it.id == p.event }?.let { p to it } }.data { (p, e) -> json("id" to p.id, "name" to gist(e.line), "pic" to p.picture, "sub" to tr(Sprints.DOMAINS.first { it.id == p.domain }.title)) }, "most" to Lists.LETTERS)
+    /** Begins a plan for one that the app has, or for what the learner wrote. Gives its id. */
+    fun weeksBegin(id: String, now: Double) = Weeks.picks.find { it.id == id }?.let { begun(store.weeks[id] ?: Weeks.begin(it, now.toLong(), store.sprint.gapNote)) }
+    fun weeksOwn(text: String, now: Double) = Weeks.begin(text, now.toLong(), store.weeks.values, store.sprint.gapNote)?.let(::begun)
+    fun weeksPlan(id: String): dynamic = store.weeks[id]?.let { p -> val next = Weeks.next(p, store)
+        json("name" to called(p), "note" to p.note, "most" to Weeks.LETTERS, "next" to next?.let { json("id" to it.name, "label" to tr(it.title)) }, "said" to (Weeks.last(store, id)?.id ?: 0),
+            "steps" to WeeksStep.entries.data { json("id" to it.name, "label" to tr(it.title), "sub" to tr(it.sub), "done" to Weeks.did(p, it, store)) }) }
+    /** Puts there what a step needs, and gives the address of its page. */
+    fun weeksOpen(id: String, step: String, now: Double): String? = store.weeks[id]?.let { p -> val page = Weeks.open(p, WeeksStep.valueOf(step), store, called(p), now.toLong()); val arg = page.substringAfter(':')
+        when (page.substringBefore(':')) { LifeLists.ONE -> "/lifelists?n=$arg"; Events.STEP -> "/events?n=$arg"; Swaps.ONE -> "/swaps?n=$arg"; else -> "/tell?q=${Weeks.round(arg)}" } }
+    fun weeksNote(id: String, text: String) { store.weeks[id]?.let { store.weeks(it.copy(note = text.take(Weeks.LETTERS))) } }
+    fun weeksDrop(id: String) = store.unweek(id)
+    /** The plan that a telling belongs to, or null. */
+    fun weeksOf(round: String) = Weeks.of(round)
 
     // ---- Stories and everyday situations a pair makes up from pictures.
     /** The helper's text for a button, in the script the learner reads, and what it means. */

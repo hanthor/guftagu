@@ -127,6 +127,12 @@
 @ بل آنے پر سب سے پہلے کیا دیکھتے ہیں؟ | बिल आने पर सबसे पहले क्या देखते हैं? | bill aane par sabse pehle kya dekhte hain? | What do you look at first when it comes?
 @ پیسے کہاں اور کیسے بھرتے ہیں؟ | पैसे कहाँ और कैसे भरते हैं? | paise kahaan aur kaise bharte hain? | Where and how do you pay?
 @ بل بہت زیادہ آ جائے تو کیا کرتے ہیں؟ | बिल बहुत ज़्यादा आ जाए तो क्या करते हैं? | bill bahut zyaada aa jaaye to kya karte hain? | What do you do if the bill is far too high?
+# car_repair | routine | 3 | Having the car repaired | گاڑی ٹھیک کروانا | गाड़ी ठीक करवाना | gaadi theek karwaana | errands
+@ خرابی کا پتا کیسے چلتا ہے؟ | ख़राबी का पता कैसे चलता है? | kharaabi ka pata kaise chalta hai? | How do you notice that something is wrong?
+@ مستری کو خرابی کیسے سمجھاتے ہیں؟ | मिस्त्री को ख़राबी कैसे समझाते हैं? | mistri ko kharaabi kaise samjhaate hain? | How do you explain the fault to the mechanic?
+@ مستری گاڑی میں کیا کیا دیکھتا ہے؟ | मिस्त्री गाड़ी में क्या-क्या देखता है? | mistri gaadi mein kya-kya dekhta hai? | What does the mechanic look at in the car?
+@ کام کا دام کب اور کیسے طے ہوتا ہے؟ | काम का दाम कब और कैसे तय होता है? | kaam ka daam kab aur kaise tay hota hai? | When and how is the price of the work settled?
+@ گاڑی واپس لیتے وقت کیا کیا دیکھتے ہیں؟ | गाड़ी वापस लेते वक़्त क्या-क्या देखते हैं? | gaadi waapas lete waqt kya-kya dekhte hain? | What do you check when you get the car back?
 # city_bus | routine | 3 | Taking a city bus | شہر کی بس میں | शहर की बस में | shehr ki bas mein | travel
 @ کیسے پتا چلتا ہے کہ کون سی بس لینی ہے؟ | कैसे पता चलता है कि कौन सी बस लेनी है? | kaise pata chalta hai ki kaun si bas leni hai? | How do you know which bus to take?
 @ بس میں بھیڑ ہو تو کیسے چڑھتے ہیں؟ | बस में भीड़ हो तो कैसे चढ़ते हैं? | bas mein bheed ho to kaise chadhte hain? | How do you get on if the bus is crowded?
@@ -192,6 +198,16 @@
 @ وہاں پہنچ کر پہلے کس سے ملتے ہیں؟ | वहाँ पहुँचकर पहले किससे मिलते हैं? | wahaan pahunchkar pehle kisse milte hain? | Who do you greet first when you arrive?
 @ تحفہ یا پیسے کیسے دیتے ہیں؟ | तोहफ़ा या पैसे कैसे देते हैं? | tohfa ya paise kaise dete hain? | How do you give a present or money?
 @ کھانا کب اور کیسے ہوتا ہے؟ | खाना कब और कैसे होता है? | khaana kab aur kaise hota hai? | When and how is the food served?
+# work_meeting | routine | 3 | A meeting at work | کام کی میٹنگ | काम की मीटिंग | kaam ki meeting | people
+@ میٹنگ شروع ہونے سے پہلے کیا باتیں ہوتی ہیں؟ | मीटिंग शुरू होने से पहले क्या बातें होती हैं? | meeting shuru hone se pehle kya baatein hoti hain? | What do people talk about before the meeting begins?
+@ سب سے پہلے کون بولتا ہے، اور کس بارے میں؟ | सबसे पहले कौन बोलता है, और किस बारे में? | sabse pehle kaun bolta hai, aur kis baare mein? | Who speaks first, and about what?
+@ کسی کی بات سے اتفاق نہ ہو تو کیسے کہتے ہیں؟ | किसी की बात से इत्तिफ़ाक़ न हो तो कैसे कहते हैं? | kisi ki baat se ittifaaq na ho to kaise kehte hain? | How do you say so when you don't agree with somebody?
+@ آخر میں کام کیسے بانٹے جاتے ہیں؟ | आख़िर में काम कैसे बाँटे जाते हैं? | aakhir mein kaam kaise baante jaate hain? | How are the jobs shared out at the end?
+# few_words | routine | 3 | A few words at a celebration | خوشی کے موقعے پر دو لفظ | ख़ुशी के मौक़े पर दो लफ़्ज़ | khushi ke mauqe par do lafz | people
+@ بولنے کے لیے کسے بلایا جاتا ہے، اور کیسے؟ | बोलने के लिए किसे बुलाया जाता है, और कैसे? | bolne ke liye kise bulaaya jaata hai, aur kaise? | Who is asked to speak, and how?
+@ سب سے پہلے کس کا نام لیتے ہیں؟ | सबसे पहले किसका नाम लेते हैं? | sabse pehle kiska naam lete hain? | Whose name comes first?
+@ کس طرح کے قصے سنائے جاتے ہیں، اور کون سے نہیں؟ | किस तरह के क़िस्से सुनाए जाते हैं, और कौन से नहीं? | kis tarah ke qisse sunaaye jaate hain, aur kaun se nahin? | What kind of stories are told, and which aren't?
+@ آخر میں کیا دعا یا شعر کہتے ہیں؟ | आख़िर में क्या दुआ या शेर कहते हैं? | aakhir mein kya dua ya sher kehte hain? | What blessing or verse do you end with?
 # birthday | routine | 3 | A birthday at home | گھر پر سالگرہ | घर पर सालगिरह | ghar par saalgirah | people
 @ ایک دن پہلے کیا کیا کرتے ہیں؟ | एक दिन पहले क्या-क्या करते हैं? | ek din pehle kya-kya karte hain? | What do you do the day before?
 @ کس کس کو بلاتے ہیں؟ | किस-किस को बुलाते हैं? | kis-kis ko bulaate hain? | Who do you invite?
