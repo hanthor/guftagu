@@ -22,7 +22,7 @@ object AfterChat {
     fun guide(two: Boolean = false): Line = SITTINGS.of("after chat").first { it[0] == if (two) "two" else "guide" }.line(1)
 
     /**
-     * What to offer, best first. What the pair has on its lists leads, as they put it there to do it. Then come the things for two of the learner's level and those before it, down to [FROM]:
+     * What to offer, best first. What the pair has on its lists leads, as they put it there to do it, and after it what the learner kept to ask a friend, once it comes up. Then come the things for two of the learner's level and those before it, down to [FROM]:
      * what they haven't tried, then what there is more of to do, then the rest. [all] is everything on the lists, and on the [web] only what is there is offered.
      */
     fun offers(all: List<OnList>, tally: Tally, web: Boolean = false): List<Chance> {
@@ -33,7 +33,7 @@ object AfterChat {
         return listOfNotNull(listed?.let { l ->
             val step = Shared.next(l, store.event(l.id)); val at = if (step == Shared.DO) "" else ":${(l.next ?: l.kind.first).ordinal}"
             Chance(l.id, "", l.guide.line, step, l.kind.picture, "${Events.STEP}:${l.id}$at", "/events?n=${l.id}")
-        }) + road.sortedBy { if (it.n == 0) 0 else if (!it.enough) 1 else 2 }.map { m -> Chance(m.step.start, m.step.title, null, m.step.sub, m.step.picture, m.step.page(tally), m.step.web(tally)) }
+        }, Behind.today(store)?.let { Chance(Behind.ASK, "Ask a friend", null, "You kept something that only a person can explain.", "voices", "${Behind.ASK}:${it.id}", "/askfriend?n=${it.id}") }) + road.sortedBy { if (it.n == 0) 0 else if (!it.enough) 1 else 2 }.map { m -> Chance(m.step.start, m.step.title, null, m.step.sub, m.step.picture, m.step.page(tally), m.step.web(tally)) }
     }
     /** Whether there is anything to do on [page] yet. Some begin with what was recorded elsewhere. */
     private fun ready(page: String, store: Store) = when (page) { AskMore.PAGE -> store.lives.isNotEmpty(); Sentences.PAGE -> store.told.isNotEmpty(); PassOn.PAGE -> store.tales.isNotEmpty(); else -> true }

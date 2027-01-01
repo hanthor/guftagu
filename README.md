@@ -50,6 +50,8 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **One thing, four ways** (Practise, Speaking): twelve things to get said, each to a child, a close friend, an elder and an official. You hear the four, work out who is listening, compare them, and say it to each yourself. Below them are the recordings by setting: at a shop, at school, at the doctor's, at work, at an office, among friends, or answering an interviewer. A recording is marked only when its own words, or the question that comes with it, show where it is.
 
+**What was really going on?** (Practise, Speaking, and from the fourth level at the end of a recording): questions to talk over once you've followed the words. Who are they to each other, why do they say it like that, was it right, and what would you have done? There is a set for stories, one for conversations and one for speeches, and they also suit a film or a talk you heard elsewhere. Whatever only a person can explain goes on your list with **Ask a friend**. It comes up again on Today and when you sit down with your guide, with the place in the recording to play to them and room for what they said.
+
 **Your listening shelf:** what you've finished, from first picture packs to long recordings, plays one after another while you walk or cook, recent ones most. It goes on with the phone locked, with pause and skip on the lock screen. On iPhone this hasn't been tried on a real phone yet.
 
 **Words that shrink away:** your kept words go round and round in real lines. Take each one out as it gets easy, until none are left.

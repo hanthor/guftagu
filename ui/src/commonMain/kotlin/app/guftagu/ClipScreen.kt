@@ -304,6 +304,7 @@ fun help(s: Stop) = when (s) {
                 clip.segments.forEachIndexed { i, seg ->
                     SegmentText(env, clip, seg, i in opened, onOpen = { if (i !in opened) opened.add(i) }) { if (i !in opened) opened.add(i); env.speaker.stop(); p.play(clip, seg.start, seg.end) }
                 }
+                BehindHere(env, clip, open)
                 if (clip.private) {
                     val savedStory = env.privateLibrary.story(clip.id)
                     savedStory?.sketch?.let { sk ->

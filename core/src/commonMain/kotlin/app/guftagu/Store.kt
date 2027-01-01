@@ -184,6 +184,10 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     val news = mutableStateMapOf<String, NewsStory>()
     fun news(s: NewsStory) { news[s.id] = s; save() }
     fun unfollow(id: String) { news.remove(id); save() }
+    /** What to ask a friend, by [ToAsk.id]; see [Behind]. */
+    val toAsk = mutableStateMapOf<Int, ToAsk>()
+    fun toAsk(a: ToAsk) { toAsk[a.id] = a; save() }
+    fun unask(id: Int) { toAsk.remove(id); save() }
     /** Forgets what the learner was telling. The recordings stay. */
     fun untale(id: String) { tales.remove(id); save() }
     /** The lists of how life is divided up, by [LifeList.id]; see [LifeLists]. */
@@ -515,7 +519,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val o = offer; val more = listOfNotNull(o?.let { "offer" to json("day" to it.day, "sign" to it.sign, "items" to JsonArray(it.items.map { i -> array(listOf(i.kind.name, i.key, i.cause.name, i.note)) })) },
             if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }),
             if (begun.isEmpty()) null else "begun" to JsonObject(begun.mapValues { JsonPrimitive(it.value) }))
-        if (weeks.isEmpty() && lifeLists.isEmpty() && more.isEmpty() && words.isEmpty() && sprint.isEmpty && events.isEmpty() && ideas.isEmpty() && chosen.isEmpty() && tales.isEmpty() && news.isEmpty() && sessions.isEmpty() && looks.isEmpty() && grown == null && restart == null) all else JsonObject(
+        if (weeks.isEmpty() && lifeLists.isEmpty() && more.isEmpty() && words.isEmpty() && sprint.isEmpty && events.isEmpty() && ideas.isEmpty() && chosen.isEmpty() && tales.isEmpty() && news.isEmpty() && toAsk.isEmpty() && sessions.isEmpty() && looks.isEmpty() && grown == null && restart == null) all else JsonObject(
             all + more
                 + (if (words.isEmpty()) emptyList() else listOf("words" to JsonObject(words.mapValues { (_, k) -> array(listOf((k.sure * 100).toInt() / 100.0, k.met, k.last)) })))
                 + (if (events.isEmpty()) emptyList() else listOf("events" to JsonObject(events.mapValues { (_, e) -> json("lived" to e.lived, "cues" to array(e.cues), "words" to array(e.words), "story" to e.story, "done" to e.done) })))
@@ -526,6 +530,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
                 + (if (tales.isEmpty()) emptyList() else listOf("tales" to JsonObject(tales.mapValues { (_, t) -> json("kind" to t.kind.wire, "text" to t.text, "about" to t.about, "at" to t.at, "over" to t.over,
                     "parts" to JsonArray(t.parts.map { json("told" to it.told, "note" to it.note, "story" to it.story, "clear" to it.clear, "day" to it.day, "turns" to array(it.turns)) })) })))
                 + (if (news.isEmpty()) emptyList() else listOf("news" to JsonObject(news.mapValues { (_, n) -> json("name" to n.name, "topic" to n.topic, "at" to n.at, "over" to n.over, "days" to JsonArray(n.days.map { json("day" to it.day, "source" to it.source, "note" to it.note) })) })))
+                + (if (toAsk.isEmpty()) emptyList() else listOf("toAsk" to JsonArray(toAsk.values.sortedBy { it.id }.map { a -> json("id" to a.id, "of" to a.recording, "ask" to a.ask, "note" to a.note, "at" to a.at, "day" to a.day, "next" to a.next, "clear" to a.clear,
+                    "said" to JsonArray(a.said.map { json("day" to it.day, "text" to it.text) })) })))
                 + (if (sessions.isEmpty()) emptyList() else listOf("sessions" to JsonObject(sessions.entries.sortedBy { it.key }.associate { (n, r) -> "$n" to json("day" to r.day, "at" to r.at, "did" to array(r.did), "opened" to r.opened, "over" to r.over, "back" to r.back, "chosen" to array(r.chosen)) })))
                 + (if (looks.isEmpty()) emptyList() else listOf("looks" to JsonArray(looks.values.sortedBy { it.day }.map { json("day" to it.day, "well" to it.well, "next" to it.next) })))
                 + listOfNotNull(restart?.let { "restart" to json("day" to it.day, "level" to it.level, "at" to it.at, "did" to array(it.did), "opened" to it.opened) })
@@ -589,6 +595,11 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         other.news.forEach { (id, n) -> val cur = news[id]; if (cur == null || n.days.size > cur.days.size) news[id] = n }
         // The one that got further, whole.
         other.lifeLists.forEach { (id, l) -> val cur = lifeLists[id]; if (cur == null || l.reach > cur.reach) lifeLists[id] = l }
+        // Numbers are given out on each device, so another thing under the same number gets a new one. Of the same thing, the one with more said about it stays.
+        other.toAsk.values.sortedBy { it.id }.forEach { a ->
+            val cur = toAsk.values.find { it.recording == a.recording && it.ask == a.ask && it.at == a.at && it.day == a.day && (it.note == a.note || a.ask.isNotEmpty() || a.placed) }
+            if (cur == null) { val id = if (a.id in toAsk) toAsk.keys.max() + 1 else a.id; toAsk[id] = a.copy(id = id) } else if (a.said.size > cur.said.size || a.said.size == cur.said.size && a.clear) toAsk[cur.id] = a.copy(id = cur.id)
+        }
         other.looks.forEach { (d, l) -> val cur = looks[d]; looks[d] = Look(d, cur?.well.orEmpty().ifEmpty { l.well }, cur?.next.orEmpty().ifEmpty { l.next }) }
         // The one held last, whole.
         other.sessions.forEach { (n, r) -> val cur = sessions[n]; if (cur == null || r.day > cur.day || r.day == cur.day && r.did.size > cur.did.size) sessions[n] = r }
@@ -697,6 +708,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val wks = o["weeks"]?.jsonObject.orEmpty().mapValues { (id, v) -> v.jsonObject.run { WeeksPlan(id, at("text").jsonPrimitive.content, at("event").jsonPrimitive.content, at("play").jsonPrimitive.content, at("at").jsonPrimitive.long, at("list").jsonPrimitive.long, at("note").jsonPrimitive.content) } }
         val fol = o["news"]?.jsonObject.orEmpty().mapValues { (id, v) -> v.jsonObject.run { NewsStory(id, at("name").jsonPrimitive.content, at("topic").jsonPrimitive.content, at("at").jsonPrimitive.long,
             at("days").jsonArray.map { d -> d.jsonObject.run { Followed(at("day").jsonPrimitive.long, at("source").jsonPrimitive.content, at("note").jsonPrimitive.content) } }, flag("over")) } }
+        val puz = o["toAsk"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run { ToAsk(int("id"), at("of").jsonPrimitive.content, at("ask").jsonPrimitive.content, at("note").jsonPrimitive.content, at("at").jsonPrimitive.float, at("day").jsonPrimitive.long, at("next").jsonPrimitive.long,
+            at("said").jsonArray.map { d -> d.jsonObject.run { FriendSaid(at("day").jsonPrimitive.long, at("text").jsonPrimitive.content) } }, flag("clear")) } }
         val sit = o["sessions"]?.jsonObject.orEmpty().mapNotNull { (n, v) -> v.jsonObject.run {
             n.toIntOrNull()?.let { it to SessionRun(at("day").jsonPrimitive.long, int("at"), at("did").jsonArray.map { d -> d.jsonPrimitive.content }.toSet(), at("opened").jsonPrimitive.content, flag("over"), flag("back"), at("chosen").jsonArray.map { c -> c.jsonPrimitive.content }) } } }.toMap()
         val sat = o["looks"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run { Look(at("day").jsonPrimitive.long, at("well").jsonPrimitive.content, at("next").jsonPrimitive.content) } }
@@ -712,6 +725,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         news.clear(); news.putAll(fol)
         weeks.clear(); weeks.putAll(wks)
         lifeLists.clear(); lifeLists.putAll(dom.associateBy { it.id })
+        toAsk.clear(); toAsk.putAll(puz.associateBy { it.id })
         sessions.clear(); sessions.putAll(sit)
         looks.clear(); looks.putAll(sat.associateBy { it.day })
         events.clear(); events.putAll(eve)
