@@ -205,6 +205,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", RECORDINGS, "flow", "track", "stories3", TOGETHER, "asking", "keep", "acts", "forms", "sayings",
                 "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Familiar.PAGE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, "${Meeting.ONE}:0", Week.PAGE, "${Week.PAGE}:home", Alone.PAGE, "roles", Swaps.PAGE, Bingo.KEY, Acting.KEY, Market.KEY, "${Market.KEY}:sell:ear", "${Market.KEY}:buy:say", "${Market.KEY}:${Market.TWO}", YesNo.KEY, Questions.KEY, Questions.GAME, Snags.KEY, Refresh.KEY, "${Refresh.KEY}:${Refresh.TWO}", Sayable.PAGE, "sprints",
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
+            addAll(listOf(Ways.PAGE, Ways.all.first().key) + TalkSetting.entries.map { it.key })
             addAll(listOf(Films.PAGE, "${Films.PAGE}:piku", "${Films.PAGE}:piku:0", "${Films.PAGE}:piku:4"))
             add(Unseen.KIND); Unseen.stories.forEach { add(it.key) }; add(When.KIND); add("${When.KIND}:${When.TODAY}"); When.SETS.forEach { add(it.key) }
             add(Board.KIND); c.boards.forEach { add(it.key) }
@@ -316,6 +317,16 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             go("${Tales.ONE}:${t.id}:${Tales.SELF}"); look("${k.wire} on one's own")
         }
         go(Tales.PAGE); press(Tales.PAGE); go(Tales.STRETCH_PAGE); look(Tales.STRETCH_PAGE); press(Tales.STRETCH_PAGE)
+    }
+
+    @Test fun `one thing said to four people`() = walk {
+        welcomed(); store.update { it.copy(level = 5) }; go(Ways.PAGE); look(Ways.PAGE); val m = Ways.all.first()
+        fun on(en: String) { onAllNodes(hasText(said(en)) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick); waitForIdle() }
+        for (v in listOf(true, false)) {
+            voice = v; go(Ways.PAGE); go(m.key)
+            repeat(Hearer.entries.size) { n -> look("${m.key} $n"); on("A child"); look("${m.key} $n answered"); on("Next") }
+            look("${m.key} all four"); on("Now you say it"); look("${m.key} to say"); press("${m.key} to say")
+        }
     }
 
     @Test fun `one's own recording a sentence at a time`() = walk {
