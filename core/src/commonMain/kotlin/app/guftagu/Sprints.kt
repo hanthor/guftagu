@@ -12,7 +12,7 @@ data class DomainRating(
     val priority: Int get() = freq.coerceIn(1, 5) + imp.coerceIn(1, 5) - skill.coerceIn(1, 5)
 }
 
-/** What the learner said they need most, and their 90-day lifestyle habit note. [gapNote] is from older versions: the next plan of [Weeks] takes it over. */
+/** What the learner said they need most, and a note on an everyday habit. [gapNote] is from older versions: the next plan of [Weeks] takes it over. */
 data class SprintState(
     val ratings: Map<String, DomainRating> = emptyMap(),
     val activeDomain: String = "",
@@ -24,8 +24,6 @@ data class SprintState(
 }
 
 object Sprints {
-    const val CHECKIN_DAYS = 90L
-
     val DOMAINS: List<SprintDomain> = listOf(
         SprintDomain("work", "Work meetings", Line("کام کی میٹنگ اور دفتری بات چیت", "काम की मीटिंग और दफ़्तर की बातचीत", "kaam ki meeting aur daftar ki baatcheet", "Work meetings")),
         SprintDomain("health", "Healthcare & clinic", Line("ڈاکٹر، دوائی اور صحت", "डॉक्टर, दवाई और सेहत", "doctor, dawaai aur sehat", "Healthcare & clinic")),
@@ -44,9 +42,4 @@ object Sprints {
 
     fun activeDomain(state: SprintState): SprintDomain =
         DOMAINS.find { it.id == state.activeDomain } ?: ranked(state).first().first
-
-    fun checkinDue(finished: Map<String, Long>, today: Long): Boolean {
-        val last = finished["un6:checkin"] ?: return true
-        return today - last >= CHECKIN_DAYS
-    }
 }

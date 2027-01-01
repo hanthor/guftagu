@@ -179,6 +179,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "tell-prompt" -> Telling.PROMPTS.first { it.id == arg }.let { p -> TellScreen(env, null, go, p) }
                     "phase" -> arg.toIntOrNull()?.let { PathScreen(env, Phase.of(it), go) } ?: PhaseScreen(env, go)
                     "placement" -> PlacementScreen(env)
+                    Comeback.PAGE -> ComebackScreen(env, go)
                     "check" -> LevelCheckScreen(env, arg.toInt())
                     RECORDINGS -> RecordingsScreen(env, go)
                     "nurturer" -> NurturerScreen(env, go)
@@ -234,6 +235,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     Groups.ONE -> env.groups.all.find { it.id == arg.toIntOrNull() }?.let { GroupScreen(env, it.id, go) } ?: GroupsScreen(env, go)
                     LifeLists.PAGE -> LifeListsScreen(env, arg, go)
                     LifeLists.ONE -> arg.toLongOrNull()?.takeIf { it in env.store.lifeLists }?.let { LifeListScreen(env, it, go) } ?: LifeListsScreen(env, "", go)
+                    Newer.PAGE -> if (arg == Newer.ASK) AskSpeakerScreen(env, go) else arg.toIntOrNull()?.takeIf { it in Newer.LEVELS }?.let { NewerLevelScreen(env, it, go) } ?: NewerScreen(env, go)
                     Lists.PAGE -> ListKind.entries.find { it.wire == arg }?.let { ListScreen(env, it, go) } ?: ListsScreen(env, go)
                     News.PAGE -> env.store.news[arg]?.let { key(arg) { NewsStoryScreen(env, it, go) } } ?: NewsScreen(env, go)
                     Events.STEP -> Lists.guide(arg.substringBefore(':'), env.store, env.content)?.let { g -> arg.substringAfter(':', "").toIntOrNull()?.let { EventStepScreen(env, g, EventStep.entries[it], go) } ?: EventScreen(env, g, go) } ?: ListsScreen(env, go)
@@ -241,6 +243,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "sprints" -> SprintScreen(env, go)
                     Weeks.PAGE -> if (arg in env.store.weeks) WeeksPlanScreen(env, arg, go) else WeeksScreen(env, go)
                     Weeks.TELL -> Weeks.asked(Weeks.round(arg), env.store, env.content)?.let { TellScreen(env, remember { Weeks.last(env.store, arg) }, go, it) } ?: WeeksScreen(env, go)
+                    Growing.PAGE -> GrowingScreen(env, go)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                 }
             }

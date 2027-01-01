@@ -12,6 +12,7 @@ import guideStories from './theirs.js'
 import plotting from './plots.js'
 import charades from './acting.js'
 import grouping from './groups.js'
+import newcomers from './newer.js'
 import following from './news.js'
 import returning from './snags.js'
 import asks from './asks.js'
@@ -46,7 +47,8 @@ export default function pages(kit) {
     const box = h('div', { class: 'play' }), still = () => box.replaceChildren(button(label, () => box.replaceChildren(h('div', { class: 'panel' }, h('p', {}, ask), h('div', { class: 'row' }, button(yes, act, 'danger'), button(tr('Cancel'), still)))), 'danger'))
     still(); return box
   }
-  async function pass(text) { try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); said(tr('Copied.')) } } catch { /* They changed their mind. */ } }
+  /** Hands [text] to whatever they send messages with, and says whether it went. */
+  async function pass(text) { try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); said(tr('Copied.')) } return true } catch { return false /* They changed their mind. */ } }
 
   // ---- Telling something, and listening back.
   /** Has here the texts that what was told is about: an everyday event, or something told to a helper. */
@@ -370,5 +372,5 @@ export default function pages(kit) {
   }
 
   const sitting = helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, talkAbout, pass, FAILED, NOTHING, FULL })
-  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...penning(kit, { at, list, typed, surely, pass }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...following(kit, { at, entry, list, typed, surely, own, PRIVATE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, listHere, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...staying(kit, { own, at, entry, list, surely, hold }), ...belonging(kit, { own, at, play, entry, list, surely, hold, says }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...looking(kit, { own, at, play, entry, list, surely, written, hold, talking, ...sitting.bits, FAILED, NOTHING, FULL }), ...guideStories(kit, { own, at, play, entry, list, surely, says }), ...plotting(kit, { at, entry, list }), ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
+  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...penning(kit, { at, list, typed, surely, pass }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...newcomers(kit, { at, play: () => kit.web().play, entry, list, pass }), ...following(kit, { at, entry, list, typed, surely, own, PRIVATE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, listHere, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...staying(kit, { own, at, entry, list, surely, hold }), ...belonging(kit, { own, at, play, entry, list, surely, hold, says }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...looking(kit, { own, at, play, entry, list, surely, written, hold, talking, ...sitting.bits, FAILED, NOTHING, FULL }), ...guideStories(kit, { own, at, play, entry, list, surely, says }), ...plotting(kit, { at, entry, list }), ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
 }

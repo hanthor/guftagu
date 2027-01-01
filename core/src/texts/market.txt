@@ -101,3 +101,4 @@ stories | f | 120 | 280 | 10 | کتاب | किताब | kitaab | the book
 دکاندار باقی پیسے واپس دیں۔ | दुकानदार बाक़ी पैसे वापस दें। | dukaandaar baaqi paise waapas den. | The seller gives the change.
 پیسے پھر سے گنیے۔ | पैसे फिर से गिनिए। | paise phir se giniye. | Count the money again.
 ایک نوٹ زیادہ ہے۔ | एक नोट ज़्यादा है। | ek note zyaada hai. | One of these isn't needed.
+جو دام دھندلے ہیں، اتنے پیسے گاہک کے پاس نہیں بچے۔ | जो दाम धुँधले हैं, उतने पैसे गाहक के पास नहीं बचे। | jo daam dhundhle hain, utne paise gaahak ke paas nahin bache. | The customer doesn't have enough left for the faded prices.

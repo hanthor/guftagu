@@ -3851,11 +3851,7 @@ Importance | اہمیت | महत्व
 Current comfort | موجودہ آسانی | मौजूदा आसानी
 Focus on this domain | اس موضوع پر توجہ دیں | इस विषय पर ध्यान दें
 Living in the language | زبان کے ساتھ جینا | भाषा के साथ जीना
-No check-in logged yet. | ابھی کوئی جائزہ درج نہیں۔ | अभी कोई जायज़ा दर्ज नहीं।
-Last check-in: %d days ago | پچھلا جائزہ: %d دن پہلے | पिछला जायज़ा: %d दिन पहले
-Time for a gentle check-in on your everyday habits. | اب اپنی روزمرہ عادتوں کا ہلکا جائزہ لینے کا وقت ہے۔ | अब अपनी रोज़मर्रा आदतों का हल्का जायज़ा लेने का समय है।
 Everyday habit in Hindi or Urdu | ہندی یا اردو میں روز کی عادت | हिन्दी या उर्दू में रोज़ की आदत
-Log 90-day check-in | ۹۰ دن کا جائزہ درج کریں | ९० दिन का जायज़ा दर्ज करें
 Firsthand routines | روز کے معمول | रोज़ के काम
 Shared memories | مشترکہ یادیں | साझा यादें
 Grand tour | بڑا تعارفی سفر | बड़ा परिचयात्मक दौरा
@@ -5679,3 +5675,75 @@ What still gives you trouble | اب بھی کیا مشکل لگتا ہے | अ�
 Remove this plan | یہ منصوبہ ہٹائیے | यह योजना हटाइए
 Remove this plan? | یہ منصوبہ ہٹا دیں؟ | यह योजना हटा दें?
 Its note goes. Your lists and recordings stay. | اس کا نوٹ مٹ جائے گا۔ آپ کی فہرستیں اور ریکارڈنگز رہیں گی۔ | इसका नोट मिट जाएगा। आपकी सूचियाँ और रिकॉर्डिंग रहेंगी।
+Am I still growing? | کیا میری زبان اب بھی بڑھ رہی ہے؟ | क्या मेरी ज़बान अब भी बढ़ रही है?
+A few quick questions, every three months | ہر تین مہینے بعد چند چھوٹے سوال | हर तीन महीने बाद कुछ छोटे सवाल
+People near you are talking to each other. Do you follow most of it? | آپ کے پاس بیٹھے لوگ آپس میں بات کر رہے ہیں۔ کیا زیادہ تر بات سمجھ میں آتی ہے؟ | आपके पास बैठे लोग आपस में बात कर रहे हैं। क्या ज़्यादातर बात समझ में आती है?
+Someone tells you about their life or their work. Do you follow most of it? | کوئی آپ کو اپنی زندگی یا اپنے کام کے بارے میں بتاتا ہے۔ کیا زیادہ تر بات سمجھ میں آتی ہے؟ | कोई आपको अपनी ज़िंदगी या अपने काम के बारे में बताता है। क्या ज़्यादातर बात समझ में आती है?
+Someone tells you about something you both know. Do you follow most of it? | کوئی آپ کو ایسی چیز کے بارے میں بتاتا ہے جسے آپ دونوں جانتے ہیں۔ کیا زیادہ تر بات سمجھ میں آتی ہے؟ | कोई आपको ऐसी चीज़ के बारे में बताता है जिसे आप दोनों जानते हैं। क्या ज़्यादातर बात समझ में आती है?
+Someone tells you a simple story, slowly. Do you follow most of it? | کوئی آپ کو آہستہ آہستہ ایک آسان کہانی سناتا ہے۔ کیا زیادہ تر سمجھ میں آتی ہے؟ | कोई आपको धीरे-धीरे एक आसान कहानी सुनाता है। क्या ज़्यादातर समझ में आती है?
+Someone talks about what's in front of you both. Do you follow most of it? | کوئی ان چیزوں کی بات کرتا ہے جو آپ دونوں کے سامنے ہیں۔ کیا زیادہ تر بات سمجھ میں آتی ہے؟ | कोई उन चीज़ों की बात करता है जो आप दोनों के सामने हैं। क्या ज़्यादातर बात समझ में आती है?
+In an ordinary week, do you hear people speaking Hindi or Urdu for a good part of most days? | کیا عام ہفتے میں آپ زیادہ تر دن کافی دیر تک لوگوں کو ہندی یا اردو بولتے سنتے ہیں؟ | क्या आम हफ़्ते में आप ज़्यादातर दिन काफ़ी देर तक लोगों को हिन्दी या उर्दू बोलते सुनते हैं?
+Think of the last few weeks. There's no score, and your level stays as it is. | پچھلے چند ہفتوں کے بارے میں سوچیے۔ یہاں کوئی نمبر نہیں، اور آپ کی سطح وہی رہتی ہے۔ | पिछले कुछ हफ़्तों के बारे में सोचिए। यहाँ कोई नंबर नहीं, और आपका स्तर वही रहता है।
+Yes, you're still growing. | ہاں، آپ کی زبان اب بھی بڑھ رہی ہے۔ | हाँ, आपकी ज़बान अब भी बढ़ रही है।
+You follow most of what you hear, and you hear plenty. That's all it takes: go on living in the language. | جو سنتے ہیں وہ زیادہ تر سمجھ لیتے ہیں، اور سنتے بھی بہت ہیں۔ بس اتنا ہی چاہیے: اسی زبان میں جیتے رہیے۔ | जो सुनते हैं वह ज़्यादातर समझ लेते हैं, और सुनते भी बहुत हैं। बस इतना ही चाहिए: इसी ज़बान में जीते रहिए।
+What would help you follow more | زیادہ سمجھنے میں کیا مدد دے گا | ज़्यादा समझने में क्या मदद देगा
+These come from “%s”. Take what you like, even if you've done it before, and give it a few hours each week. | یہ «%s» میں سے ہیں۔ جو پسند آئے وہ کیجیے، چاہے پہلے کر چکے ہوں، اور ہر ہفتے اسے چند گھنٹے دیجیے۔ | ये “%s” में से हैं। जो पसंद आए वह कीजिए, चाहे पहले कर चुके हों, और हर हफ़्ते उसे कुछ घंटे दीजिए।
+See everything there | وہاں کا سب کچھ دیکھیے | वहाँ का सब कुछ देखिए
+Where you could hear more | زیادہ کہاں سن سکتے ہیں | ज़्यादा कहाँ सुन सकते हैं
+You follow what you hear. Now it takes more of it, from people around you. | جو سنتے ہیں وہ سمجھ لیتے ہیں۔ اب بس اور سننا ہے، اپنے آس پاس کے لوگوں سے۔ | जो सुनते हैं वह समझ लेते हैं। अब बस और सुनना है, अपने आसपास के लोगों से।
+What you practise stays when you hear it all week, from people around you. | جس کی مشق کرتے ہیں وہ تب یاد رہتا ہے جب ہفتے بھر آس پاس کے لوگوں سے سنتے رہیں۔ | जिसका अभ्यास करते हैं वह तब याद रहता है जब हफ़्ते भर आसपास के लोगों से सुनते रहें।
+Ask yourself again in three months. | تین مہینے بعد خود سے پھر پوچھیے۔ | तीन महीने बाद ख़ुद से फिर पूछिए।
+Answer again | پھر سے جواب دیجیے | फिर से जवाब दीजिए
+Be someone's guide | کسی کے رہنما بنیے | किसी के रहनुमा बनिए
+Lend a hand to someone newer, and ask speakers to record | کسی نئے سیکھنے والے کا ہاتھ بٹائیے، اور بولنے والوں سے کچھ ریکارڈ کروائیے | किसी नए सीखनेवाले का हाथ बँटाइए, और बोलनेवालों से कुछ रिकॉर्ड करवाइए
+You remember what helped and what didn't. Someone who has just begun needs exactly that. You needn't be their speaker: bring them to one, and keep them company. | آپ کو یاد ہے کہ کیا کام آیا اور کیا نہیں۔ جس نے ابھی شروع کیا ہے، اسے یہی چاہیے۔ بولنے والوں کی جگہ لینا ضروری نہیں: انہیں کسی بولنے والے سے ملوائیے، اور ان کا ساتھ دیجیے۔ | आपको याद है कि क्या काम आया और क्या नहीं। जिसने अभी शुरू किया है, उसे यही चाहिए। बोलनेवालों की जगह लेना ज़रूरी नहीं: उन्हें किसी बोलनेवाले से मिलवाइए, और उनका साथ दीजिए।
+Where are they now? | وہ ابھی کہاں ہیں؟ | वे अभी कहाँ हैं?
+Voices for both of you | آپ دونوں کے لیے آوازیں | आप दोनों के लिए आवाज़ें
+Ask a speaker to record | کسی بولنے والے سے ریکارڈ کروائیے | किसी बोलनेवाले से रिकॉर्ड करवाइए
+A message to someone you know, ready to send | جسے آپ جانتے ہیں اس کے لیے پیغام، بھیجنے کو تیار | जिसे आप जानते हैं उसके लिए संदेश, भेजने को तैयार
+Pair once, and stories go straight from this browser to their phone. | ایک بار جوڑ لیجیے، پھر کہانیاں اس براؤزر سے سیدھی ان کے فون تک جاتی ہیں۔ | एक बार जोड़ लीजिए, फिर कहानियाँ इस ब्राउज़र से सीधी उनके फ़ोन तक जाती हैं।
+Someone at level %d | مرحلہ %d پر کوئی | चरण %d पर कोई
+To try together | ساتھ کرنے کے لیے | साथ करने के लिए
+What helped you? | آپ کے کیا کام آیا؟ | आपके क्या काम आया?
+Choose up to five activities, and send them as links. What you did yourself comes first. | پانچ تک سرگرمیاں چنیے اور ان کے لنک بھیجیے۔ جو آپ نے خود کیں، وہ پہلے ہیں۔ | पाँच तक गतिविधियाँ चुनिए और उनके लिंक भेजिए। जो आपने ख़ुद कीं, वे पहले हैं।
+Send them these | انہیں یہ بھیجیے | उन्हें ये भेजिए
+These helped me when I was where you are. Try one at a time, and keep the ones you like. | جب میں وہاں تھا جہاں آپ ہیں، تو یہ میرے کام آئیں۔ ایک وقت میں ایک آزمائیے، اور جو پسند آئیں انہیں جاری رکھیے۔ | जब मैं वहाँ था जहाँ आप हैं, तो ये मेरे काम आईं। एक समय में एक आज़माइए, और जो पसंद आएँ उन्हें जारी रखिए।
+Think of someone who'd enjoy being asked: a friend, a neighbour, someone's grandmother. | کسی ایسے کا سوچیے جسے یہ پوچھا جانا اچھا لگے: کوئی دوست، کوئی پڑوسی، کسی کی دادی۔ | किसी ऐसे के बारे में सोचिए जिसे यह पूछा जाना अच्छा लगे: कोई दोस्त, कोई पड़ोसी, किसी की दादी।
+For someone newer | کسی نئے سیکھنے والے کے لیے | किसी नए सीखनेवाले के लिए
+For me | میرے لیے | मेरे लिए
+What could they record? | وہ کیا ریکارڈ کر سکتے ہیں؟ | वे क्या रिकॉर्ड कर सकते हैं?
+Ten things in the kitchen | باورچی خانے کی دس چیزیں | रसोई की दस चीज़ें
+What's in a photo | تصویر میں کیا ہے | तस्वीर में क्या है
+Your day so far | آج کا دن، اب تک | आज का दिन, अब तक
+How to make something you like | اپنی پسند کی چیز کیسے بنائیں | अपनी पसंद की चीज़ कैसे बनाएँ
+Something from your childhood | بچپن کی کوئی بات | बचपन की कोई बात
+Where you grew up | جہاں آپ بڑے ہوئے | जहाँ आप बड़े हुए
+A hard day at work | کام کا ایک مشکل دن | काम का एक मुश्किल दिन
+Two friends talking | دو دوستوں کی باتیں | दो दोस्तों की बातें
+Your message | آپ کا پیغام | आपका संदेश
+Which script do they read? | وہ کون سی لکھائی پڑھتے ہیں؟ | वे कौन सी लिखाई पढ़ते हैं?
+Send the message | پیغام بھیجیے | संदेश भेजिए
+When it comes | جب ریکارڈنگ آ جائے | जब रिकॉर्डिंग आ जाए
+Listen to it first, and then send it on to the one it's for. Anyone else may hear it only if the speaker says so. | پہلے خود سنیے، پھر اسے بھیج دیجیے جس کے لیے یہ ہے۔ کوئی اور اسے تبھی سنے جب بولنے والے اجازت دیں۔ | पहले ख़ुद सुनिए, फिर उसे भेज दीजिए जिसके लिए यह है। कोई और इसे तभी सुने जब बोलनेवाले इजाज़त दें।
+Thank them, and tell them what you understood. Anyone else may hear it only if the speaker says so. | ان کا شکریہ ادا کیجیے، اور بتائیے کہ آپ کیا سمجھے۔ کوئی اور اسے تبھی سنے جب بولنے والے اجازت دیں۔ | उनका शुक्रिया अदा कीजिए, और बताइए कि आप क्या समझे। कोई और इसे तभी सुने जब बोलनेवाले इजाज़त दें।
+Coming back after a break | وقفے کے بعد واپسی | वक़्फ़े के बाद वापसी
+See what you can still follow, then six sessions to get going again | دیکھیے کہ اب کتنا سمجھ آتا ہے، پھر چھ بیٹھکوں میں دوبارہ رواں ہو جائیے | देखिए कि अब कितना समझ आता है, फिर छह बैठकों में दोबारा रवाँ हो जाइए
+It's been a while. What can you still follow? | کافی دن ہو گئے۔ اب آپ کو کتنا سمجھ آتا ہے؟ | काफ़ी दिन हो गए। अब आपको कितना समझ आता है?
+A short check by ear finds where to start again, and six sessions get you going. | سن کر ایک چھوٹی سی جانچ بتائے گی کہ کہاں سے شروع کرنا ہے، اور چھ بیٹھکوں میں آپ پھر رواں ہو جائیں گے۔ | सुनकर एक छोटी-सी जाँच बताएगी कि कहाँ से शुरू करना है, और छह बैठकों में आप फिर रवाँ हो जाएँगे।
+Let's see | دیکھتے ہیں | देखते हैं
+Getting going again | پھر سے رواں ہونا | फिर से रवाँ होना
+Stop the check | جانچ روک دیجیے | जाँच रोक दीजिए
+Start at Level %d, where I was | مرحلہ %d سے شروع کریں، جہاں پہلے تھے | चरण %d से शुरू करें, जहाँ पहले थे
+It's below where you were. What you knew comes back faster than it came, and nothing you did is lost. | یہ پہلے والے مرحلے سے نیچے ہے۔ جو آتا تھا، وہ پہلے سے جلدی واپس آ جاتا ہے، اور آپ کا کیا ہوا کچھ ضائع نہیں ہوا۔ | यह पहले वाले चरण से नीचे है। जो आता था, वह पहले से जल्दी वापस आ जाता है, और आपका किया हुआ कुछ ज़ाया नहीं हुआ।
+Sounding fluent can hide a small vocabulary | روانی کے پیچھے تھوڑے سے لفظ بھی چھپ سکتے ہیں | रवानी के पीछे थोड़े-से लफ़्ज़ भी छिप सकते हैं
+With few words, you use each of them often, and talking soon feels easy. The words you're missing don't show, not even to you. | لفظ تھوڑے ہوں تو ہر لفظ بار بار کام آتا ہے، اور بولنا جلد ہی آسان لگنے لگتا ہے۔ جو لفظ نہیں آتے، وہ نظر نہیں آتے، خود آپ کو بھی نہیں۔ | लफ़्ज़ थोड़े हों तो हर लफ़्ज़ बार-बार काम आता है, और बोलना जल्द ही आसान लगने लगता है। जो लफ़्ज़ नहीं आते, वे नज़र नहीं आते, ख़ुद आपको भी नहीं।
+So listen more than you talk, and find out about every word you don't know. | اس لیے بولنے سے زیادہ سنیے، اور جو لفظ نہ آئے اس کا مطلب معلوم کیجیے۔ | इसलिए बोलने से ज़्यादा सुनिए, और जो लफ़्ज़ न आए उसका मतलब मालूम कीजिए।
+Go on without the check | جانچ کے بغیر آگے بڑھیے | जाँच के बग़ैर आगे बढ़िए
+Welcome back. What can you still follow? | پھر سے خوش آمدید۔ اب آپ کو کتنا سمجھ آتا ہے؟ | फिर से स्वागत है। अब आपको कितना समझ आता है?
+Choose what fits today, not what fitted before. A few things to listen to then show whether it's so. | وہ چنیے جو آج ٹھیک ہے، نہ کہ جو پہلے تھا۔ پھر کچھ سن کر پتا چل جائے گا کہ ایسا ہی ہے یا نہیں۔ | वह चुनिए जो आज ठीक है, न कि जो पहले था। फिर कुछ सुनकर पता चल जाएगा कि ऐसा ही है या नहीं।
+Check again what I can follow | پھر سے جانچیے کہ کتنا سمجھ آتا ہے | फिर से जाँचिए कि कितना समझ आता है
+That's all six. You're going again. | چھ کی چھ ہو گئیں۔ آپ پھر سے رواں ہیں۔ | छह की छह हो गईं। आप फिर से रवाँ हैं।
+From now on Today carries on from here. Little and often keeps it: a few minutes on most days do more than a long evening now and then. | اب سے روز کی مشق یہیں سے آگے چلے گی۔ تھوڑا تھوڑا مگر اکثر: زیادہ تر دنوں کے چند منٹ، کبھی کبھار کی لمبی شام سے زیادہ کام آتے ہیں۔ | अब से रोज़ की मश्क़ यहीं से आगे चलेगी। थोड़ा-थोड़ा मगर अक्सर: ज़्यादातर दिनों के चंद मिनट, कभी-कभार की लंबी शाम से ज़्यादा काम आते हैं।
+Session %d is done. Here's the next one, for now or for another day. | بیٹھک %d ہو گئی۔ یہ رہی اگلی، ابھی کے لیے یا کسی اور دن کے لیے۔ | बैठक %d हो गई। यह रही अगली, अभी के लिए या किसी और दिन के लिए।
+This is session %d of %d. Do it in one go, or a little at a time. | یہ بیٹھک %d ہے، کل %d۔ ایک ساتھ کیجیے یا تھوڑا تھوڑا کر کے۔ | यह बैठक %d है, कुल %d। एक साथ कीजिए या थोड़ा-थोड़ा करके।
+I've done this | یہ میں نے کر لیا | यह मैंने कर लिया

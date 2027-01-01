@@ -835,7 +835,7 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
         BarrierKind.of(kindWire)?.let { Barrier.keep(store, it) }
     }
 
-    // ---- What the learner needs most, and the 90-day lifestyle check-in.
+    // ---- What the learner needs most, and a note on an everyday habit.
     fun sprintState(): dynamic {
         val sp = store.sprint
         val active = Sprints.activeDomain(sp)
@@ -843,8 +843,6 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
         return json(
             "active" to active.id,
             "habit" to sp.habit,
-            "lastCheckinDays" to (store.finished["un6:checkin"]?.let { (today - it).toInt() } ?: -1),
-            "checkinDue" to Sprints.checkinDue(store.finished, today),
             "domains" to Sprints.ranked(sp).data { (d, r) ->
                 json(
                     "id" to d.id,
@@ -871,10 +869,6 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
     }
     fun setSprintHabit(habit: String) {
         store.saveSprint(store.sprint.copy(habit = habit.take(240)))
-    }
-    fun checkinUn6(habit: String) {
-        store.finish("un6:checkin")
-        store.saveSprint(store.sprint.copy(habit = habit.trim().take(240)))
     }
 }
 

@@ -43,7 +43,7 @@ test("a day in someone's work goes from the whole day to its parts", async t => 
   await p.locator('a[data-interview-id="work_nurse"]').getByText('Finished').waitFor()
 })
 
-test('sprints rates domain, leads to a few weeks on one situation, logs check-in, persists, and fits small screen', async t => {
+test('sprints rates domain, leads to a few weeks on one situation, persists, and fits small screen', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Getting by/, [/Hindi letters/])
   await p.goto(U + '/sprints')
   await p.locator('h1', { hasText: 'Focus sprints & lifestyle' }).waitFor()
@@ -69,8 +69,8 @@ test('sprints rates domain, leads to a few weeks on one situation, logs check-in
   await p.setViewportSize(SMALL.viewport); await large(p)
   await fits(p, 'sprints page')
 
-  await p.getByRole('button', { name: 'Log 90-day check-in' }).click()
-  await p.getByText(/Last check-in: 0 days ago/).waitFor()
+  // The three-monthly check is found from here
+  await p.getByRole('link', { name: /^Am I still growing/ }).click(); await p.waitForURL('**/growing')
 })
 
 test('interviews and sprints have zero Latin text in Hindi-only No English mode', async t => {
