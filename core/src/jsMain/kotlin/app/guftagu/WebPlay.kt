@@ -65,6 +65,23 @@ class WebPlay internal constructor(private val store: Store, private val content
             "finish" to { if (players == 1) store.finish(Refresh.KEY) else { store.finish("${Refresh.KEY}:${Refresh.TWO}"); store.finish(TOGETHER) } })
     }
 
+    // ---- The sounds and forms missed most in other games.
+    /** How many wait to be heard again, and whether that is enough to offer them on the first page. */
+    fun snagsDue() = Snags.due(store)
+    fun snagsOffered() = Snags.due(store) >= Snags.FEWEST
+    /** The files that hold what was missed. */
+    fun snagFiles(): Array<String> = store.snags.keys.map { mapOf("phonemes" to "phonemes", "si" to "si", "form" to "frames").getValue(it.substringBefore(':')) }.distinct().toTypedArray()
+    /** A game of them, or null while there is nothing to bring back: step() is what is asked, or null at the end, pick() answers and goOn() goes on. Each first answer is kept at once. */
+    fun snags(seed: Int): dynamic {
+        val run = Snags.run(content, store, Snags.order(content, store, seed), seed); if (run.size == 0) return null
+        fun gist(l: Line) = if (!set.urduOnly) l.en else if (set.appInHi) l.hi else l.ur
+        fun SnagStep.data(): dynamic = json("line" to line.data(), "answer" to answer,
+            "sound" to (this as? SnagStep.Sound)?.ask?.data { it.data() }, "pack" to (this as? SnagStep.Sound)?.pack?.let { json("cue" to tr(it.cue), "sideA" to it.sideA.data(), "sideB" to it.sideB.data()) },
+            "scene" to (this as? SnagStep.Scene)?.round?.data { it.data() }, "meaning" to (this as? SnagStep.Meaning)?.let { m -> json("prompt" to gist(m.item.prompt), "options" to m.options.map(::gist).toTypedArray()) })
+        return json("size" to run.size, "progress" to { run.progress }, "right" to { run.right.size }, "missed" to { run.missed.data { it.data() } }, "left" to { store.snags.size }, "picked" to { run.picked }, "step" to { run.step?.data() },
+            "pick" to { n: Int -> val s = run.step; run.pick(n); if (run.fresh && s != null) Snags.keep(store, content.common, Ladder.aim(content, library(), store).words, s, n == s.answer) }, "goOn" to { run.goOn() }, "finish" to { store.finish(Snags.KEY) })
+    }
+
     // ---- Days, dates, the clock and the weather. They need when.txt, and the numbers that come with the picture packs.
     fun whens(): Array<Any?> = When.SETS.data { json("id" to it.id, "title" to tr(it.title), "sub" to tr(it.sub), "pic" to it.cover, "done" to (it.key in store.finished)) }
     /** Each week or row of a calendar. A place has an id if it can stand for something. */
@@ -116,6 +133,21 @@ class WebPlay internal constructor(private val store: Store, private val content
                 "asked" to g.asked.asReversed().toList().data { a -> json("question" to g.question(a).data(), "answer" to g.answer(a).data()) }) },
             "ask" to { a: Int -> g.ask(Ask.entries[a]); (if (guided) null else g.answer(Ask.entries[a])).let { json("question" to g.question(Ask.entries[a]).data(), "answer" to it?.data()) } },
             "point" to { c: Int -> g.point(c) }, "say" to { yes: Boolean -> g.say(yes) }, "goOn" to { g.goOn() }, "keep" to { g.keep(store) })
+    }
+
+    // ---- Charades for two. They need acting.txt, the picture packs and the routines.
+    /** What both of them are asked, and what the guide reads. */
+    fun actingWords(): dynamic = json("asked" to Acting.asked.data(), "look" to Acting.guide("look").data(), "show" to Acting.guide("show").data(), "hide" to Acting.guide("hide").data(), "how" to Acting.guide("how").data())
+    /** The packs whose words the cards use. */
+    fun actingPacks(): Array<Any?> = Acting.PACKS.mapNotNull { id -> content.pointing.find { it.id == id } }.data { json("id" to it.id, "title" to tr(it.title), "sub" to tr(it.sub), "pic" to it.cover, "done" to (it.key in store.finished)) }
+    /** One game: step() is where they are, or null at the end. [woman] is whether the guide is one. */
+    fun acting(seed: Int, woman: Boolean): dynamic {
+        val g = ActGame(seed, PictureBook.items(content, store).map { it.picture }.toSet())
+        fun gist(l: Line) = if (!set.urduOnly) l.en else if (set.appInHi) l.hi else l.ur
+        fun feminine(learner: Boolean) = if (learner) set.feminine else woman
+        return json("most" to g.most, "points" to { g.points }, "progress" to { g.progress }, "missed" to { g.missed.data { (c, mine) -> json("pic" to c.picture, "you" to c.you(feminine(mine)).data()) } },
+            "step" to { g.card?.let { c -> val f = feminine(g.learnerActs); json("step" to g.step.name, "learner" to g.learnerActs, "pic" to c.picture, "gist" to gist(c.me(f)), "you" to c.you(f).data(), "me" to c.me(f).data()) } },
+            "goOn" to { g.goOn() }, "again" to { g.again() }, "settle" to { points: Int -> g.settle(Guess.entries[points]) }, "keep" to { g.keep(store, content.common, Ladder.aim(content, library(), store).words, woman) })
     }
 
     // ---- The short checks.

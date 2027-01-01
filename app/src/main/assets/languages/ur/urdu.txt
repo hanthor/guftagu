@@ -4836,6 +4836,13 @@ Enough for now | ابھی اتنا کافی ہے | अभी इतना का
 Go on with the review | دہرائی جاری رکھیے | दोहराई जारी रखिए
 Still to come: %d. They will be the first ones next time. | ابھی باقی: %d۔ اگلی بار یہی پہلے آئیں گی۔ | अभी बाक़ी: %d। अगली बार यही पहले आएँगी।
 Hear these once more | انھیں ایک بار اور سنیے | इन्हें एक बार और सुनिए
+What you missed comes back | جو چھوٹا، وہ پھر آئے گا | जो छूटा, वह फिर आएगा
+The sounds and sentences you miss most, until you have them | جن آوازوں اور جملوں میں زیادہ غلطی ہوتی ہے، وہ تب تک آتے رہیں گے جب تک آ نہ جائیں | जिन आवाज़ों और जुमलों में ज़्यादा ग़लती होती है, वे तब तक आते रहेंगे जब तक आ न जाएँ
+A few at a time, mixed together. Three good days, and each one is settled. | تھوڑے تھوڑے، ملے جلے۔ تین الگ دن صحیح ہوئے، تو سمجھیے پکے ہو گئے۔ | थोड़े-थोड़े, मिले-जुले। तीन अलग दिन सही हुए, तो समझिए पक्के हो गए।
+Nothing has to come back yet. What you miss in these games will wait for you here. | ابھی کچھ دہرانے کو نہیں۔ ان کھیلوں میں جو چھوٹے گا، وہ یہاں ملے گا۔ | अभी कुछ दोहराने को नहीं। इन खेलों में जो छूटेगा, वह यहाँ मिलेगा।
+Waiting to come back: %d | دہرانے کے لیے باقی: %d | दोहराने के लिए बाक़ी: %d
+Not settled yet: %d. They come back by themselves over the next days. | ابھی پکے نہیں ہوئے: %d۔ اگلے دنوں میں یہ خود ہی پھر آئیں گے۔ | अभी पक्के नहीं हुए: %d। अगले दिनों में ये ख़ुद ही फिर आएँगे।
+All of them are settled. | اب سب پکے ہیں۔ | अब सब पक्के हैं।
 # the way through a level
 The same pictures, and how the story sounds once it is over. | وہی تصویریں، اور کہانی جب ہو چکی ہو تو کیسے سنائی جاتی ہے۔ | वही तस्वीरें, और कहानी जब हो चुकी हो तो कैसे सुनाई जाती है।
 Hear them again after the story, one at a time. | کہانی کے بعد انھیں ایک ایک کر کے پھر سنیے۔ | कहानी के बाद उन्हें एक-एक करके फिर सुनिए।
@@ -4997,6 +5004,101 @@ Say the question aloud, then tap it to hear the answer. Once you're sure, tap th
 You found all %d by asking. | آپ نے پوچھ پوچھ کر سب %d ڈھونڈ لیے۔ | आपने पूछ-पूछकर सब %d ढूँढ लिए।
 Questions it took: %s | کتنے سوال لگے: %s | कितने सवाल लगे: %s
 Hear the questions again | سوال پھر سے سنیے | सवाल फिर से सुनिए
+How does it feel? | کیسا لگ رہا ہے؟ | कैसा लग रहा है?
+Happy or sad, hungry or cold | خوش یا اداس، بھوک یا سردی | ख़ुश या उदास, भूख या सर्दी
+Sweet, sour, bitter | میٹھا، کھٹا، کڑوا | मीठा, खट्टा, कड़वा
+What something tastes like | کس چیز کا ذائقہ کیسا ہے | किस चीज़ का ज़ायक़ा कैसा है
+Cough, yawn, hug | کھانسنا، جمائی لینا، گلے لگانا | खाँसना, जम्हाई लेना, गले लगाना
+Small things people do | چھوٹے چھوٹے کام جو لوگ کرتے ہیں | छोटे-छोटे काम जो लोग करते हैं
+One of you acts without a word, and the other says what's happening. | آپ میں سے ایک بولے بغیر ناٹک کرے، اور دوسرا بتائے کہ کیا ہو رہا ہے۔ | आप में से एक बिना बोले नाटक करे, और दूसरा बताए कि क्या हो रहा है।
+One of you gets a secret card and acts it out without a word. The other says what's happening. Then it's the other one's turn. | ایک کو خفیہ کارڈ ملتا ہے، اور وہ بولے بغیر اس کا ناٹک کرتا ہے۔ دوسرا بتاتا ہے کہ کیا ہو رہا ہے۔ پھر دوسرے کی باری آتی ہے۔ | एक को ख़ुफ़िया कार्ड मिलता है, और वह बिना बोले उसका नाटक करता है। दूसरा बताता है कि क्या हो रहा है। फिर दूसरे की बारी आती है।
+You play together: two points for each card that's guessed, and one if you needed a thing to help. | آپ دونوں ایک ہی ٹیم ہیں: بوجھے گئے ہر کارڈ کے دو نمبر، اور اگر کسی چیز کی مدد لینی پڑی تو ایک۔ | आप दोनों एक ही टीम हैं: बूझे गए हर कार्ड के दो नंबर, और अगर किसी चीज़ की मदद लेनी पड़ी तो एक।
+Your guide is | آپ کے رہنما | आपके रहनुमा
+A man | مرد ہیں | मर्द हैं
+A woman | عورت ہیں | औरत हैं
+Hear the words first | پہلے یہ لفظ سن لیجیے | पहले ये शब्द सुन लीजिए
+Words you know are for you to say. New ones are for you to act, so you hear your guide say them first. | جو لفظ آپ جانتے ہیں، وہ آپ بولیں گے۔ نئے لفظوں کا ناٹک آپ کریں گے، تاکہ پہلے آپ کے رہنما انھیں بولیں اور آپ سنیں۔ | जो शब्द आप जानते हैं, वे आप बोलेंगे। नए शब्दों का नाटक आप करेंगे, ताकि पहले आपके रहनुमा उन्हें बोलें और आप सुनें।
+Show my card | میرا کارڈ دکھائیے | मेरा कार्ड दिखाइए
+Hide it and act | چھپائیے اور ناٹک کیجیے | छिपाइए और नाटक कीजिए
+Guessed | بوجھ لیا | बूझ लिया
+Guessed, with a thing to help | کسی چیز کی مدد سے بوجھا | किसी चीज़ की मदद से बूझा
+Not guessed | نہیں بوجھا گیا | नहीं बूझा गया
+Together: %d of %d points | دونوں کے مل کر: %d نمبر، %d میں سے | दोनों के मिलकर: %d नंबर, %d में से
+Your turn to act | ناٹک کی باری آپ کی ہے | नाटक की बारी आपकी है
+Your guide acts. Give them the phone. | اب آپ کے رہنما ناٹک کریں گے۔ فون انھیں دیجیے۔ | अब आपके रहनुमा नाटक करेंगे। फ़ोन उन्हें दीजिए।
+Your guide looks away while you see the card. | جب تک آپ کارڈ دیکھیں، آپ کے رہنما دوسری طرف دیکھیں۔ | जब तक आप कार्ड देखें, आपके रहनुमा दूसरी तरफ़ देखें।
+Look away while they see the card. | جب تک وہ کارڈ دیکھیں، آپ دوسری طرف دیکھیے۔ | जब तक वे कार्ड देखें, आप दूसरी तरफ़ देखिए।
+Act it out without speaking. You can use something nearby too, for fewer points. | بولے بغیر ناٹک کیجیے۔ پاس پڑی کوئی چیز بھی استعمال کر سکتے ہیں، لیکن نمبر کم ملیں گے۔ | बिना बोले नाटक कीजिए। पास पड़ी कोई चीज़ भी इस्तेमाल कर सकते हैं, लेकिन नंबर कम मिलेंगे।
+Act it out. Your guide says what's happening. | ناٹک کیجیے۔ آپ کے رہنما بتائیں گے کہ کیا ہو رہا ہے۔ | नाटक कीजिए। आपके रहनुमा बताएँगे कि क्या हो रहा है।
+Watch, and say what's happening. | دیکھیے، اور بتائیے کہ کیا ہو رہا ہے۔ | देखिए, और बताइए कि क्या हो रहा है।
+If it's something else, shake your head and go on. | اگر وہ کچھ اور کہیں تو سر ہلا کر منع کیجیے، اور ناٹک جاری رکھیے۔ | अगर वे कुछ और कहें तो सिर हिलाकर मना कीजिए, और नाटक जारी रखिए।
+Any words will do. Your guide says it back to you the way it's usually said. | جو لفظ آتے ہوں، وہی کافی ہیں۔ آپ کے رہنما وہی بات اس طرح دہرائیں گے جیسے عام طور پر کہتے ہیں۔ | जो शब्द आते हों, वही काफ़ी हैं। आपके रहनुमा वही बात उस तरह दोहराएँगे जैसे आम तौर पर कहते हैं।
+Look at the card again | کارڈ پھر سے دیکھیے | कार्ड फिर से देखिए
+Your guide says: | آپ کے رہنما کہتے ہیں: | आपके रहनुमा कहते हैं:
+You can say: | آپ کہہ سکتے ہیں: | आप कह सकते हैं:
+And you answer: | اور آپ جواب دیتے ہیں: | और आप जवाब देते हैं:
+And your guide answers: | اور آپ کے رہنما جواب دیتے ہیں: | और आपके रहनुमा जवाब देते हैं:
+
+# P1-24: buying and selling, alone and for two
+Ask the price, bargain, pay, and count your change | دام پوچھیے، مول بھاؤ کیجیے، پیسے دیجیے اور باقی گنیے | दाम पूछिए, मोल-भाव कीजिए, पैसे दीजिए और बाक़ी गिनिए
+Hear both sides first. Then take each side in your own voice. | پہلے گاہک اور دکاندار دونوں کو سنیے۔ پھر باری باری دونوں بنیے اور خود بولیے۔ | पहले गाहक और दुकानदार दोनों को सुनिए। फिर बारी-बारी दोनों बनिए और ख़ुद बोलिए।
+Buy, by ear | سن کر خریدیے | सुनकर ख़रीदिए
+Hear the price, pay, and count your change | دام سنیے، پیسے دیجیے اور باقی گنیے | दाम सुनिए, पैसे दीजिए और बाक़ी गिनिए
+Sell, by ear | سن کر بیچیے | सुनकर बेचिए
+Hear what they want and what they offer, and give change | سنیے کہ گاہک کو کیا چاہیے اور وہ کتنا دیں گے، پھر باقی پیسے دیجیے | सुनिए कि गाहक को क्या चाहिए और वे कितना देंगे, फिर बाक़ी पैसे दीजिए
+Buy, aloud | بول کر خریدیے | बोलकर ख़रीदिए
+Ask the price and bargain in your own voice | خود دام پوچھیے اور مول بھاؤ کیجیے | ख़ुद दाम पूछिए और मोल-भाव कीजिए
+Sell, aloud | بول کر بیچیے | बोलकर बेचिए
+Name your price, and don't give in too soon | اپنا دام بتائیے، اور جلدی مت مانیے | अपना दाम बताइए, और जल्दी मत मानिए
+Buy and sell aloud | بول کر خریدیے اور بیچیے | बोलकर ख़रीदिए और बेचिए
+Buy and sell together | مل کر خریدیے اور بیچیے | मिलकर ख़रीदिए और बेचिए
+A secret card each, and money on the table. Then you swap. | دونوں کا اپنا اپنا خفیہ کارڈ، اور بیچ میں پیسے۔ پھر کردار بدلیے۔ | दोनों का अपना-अपना गुप्त कार्ड, और बीच में पैसे। फिर किरदार बदलिए।
+What do they want? | گاہک کو کیا چاہیے؟ | गाहक को क्या चाहिए?
+How much is it? | دام کتنا ہے؟ | दाम कितना है?
+How much do they offer? | گاہک کتنا دینا چاہتے ہیں؟ | गाहक कितना देना चाहते हैं?
+What is the price now? | اب دام کتنا ہے؟ | अब दाम कितना है?
+Pay for it | پیسے دیجیے | पैसे दीजिए
+Is your change right? | کیا باقی پیسے ٹھیک ہیں؟ | क्या बाक़ी पैसे ठीक हैं?
+Give them their change | باقی پیسے واپس دیجیے | बाक़ी पैसे वापस दीजिए
+Your turn to speak | اب آپ بولیے | अब आप बोलिए
+It wasn't enough | پیسے کم تھے | पैसे कम थे
+Ask what it costs. | دام پوچھیے۔ | दाम पूछिए।
+Say it's too expensive, and offer %d. | کہیے کہ بہت مہنگا ہے، اور %d کی بات کیجیے۔ | कहिए कि बहुत महँगा है, और %d की बात कीजिए।
+Agree to %d. | %d پر مان جائیے۔ | %d पर मान जाइए।
+Hand over %d, and say so. | %d دیجیے، اور بتائیے کہ کتنے ہیں۔ | %d दीजिए, और बताइए कि कितने हैं।
+Say it's too little. It should be %d. | کہیے کہ پیسے کم ہیں۔ %d ہونے چاہییں۔ | कहिए कि पैसे कम हैं। %d होने चाहिए।
+Tell them your price: %d. | اپنا دام بتائیے: %d۔ | अपना दाम बताइए: %d।
+Say no, and ask for %d. | منع کیجیے، اور %d مانگیے۔ | मना कीजिए, और %d माँगिए।
+Agree to that. | یہ بات مان لیجیے۔ | यह बात मान लीजिए।
+Give them %d back, and say so. | %d واپس دیجیے، اور بتائیے کہ کتنے ہیں۔ | %d वापस दीजिए, और बताइए कि कितने हैं।
+Say it aloud in your own way. Then hear how it can be said. | اپنے لفظوں میں بولیے۔ پھر سنیے کہ یہ بات کیسے کہی جاتی ہے۔ | अपने शब्दों में बोलिए। फिर सुनिए कि यह बात कैसे कही जाती है।
+I've said it | کہہ دیا | कह दिया
+Not that one. Listen once more. | یہ نہیں۔ ایک بار پھر سنیے۔ | यह नहीं। एक बार फिर सुनिए।
+Hand it over | پیسے دے دیجیے | पैसे दे दीजिए
+Another stall | کوئی اور دکان | कोई और दुकान
+This is what was said. Tap a line to hear it again. | یہ باتیں ہوئیں۔ کوئی جملہ پھر سننا ہو تو اسے چھوئیے۔ | ये बातें हुईं। कोई वाक्य फिर सुनना हो तो उसे छुइए।
+Price: %d | دام: %d | दाम: %d
+Your purse | آپ کا بٹوہ | आपका बटुआ
+The customer's purse | گاہک کا بٹوہ | गाहक का बटुआ
+Your till | آپ کا گلّہ | आपका गल्ला
+On the counter: %d | سامنے رکھے: %d | सामने रखे: %d
+Your change | باقی پیسے | बाक़ी पैसे
+You gave %d. The price was %d. | آپ نے %d دیے۔ دام %d تھا۔ | आपने %d दिए। दाम %d था।
+They give you %d. The price is %d. | گاہک %d دیتے ہیں۔ دام %d ہے۔ | गाहक %d देते हैं। दाम %d है।
+So it was right. | یعنی پیسے ٹھیک تھے۔ | यानी पैसे ठीक थे।
+You got only %d. | آپ کو صرف %d ملے۔ | आपको सिर्फ़ %d मिले।
+One of these isn't needed. Take it back. | ان میں سے ایک زیادہ ہے۔ اسے واپس لیجیے۔ | इनमें से एक ज़्यादा है। उसे वापस लीजिए।
+That's too much. Count again. | یہ زیادہ ہیں۔ پھر سے گنیے۔ | ये ज़्यादा हैं। फिर से गिनिए।
+That's too little. Count again. | یہ کم ہیں۔ پھر سے گنیے۔ | ये कम हैं। फिर से गिनिए।
+We've finished shopping | خریداری ہو گئی | ख़रीदारी हो गई
+Not this one after all | رہنے دیجیے، یہ نہیں | रहने दीजिए, यह नहीं
+One of you has a stall, and the other has come to buy. Bargain in your own words. The money is on the phone. | ایک کی دکان ہے، دوسرے کچھ خریدنے آئے ہیں۔ اپنے لفظوں میں مول بھاؤ کیجیے۔ پیسے فون پر ہیں۔ | एक की दुकान है, दूसरे कुछ ख़रीदने आए हैं। अपने शब्दों में मोल-भाव कीजिए। पैसे फ़ोन पर हैं।
+Now the other part, at another stall. | اب دوسرا کردار، ایک اور دکان پر۔ | अब दूसरा किरदार, एक और दुकान पर।
+How did it go? | سودا کیسا رہا؟ | सौदा कैसा रहा?
+Sold for %d | %d میں بکا | %d में बिका
+First price %d, lowest %d | پہلا دام %d، سب سے کم %d | पहला दाम %d, सबसे कम %d
+The two things came to %d. The customer wanted to pay %d at most. | دونوں چیزیں %d کی پڑیں۔ گاہک زیادہ سے زیادہ %d دینا چاہتے تھے۔ | दोनों चीज़ें %d की पड़ीं। गाहक ज़्यादा से ज़्यादा %d देना चाहते थे।
+Talk about what was hard to say. | بات کیجیے کہ کیا کہنا مشکل تھا۔ | बात कीजिए कि क्या कहना मुश्किल था।
 Heard first, seen later | پہلے سنیے، پھر دیکھیے | पहले सुनिए, फिर देखिए
 A story for your ears. The pictures come afterwards. | کانوں کے لیے ایک کہانی۔ تصویریں بعد میں آئیں گی۔ | कानों के लिए एक कहानी। तस्वीरें बाद में आएँगी।
 Listen without seeing anything. Then find the picture each part belongs to. | کچھ دیکھے بغیر سنیے۔ پھر ہر حصے کی تصویر ڈھونڈیے۔ | कुछ देखे बिना सुनिए। फिर हर हिस्से की तस्वीर ढूँढिए।

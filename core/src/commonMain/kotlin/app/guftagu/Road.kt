@@ -95,7 +95,11 @@ object Road {
         RoadItem("P1-21", "Now you ask", "Six journeys, and one of them is meant. Ask until you know which.", "on_foot", Questions.GAME, "/youask", 2) { days(Questions.GAME) },
         RoadItem("P1-22", "Days, the clock and the weather", "Hear a day, a time or the weather, and find it on a calendar or a clock.", "clock", When.KIND, "/when", 5) { of("${When.KIND}:") },
         RoadItem("P1-23", "Find the way", "Turn right, go past the bank: drive a car where the voice says.", "crossing", TownMap.KIND, "/way", 3) { of("way:") },
+        RoadItem("P1-24", "At the market", "Ask the price, bargain, pay, and count your change", "note_50", Market.KEY, "/market", 2) { of(Market.KEY, TradeKind.entries.filter { !it.aloud }.map { it.id }) },
+        RoadItem("P1-24", "Buy and sell aloud", "Ask the price and bargain in your own voice", "bazaar", Market.KEY, "/market", 2, speaks = true) { of(Market.KEY, TradeKind.entries.filter { it.aloud }.map { it.id }) },
+        RoadItem("P1-24", "Buy and sell together", "A secret card each, and money on the table. Then you swap.", "friends", "${Market.KEY}:${Market.TWO}", "/market?n=${Market.TWO}", helper = true, speaks = true) { of("${Market.KEY}:${Market.TWO}") },
         sets("P1-25", "Can they or can't they?", POINT, "gr_can_reach", 6, GRAMMAR),
+        RoadItem("P1-26", "Act it out", "One of you acts without a word, and the other says what's happening.", "feel_surprised", Acting.KEY, "/acting", 2, helper = true, speaks = true) { days(Acting.KEY) },
 
         // ---- Level 2
         RoadItem("P2-01", "Make up a story from pictures", "A story in pictures, and the words are yours", "stories", TOGETHER, "/pictures", 4, helper = true) { of("$TOGETHER:", "$TOGETHER:strip:", "$TOGETHER:${Busy.KIND}:") },
@@ -108,6 +112,7 @@ object Road {
         RoadItem("P2-08", "Old tales", "To hear and to read", "tale", "part:stories", "/stories", 3) { of("story", content.fables.map { it.id }) },
         RoadItem("P2-09", "Routines", "Do it, say it, then teach it", "chai", "routines", "/routines", 4) { of("make:") + of("chai:") },
         RoadItem("P2-10", "Role-plays for two", "Two people, two secret cards, and your own words", "friends", "roles", "/roles", 4, helper = true, speaks = true) { of("${RolePlay.KIND}:") },
+        RoadItem("P2-11", "What you missed comes back", "The sounds and sentences you miss most, until you have them", "ear", Snags.KEY, "/snags", 0),
         RoadItem("P2-12", "Sketch a life story", "Draw scenes, boxes, or a quick map while recording a personal story", "home", "sketch", "/sketches", 1, helper = true, speaks = true) { of("$SKETCH:") },
         RoadItem("P2-14", "Keep the talk going", "Short phrases from real phone calls, for when you'd otherwise fall silent", "calls", "keep", "/calls", 3) { of("keep:") },
 
@@ -156,8 +161,8 @@ object Road {
 
     /** What is built, wholly or in part, and has no step of its own, with the reason. */
     val ASIDE = mapOf(
-        "P1-01" to "the drawings", "P1-03" to "how every sentence is made", "P1-04" to "the packs of P1-02", "P1-24" to "a game of P1-17 so far",
-        "P2-04" to "opens each session with a guide", "P2-11" to "how the next game is chosen", "P2-13" to "the guide's own page",
+        "P1-01" to "the drawings", "P1-03" to "how every sentence is made", "P1-04" to "the packs of P1-02",
+        "P2-04" to "opens each session with a guide", "P2-13" to "the guide's own page",
         "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
         "P4-07" to "the films of P3-04",
         "P5-02" to "how each recording is worked through", "P5-09" to "marks on recordings so far", "P5-10" to "the dictionary so far",

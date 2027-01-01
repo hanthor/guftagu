@@ -38,6 +38,8 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **Role-plays for two** (Practise, Together): twelve situations from daily life for a learner and a guide with one phone, such as a ride from the station or a lost bag. Each reads a secret card that says what they want, never what to say. They talk until it's settled, then swap parts, and something is different. In **Be me for a while** the guide plays the learner first, so the learner hears what they could say, and then plays themselves. Both rounds can be recorded and gone through, in the app and in the browser.
 
+**At the market** (Practise, Ear training and Together): ask what something costs, bargain, pay with notes and coins of our own drawing, and count the change. Someone alone hears both sides first, then takes each side aloud. Two people each read a secret card, bargain in their own words with the money on the screen between them, and swap parts, in the app and in the browser.
+
 **Watch a film together** (Practise, Together): fourteen films and serials to go through with a guide, eight in Hindi and six in Urdu, each with three or four scenes and a question for each step. The learner first says what they see with the sound off, then what they understood with it on, clears up the rest with the guide, and asks why. The films open outside Guftagu. [How it was made, and what is unchecked](docs/film-guides.md).
 
 **Talks that stretch you** (Practise, Speaking; Together on the web): argue for a view, explain your work, give a short talk or go on with a long story. There are eight subjects of each kind, or bring your own. You come back to one for days, with a new question each day, and can record yourself for up to fifteen minutes, mark it, and give it again.

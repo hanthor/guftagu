@@ -113,11 +113,10 @@ Making tea, packing a bag, a morning: a chain of steps to do, then to say, then 
 
 ### P2-11 · Sounds and grammar that give trouble
 - Must: the sounds and forms a learner misses most come back by themselves in games.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P1-15, P1-25
-- Have: core/src/commonMain/kotlin/app/guftagu/Frames.kt, core/src/commonMain/kotlin/app/guftagu/Phonemes.kt
-- Gap: Misses are counted in each game but don't choose what comes next.
+- Have: core/src/commonMain/kotlin/app/guftagu/Snags.kt, core/src/commonTest/kotlin/app/guftagu/SnagsTest.kt, core/src/commonMain/kotlin/app/guftagu/Frames.kt, core/src/commonMain/kotlin/app/guftagu/Phonemes.kt, ui/src/commonMain/kotlin/app/guftagu/SnagsScreen.kt, web/src/snags.js, web/test/snags.test.mjs
 - Source: Phase 2 guide, extra activities
 
 ## 2C: the learner's own life
