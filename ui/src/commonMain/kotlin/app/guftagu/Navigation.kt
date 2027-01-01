@@ -154,6 +154,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     TownMap.KIND -> env.content.maps.find { it.id == arg }?.let { WayScreen(env, it) } ?: WayListScreen(env, go)
                     YesNo.KEY -> YesNoScreen(env, go)
                     When.KIND -> if (arg == When.TODAY) TodayScreen(env) else When.find(arg)?.let { WhenScreen(env, it) } ?: WhenListScreen(env, go)
+                    Unseen.KIND, Unseen.FIRST -> Unseen.find(arg)?.let { UnseenScreen(env, it, go) } ?: UnseenListScreen(env, go)
                     Questions.KEY -> QuestionsScreen(env, go)
                     Questions.GAME -> AskGameScreen(env)
                     Snags.KEY -> SnagsScreen(env, go)

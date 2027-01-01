@@ -75,11 +75,10 @@ The most used activity from here to the end. Play a little, stop where it isn't 
 ### P2-07 · Hear the story first, then see it
 - Must: the guide tells a picture story the learner hasn't seen, first page by page in the present, later whole and in the past.
 - Must: the learner points at the picture each part belongs to, then tells it.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P2-02
-- Have: ui/src/commonMain/kotlin/app/guftagu/StripScreen.kt, ui/src/commonMain/kotlin/app/guftagu/BookScreen.kt
-- Gap: Strips can be put in order by ear; longer stories can't, and nothing moves from present to past.
+- Have: core/src/commonMain/kotlin/app/guftagu/Unseen.kt#class UnseenRun, core/src/texts/unseen.txt#then mangoes, ui/src/commonMain/kotlin/app/guftagu/UnseenScreen.kt, web/src/unseen.js, core/src/commonTest/kotlin/app/guftagu/UnseenTest.kt, ui/src/jvmTest/kotlin/app/guftagu/UnseenScreensTest.kt, web/test/unseen.test.mjs
 - Source: Phase 2 guide, 2B
 
 ### P2-08 · Easy stories with a voice
