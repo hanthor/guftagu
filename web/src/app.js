@@ -4,7 +4,7 @@ import * as sound from './player.js'
 import * as voice from './voice.js'
 import * as off from './offline.js'
 import { watch } from './tube.js'
-import { FEEDBACK_TAGS, targetForPath, submitFeedback, flushFeedback, hasSentFeedback, queuedFeedbackCount, deleteFeedback } from './feedback.js'
+import { RATINGS_KEY, FEEDBACK_TAGS, targetForPath, submitFeedback, flushFeedback, hasSentFeedback, queuedFeedbackCount, deleteFeedback } from './feedback.js'
 
 const SAVED = 'guftagu-progress', SMALL = 'guftagu-smalltalk', PEOPLE = 'guftagu-people', WEEK = 'guftagu-week', PASSED = 'guftagu-passed', GROUPS = 'guftagu-groups', PHOTOS = 'guftagu-photos', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
 const root = document.getElementById('app'), reading = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text() })
@@ -80,7 +80,16 @@ function feedbackModal(target, onSent) {
     onSent?.(res)
   })
   document.body.append(d); d.showModal(); d.scrollTop = 0
+  // On an activity's own page it begins with a vote.
+  if (target.kind !== 'word' && web.ratings(null, () => {}).at(here())) loadRatings().then(r => chips.before(r.here())).catch(() => {})
 }
+/** The votes on the activities (ratings.js). */
+let ratings
+const loadRatings = async () => ratings ??= (await import(A.ratings)).default({ tr, k, quiet, page, button, link, chip, picture, store, web: () => web })
+async function ratingPage(name) { const mine = here(); let r; try { r = await loadRatings() } catch { return mine === here() && pointAgain(tr('Vote on the activities'), '/you', () => ratingPage(name)) } if (mine === here()) return r[name]() }
+const rateCard = () => card('/rate', k('Vote on the activities'), k('Which should we keep, improve or drop? A tap each is enough.'))
+/** A place on the first page for the activity to ask about now and then. */
+function askRating() { const at = h('div', { class: 'part' }); if (navigator.onLine && web.ratings(store.get(RATINGS_KEY), () => {}).ask()) loadRatings().then(r => { const a = r.ask(); if (a) at.append(a) }).catch(() => {}); return at }
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|plots|books|strips|phrases|look|shows|shelf|listen)/],
@@ -225,7 +234,7 @@ function home() {
     !online ? [offlineHome(), remember] : [
       levelOffer(), h('a', { class: 'card', href: '/path' }, h('b', {}, tr('Where you are')), h('span', { class: 'quiet' }, tr('Level %d: %s', web.settings().phase, web.play.level(web.settings().phase).title))), remember,
       pick && [h('h2', {}, tr('Take in')), h('section', { class: 'panel soft' }, h('h3', {}, t.done ? tr("You've done today's. One more?") : tr("Today's recording")), h('p', {}, h('b', {}, pick.name)), h('p', { class: 'quiet' }, [pick.time, pick.who, pick.place].join(' · ')), pick === t && h('p', { class: 'quiet' }, why(n)), link(tr('Listen'), `/r/${pick.id}`, 'main', 'play'))],
-      h('h2', {}, tr('Use it')), use(), web.play.plotsWaiting() && plotsCard(), meetingCard(), passCard(), web.settings().alone && aloneCard(), planned.begun && planned.n > 0 && !web.settings().alone && card('/sessions', k('Forty sessions with a guide'), tr('Next: session %d of %d', planned.n, planned.of), 'friends'), recordingsCard(),
+      h('h2', {}, tr('Use it')), use(), web.play.plotsWaiting() && plotsCard(), meetingCard(), passCard(), askRating(), web.settings().alone && aloneCard(), planned.begun && planned.n > 0 && !web.settings().alone && card('/sessions', k('Forty sessions with a guide'), tr('Next: session %d of %d', planned.n, planned.of), 'friends'), recordingsCard(),
       offers(), more.length > 0 && [h('h2', {}, tr('Next for you')), list(more)]],
     quiet('Want more? Take something in from the Library, or try it in Practise.'),
     h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Reminders, and stories sent straight from a guide\'s phone. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
@@ -2104,7 +2113,7 @@ function you() {
           const res = await deleteFeedback()
           if (res.ok) { said(tr('What you sent has been deleted.')); again() }
           else said(tr('Check the connection and try again.'))
-        }, 'danger'))),
+        }, 'danger')), rateCard()),
     h('section', { class: 'panel' }, h('h3', {}, tr('Privacy')), quiet('No account, no cookies and no tracking.'), quiet('Only a YouTube video you choose to play comes from someone else.'), out(tr('Privacy policy'), PRIVACY)), h('section', { class: 'panel' }, credits())))
 }
 const lost = () => page({ title: tr("This page isn't here") }, h('p', {}, tr('The link may be old, or the recording may have been taken out.')), link(tr('Go to the start'), '/', 'main'))
@@ -2356,6 +2365,7 @@ function route() {
   else if (p === '/pointed') return pointed()
   else if (p === '/si') return siList()
   else if (p.startsWith('/si/')) return siSession(arg)
+  else if (p === '/rate' || p === '/rated') return ratingPage(p.slice(1))
   else if (p === '/silent') return silentList()
   else if (p.startsWith('/silent/')) return silentVideo(arg)
   else lost()
@@ -2374,7 +2384,7 @@ addEventListener('click', e => {
   e.preventDefault(); go(a.pathname + a.search)
 })
 for (const n of ['online', 'offline']) addEventListener(n, () => {
-  if (n === 'online') flushFeedback().catch(() => {})
+  if (n === 'online') { flushFeedback().catch(() => {}); sendRatings() }
   if (web && !document.querySelector('dialog') && here() === '/' && web.settings().welcomed) home()
 })
 addEventListener('storage', e => { if (e.key === SAVED && e.newValue && web) { try { web.restore(e.newValue) } catch { } } })   // practice in another tab
@@ -2396,7 +2406,10 @@ if (saved) try {
 if (!saved) { const l = (navigator.language || '').slice(0, 2); if (l === 'hi' || l === 'ur') { first.app = l; first[l] = true } }
 if (!saved && here() === '/') { welcome(); loaded.catch(() => {}) }
 else loaded.then(route, e => { console.error(e); broken() })
+/** Votes that couldn't be sent before. */
+const sendRatings = () => { if (web && navigator.onLine && web.ratings(store.get(RATINGS_KEY), () => {}).batch()) loadRatings().then(r => r.send()).catch(() => {}) }
 loaded.then(() => {
+  sendRatings()
   // Once the page is up: simpler wordings for meanings, and the pages themselves for offline use.
   const later = window.requestIdleCallback || (f => setTimeout(f, 1500))
   later(() => { if (!words && app() !== 'en') allWords().catch(() => {}) })

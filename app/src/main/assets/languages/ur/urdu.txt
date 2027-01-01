@@ -5482,3 +5482,25 @@ Hear the story | کہانی سنیے | कहानी सुनिए
 Read the whole plot first, a little each day | پہلے پورا قصہ پڑھیے، ہر روز تھوڑا سا | पहले पूरा क़िस्सा पढ़िए, हर रोज़ थोड़ा सा
 Read the plot again | قصہ پھر سے پڑھیے | क़िस्सा फिर से पढ़िए
 A few lines a day. When you hear the story, you'll already know what happens. | ہر روز چند سطریں۔ کہانی سنتے وقت آپ پہلے سے جانتے ہوں گے کہ کیا ہوتا ہے۔ | हर रोज़ कुछ पंक्तियाँ। कहानी सुनते वक़्त आप पहले से जानते होंगे कि क्या होता है।
+Improve it | بہتر بنائیے | बेहतर बनाइए
+Drop it | ہٹا دیجیے | हटा दीजिए
+Hard to see what to do | سمجھ نہیں آتا کہ کرنا کیا ہے | समझ नहीं आता कि करना क्या है
+Not interesting | دلچسپ نہیں | दिलचस्प नहीं
+Takes too long | بہت وقت لیتا ہے | बहुत वक़्त लेता है
+Doesn't help me learn | سیکھنے میں مدد نہیں ملتی | सीखने में मदद नहीं मिलती
+Vote on the activities | سرگرمیوں پر ووٹ دیجیے | गतिविधियों पर वोट दीजिए
+Which should we keep, improve or drop? A tap each is enough. | کون سی رہنی چاہییں، کون سی بہتر ہوں اور کون سی ہٹا دی جائیں؟ ہر ایک کے لیے ایک ٹیپ کافی ہے۔ | कौन सी रहनी चाहिए, कौन सी बेहतर हों और कौन सी हटा दी जाएँ? हर एक के लिए एक टैप काफ़ी है।
+Your vote is sent without your name or account. Tap it again to take it back. | آپ کا ووٹ نام یا اکاؤنٹ کے بغیر بھیجا جاتا ہے۔ واپس لینے کے لیے اسی پر دوبارہ ٹیپ کیجیے۔ | आपका वोट नाम या अकाउंट के बिना भेजा जाता है। वापस लेने के लिए उसी पर दोबारा टैप कीजिए।
+Should we keep this activity? | کیا یہ سرگرمی رہنی چاہیے؟ | क्या यह गतिविधि रहनी चाहिए?
+What's wrong with it? (optional) | اس میں کیا کمی ہے؟ (ضروری نہیں) | इसमें क्या कमी है? (ज़रूरी नहीं)
+Thank you. This helps us decide. | شکریہ۔ اس سے ہمیں فیصلہ کرنے میں مدد ملتی ہے۔ | शुक्रिया। इससे हमें फ़ैसला करने में मदद मिलती है।
+See everyone's votes | سب کے ووٹ دیکھیے | सबके वोट देखिए
+Everyone's votes | سب کے ووٹ | सबके वोट
+Those that most people want changed come first. A suggestion appears once %d people have voted. | جنہیں زیادہ لوگ بدلنا چاہتے ہیں وہ پہلے ہیں۔ %d لوگوں کے ووٹ دینے کے بعد مشورہ نظر آتا ہے۔ | जिन्हें ज़्यादा लोग बदलना चाहते हैं वे पहले हैं। %d लोगों के वोट देने के बाद सुझाव दिखता है।
+Nobody has voted yet. | ابھی تک کسی نے ووٹ نہیں دیا۔ | अभी तक किसी ने वोट नहीं दिया।
+Keep: %d · Improve: %d · Drop: %d | رہے: %d · بہتر ہو: %d · ہٹے: %d | रहे: %d · बेहतर हो: %d · हटे: %d
+Suggested: keep it | مشورہ: رہنے دیں | सुझाव: रहने दें
+Suggested: improve it | مشورہ: بہتر بنائیں | सुझाव: बेहतर बनाएँ
+Suggested: drop it | مشورہ: ہٹا دیں | सुझाव: हटा दें
+Too few votes to say | ابھی ووٹ کم ہیں | अभी वोट कम हैं
+Without a vote so far: %d | جن پر اب تک کوئی ووٹ نہیں: %d | जिन पर अब तक कोई वोट नहीं: %d

@@ -713,6 +713,8 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
     val more by lazy { WebMore(store, content, clips) { en, args -> tongue.say(en, *args) } }
     /** Listening without stopping, and the short checks. */
     val play by lazy { WebPlay(store, content, { library }) { en, args -> tongue.say(en, *args) } }
+    /** Votes on the activities, from what the browser kept of them. */
+    fun ratings(saved: String?, keep: (String) -> Unit) = WebRatings(saved, keep, store, { Tally(content, library, store) }) { en, args -> tongue.say(en, *args) }
     val market by lazy { WebMarket(store, content, { aim.words }) { en, args -> tongue.say(en, *args) } }
     /** The learner's own talking and other people's stories. */
     val mine by lazy { WebOwn(store, content, { photos }, { people }, { passed }) { en, args -> tongue.say(en, *args) } }
