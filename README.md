@@ -42,6 +42,8 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **Talks that stretch you** (Practise, Speaking; Together on the web): argue for a view, explain your work, give a short talk or go on with a long story. There are eight subjects of each kind, or bring your own. You come back to one for days, with a new question each day, and can record yourself for up to fifteen minutes, mark it, and give it again.
 
+**One thing, four ways** (Practise, Speaking): twelve things to get said, each to a child, a close friend, an elder and an official. You hear the four, work out who is listening, compare them, and say it to each yourself. Below them are the recordings by setting: at a shop, at school, at the doctor's, at work, at an office, among friends, or answering an interviewer. A recording is marked only when its own words, or the question that comes with it, show where it is.
+
 **Your listening shelf:** what you've finished, from first picture packs to long recordings, plays one after another while you walk or cook, recent ones most. It goes on with the phone locked, with pause and skip on the lock screen. On iPhone this hasn't been tried on a real phone yet.
 
 **Words that shrink away:** your kept words go round and round in real lines. Take each one out as it gets easy, until none are left.
