@@ -131,6 +131,7 @@ import kotlin.random.Random
             }
         } } }
         AskHere(env, clip)
+        ListHere(env, clip, open)
         TalkAbout(env, id, open)
         Quiet("The talk stays on this phone only, with the names you give the stories. Once you've heard it to the end, it's on your listening shelf.")
         TextButton({ going = true }, contentPadding = PaddingValues(0.dp)) { Text(tr("Delete recording")) }
