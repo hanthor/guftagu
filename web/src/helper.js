@@ -5,6 +5,7 @@ import * as tape from './tape.js'
 import pictures from './pictures.js'
 import swaps from './swaps.js'
 import remembering from './remember.js'
+import chatted from './afterchat.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js) and those for recording and playing (own.js). */
 export default function pages(kit, bits) {
@@ -217,5 +218,5 @@ export default function pages(kit, bits) {
         h('div', { class: 'row' }, l.id === a.next ? h('b', { class: 'grow' }, tr('This is next')) : h('span', { class: 'grow' }, !l.told && button(tr('Do this next'), () => { own().choose(l.id); draw() })), l.begun || l.told || own().photosOf(l.id).length ? surely(tr('Remove'), tr('What you put down about it goes too. A recording of it stays.') + (own().photosOf(l.id).length ? ' ' + tr('Its photos go from Guftagu. Your own copies stay where they are.') : ''), tr('Remove'), () => { shared.drop(own().unlist(l.id)); draw() }) : button(tr('Remove'), () => { own().unlist(l.id); draw() })))))),
       a.plays.length > 0 && [h('h3', {}, tr('Tap one to put it on the list')), h('div', { class: 'row' }, a.plays.map(p => button(p.name, () => { own().listPlay(p.id, Date.now()); draw() }, 'chip')))], PRIVATE())
   }
-  return { ...days, tales, stretch, events, known, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }), ...swaps(kit, { ...bits, say, recording, clearing, wording }) }
+  return { ...days, tales, stretch, events, known, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }), ...swaps(kit, { ...bits, say, recording, clearing, wording }), ...chatted(kit, { own, at, hold, loadGuides }) }
 }

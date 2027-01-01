@@ -175,6 +175,7 @@ object Road {
     val ASIDE = mapOf(
         "P1-01" to "the drawings", "P1-03" to "how every sentence is made", "P1-04" to "the packs of P1-02",
         "P2-04" to "opens each session with a guide",
+        "P3-18" to "what comes after the small talk in a session with a guide",
         "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
         "P4-07" to "the films of P3-04",
         "P5-02" to "how each recording is worked through",

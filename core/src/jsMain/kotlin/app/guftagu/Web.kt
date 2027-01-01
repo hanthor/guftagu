@@ -255,7 +255,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     private var small = SmallNotes()
     fun smallNotes(saved: String?, persist: (String) -> Unit) { small = SmallNotes(saved, persist) }
     /** The question to open with, and an older one to come after it, or null. */
-    fun smallTalk(listenOnly: Boolean): dynamic = json("ask" to asked(SmallTalk.next(store), false, listenOnly), "older" to SmallTalk.due(small.all, store.day())?.let { asked(it.ask, true, listenOnly) })
+    fun smallTalk(listenOnly: Boolean): dynamic = json("ask" to asked(SmallTalk.next(store), false, listenOnly), "older" to SmallTalk.due(small.all, store.day())?.let { asked(it.ask, true, listenOnly) }, "chat" to if (AfterChat.due(store)) AfterChat.CHAT else 0)
     private fun asked(id: String, again: Boolean, listenOnly: Boolean) = json("id" to id, "line" to SmallTalk.question(id)!!.data(), "helper" to SmallTalk.helper(id, again, listenOnly)!!.data(), "learner" to SmallTalk.learner(again, listenOnly).data())
     fun smallUsed(id: String) = SmallTalk.use(id, store)
     /** Keeps a note. [sketch] is a drawing as [SketchData] has it, or blank. */
