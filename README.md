@@ -75,7 +75,7 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **Reminders** (You, Reminders) let you practise in the notification itself: reveal and mark a phrase card, or write back to a line of conversation. They keep to your days and hours, stop once you've practised, and ease off if you're away. All of it is worked out on the phone; nothing is sent anywhere.
 
-There is also spaced review of 610 phrases, branching conversations, timed speaking and short stories, and 17 longer stories from Pratham Books, the easiest first.
+There is also spaced review of 610 phrases, branching conversations, timed speaking and short stories, and 17 longer stories from Pratham Books, the easiest first. The plot of each local story can be read beforehand in English, a part a day, so that the story is familiar when you first hear it.
 
 ## Learn with an AI agent
 

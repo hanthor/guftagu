@@ -5414,3 +5414,21 @@ The drawing goes with it. What you told yourself stays. | تصویر بھی سا
 It happened to your guide, so say “they”, not “I”. | یہ رہنما کے ساتھ ہوا تھا، اس لیے «میں» نہیں، «وہ» کہیے۔ | यह रहनुमा के साथ हुआ था, इसलिए “मैं” नहीं, “वे” कहिए।
 Help with the drawing, and ask about what you see. These questions can get a story going. | تصویر بنانے میں مدد کیجیے، اور جو نظر آئے اس کے بارے میں پوچھیے۔ ان سوالوں سے کہانی شروع ہو سکتی ہے۔ | तस्वीर बनाने में मदद कीजिए, और जो दिखे उसके बारे में पूछिए। इन सवालों से कहानी शुरू हो सकती है।
 Give it a title and record the story first. | پہلے عنوان لکھیے اور کہانی ریکارڈ کیجیے۔ | पहले शीर्षक लिखिए और कहानी रिकॉर्ड कीजिए।
+Know the plot first | پہلے جانیے کہ کیا ہوتا ہے | पहले जानिए कि क्या होता है
+A little of it each day in English, and then the story itself | ہر روز تھوڑا سا انگریزی میں، اور پھر خود کہانی | हर रोज़ थोड़ा सा अंग्रेज़ी में, और फिर ख़ुद कहानी
+People here have known these stories since they were children. Read what happens, a little each day, and then hear the story itself. | یہاں کے لوگ یہ کہانیاں بچپن سے جانتے ہیں۔ ہر روز تھوڑا سا پڑھیے کہ کیا ہوتا ہے، پھر خود کہانی سنیے۔ | यहाँ के लोग ये कहानियाँ बचपन से जानते हैं। हर रोज़ थोड़ा सा पढ़िए कि क्या होता है, फिर ख़ुद कहानी सुनिए।
+In %d parts | %d حصوں میں | %d हिस्सों में
+Today: part %d of %d | آج: حصہ %d، کل %d | आज: हिस्सा %d, कुल %d
+The next part is for tomorrow | اگلا حصہ کل کے لیے ہے | अगला हिस्सा कल के लिए है
+Tomorrow you can hear the story | کل آپ کہانی سن سکتے ہیں | कल आप कहानी सुन सकते हैं
+You know what happens. Now hear it. | آپ جانتے ہیں کہ کیا ہوتا ہے۔ اب سنیے۔ | आप जानते हैं कि क्या होता है। अब सुनिए।
+What has happened so far? Tell it to yourself, and then look. | اب تک کیا ہوا؟ خود کو سنائیے، پھر دیکھیے۔ | अब तक क्या हुआ? ख़ुद को सुनाइए, फिर देखिए।
+Show what I've read | جو پڑھ چکے ہیں وہ دکھائیے | जो पढ़ चुके हैं वह दिखाइए
+That's all for today. What do you think happens next? | آج کے لیے بس۔ آپ کے خیال میں آگے کیا ہوگا؟ | आज के लिए बस। आपके ख़याल में आगे क्या होगा?
+Now you know the whole plot. Sleep on it, and hear the story tomorrow. | اب آپ کو پورا قصہ معلوم ہے۔ آج رہنے دیجیے، کہانی کل سنیے۔ | अब आपको पूरा क़िस्सा मालूम है। आज रहने दीजिए, कहानी कल सुनिए।
+Read on now | ابھی آگے پڑھیے | अभी आगे पढ़िए
+Hear it now | ابھی سنیے | अभी सुनिए
+Hear the story | کہانی سنیے | कहानी सुनिए
+Read the whole plot first, a little each day | پہلے پورا قصہ پڑھیے، ہر روز تھوڑا سا | पहले पूरा क़िस्सा पढ़िए, हर रोज़ थोड़ा सा
+Read the plot again | قصہ پھر سے پڑھیے | क़िस्सा फिर से पढ़िए
+A few lines a day. When you hear the story, you'll already know what happens. | ہر روز چند سطریں۔ کہانی سنتے وقت آپ پہلے سے جانتے ہوں گے کہ کیا ہوتا ہے۔ | हर रोज़ कुछ पंक्तियाँ। कहानी सुनते वक़्त आप पहले से जानते होंगे कि क्या होता है।
