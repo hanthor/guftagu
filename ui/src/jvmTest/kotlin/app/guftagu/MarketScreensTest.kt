@@ -109,4 +109,16 @@ class MarketScreensTest {
         }
         tap("Finish"); assertTrue(Market.done(store, Market.TWO))
     }
+
+    /** About one game in four comes to this when everything goes at its highest price, so it's played until one does. */
+    @Test fun aPriceTheCustomerCannotPayIsFadedAndSaysWhy() {
+        open("part:ear"); val line = market.table(AtTable.SHORT); var short = false; var games = 0
+        while (!short) { assertTrue(games++ < 60); go("part:ear"); go("market:two"); tap("The customer"); tap("Hide it and pass the phone"); tap(RolePlay.READY.hi); tap(RolePlay.BEGIN.hi)
+            for (k in 1..4) { tap("Picture $k"); short = shows(line.en); if (short) break
+                val price = (5..1000 step 5).last { can("$it") }; tap("$price"); pay(price); tap("Hand it over")
+                if (shows("They give you", part = true)) { val (a, b) = numbers(text("They give you")); count(a - b); tap("Hand it over") } } }
+        assertTrue(shows(line.hi), "the guide can read it too"); val seen = (5..1000 step 5).filter { shows("$it") }; val able = seen.filter { can("$it") }
+        assertTrue(able.size < seen.size); assertTrue(able.all { a -> (seen - able.toSet()).all { it > a } })
+        tap("Not this one after all"); assertFalse(shows(line.en)); assertTrue(shows(market.table(AtTable.PICK).hi))
+    }
 }

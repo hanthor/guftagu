@@ -76,7 +76,8 @@ export default function pages(kit, { own, at, play, entry, list, typed, surely, 
         expand: () => { const box = h('div', { class: 'part' }), p = s.marks.some(m => m.placed) && player(), left = h('div', { role: 'status' })
           const fill = () => { const t = now().marks; box.replaceChildren(...spots(t, note, m => tick(m, 'I know now', fill), p)); left.replaceChildren(...[open(t.filter(m => !m.done).length)].filter(Boolean)) }; fill()
           return [!s.marks.length && quiet("You marked nothing here, so there's nothing to look into. Go on, or go back a step and listen once more."), p && h('div', { class: 'look panel' }, p), box, left] },
-        ask: () => [open(s.open)],
+        // The people in it, and why they say what they say.
+        ask: () => [list([entry(`/behind?n=${id}`, tr('What was really going on?'), tr("Who they are, why they say it like that, and what you'd have done"), s.behind, 'voices')]), open(s.open)],
         tell: () => [aloud(s.round, 'Record your telling'), told(s.end, 'What you said at the end'), told(s.first, 'What you said at first'), whole()],
       }
       page({ ...top, bottom: next }, h('div', { class: 'row' }, h('p', { class: 'quiet grow' }, tr('Step %d of %d', s.n, 10) + (s.long && ['clear', 'words', 'notice', 'expand'].includes(step) ? ' · ' + tr('Part %d of %d', s.part + 1, s.parts) : '')), before), h('h2', {}, s.label),

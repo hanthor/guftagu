@@ -24,7 +24,7 @@ test('a guide leads through all ten steps', async t => {
   await main(p).click(); await step(p, 5); await p.getByRole('button', { name: 'Play', exact: true }).first().click(); await p.waitForTimeout(700); await p.tap1('Not clear here'); await p.locator('[data-spot]').waitFor(); await p.shot('steps-clear', true); await p.tap1('Clear now')
   await main(p).click(); await step(p, 6); await main(p).click(); await step(p, 7); await p.locator('form input, input[type=text]').last().fill('why they painted the door'); await p.keyboard.press('Enter'); await p.locator('[data-spot]').waitFor()
   await main(p).click(); await step(p, 8); await p.getByText('Still open: 1', { exact: false }).waitFor(); await p.shot('steps-expand', true); await p.tap1('I know now'); await p.getByText('Still open', { exact: false }).waitFor({ state: 'detached' })
-  await main(p).click(); await step(p, 9); await main(p).click(); await step(p, 10); await p.shot('steps-tell', true); await main(p).click(); await p.getByText('You went all the way through it').waitFor()
+  await main(p).click(); await step(p, 9); await p.locator('.list a[href="/behind?n=private_1_a"]').waitFor(); await main(p).click(); await step(p, 10); await p.shot('steps-tell', true); await main(p).click(); await p.getByText('You went all the way through it').waitFor()
   await p.goto(U + '/steps'); await p.locator('h2', { hasText: 'Finished' }).waitFor(); await p.goto(U + '/steps?n=private_1_a'); await p.tap1('Remove these steps'); await p.locator('.panel .danger').click(); await p.locator('h2', { hasText: 'Choose a recording' }).waitFor()
   assert.equal(await p.locator('h2', { hasText: 'Finished' }).count(), 0)
 })

@@ -194,9 +194,34 @@ class WebPlay internal constructor(private val store: Store, private val content
     fun path(n: Int): dynamic {
         val tally = Tally(content, library(), store); val road = Road.of(n, tally, web = true); val here = set.effectivePhase == n; val next = if (here) Road.next(road) else null; val finished = Road.finished(road)
         return json("canDo" to tr(Phase.of(n).canDo), "finished" to finished, "alone" to (set.alone && road.any { it.step.helper }), "offer" to (finished && here && n <= LevelCheck.LAST && !PhaseEngine.snoozed(store, n + 1)),
-            "steps" to road.data { m -> json("title" to tr(m.step.title), "sub" to tr(m.step.sub), "pic" to m.step.picture, "to" to m.step.web(tally), "done" to m.enough, "next" to (m === next),
-                "notes" to listOfNotNull(tr("With a guide").takeIf { m.step.helper }, tr("Only if you'd like to").takeIf { m.step.free }, tr("Finished: %d of %d", m.n, m.step.enough).takeIf { m.n > 0 && !m.enough }).joinToString(" · ")) })
+            "steps" to steps(road, tally, next))
     }
+    private fun steps(road: List<RoadMark>, tally: Tally, next: RoadMark? = null) = road.data { m -> json("title" to tr(m.step.title), "sub" to tr(m.step.sub), "pic" to m.step.picture, "to" to m.step.web(tally), "done" to m.enough, "next" to (m === next),
+        "notes" to listOfNotNull(tr("With a guide").takeIf { m.step.helper }, tr("Only if you'd like to").takeIf { m.step.free }, tr("Finished: %d of %d", m.n, m.step.enough).takeIf { m.n > 0 && !m.enough }).joinToString(" · ")) }
+    // ---- Whether they are still growing, asked every three months.
+    fun growingWaits() = Growing.waiting(store)
+    fun growing(): dynamic = json("asks" to Growing.asks(store), "follows" to Follows.entries.data { json("id" to it.wire, "ask" to tr(it.ask)) }, "hears" to tr(Growing.HEARS))
+    fun grow(follows: String, hears: Boolean) = Growing.answer(store, Follows.entries.find { it.wire == follows }, hears)
+    /** What they said last, with the level whose activities would help, or 0. */
+    fun grown(): dynamic = store.grown!!.let { json("growing" to it.growing, "hears" to it.hears, "from" to (it.from ?: 0), "name" to it.from?.let { n -> tr(Phase.of(n).title) }.orEmpty(), "minutes" to (LookBack.minutes(store).size > 1)) }
+    /** What would help, once the files of that level are here ([pathFiles]). */
+    fun growHelp(): dynamic { val tally = Tally(content, library(), store); val g = store.grown!!
+        return json("help" to steps(g.from?.let { Growing.help(it, tally, web = true) }.orEmpty(), tally), "more" to steps(if (g.hears) emptyList() else Growing.more(tally), tally)) }
+    // ---- Becoming someone's guide. All of it needs newer.txt.
+    private fun gist(l: Line) = if (!set.urduOnly) l.en else if (set.appInHi) l.hi else l.ur
+    /** The learner's own words, in the voice of a man or a woman to match them. */
+    private fun mine(l: Line) = l.forSpeaker(set.feminine).copy(man = !set.feminine)
+    private fun whom(id: String) = NewerFor.entries.first { it.wire == id }
+    private fun asked(whom: String, subject: String) = whom(whom).let { w -> Newer.message(w, Newer.subjects(w).first { it.id == subject }) }
+    fun newerIdeas(level: Int) = Newer.ideas(level, store).data { json("id" to it.id, "todo" to gist(it.todo), "say" to mine(it.say).data(), "tried" to Newer.tried(it.id, store)) }
+    fun newerTried(id: String) = Newer.attempt(id, store)
+    fun newerMost() = Newer.MOST
+    fun newerHelped(level: Int) = Newer.helped(level, Tally(content, library(), store)).data { json("title" to tr(it.step.title), "to" to it.step.link) }
+    fun newerStart(level: Int, picked: Array<String>) = Newer.start(level, picked.toSet()) { tr(it) }
+    fun newerWhom() = NewerFor.entries.data { json("id" to it.wire, "label" to tr(it.label)) }
+    fun newerSubjects(whom: String) = Newer.subjects(whom(whom)).data { json("id" to it.id, "label" to tr(it.label)) }
+    fun newerMessage(whom: String, subject: String) = asked(whom, subject).data { mine(it).data() }
+    fun newerText(whom: String, subject: String, script: String) = Newer.text(asked(whom, subject), script, set.feminine)
     fun moveUp(to: Int) = PhaseEngine.moveUp(store, to)
     fun snooze(to: Int) = PhaseEngine.snooze(store, to)
     /** The files that the check on leaving [level] needs. */
@@ -216,6 +241,24 @@ class WebPlay internal constructor(private val store: Store, private val content
         return json("right" to right, "asked" to asked, "followed" to followed, "passed" to (followed && back), "why" to tr(when { followed -> "You followed it, but telling it back is still hard. Tell a few stories back, and try again in a week."; !little -> "You needed the words for much of it. Keep listening, and try again in a week."; else -> "Not yet. Keep listening, and try again in a week." })) }
     /** Finds where a newcomer should start. */
     fun placing(): WebPlacing = WebPlacing(PlacementSession(set.effectivePhase)) { PlacementCheck.apply(store, it) }
+
+    // ---- Coming back after a long break. What is laid out needs comeback.txt, and the packs and routines to know what was met.
+    private fun tally() = Tally(content, library(), store)
+    /** Whether Today asks about it, and the session they're at: 0 before the first and after the last. */
+    fun comebackNow(): dynamic = json("due" to Comeback.due(store), "at" to (store.restart?.takeIf { !it.over }?.at ?: 0), "begun" to (store.restart != null), "of" to Comeback.COUNT)
+    fun comebackLater() = Comeback.later(store)
+    /** What there is to say one can still follow, from the first level to the last. */
+    fun follows(): Array<Any?> = Phase.entries.data { json("level" to it.number, "says" to tr(it.canDo)) }
+    /** The checks for somebody who says they can still follow what [level] is about. */
+    fun comebackChecks(level: Int): WebPlacing = WebPlacing(Comeback.checks(level)) { Comeback.start(store, it) }
+    fun comebackStart(level: Int) = Comeback.start(store, level)
+    /** The session they're at, or null before the first. Something opened from it and finished today is ticked. */
+    fun comeback(): dynamic { if (store.restart == null) return null; Comeback.returned(tally(), web = true); val r = store.restart!!
+        return json("at" to r.at, "of" to Comeback.COUNT, "over" to r.over, "parts" to Comeback.parts(r, tally(), web = true).data { x ->
+            json("id" to x.id, "stage" to x.stage.name, "title" to tr(x.title), "sub" to tr(x.sub), "pic" to x.picture, "to" to x.web, "done" to (x.id in r.did)) }) }
+    fun comebackOpen(id: String) = Comeback.open(id, store)
+    fun comebackDid(id: String) = Comeback.did(id, tally(), web = true)
+    fun comebackEnd() = Comeback.end(store)
 
     private companion object {
         val KINDS = listOf("book" to listOf("books"), "point" to listOf("pointing"), "do" to listOf("routines"), "put" to listOf("boards"), "way" to listOf("maps"), "strip" to listOf("strips"), "si" to listOf("si"), "chai" to listOf("makes"), "make" to listOf("makes"), "story" to listOf("stories", "bridge", "tales"), "talk" to listOf("talks"))
@@ -241,7 +284,7 @@ class WebRun internal constructor(private val run: ShelfRun, private val mix: Li
 class WebPlacing internal constructor(private val session: PlacementSession, private val put: (Int) -> Unit) {
     /** The level being tried for now, or 0 at the end. */
     val level get() = session.current ?: 0
-    val far get() = session.done / PlacementSession.MOST.toDouble()
+    val far get() = session.far.toDouble()
     val placed get() = session.placedPhase()
     fun record(passed: Boolean) { session.record(passed) }
     fun apply() = put(placed)

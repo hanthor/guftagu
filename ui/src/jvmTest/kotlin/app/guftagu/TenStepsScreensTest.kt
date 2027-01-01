@@ -74,7 +74,7 @@ class TenStepsScreensTest {
         tap("Next step"); assertEquals(TenStep.CLEAR, work("a").step); assertFalse(shows("That part is done"), "a short one doesn't wait for tomorrow")
         tap("Next step"); assertTrue(shows("Record the talk about a word")); tap("Next step"); assertEquals(TenStep.NOTICE, work("a").step)
         store.work(TenSteps.mark(work("a"), TenStep.NOTICE, 12f, "why they painted the door")); tap("Next step"); assertTrue(shows("Still open: 1", true)); tap("I know now"); assertFalse(shows("Still open", true))
-        tap("Next step"); tap("Next step"); assertEquals(TenStep.TELL, work("a").step); tap("Finish")
+        tap("Next step"); assertTrue(shows("What was really going on?"), "what to talk over"); tap("Next step"); assertEquals(TenStep.TELL, work("a").step); tap("Finish")
         assertTrue(shows("You went all the way through it")); assertTrue(TenSteps.key("a") in store.finished); assertTrue("clip:a" in store.finished)
     }
     @Test fun aloneEachStepWorksWithoutAnybody() {

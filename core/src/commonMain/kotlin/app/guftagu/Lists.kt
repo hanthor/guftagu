@@ -16,7 +16,7 @@ data class StepWords(val label: String, val sub: String)
 /** What the pages for the first three steps say: about putting down a cue, what the next one is called, how many there must be, how to find what is missing, a place for it, a button for a place, and how to record. */
 data class CueWords(val put: String, val next: String, val fewest: String, val gaps: String, val missing: String, val here: String, val record: String)
 
-/** Something the pair put on a list: in their own [text], or a role-play or a [KnownPlots] title from the app, whose id is in [play]. [at] is when, and tells two of them apart. */
+/** Something the pair put on a list: in their own [text], or something from the app, whose id is in [play]: a role-play, a [KnownPlots] title, or for a day on which they did what an everyday event is about, that event. [at] is when, and tells two of them apart. */
 data class Idea(val id: String, val kind: ListKind, val text: String, val play: String, val at: Long)
 
 /** Titles of films and books whose plot a guide can tell, from core/src/texts/known_plots.txt. Only the titles are ours: what happens is for the guide to say. */
@@ -51,6 +51,8 @@ object Lists {
     private const val OUTING = "shared_outing"
 
     fun own(id: String) = id.startsWith(OWN)
+    /** The id of something that [Weeks] puts on a list for a plan. */
+    fun own(plan: String, part: String) = "$OWN$plan-$part"
     /** Whether [line] is as the pair put it down, in one script only. One of the app's own ideas is in all of them. */
     fun plain(line: Line) = line.ur == line.en
     /** Something new in the pair's own words, or null if there are none, or it's on that list already. */
@@ -74,7 +76,7 @@ object Lists {
 
     /** The guide to the steps of [idea], or null if its role-play is gone. */
     fun guide(idea: Idea, content: Content): InterviewGuide? {
-        val line = if (idea.play.isEmpty()) idea.text.let { t -> (if (idea.kind == ListKind.DAYS) Shared.idea(t) else null) ?: Line(t, t, t, t) } else (if (idea.kind == ListKind.PLOTS) KnownPlots.find(idea.play) else content.rolePlays.find { it.id == idea.play }?.title) ?: return null
+        val line = if (idea.play.isEmpty()) idea.text.let { t -> (if (idea.kind == ListKind.DAYS) Shared.idea(t) else null) ?: Line(t, t, t, t) } else when (idea.kind) { ListKind.PLOTS -> KnownPlots.find(idea.play); ListKind.DAYS -> content.interviews.find { it.id == idea.play }?.line; else -> content.rolePlays.find { it.id == idea.play }?.title } ?: return null
         // The app's own questions about a shared day come after those that suit any.
         val more = if (idea.kind == ListKind.DAYS) content.interviews.filter { it.id == OUTING }.flatMap { it.questions + it.probes } else emptyList()
         return InterviewGuide(idea.id, InterviewKind.ROUTINE, 3, line.en, line, QUESTIONS.getValue(idea.kind) + more, emptyList(), list = idea.kind)

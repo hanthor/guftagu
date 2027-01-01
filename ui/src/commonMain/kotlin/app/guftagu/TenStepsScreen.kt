@@ -47,7 +47,8 @@ private val Env.holdsClip: (String) -> Boolean get() = { clip(it) != null }
 @Composable fun TenStepsScreen(env: Env, open: (String) -> Unit) {
     val s = env.store
     val going = TenSteps.going(s, env.holdsClip); val done = TenSteps.done(s, env.holdsClip)
-    val own = env.privateLibrary.stories.filter { TenSteps.fits(it) && it.id !in s.worked }.sortedByDescending { it.createdAt }
+    val apart = env.sights.stories()
+    val own = env.privateLibrary.stories.filter { TenSteps.fits(it) && it.id !in s.worked && it.id !in apart }.sortedByDescending { it.createdAt }
     val aim = env.aim; val library = env.library; val hardness = listOf(Fit.RIGHT, Fit.STRETCH, Fit.EASY, Fit.HARD)
     // Settled on opening, so that nothing moves under the learner.
     val offers = remember(library, s.worked.size) { TenSteps.offers(env.clipsBuiltIn + library, s) { hardness.indexOf(aim.fit(it)) } }
@@ -154,7 +155,9 @@ private const val MANY = 30
                 here.forEach { m -> Spot(env, clip, m, { c -> change { TenSteps.change(it, step, c) } }) { tick(m, "I know now") } }
                 if (here.any { !it.done }) Quiet(tr("Still open: %d. They can wait until you meet someone who knows.", here.count { !it.done }))
             }
-            TenStep.ASK -> TenSteps.open(w).let { if (it > 0) Quiet(tr("Still open: %d. They can wait until you meet someone who knows.", it)) }
+            // The people in it, and why they say what they say.
+            TenStep.ASK -> { Entry(BEHIND, null, tr("Who they are, why they say it like that, and what you'd have done"), Behind.key(id) in s.finished, Pic(env, "voices")) { env.clips.stop(); open(Behind.key(id)) }
+                TenSteps.open(w).let { if (it > 0) Quiet(tr("Still open: %d. They can wait until you meet someone who knows.", it)) } }
             TenStep.TELL -> {
                 if (speaks) Aloud(env, TenSteps.end(id), "Record your telling", open)
                 Own(env, TenSteps.first(id), "What you said at first", open)

@@ -12,22 +12,18 @@ data class DomainRating(
     val priority: Int get() = freq.coerceIn(1, 5) + imp.coerceIn(1, 5) - skill.coerceIn(1, 5)
 }
 
-/** Persistent Phase 6 Needs Matrix, Stage A -> B sprint progress, and 90-day lifestyle habit note. */
+/** What the learner said they need most, and a note on an everyday habit. [gapNote] is from older versions: the next plan of [Weeks] takes it over. */
 data class SprintState(
     val ratings: Map<String, DomainRating> = emptyMap(),
     val activeDomain: String = "",
-    val stageA: Set<Int> = emptySet(),
-    val stageB: Set<Int> = emptySet(),
     val gapNote: String = "",
     val habit: String = "",
 ) {
     val isEmpty: Boolean
-        get() = ratings.isEmpty() && activeDomain.isEmpty() && stageA.isEmpty() && stageB.isEmpty() && gapNote.isEmpty() && habit.isEmpty()
+        get() = ratings.isEmpty() && activeDomain.isEmpty() && gapNote.isEmpty() && habit.isEmpty()
 }
 
 object Sprints {
-    const val CHECKIN_DAYS = 90L
-
     val DOMAINS: List<SprintDomain> = listOf(
         SprintDomain("work", "Work meetings", Line("کام کی میٹنگ اور دفتری بات چیت", "काम की मीटिंग और दफ़्तर की बातचीत", "kaam ki meeting aur daftar ki baatcheet", "Work meetings")),
         SprintDomain("health", "Healthcare & clinic", Line("ڈاکٹر، دوائی اور صحت", "डॉक्टर, दवाई और सेहत", "doctor, dawaai aur sehat", "Healthcare & clinic")),
@@ -39,17 +35,6 @@ object Sprints {
         SprintDomain("humor", "Humor & everyday idioms", Line("مذاق، طنز اور عام محاورے", "मज़ाक़, तंज़ और आम मुहावरे", "mazaaq, tanz aur aam muhaavre", "Humor & everyday idioms")),
     )
 
-    val STAGE_A_STEPS: List<String> = listOf(
-        "Hear a real recording or show in this domain",
-        "Watch or hear a second voice on the same topic",
-        "Ask a native speaker about words or phrases that stood out",
-    )
-
-    val STAGE_B_STEPS: List<String> = listOf(
-        "Record a retell and review what was hard",
-        "Retell once more fixing the main gaps",
-    )
-
     fun ranked(state: SprintState): List<Pair<SprintDomain, DomainRating>> =
         DOMAINS.mapIndexed { idx, d -> Triple(idx, d, state.ratings[d.id] ?: DomainRating()) }
             .sortedWith(compareByDescending<Triple<Int, SprintDomain, DomainRating>> { it.third.priority }.thenBy { it.first })
@@ -57,9 +42,4 @@ object Sprints {
 
     fun activeDomain(state: SprintState): SprintDomain =
         DOMAINS.find { it.id == state.activeDomain } ?: ranked(state).first().first
-
-    fun checkinDue(finished: Map<String, Long>, today: Long): Boolean {
-        val last = finished["un6:checkin"] ?: return true
-        return today - last >= CHECKIN_DAYS
-    }
 }

@@ -18,7 +18,7 @@ before(async () => {
   ids = (await db.prepare('SELECT id FROM recordings WHERE built = 0 ORDER BY id').all()).results.map((r) => r.id);
 });
 after(() => server.close());
-beforeEach(async () => { await db.batch(['votes', 'phones', 'days', 'summary', 'checked', 'fitted', 'wishes', 'feedback', 'feedback_days', 'feedback_reporters', 'feedback_signals'].map((t) => db.prepare(`DELETE FROM ${t}`))); });
+beforeEach(async () => { await db.batch(['votes', 'phones', 'days', 'summary', 'checked', 'fitted', 'wishes', 'feedback', 'feedback_days', 'feedback_reporters', 'feedback_signals', 'activity_votes', 'activity_days', 'activity_totals'].map((t) => db.prepare(`DELETE FROM ${t}`))); });
 
 const phone = () => randomBytes(16).toString('hex');
 /** Each call comes from a network of its own unless told otherwise. */
@@ -154,4 +154,12 @@ test('feedback accepts tags and free text, enforces privacy/limits/CORS, and is 
   await call('delete', { phone: a });
   assert.equal(await rows('feedback'), 1);
   assert.equal((await db.prepare('SELECT note FROM feedback').first()).note, 'Helpful!');
+});
+
+test('votes on activities work on the real database, reasons and all', async () => {
+  const p = phone(), id = 'P1-10:yesno';
+  assert.equal((await call('activities', { phone: p, activities: [{ id, vote: 'drop', why: ['dull', 'too_long'], done: 2 }] })).status, 200);
+  assert.deepEqual((await (await call('activities', null, { method: 'GET' })).json()).activities, { [id]: { keep: 0, improve: 0, drop: 1, tried: 1, why: { dull: 1, too_long: 1 }, advice: null } });
+  await call('delete', { phone: p }); await db.prepare('DELETE FROM activity_totals').run();
+  assert.deepEqual((await (await call('activities', null, { method: 'GET' })).json()).activities, {});
 });
