@@ -16,14 +16,14 @@ export default function sessions(kit) {
   function session(number) {
     if (number) play().sessionReturned(number); sessionStorage.removeItem(SEAT)
     const s = play().session(number); if (!s) return kit.lost()
-    const n = s.n, did = s.parts.filter(p => p.done).length, next = !s.over && s.parts.find(p => !p.done), title = tr('Session %d of %d', n, s.of), again = () => { session(n); scrollTo(0, 0); kit.focus() }
+    const n = s.n, did = s.parts.filter(p => p.done).length, next = !s.over && s.parts.find(p => !p.done), title = tr('Session %d of %d', n, s.of), looked = kit.web().mine.looked(), wanted = kit.web().mine.wanted(), again = () => { session(n); scrollTo(0, 0); kit.focus() }
     const ear = h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: play().guideByEar(), onchange: e => play().guideReads(e.target.checked) }), h('span', {}, h('b', {}, tr('By ear (no reading)')), h('br'), h('span', { class: 'quiet' }, tr('Speak every prompt for the guide aloud and hide the text.'))))
     page({ title, back: '/practise/together', progress: s.over ? 100 : 100 * did / s.parts.length, bottom: s.over
-      ? [button(tr('Hold this session again'), () => { play().sessionAgain(n); again() }, 'edge'), s.after > 0 && s.after !== n && link(tr('Open session %d', s.after), at(s.after), 'main')]
+      ? [button(tr('Hold this session again'), () => { play().sessionAgain(n); again() }, 'edge'), s.after > 0 && s.after !== n && link(tr('Open session %d', s.after), at(s.after), looked ? 'main' : 'edge'), !looked && link(tr('Look back together'), '/lookback', 'main')]
       : [did > 0 && button(tr('Leave the rest and end it here'), () => { play().sessionEnd(n); again() }, 'edge'), next && link(tr(did ? 'Continue' : 'Begin'), `${at(n)}?do=${next.id}`, 'main')] },
       s.over ? [h('h2', {}, tr('Well done, both of you.')), quiet(did < s.parts.length ? "What you left out isn't missed. The next session goes by what you did." : 'The next session brings some of this back, in other words.')]
         : quiet('About an hour, with the phone between you. Stop wherever you like, and go on another day.'),
-      !s.over && !did && [told(s.start), h('section', { class: 'panel' }, ear)],
+      !s.over && !did && [wanted && h('section', { class: 'panel soft' }, h('h3', {}, tr('Last time you wanted to do this next')), h('p', { dir: 'auto' }, wanted)), told(s.start), h('section', { class: 'panel' }, ear)],
       s.free && !s.over && link(tr('Choose what goes in'), at(n) + '?choose=1', 'edge'),
       h('ol', { class: 'list cards' }, s.parts.map(p => h('li', {}, h('a', { class: 'card pic' + (p === next ? ' next' : ''), href: `${at(n)}?do=${p.id}`, 'aria-current': p === next ? 'step' : null }, image(p.pic), h('span', {}, h('small', {}, p.slot), h('b', {}, p.title), p.sub && h('span', { class: 'quiet' }, p.sub)), p.done && done())))),
       link(tr('All forty sessions'), LIST, 'plain'))

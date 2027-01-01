@@ -53,10 +53,9 @@ Each meeting opens with a few minutes in which each learns one new thing about t
 ### P2-05 · A short look back
 - Must: a session ends with up to five minutes in which either language may be used, about what went well and what to do next.
 - Must: a one-minute recording of the learner is kept every few sessions, to compare months later.
-- Status: partial
+- Status: built
 - Owner: code
-- Have: core/src/commonMain/kotlin/app/guftagu/Life.kt#object Life, core/src/commonMain/kotlin/app/guftagu/Telling.kt
-- Gap: Three stories are kept every three months; guide sessions end with a list of words only.
+- Have: core/src/commonMain/kotlin/app/guftagu/LookBack.kt#object LookBack, core/src/texts/sittings.txt, core/src/commonTest/kotlin/app/guftagu/LookBackTest.kt#aMinuteIsDueAtOnceAndThenEveryFewSessions, ui/src/commonMain/kotlin/app/guftagu/LookBackScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/LookBackScreensTest.kt, web/src/lookback.js, web/test/lookback.test.mjs, docs/practise-with-someone.md
 - Source: Phase 2 guide, 2A, debrief
 
 ## 2B: the guide tells, the learner clears it up

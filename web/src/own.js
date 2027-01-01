@@ -14,6 +14,7 @@ import returning from './snags.js'
 import asks from './asks.js'
 import beside from './sentences.js'
 import discussing from './discuss.js'
+import lookingBack from './lookback.js'
 import passing from './passon.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js). */
@@ -77,7 +78,7 @@ export default function pages(kit) {
     const n = +at().get('n'); if (n) return hear(n)
     const all = own().tellings(); tape.tidy(own().sounds())
     page({ title: tr('Recordings of you'), back: '/recordings' }, all.length ? quiet("They stay in this browser until you delete them, and a backup of your progress doesn't hold them.") : quiet('Nothing here yet.'),
-      list(all.map(t => entry(`/told?n=${t.id}`, t.gist, t.when + (t.again ? ' · ' + tr('told again') : '')))), link(tr('Tell me about your day'), '/tell', 'tonal', 'mic'))
+      list(all.map(t => entry(`/told?n=${t.id}`, t.gist, t.when + (t.again ? ' · ' + tr('told again') : '')))), own().minutes().all.length > 0 && link(tr('A minute of you, over the months'), '/minutes', 'edge'), link(tr('Tell me about your day'), '/tell', 'tonal', 'mic'))
   }
   /** One of them: hear it and mark it, and say what would be better. */
   async function hear(id) {
@@ -350,5 +351,5 @@ export default function pages(kit) {
   }
 
   const sitting = helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, FAILED, NOTHING, FULL })
-  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...returning(kit), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
+  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
 }

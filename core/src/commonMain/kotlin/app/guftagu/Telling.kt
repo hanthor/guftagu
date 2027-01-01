@@ -52,7 +52,7 @@ data class Telling(val id: Int, val day: Long, val seconds: Float, val topic: In
         /** What to offer to say again today: prefers short-lag (1–3 days), then falls back to 4–7 days. */
         fun again(all: Collection<Telling>, today: Long): Telling? {
             val eligible = all.filter { t ->
-                t.first == 0 && !t.rest && !Life.holds(t) &&
+                t.first == 0 && !t.rest && !Life.holds(t) && !LookBack.holds(t) &&
                     t.day in today - 7..today - 1 &&
                     all.none { it.first == t.id && it.day > t.day }
             }

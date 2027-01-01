@@ -234,6 +234,8 @@ private fun opening(env: Env, it: PairProtocol.ControlFrame.SmallAsk, listenOnly
                     Helper(thanks, script, false)
                     Hear(env, thanks, script)
                 }
+                // The learner notes what comes of it, on their own phone.
+                Panel(color = MaterialTheme.colorScheme.primaryContainer) { Helper(LookBack.GUIDE, script, false); Hear(env, LookBack.GUIDE, script) }
                 if (session.together.notYet.isNotEmpty()) Panel {
                     Text(nSay(LiveCopy.TO_REPEAT), style = MaterialTheme.typography.titleMedium)
                     session.together.notYet.forEach { w -> Helper(w, script, false) }
@@ -360,6 +362,7 @@ private fun opening(env: Env, it: PairProtocol.ControlFrame.SmallAsk, listenOnly
                 }
             } else {
                 Text(tr("Well done, both of you."), style = MaterialTheme.typography.headlineSmall)
+                if (!LookBack.done(env.store)) Button({ env.speaker.stop(); env.clips.stop(); open("${LookBack.PAGE}:${LookBack.TWO}") }, Modifier.fillMaxWidth()) { Text(tr(LOOK_TOGETHER)) }
                 val words = NewWords.of(lib.stories, session.sessionId)
                 if (words.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
                     Text(tr("New words from your guide"), style = MaterialTheme.typography.titleMedium)
