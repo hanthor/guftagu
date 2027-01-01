@@ -227,6 +227,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     Groups.PAGE -> Groups.kind(arg)?.let { FindGroupScreen(env, it, go) } ?: GroupsScreen(env, go)
                     Groups.ONE -> env.groups.all.find { it.id == arg.toIntOrNull() }?.let { GroupScreen(env, it.id, go) } ?: GroupsScreen(env, go)
                     Lists.PAGE -> ListKind.entries.find { it.wire == arg }?.let { ListScreen(env, it, go) } ?: ListsScreen(env, go)
+                    News.PAGE -> env.store.news[arg]?.let { key(arg) { NewsStoryScreen(env, it, go) } } ?: NewsScreen(env, go)
                     Events.STEP -> Lists.guide(arg.substringBefore(':'), env.store, env.content)?.let { g -> arg.substringAfter(':', "").toIntOrNull()?.let { EventStepScreen(env, g, EventStep.entries[it], go) } ?: EventScreen(env, g, go) } ?: ListsScreen(env, go)
                     "sprints" -> SprintScreen(env, go)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })

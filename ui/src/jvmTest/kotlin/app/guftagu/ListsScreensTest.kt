@@ -81,6 +81,13 @@ class ListsScreensTest {
         tap("All the steps"); ui.onNodeWithText("List the steps").assertDoesNotExist(); ui.onAllNodesWithText("Record it").onFirst().assertExists(); tap("Act it out with the cards first"); ui.onNodeWithText(play.scene.en).assertExists()
     }
 
+    @Test fun aGuideTellsThePlotOfAFilmTheyBothKnow() {
+        open(Tape(true)); tap("Plots of films and books"); KnownPlots.GROUPS.forEach { ui.onNodeWithText(it.second).assertExists() }; val (id, title) = KnownPlots.of("here").first(); tap(title.en); assertEquals(id, store.ideas.values.single().play); tap(title.en)
+        ui.onNodeWithText("Act it out with the cards first").assertDoesNotExist(); tap("What happens, in short"); listOf("do dost", "gaon", "badla").forEach { write("cue", it) }; tap("That's the short version")
+        tap("Fill in the gaps"); tap("Nothing is missing now"); tap("Record it"); tap("Start recording"); tap("Stop recording"); tap("Keep this recording"); tap("Clear it up"); tap("It's all clear now")
+        asked = "${Lists.PAGE}:plot"; ui.waitForIdle(); marks(true, true, false); assertEquals(1, lib.all.size)
+    }
+
     @Test fun anEverydayEventIsOnTheListOnceItWasLived() {
         store.event("city_bus") { it.copy(lived = true) }; open(Tape(true)); ui.onNodeWithText("Taking a city bus").assertExists()
         tap("Everyday events"); tap("Choose from everyday events"); ui.onNodeWithText("Mark what you've done yourself").assertExists()

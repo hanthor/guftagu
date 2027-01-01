@@ -18,7 +18,7 @@ const FEEDBACK_KINDS = new Set([
 const FEEDBACK_APPS = new Set(['en', 'hi', 'ur'])
 const FEEDBACK_SURFACES = new Set(['android', 'ios', 'web'])
 const PRIVATE_SEGS = new Set([
-  'remember', 'photos', 'remembered', 'videos', 'video', 'nurturer', 'pair', 'paired', 'studio', 'sketches', 'theirs', 'smalltalk', 'meeting', 'met', 'week', 'room', 'passon', 'groups', 'tell', 'told', 'life', 'ask', 'asking', 'lifetalk', 'discuss', 'lookback', 'minutes', 'discussed',
+  'remember', 'photos', 'remembered', 'videos', 'video', 'nurturer', 'pair', 'paired', 'studio', 'sketches', 'theirs', 'smalltalk', 'meeting', 'met', 'week', 'room', 'passon', 'groups', 'news', 'tell', 'told', 'life', 'ask', 'asking', 'lifetalk', 'discuss', 'lookback', 'minutes', 'discussed',
 ])
 
 export const FEEDBACK_TAGS = [

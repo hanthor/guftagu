@@ -157,6 +157,7 @@ val PRACTISE = listOf(
         add(5 to { StretchEntry(env, open) })
         add(5 to { WaysEntry(env, open) })
         add(3 to { ListsEntry(env, open) })
+        add(3 to { NewsEntry(env, open) })
         add(3 to { EventsEntry(env, open) })
         add(3 to { RememberEntry(env, open) })
         add(3 to { FamiliarEntry(env, open) })
@@ -227,6 +228,7 @@ val PRACTISE = listOf(
             val spec = s.settings.effectiveSpectrum; val place = s.settings.place; val meta = env.content.metadata
             Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
             Quiet("How hard each one is, is our guess from what it is. Nobody here has listened to judge.")
+            NewsEntry(env, open)
             // The learner's own place and way of speaking come first within each level.
             val shows = env.content.shows.sortedWith(compareBy(
                 { if (Curriculum.varietyMatch("show", it.id, place, meta)) 0 else 1 },

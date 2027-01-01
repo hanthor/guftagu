@@ -1,0 +1,125 @@
+// Following one news story for several days (News.kt; docs/spec/phase-3.md, P3-14). Where the links come from, and when each was opened, is in docs/news-links.md.
+// "sources" has an id, hi or ur, hear or read, the address, the name as Urdu | Devanagari | roman | English, and a few words about it in the same four.
+// The parts called "day" have what to do on the first day, the second and the third, and then on every later day by turns: what to do, and something to say, each as Urdu | Devanagari | roman | English.
+// The parts called "topic" have a sort of story. "label" is its name. The other lines are words that come up in it: in both languages, or in Hindi news (hi) or Urdu news (ur) above all.
+// Ids stay as they are, because what people follow is kept by them.
+// The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+
+# sources
+sbs_hi | hi | hear | https://www.sbs.com.au/language/hindi/en/podcast/sbs-hindi | ایس بی ایس ہندی | एसबीएस हिन्दी | SBS Hindi | SBS Hindi | آسٹریلیا کا ریڈیو۔ تقریباً روز پانچ منٹ کی خبریں، اور لمبی بات چیت بھی۔ | ऑस्ट्रेलिया का रेडियो। लगभग रोज़ पाँच मिनट की ख़बरें, और लंबी बातचीत भी। | australia ka radio. taqreeban roz paanch minute ki khabrein, aur lambi baatcheet bhi. | Radio from Australia. News in about five minutes most days, and longer talks too.
+air_hi | hi | hear | https://newsonair.gov.in/national-bulletins/ | آکاش وانی | आकाशवाणी | Akashvani | Akashvani | ہندوستان کا سرکاری ریڈیو۔ دن بھر خبریں۔ زبان وہیں چن سکتے ہیں۔ | भारत का सरकारी रेडियो। दिन भर समाचार। भाषा वहीं चुन सकते हैं। | hindustan ka sarkaari radio. din bhar khabrein. zabaan wahin chun sakte hain. | India's public radio. News all day long. You can choose the language there.
+dinbhar | hi | hear | https://podcasts.apple.com/us/podcast/id1563251973 | دن بھر، بی بی سی ہندی | दिनभर, बीबीसी हिन्दी | Dinbhar, BBC Hindi | Dinbhar, BBC Hindi | دن کی بڑی خبریں، تقریباً بیس منٹ میں، تفصیل کے ساتھ۔ | दिन की बड़ी ख़बरें, लगभग बीस मिनट में, विस्तार से। | din ki badi khabrein, taqreeban bees minute mein, tafseel ke saath. | The day's big stories in about twenty minutes, explained at length.
+un_hi | hi | read | https://news.un.org/hi/ | اقوام متحدہ کی خبریں، ہندی میں | यूएन समाचार | UN samaachaar | UN News in Hindi | دنیا بھر کی خبریں، صاف اور سنبھلی ہوئی زبان میں۔ | दुनिया भर की ख़बरें, साफ़ और सधी हुई भाषा में। | duniya bhar ki khabrein, saaf aur sambhli hui zabaan mein. | News from around the world, in clear and careful language.
+ujala | hi | read | https://www.amarujala.com/ | امر اجالا | अमर उजाला | Amar Ujala | Amar Ujala | شمالی ہندوستان کا بڑا اخبار۔ شہروں کی خبریں بھی۔ | उत्तर भारत का बड़ा अख़बार। शहरों की ख़बरें भी। | shumaali hindustan ka bada akhbaar. shahron ki khabrein bhi. | A big newspaper of north India, with news from its cities too.
+bbc_hi | hi | read | https://www.bbc.com/hindi | بی بی سی ہندی | बीबीसी हिन्दी | BBC Hindi | BBC Hindi | ہندوستان اور دنیا کی خبریں۔ ایک ہی خبر پر اکثر کئی مضمون ہوتے ہیں۔ | भारत और दुनिया की ख़बरें। एक ही ख़बर पर अक्सर कई लेख होते हैं। | hindustan aur duniya ki khabrein. ek hi khabar par aksar kai mazmoon hote hain. | News of India and the world, often with several pieces about one story.
+sbs_ur | ur | hear | https://www.sbs.com.au/language/urdu/ur/podcast/sbs-urdu | ایس بی ایس اردو | एसबीएस उर्दू | SBS Urdu | SBS Urdu | آسٹریلیا کا ریڈیو۔ پانچ چھ منٹ کی مختصر خبریں، اور لمبی بات چیت بھی۔ | ऑस्ट्रेलिया का रेडियो। पाँच-छह मिनट की छोटी ख़बरें, और लंबी बातचीत भी। | australia ka radio. paanch chhe minute ki mukhtasar khabrein, aur lambi baatcheet bhi. | Radio from Australia. Short news of five or six minutes, and longer talks too.
+un_ur | ur | read | https://news.un.org/ur/ | اقوام متحدہ کی خبریں، اردو میں | यूएन की ख़बरें, उर्दू में | UN ki khabrein, Urdu mein | UN News in Urdu | دنیا بھر کی خبریں، صاف اور سنبھلی ہوئی زبان میں۔ | दुनिया भर की ख़बरें, साफ़ और सधी हुई भाषा में। | duniya bhar ki khabrein, saaf aur sambhli hui zabaan mein. | News from around the world, in clear and careful language.
+jang | ur | read | https://jang.com.pk/ | جنگ | जंग | Jang | Jang | پاکستان کا بڑا اور پرانا اخبار۔ | पाकिस्तान का बड़ा और पुराना अख़बार। | pakistan ka bada aur puraana akhbaar. | A big, long-established newspaper of Pakistan.
+express | ur | read | https://www.express.pk/ | ایکسپریس نیوز | एक्सप्रेस न्यूज़ | Express News | Express News | پاکستان کی خبریں، ویڈیو کے ساتھ۔ | पाकिस्तान की ख़बरें, वीडियो के साथ। | pakistan ki khabrein, video ke saath. | News of Pakistan, with videos.
+wire_ur | ur | read | https://thewireurdu.com/ | دی وائر اردو | द वायर उर्दू | The Wire Urdu | The Wire Urdu | ہندوستان کی خبریں اور تبصرے، اردو میں۔ | भारत की ख़बरें और टिप्पणियाँ, उर्दू में। | hindustan ki khabrein aur tabsire, Urdu mein. | News and comment from India, in Urdu.
+bbc_ur | ur | read | https://www.bbc.com/urdu | بی بی سی اردو | बीबीसी उर्दू | BBC Urdu | BBC Urdu | پاکستان اور دنیا کی خبریں۔ ایک ہی خبر پر اکثر کئی مضمون ہوتے ہیں۔ | पाकिस्तान और दुनिया की ख़बरें। एक ही ख़बर पर अक्सर कई लेख होते हैं। | pakistan aur duniya ki khabrein. ek hi khabar par aksar kai mazmoon hote hain. | News of Pakistan and the world, often with several pieces about one story.
+
+# day meet
+پہلے یہ خبر اس زبان میں پڑھیے یا سنیے جو آپ کو اچھی طرح آتی ہے۔ پھر پتا ہوگا کہ کیا سننا ہے۔ | पहले यह ख़बर उस भाषा में पढ़िए या सुनिए जो आपको अच्छी तरह आती है। फिर पता होगा कि क्या सुनना है। | pehle yeh khabar us zabaan mein parhiye ya suniye jo aapko achhi tarah aati hai. phir pata hoga ke kya sunna hai. | First read or hear the story in a language you know well. Then you'll know what to listen for. | یہ خبر کس بارے میں ہے؟ | यह ख़बर किस बारे में है? | yeh khabar kis baare mein hai? | What is this story about?
+اب یہی خبر ہندی یا اردو میں ڈھونڈیے۔ نام، جگہیں اور گنتیاں پہچانیے۔ آج اتنا ہی کافی ہے۔ | अब यही ख़बर हिन्दी या उर्दू में ढूँढिए। नाम, जगहें और गिनतियाँ पहचानिए। आज इतना ही काफ़ी है। | ab yahi khabar Hindi ya Urdu mein dhoondhiye. naam, jagahein aur gintiyaan pehchaaniye. aaj itna hi kaafi hai. | Now find the same story in Hindi or Urdu. Listen for names, places and numbers. That's enough for today. | یہ کب اور کہاں ہوا؟ | यह कब और कहाँ हुआ? | yeh kab aur kahaan hua? | When and where did this happen?
+تین ایسے لفظ لکھ لیجیے جو بار بار آتے ہیں۔ | तीन ऐसे लफ़्ज़ लिख लीजिए जो बार-बार आते हैं। | teen aise lafz likh leejiye jo baar baar aate hain. | Write down three words that come up again and again. | اس لفظ کا کیا مطلب ہے؟ | इस लफ़्ज़ का क्या मतलब है? | is lafz ka kya matlab hai? | What does this word mean?
+
+# day new
+سننے سے پہلے اونچی آواز میں بتائیے کہ آپ کو کیا کیا یاد ہے۔ | सुनने से पहले ऊँची आवाज़ में बताइए कि आपको क्या-क्या याद है। | sunne se pehle oonchi aawaaz mein bataaiye ke aapko kya kya yaad hai. | Before you listen, say aloud what you remember. | پچھلی بار تک یہ ہوا تھا۔ | पिछली बार तक यह हुआ था। | pichhli baar tak yeh hua tha. | This is what had happened by last time.
+اسی خبر کی آج کی رپورٹ ڈھونڈیے۔ نیا کیا ہے، اور کون سی باتیں وہ دہراتے ہیں؟ | इसी ख़बर की आज की रिपोर्ट ढूँढिए। नया क्या है, और कौन-सी बातें वे दोहराते हैं? | isi khabar ki aaj ki report dhoondhiye. naya kya hai, aur kaun si baatein woh dohraate hain? | Find today's report of the same story. What is new, and what do they say again? | آج اس میں نیا کیا ہے؟ | आज इसमें नया क्या है? | aaj ismein naya kya hai? | What's new in it today?
+جو لفظ آپ نے لکھے تھے، انہیں ڈھونڈیے۔ ہر بار سننا آسان ہوتا جاتا ہے۔ | जो लफ़्ज़ आपने लिखे थे, उन्हें ढूँढिए। हर बार सुनना आसान होता जाता है। | jo lafz aapne likhe the, unhein dhoondhiye. har baar sunna aasaan hota jaata hai. | Look for the words you wrote down. It gets easier every time you hear them. | یہ لفظ میں نے پچھلی بار بھی سنا تھا۔ | यह लफ़्ज़ मैंने पिछली बार भी सुना था। | yeh lafz main ne pichhli baar bhi suna tha. | I heard this word last time too.
+
+# day other
+آج کوئی دوسری جگہ چنیے۔ لفظ بدل جاتے ہیں، خبر وہی رہتی ہے۔ | आज कोई दूसरी जगह चुनिए। लफ़्ज़ बदल जाते हैं, ख़बर वही रहती है। | aaj koi doosri jagah chuniye. lafz badal jaate hain, khabar wahi rehti hai. | Choose another source today. The words change, and the story stays the same. | دوسرے لوگ اس کے بارے میں کیا کہہ رہے ہیں؟ | दूसरे लोग इसके बारे में क्या कह रहे हैं? | doosre log iske baare mein kya keh rahe hain? | What are others saying about it?
+سوچیے کہ یہاں کون سی بات ہے جو پہلی جگہ نہیں تھی۔ | सोचिए कि यहाँ कौन-सी बात है जो पहली जगह नहीं थी। | sochiye ke yahaan kaun si baat hai jo pehli jagah nahin thi. | Notice what this one says that the first one left out. | ایسا کون کہہ رہا ہے؟ | ऐसा कौन कह रहा है? | aisa kaun keh raha hai? | Who is saying so?
+اب پوری خبر شروع سے، اپنے لفظوں میں سنائیے۔ | अब पूरी ख़बर शुरू से, अपने लफ़्ज़ों में सुनाइए। | ab poori khabar shuru se, apne lafzon mein sunaaiye. | Now tell the whole story from the beginning, in your own words. | بات یوں شروع ہوئی تھی۔ | बात यूँ शुरू हुई थी। | baat yoon shuru hui thi. | This is how it began.
+
+# day guess
+سننے سے پہلے سوچیے کہ آج کیا خبر ہوگی۔ | सुनने से पहले सोचिए कि आज क्या ख़बर होगी। | sunne se pehle sochiye ke aaj kya khabar hogi. | Before you listen, guess what today's news will be. | مجھے لگتا ہے کہ اب یہ ہوگا۔ | मुझे लगता है कि अब यह होगा। | mujhe lagta hai ke ab yeh hoga. | I think this is what will happen now.
+رپورٹ ایک بار رکے بغیر سنیے یا پڑھیے، اور دیکھیے کہ آپ نے ٹھیک سوچا تھا یا نہیں۔ | रिपोर्ट एक बार रुके बिना सुनिए या पढ़िए, और देखिए कि आपने ठीक सोचा था या नहीं। | report ek baar ruke baghair suniye ya parhiye, aur dekhiye ke aapne theek socha tha ya nahin. | Hear or read the report once without stopping, and see whether you guessed right. | میں نے یہی سوچا تھا۔ | मैंने यही सोचा था। | main ne yahi socha tha. | That's just what I thought.
+کسی کو بتائیے کہ نیا کیا ہے، اور ان کی رائے پوچھیے۔ | किसी को बताइए कि नया क्या है, और उनकी राय पूछिए। | kisi ko bataaiye ke naya kya hai, aur unki raaye poochhiye. | Tell somebody what's new, and ask what they think. | آپ کا اس بارے میں کیا خیال ہے؟ | आपका इस बारे में क्या ख़याल है? | aapka is baare mein kya khayaal hai? | What do you think about it?
+
+# day views
+کوئی ایسی رپورٹ ڈھونڈیے جس میں لوگ خود بولتے ہوں۔ خبر پڑھنے والے سے ان کی بات الگ ہوتی ہے۔ | कोई ऐसी रिपोर्ट ढूँढिए जिसमें लोग ख़ुद बोलते हों। ख़बर पढ़नेवाले से उनकी बात अलग होती है। | koi aisi report dhoondhiye jismein log khud bolte hon. khabar parhne waale se unki baat alag hoti hai. | Find a report in which people speak for themselves. They don't sound like someone reading the news. | لوگ اس سے خوش ہیں یا ناراض؟ | लोग इससे ख़ुश हैं या नाराज़? | log is se khush hain ya naaraaz? | Are people happy about it, or angry?
+دو لوگ ڈھونڈیے جو ایک دوسرے سے متفق نہیں ہیں۔ دونوں کیا چاہتے ہیں؟ | दो लोग ढूँढिए जो एक-दूसरे से सहमत नहीं हैं। दोनों क्या चाहते हैं? | do log dhoondhiye jo ek doosre se muttafiq nahin hain. donon kya chaahte hain? | Find two people who don't agree. What does each of them want? | وہ ایسا کیوں چاہتے ہیں؟ | वे ऐसा क्यों चाहते हैं? | woh aisa kyon chaahte hain? | Why do they want that?
+اب بتائیے کہ آپ کس کی بات مانتے ہیں، اور کیوں۔ | अब बताइए कि आप किसकी बात मानते हैं, और क्यों। | ab bataaiye ke aap kiski baat maante hain, aur kyon. | Now say whom you agree with, and why. | میری رائے میں یہ ٹھیک نہیں ہے۔ | मेरी राय में यह ठीक नहीं है। | meri raaye mein yeh theek nahin hai. | In my view this isn't right.
+
+# topic match
+label | کوئی میچ یا مقابلہ | कोई मैच या मुक़ाबला | koi match ya muqaabla | A match or a tournament
+both | ٹیم | टीम | team | team
+both | کھلاڑی | खिलाड़ी | khilaadi | player
+both | جیت | जीत | jeet | win
+both | ہار | हार | haar | defeat
+both | مقابلہ | मुक़ाबला | muqaabla | contest
+both | کپتان | कप्तान | kaptaan | captain
+
+# topic weather
+label | موسم | मौसम | mausam | The weather
+both | بارش | बारिश | baarish | rain
+both | گرمی | गर्मी | garmi | heat
+both | طوفان | तूफ़ान | toofaan | storm
+hi | باڑھ | बाढ़ | baadh | flood
+ur | سیلاب | सैलाब | sailaab | flood
+both | نقصان | नुक़सान | nuqsaan | damage
+hi | چیتاونی | चेतावनी | chetaavni | warning
+ur | خبردار کرنا | ख़बरदार करना | khabardaar karna | to warn
+
+# topic vote
+label | انتخابات | चुनाव | chunaav | An election
+hi | چناؤ | चुनाव | chunaav | election
+ur | انتخابات | इंतिख़ाबात | intikhaabaat | elections
+hi | متدان | मतदान | matdaan | voting
+both | ووٹ | वोट | vote | vote
+hi | سرکار | सरकार | sarkaar | government
+ur | حکومت | हुकूमत | hukoomat | government
+both | پارٹی | पार्टी | party | party
+both | نتیجہ | नतीजा | nateeja | result
+
+# topic prices
+label | قیمتیں | क़ीमतें | qeematein | Prices
+both | قیمت | क़ीमत | qeemat | price
+both | مہنگائی | महँगाई | mehngaai | rising prices
+both | بازار | बाज़ार | baazaar | market
+both | بڑھنا | बढ़ना | badhna | to go up
+both | گھٹنا | घटना | ghatna | to go down
+hi | پرتیشت | प्रतिशत | pratishat | per cent
+ur | فیصد | फ़ीसद | feesad | per cent
+
+# topic city
+label | شہر کی کوئی بات | शहर की कोई बात | shahar ki koi baat | Something in a city
+both | سڑک | सड़क | sadak | road
+both | بجلی | बिजली | bijli | electricity
+both | پانی | पानी | paani | water
+both | لوگ | लोग | log | people
+both | شکایت | शिकायत | shikaayat | complaint
+hi | نگر نگم | नगर निगम | nagar nigam | city council
+ur | بلدیہ | बलदिया | baladiya | city council
+
+# topic court
+label | عدالت کا مقدمہ | अदालत का मुक़दमा | adaalat ka muqadma | A court case
+both | عدالت | अदालत | adaalat | court
+both | مقدمہ | मुक़दमा | muqadma | case
+both | وکیل | वकील | wakeel | lawyer
+both | فیصلہ | फ़ैसला | faisla | decision
+both | الزام | इल्ज़ाम | ilzaam | accusation
+both | ثبوت | सबूत | saboot | evidence
+
+# topic film
+label | کوئی نئی فلم یا ڈراما | कोई नई फ़िल्म या ड्रामा | koi nayi film ya drama | A new film or series
+hi | ابھینیتا | अभिनेता | abhineta | actor
+ur | اداکار | अदाकार | adaakaar | actor
+both | کہانی | कहानी | kahaani | story
+both | گانا | गाना | gaana | song
+both | کمائی | कमाई | kamaai | takings
+both | پسند | पसंद | pasand | liking
+
+# topic space
+label | سائنس یا خلا | विज्ञान या अंतरिक्ष | science ya khala | Science or space
+hi | ویگیانک | वैज्ञानिक | vaigyaanik | scientist
+ur | سائنس دان | साइंसदान | sciencedaan | scientist
+hi | انترکش | अंतरिक्ष | antariksh | space
+ur | خلا | ख़ला | khala | space
+both | چاند | चाँद | chaand | moon
+both | زمین | ज़मीन | zameen | earth
+hi | پریوگ | प्रयोग | prayog | experiment
+ur | تجربہ | तजुर्बा | tajurba | experiment
