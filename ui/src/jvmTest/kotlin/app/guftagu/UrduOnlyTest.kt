@@ -203,7 +203,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         val scripts = Script.entries.filter { c.lessons[it].orEmpty().isNotEmpty() }
         val routes = buildList {
             addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", RECORDINGS, "flow", "track", "stories3", TOGETHER, "asking", "keep", "acts", "forms", "sayings",
-                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Familiar.PAGE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, "${Meeting.ONE}:0", Week.PAGE, Week.ROOM, "${Week.PAGE}:home", Groups.PAGE, "${Groups.PAGE}:sport", Alone.PAGE, "roles", Swaps.PAGE, Bingo.KEY, Acting.KEY, Market.KEY, "${Market.KEY}:sell:ear", "${Market.KEY}:buy:say", "${Market.KEY}:${Market.TWO}", YesNo.KEY, Questions.KEY, Questions.GAME, Snags.KEY, Refresh.KEY, "${Refresh.KEY}:${Refresh.TWO}", Sayable.PAGE, "sprints",
+                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Familiar.PAGE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, "${Meeting.ONE}:0", Week.PAGE, Week.ROOM, "${Week.PAGE}:home", PassOn.PAGE, Groups.PAGE, "${Groups.PAGE}:sport", Alone.PAGE, "roles", Swaps.PAGE, Bingo.KEY, Acting.KEY, Market.KEY, "${Market.KEY}:sell:ear", "${Market.KEY}:buy:say", "${Market.KEY}:${Market.TWO}", YesNo.KEY, Questions.KEY, Questions.GAME, Snags.KEY, Refresh.KEY, "${Refresh.KEY}:${Refresh.TWO}", Sayable.PAGE, "sprints",
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
             addAll(listOf(Ways.PAGE, Ways.all.first().key) + TalkSetting.entries.map { it.key })
             addAll(listOf(Films.PAGE, "${Films.PAGE}:piku", "${Films.PAGE}:piku:0", "${Films.PAGE}:piku:4"))
@@ -319,6 +319,14 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             go("${Tales.ONE}:${t.id}:${Tales.SELF}"); look("${k.wire} on one's own")
         }
         go(Tales.PAGE); press(Tales.PAGE); go(Tales.STRETCH_PAGE); look(Tales.STRETCH_PAGE); press(Tales.STRETCH_PAGE)
+    }
+
+    @Test fun `what is told to many people`() = walk {
+        welcomed(); voice = true; val t = Tales.new(TaleKind.LIFE, "", "lost", 1L, emptyList())!!; store.tale(t); val b = Tales.new(TaleKind.BACK, "دادی کا گھر", "", 2L, emptyList())!!; store.tale(b)
+        go(PassOn.PAGE); look("stories to tell"); go("${PassOn.PAGE}:${PassOn.key(t)}"); look("one's own, not told yet")
+        env.passed.told(PassOn.key(t), "سلیم", day); go(PassOn.PAGE); look("stories, one told"); go("${PassOn.PAGE}:${PassOn.key(t)}"); look("one's own, told")
+        go("${PassOn.PAGE}:${PassOn.key(b)}"); look("may it be told"); env.passed.allow(PassOn.key(b), "ایک گھر", ""); go("${PassOn.PAGE}:${PassOn.key(b)}"); look("theirs, to tell")
+        env.passed.close(PassOn.key(b)); go(PassOn.PAGE); go("${PassOn.PAGE}:${PassOn.key(b)}"); look("private")
     }
 
     @Test fun `one thing said to four people`() = walk {
