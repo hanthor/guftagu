@@ -42,6 +42,12 @@ fun phoneWeek(): MyWeek {
     return MyWeek(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
 }
 
+/** The groups the learner belongs to, kept in the same way. */
+fun phoneGroups(): MyGroups {
+    val file = outOfBackup("groups") / "groups.json"
+    return MyGroups(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
+}
+
 /** Posts [body] as JSON to [url], or only reads it if there is none. Gives the status and the text, or 0 for any failure. Blocks until it's over. */
 internal fun sendVotes(url: String, body: String?): Pair<Int, String> {
     val u = NSURL.URLWithString(url)

@@ -65,6 +65,7 @@ private fun weekIdea(env: Env, id: String) = env.content.week.find { it.id == id
             mine.forEach { c -> key(c.id) { Panel(onClick = { env.speaker.stop(); open("${Week.ONE}:${c.id}") }) { Changed(env, c) } } }
         } }
         if (part == WeekPart.FRIENDS) MeetingEntry(env, open)
+        if (part == WeekPart.FREE) GroupsEntry(env, open)
         TextButton({ env.speaker.stop(); asking = true }, Modifier.fillMaxWidth()) { Text(tr("I live somewhere else")) }
     }
     Quiet("These notes stay on this device only, and out of every backup.")
