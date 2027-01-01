@@ -142,7 +142,7 @@ export default function pages(kit, bits) {
   }
 
   // ---- Everyday events, a step at a time.
-  const loadGuides = () => Promise.all([kit.load.interviews(), kit.load.roles(), kit.load.plots()])
+  const loadGuides = () => Promise.all([kit.load.interviews(), kit.load.roles(), kit.load.knownPlots()])
   async function events() {
     const q = at(), mine = location.href; await Promise.all([hold(), loadGuides()]); if (mine !== location.href) return
     if (q.get('n')) return event(q.get('n')); let marking = false

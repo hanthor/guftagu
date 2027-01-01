@@ -52,7 +52,7 @@ class ListsTest {
 
     @Test fun aGuideTellsThePlotOfAFilmOrABookTheyBothKnow() {
         val s = Store(null, { 1L }) {}; val offers = Lists.offers(ListKind.PLOTS, content, emptyList())
-        assertEquals(Plots.GROUPS.map { it.second }, offers.map { it.first }); assertTrue(offers.all { it.second.size >= 6 })
+        assertEquals(KnownPlots.GROUPS.map { it.second }, offers.map { it.first }); assertTrue(offers.all { it.second.size >= 6 })
         val (idea, title) = offers.first().second.first(); s.list(idea.copy(at = 3L))
         assertEquals(title, s.rows().single().guide.line); assertEquals(ListKind.PLOTS, s.rows().single().kind); assertEquals(EventStep.LIST, s.rows().single().next)
         assertFalse(Lists.offers(ListKind.PLOTS, content, s.ideas.values).any { (_, l) -> l.any { it.first.id == idea.id } }, "what is on the list isn't offered again")
@@ -64,8 +64,8 @@ class ListsTest {
     }
 
     @Test fun theTitlesAreWhole() {
-        val all = Plots.GROUPS.flatMap { Plots.of(it.first) }; assertEquals(all.size, all.map { it.first }.toSet().size); assertEquals(all.size, all.map { it.second.en }.toSet().size)
-        for ((id, l) in all) { listOf(l.ur, l.hi, l.ro, l.en).forEach { assertTrue(it.isNotBlank(), id) }; assertFalse(Regex("[A-Za-z]").containsMatchIn(l.ur + l.hi), id); assertEquals(l, Plots.find(id)) }
+        val all = KnownPlots.GROUPS.flatMap { KnownPlots.of(it.first) }; assertEquals(all.size, all.map { it.first }.toSet().size); assertEquals(all.size, all.map { it.second.en }.toSet().size)
+        for ((id, l) in all) { listOf(l.ur, l.hi, l.ro, l.en).forEach { assertTrue(it.isNotBlank(), id) }; assertFalse(Regex("[A-Za-z]").containsMatchIn(l.ur + l.hi), id); assertEquals(l, KnownPlots.find(id)) }
     }
 
     @Test fun theyAreKeptInABackup() {

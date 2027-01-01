@@ -16,12 +16,12 @@ data class StepWords(val label: String, val sub: String)
 /** What the pages for the first three steps say: about putting down a cue, what the next one is called, how many there must be, how to find what is missing, a place for it, a button for a place, and how to record. */
 data class CueWords(val put: String, val next: String, val fewest: String, val gaps: String, val missing: String, val here: String, val record: String)
 
-/** Something the pair put on a list: in their own [text], or a role-play or a [Plots] title from the app, whose id is in [play]. [at] is when, and tells two of them apart. */
+/** Something the pair put on a list: in their own [text], or a role-play or a [KnownPlots] title from the app, whose id is in [play]. [at] is when, and tells two of them apart. */
 data class Idea(val id: String, val kind: ListKind, val text: String, val play: String, val at: Long)
 
-/** Titles of films and books whose plot a guide can tell, from core/src/texts/plots.txt. Only the titles are ours: what happens is for the guide to say. */
-object Plots {
-    const val TEXTS = "plots.txt"
+/** Titles of films and books whose plot a guide can tell, from core/src/texts/known_plots.txt. Only the titles are ours: what happens is for the guide to say. */
+object KnownPlots {
+    const val TEXTS = "known_plots.txt"
     /** What the parts of the file are called on the page. */
     val GROUPS = listOf("here" to "Films in Hindi and Urdu", "world" to "Films from elsewhere", "book" to "Books and stories")
     private val file by lazy { HeldTexts(TEXTS) }
@@ -58,12 +58,12 @@ object Lists {
         return Idea(OWN + generateSequence(at) { it + 1 }.first { n -> all.none { it.id == OWN + n } }, kind, t, "", at)
     }
     fun idea(play: RolePlay, at: Long) = Idea(PLAY + play.id, ListKind.SITUATIONS, "", play.id, at)
-    /** A film or a book from [Plots]. */
+    /** A film or a book from [KnownPlots]. */
     fun plot(id: String, at: Long) = Idea(PLOT + id, ListKind.PLOTS, "", id, at)
     /** What the app can put on the list of [kind] with one tap, under what heading, without what is there already. */
     fun offers(kind: ListKind, content: Content, all: Collection<Idea>): List<Pair<String, List<Pair<Idea, Line>>>> = when (kind) {
         ListKind.SITUATIONS -> listOf("Tap one to put it on the list" to content.rolePlays.map { idea(it, 0) to it.title })
-        ListKind.PLOTS -> Plots.GROUPS.map { (g, label) -> label to Plots.of(g).map { (id, title) -> plot(id, 0) to title } }
+        ListKind.PLOTS -> KnownPlots.GROUPS.map { (g, label) -> label to KnownPlots.of(g).map { (id, title) -> plot(id, 0) to title } }
         else -> emptyList()
     }.map { (label, l) -> label to l.filter { (i, _) -> all.none { it.id == i.id } } }.filter { it.second.isNotEmpty() }
     /** The role-play to act out with its cards first, if that is what [idea] is. */
@@ -71,7 +71,7 @@ object Lists {
 
     /** The guide to the steps of [idea], or null if its role-play is gone. */
     fun guide(idea: Idea, content: Content): InterviewGuide? {
-        val line = if (idea.play.isEmpty()) idea.text.let { Line(it, it, it, it) } else (if (idea.kind == ListKind.PLOTS) Plots.find(idea.play) else content.rolePlays.find { it.id == idea.play }?.title) ?: return null
+        val line = if (idea.play.isEmpty()) idea.text.let { Line(it, it, it, it) } else (if (idea.kind == ListKind.PLOTS) KnownPlots.find(idea.play) else content.rolePlays.find { it.id == idea.play }?.title) ?: return null
         return InterviewGuide(idea.id, InterviewKind.ROUTINE, 3, line.en, line, QUESTIONS.getValue(idea.kind), emptyList(), list = idea.kind)
     }
     /** The guide with [id], from the app or from the lists. */

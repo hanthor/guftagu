@@ -152,7 +152,7 @@ Explanations are harder than stories, unless the subject is yours.
 - Status: built
 - Owner: code
 - Needs: P3-09
-- Have: core/src/commonMain/kotlin/app/guftagu/Lists.kt#PLOTS, core/src/texts/plots.txt, core/src/commonMain/kotlin/app/guftagu/News.kt, core/src/texts/news.txt, docs/news-links.md, ui/src/commonMain/kotlin/app/guftagu/NewsScreen.kt, web/src/news.js
+- Have: core/src/commonMain/kotlin/app/guftagu/Lists.kt#PLOTS, core/src/texts/known_plots.txt, core/src/commonMain/kotlin/app/guftagu/News.kt, core/src/texts/news.txt, docs/news-links.md, ui/src/commonMain/kotlin/app/guftagu/NewsScreen.kt, web/src/news.js
 - Source: Phase 3 guide, 3C
 
 ### P3-15 · The same story told to a friend
