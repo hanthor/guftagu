@@ -159,6 +159,34 @@ export default function pages(kit, { at, entry, list }) {
       steps.flatMap((step, i) => [h('h2', {}, `${i + 1}. ${step.title}`), small(step.sub), s.steps[i].ask && [quiet('About this scene'), asked(s.steps[i].ask)], quiet('You could say'), s.steps[i].say.map(asked)].flat()), studio())
   }
 
+  // ---- Things for adults to read alone. One tap looks a word up, and the English of a paragraph waits until it's asked for.
+  const READS = k('Something to read')
+  async function reads() {
+    const id = at().get('n'), mine = location.href; let failed = false; try { await kit.load.reads() } catch { failed = true }
+    if (mine !== location.href) return
+    if (failed) return page({ title: tr(READS), back: '/library' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), reads, 'main'))
+    const row = (r, sub = r.facts) => entry(`/reads?n=${r.id}`, r.title, sub, r.done)
+    if (!id) { const next = more().nextRead(); return page({ title: tr(READS), back: '/library', bottom: next && link(tr('Next: %s', next.title), `/reads?n=${next.id}`, 'main') },
+      h('p', {}, tr('Letters, notices, jokes, stories and news for grown-ups. Read whatever you like, in any order, and as much as you like.')), quiet('When nearly every word is easy, reading teaches you the rest. If you have to look up every line, take something easier.'),
+      more().reads().flatMap(s => [h('h2', {}, s.label), small(s.sub), list(s.reads.map(r => row(r)))]), quiet('We wrote these ourselves, and the people in them are made up, apart from those known from history. No native speaker has checked them yet: if something reads oddly, send us feedback from its page.')) }
+    const r = more().read(id); if (!r) return lost()
+    const [time, to] = timed(), top = { title: r.title, back: '/reads' }, english = new Set(), said = `read-${id}`; kit.leave(time)
+    const paragraph = (l, i) => { const box = h('div', { class: 'panel' }), draw = () => { const on = english.has(i), turn = () => { on ? english.delete(i) : english.add(i); draw(); box.querySelector('.turn').focus() }
+      box.replaceChildren(kit.asking(l, on), h('div', { class: 'row' }, ...[speak(l, said + i), !kit.web().settings().only && h('button', { type: 'button', class: 'chip turn', 'aria-expanded': String(on), onclick: turn }, tr(on ? 'Hide the English' : 'Show the English'))].filter(Boolean))) }; draw(); return box }
+    function read() {
+      const text = h('div', { class: 'part reading' }), on = kit.signal(), draw = () => text.replaceChildren(kit.asking(r.line, false), ...r.lines.map(paragraph))
+      page({ ...top, bottom: button(tr("I've read it"), () => { more().finish(r.key); to(over) }, 'main') }, small(r.facts), kit.pickers(draw), quiet('Tap any word to see what it means, and to keep it.'), voice.can() && kit.teller(said, r.lines, { label: k('Read along') }), text, r.from && small(r.from))
+      draw(); voice.watch(p => { const now = p.id === said && p.state === 'playing' ? p.line : -1; [...text.children].slice(1).forEach((b, i) => b.classList.toggle('soft', i === now)) }, on)
+    }
+    function over() {
+      const o = more().readOver(id)
+      page({ ...top, progress: 100, bottom: link(tr('Done'), '/reads', 'main') }, h('h2', {}, tr('Words you kept from it')),
+        o.kept.length ? [list(o.kept.map(w => h('li', {}, h('button', { type: 'button', class: 'pick', onclick: () => sheet(w.word, w.line, '') }, scripts(w.word, { en: false }), w.meaning && !kit.web().settings().only && h('span', { class: 'quiet' }, w.meaning))))), quiet('They come back in Recall, each with the line you read it in.')] : quiet("None this time. That's fine: reading on does more than stopping for every word."),
+        h('h2', {}, tr('How was it?')), list(o.choices.map(c => row(c, `${c.label} · ${c.facts}`))), button(tr('Read it again'), () => to(read), 'edge'))
+    }
+    read()
+  }
+
   // ---- One thing said to a child, a friend, an elder and an official, and recordings by where they were made.
   const WAYS = k('One thing, four ways')
   async function ways() {
@@ -200,5 +228,5 @@ export default function pages(kit, { at, entry, list }) {
     }
     hear(0)
   }
-  return { ways, cinema, phrases, look, sayings, routines, calls: real('calls'), acts: real('acts'), forms: real('forms'), shows }
+  return { reads, ways, cinema, phrases, look, sayings, routines, calls: real('calls'), acts: real('acts'), forms: real('forms'), shows }
 }
