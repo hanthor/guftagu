@@ -184,6 +184,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "sketch" -> SketchScreen(env, arg, go)
                     "roles" -> RolePlaysScreen(env, go)
                     Bingo.KEY -> BingoScreen(env)
+                    Acting.KEY -> ActingScreen(env, go)
                     Market.KEY -> MarketScreen(env, arg, go)
                     RolePlay.KIND -> env.content.rolePlays.find { it.id == arg }?.let { RolePlayScreen(env, it) } ?: RolePlaysScreen(env, go)
                     Swaps.PAGE -> SwapsScreen(env, go)

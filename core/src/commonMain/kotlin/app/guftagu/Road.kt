@@ -99,6 +99,7 @@ object Road {
         RoadItem("P1-24", "Buy and sell aloud", "Ask the price and bargain in your own voice", "bazaar", Market.KEY, "/market", 2, speaks = true) { of(Market.KEY, TradeKind.entries.filter { it.aloud }.map { it.id }) },
         RoadItem("P1-24", "Buy and sell together", "A secret card each, and money on the table. Then you swap.", "friends", "${Market.KEY}:${Market.TWO}", "/market?n=${Market.TWO}", helper = true, speaks = true) { of("${Market.KEY}:${Market.TWO}") },
         sets("P1-25", "Can they or can't they?", POINT, "gr_can_reach", 6, GRAMMAR),
+        RoadItem("P1-26", "Act it out", "One of you acts without a word, and the other says what's happening.", "feel_surprised", Acting.KEY, "/acting", 2, helper = true, speaks = true) { days(Acting.KEY) },
 
         // ---- Level 2
         RoadItem("P2-01", "Make up a story from pictures", "A story in pictures, and the words are yours", "stories", TOGETHER, "/pictures", 4, helper = true) { of("$TOGETHER:", "$TOGETHER:strip:", "$TOGETHER:${Busy.KIND}:") },

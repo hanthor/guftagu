@@ -276,9 +276,10 @@ Short pieces of grammar understood before they're used, each through a game.
 ### P1-26 · Acting it out
 - Must: charades from a card, with the watcher saying what is happening.
 - Must: feelings, tastes and small actions such as coughing or hugging are in the cards.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P1-06
+- Have: app/src/main/assets/languages/ur/pointing.txt#feelings, core/src/texts/acting.txt, core/src/commonMain/kotlin/app/guftagu/Acting.kt, core/src/commonTest/kotlin/app/guftagu/ActingTest.kt, ui/src/commonMain/kotlin/app/guftagu/ActingScreen.kt, web/src/acting.js
 - Source: Phase 1 guide, meetings 11, 27 and 35
 
 ### P1-27 · A plan for each meeting
