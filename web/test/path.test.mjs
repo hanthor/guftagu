@@ -1,7 +1,7 @@
 // The way through each level: what to do in order, what is done, and the check at its end.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { SMALL, person, speaks, latin, large, fits, U } from './people.mjs'
+import { SMALL, person, begin, speaks, latin, large, fits, U } from './people.mjs'
 import { talker, heading } from './talkers.mjs'
 
 /** Someone at [phase] who has finished [keys], some of them on more than one day. */
@@ -46,4 +46,11 @@ test('the end of a level offers the check, and staying is as good', async t => {
 test('No English shows no Latin letters, and all of it fits a small phone with large text', async t => {
   const p = await person(t, SMALL); await speaks(p); await p.goto(U); await p.getByRole('button', { name: 'हिन्दी', exact: true }).click(); await p.locator('.pick').nth(2).click(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*')
   for (let n = 1; n <= 6; n++) { await p.goto(`${U}/path?level=${n}`); await steps(p).first().waitFor(); assert.deepEqual(await latin(p), [], `level ${n}`); await large(p); await fits(p, `level ${n}`) }
+})
+
+test('every activity has a page of its own, so a shared link answers and has a preview', async t => {
+  const p = await person(t, SMALL); await begin(p, /^Comfortable/, [/Hindi letters/]); const seen = new Set()
+  for (let n = 1; n <= 6; n++) { await p.goto(U + '/path?level=' + n); await p.locator('main a[href]').first().waitFor(); for (const a of await p.locator('main a[href^="/"]').evaluateAll(l => l.map(e => e.getAttribute('href').split('?')[0]))) seen.add(a) }
+  const lost = []; for (const a of seen) if ((await p.request.get(U + a)).status() !== 200) lost.push(a)
+  assert.ok(seen.size > 40, [...seen].join(' ')); assert.deepEqual(lost, [])
 })
