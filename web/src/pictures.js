@@ -117,7 +117,7 @@ export default function pages(kit, { own, at, play, entry, list, surely, hold, t
       foot.replaceChildren(...on ? [held ? theirs(says.on, () => { rec.rec.hold(false); held = false; draw() }, 'main', 'mic') : more && theirs(says.next, () => { turns.push(rec.rec.at()); if (w.slow) { rec.rec.hold(true); held = true } draw() }, 'main'), theirs(says.end, () => rec.rec.stop(), more || held ? 'edge' : 'main', 'stop')].filter(Boolean)
         : [all && button(tr('Next'), () => to(() => back(rows)), 'main'), theirs(one ? own().wordSays().again : own().wordSays().record, () => { turns = []; rec.start() }, all ? 'edge' : 'main', 'mic')].filter(Boolean))
     }
-    draw(); page({ title: tr('Tell the whole story in the past'), back: `/pictures?of=${of.set}`, bottom: foot }, scripts(says.title), look, rest, problem, quiet('The recording stays in this browser until you delete it.'))
+    draw(); page({ title: tr('Tell the whole story in the past'), back: of.home ?? `/pictures?of=${of.set}`, bottom: foot }, scripts(says.title), look, rest, problem, quiet('The recording stays in this browser until you delete it.'))
   }
 
   /** The learner hears each new word in its sentence, and points at the page it came from. */
@@ -151,7 +151,7 @@ export default function pages(kit, { own, at, play, entry, list, surely, hold, t
   async function past() {
     const set = at().get('of') || '-', mine = location.href, rows = await hold(), all = pastRows(rows, set); if (mine !== location.href) return
     if (!all.length) return gone(tr('A picture story, told in the past'))
-    const a = own().past(all[0].about.page), back = last?.set === set ? `/pictures?of=${set}` : '/pictures', [time, to] = timed(); kit.leave(time)
+    const a = own().past(all[0].about.page), back = last?.set === set ? `/pictures?of=${set}` : set.startsWith('unseen') ? '/unseen' : '/pictures', [time, to] = timed(); kit.leave(time)
     function show(i) {
       const r = all[i], w = a.ways[r.about.number], turns = r.about.turns || [], sound = play(r.blob, kit.signal(), { seconds: r.seconds }), look = h('div', { class: 'look part' }), heard = () => own().heardPast(r.id); let now = -1
       const starts = n => n === 0 ? 0 : turns[n - 1], follow = () => { const n = Math.min(turns.filter(t => t <= sound.at()).length, a.pages.length - 1); if (n === now) return; now = n
@@ -166,5 +166,5 @@ export default function pages(kit, { own, at, play, entry, list, surely, hold, t
 
   /** A minute at the end of any sitting, kept among the learner's stories. */
   function recap() { recording({ title: tr('Record session recap'), back: HOME, called: tr('Session recap'), ask: own().recap(), how: tr('It is kept with your stories, to hear again.'), keep: s => go(s ? '/recordings' : HOME) }) }
-  return { pictures, newwords, past, recap }
+  return { pictures, newwords, past, recap, retell }
 }

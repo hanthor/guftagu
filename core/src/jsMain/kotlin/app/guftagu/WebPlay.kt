@@ -86,6 +86,18 @@ class WebPlay internal constructor(private val store: Store, private val content
             "hour" to "${"${minute / 60}".padStart(2, '0')}:${"${minute % 60}".padStart(2, '0')}", "outside" to When.outside.data { json("id" to it.picture, "name" to if (set.urduOnly) "" else it.line.en) })
     }
 
+    // ---- Stories heard first and seen later. They need unseen.txt.
+    fun unseens(): Array<Any?> = Unseen.order(store).data { s -> val done = s.key in store.finished; val begun = s.first in store.finished; json("id" to s.id, "title" to tr(s.title), "done" to done, "begun" to (begun && !done), "cover" to s.pages[0].takeIf { begun || done }) }
+    fun unseenBegun(id: String) = Unseen.find(id)?.let { it.first in store.finished } ?: false
+    /** One story: step() is what to do now, where pictures are numbers from 0 in the story's order. With a guide the app has nothing to say. */
+    fun unseen(id: String, seed: Int, guided: Boolean, whole: Boolean): dynamic {
+        val s = Unseen.find(id) ?: return null; val r = UnseenRun(s, seed, guided, whole)
+        return json("title" to tr(s.title), "pages" to s.pages.toTypedArray(), "now" to s.now.data { it.data() }, "then" to s.then.data { it.data() },
+            "step" to { json("stage" to r.stage.name.lowercase(), "n" to r.n, "board" to r.board.toTypedArray(), "part" to r.part, "say" to r.say.data { it.data() }, "hit" to r.hit, "out" to r.out.toTypedArray(), "told" to r.told.toTypedArray(), "pointed" to r.pointed,
+                "right" to r.right, "total" to r.total, "progress" to r.progress, "guide" to Unseen.guide(r.stage)?.data()) },
+            "goOn" to { r.goOn() }, "tap" to { page: Int -> r.tap(page) }, "say" to { yes: Boolean -> r.say(yes) }, "keep" to { r.keep(store, content.common, Ladder.aim(content, library(), store).words) })
+    }
+
     // ---- Question words, by ear and then asked. Both need questions.txt.
     private fun AskTile.data(): dynamic = json("ask" to ask.ordinal, "pic" to picture, "small" to small)
     /** A round of question words by ear: step() is what is said and shown, or null at the end. */

@@ -4963,3 +4963,36 @@ Say what you think and why. When your guide disagrees, answer that too. Go on fo
 Go slowly and leave nothing out. Where a word is missing, describe the thing, and ask for its name. Go on for ten minutes or more. | آہستہ آہستہ بتائیے اور کچھ نہ چھوڑیے۔ جہاں لفظ نہ ملے، چیز کا حال بتائیے اور اس کا نام پوچھیے۔ دس منٹ یا اس سے زیادہ بولیے۔ | धीरे-धीरे बताइए और कुछ न छोड़िए। जहाँ लफ़्ज़ न मिले, चीज़ का हाल बताइए और उसका नाम पूछिए। दस मिनट या उससे ज़्यादा बोलिए।
 Take a few minutes to get ready, but don't write it out. Then speak without stopping, and leave the questions for the end. | تیاری کے لیے چند منٹ لیجیے، پر سب کچھ لکھیے مت۔ پھر رکے بغیر بولیے، اور سوال آخر کے لیے رکھیے۔ | तैयारी के लिए कुछ मिनट लीजिए, पर सब कुछ लिखिए मत। फिर रुके बिना बोलिए, और सवाल आख़िर के लिए रखिए।
 Take five or ten minutes, or up to fifteen. If you don't know a word, say it another way, or say it in English and go on. | پانچ دس منٹ لیجیے، یا زیادہ سے زیادہ پندرہ۔ کوئی لفظ نہ آئے تو اسے دوسرے طریقے سے کہیے، یا انگریزی میں کہہ کر آگے بڑھیے۔ | पाँच-दस मिनट लीजिए, या ज़्यादा से ज़्यादा पंद्रह। कोई लफ़्ज़ न आए तो उसे दूसरे तरीक़े से कहिए, या अंग्रेज़ी में कहकर आगे बढ़िए।
+Heard first, seen later | پہلے سنیے، پھر دیکھیے | पहले सुनिए, फिर देखिए
+A story for your ears. The pictures come afterwards. | کانوں کے لیے ایک کہانی۔ تصویریں بعد میں آئیں گی۔ | कानों के लिए एक कहानी। तस्वीरें बाद में आएँगी।
+Listen without seeing anything. Then find the picture each part belongs to. | کچھ دیکھے بغیر سنیے۔ پھر ہر حصے کی تصویر ڈھونڈیے۔ | कुछ देखे बिना सुनिए। फिर हर हिस्से की तस्वीर ढूँढिए।
+Now the whole story, told in the past | اب پوری کہانی، جیسے وہ ہو چکی ہے | अब पूरी कहानी, जैसे वह हो चुकी है
+Begin the story | کہانی شروع کیجیے | कहानी शुरू कीजिए
+Next part | اگلا حصہ | अगला हिस्सा
+Now the pictures | اب تصویریں | अब तस्वीरें
+Hear the whole story | پوری کہانی سنیے | पूरी कहानी सुनिए
+Go on another day | کسی اور دن آگے چلیے | किसी और दिन आगे चलिए
+Now find each part | اب ہر حصہ ڈھونڈیے | अब हर हिस्सा ढूँढिए
+Hear it from the beginning | شروع سے سنیے | शुरू से सुनिए
+For your guide only | صرف آپ کے رہنما کے لیے | सिर्फ़ आपके रहनुमा के लिए
+Only listen. There's nothing to see yet. | بس سنیے۔ ابھی دیکھنے کو کچھ نہیں ہے۔ | बस सुनिए। अभी देखने को कुछ नहीं है।
+Which picture is it? | کون سی تصویر ہے؟ | कौन सी तस्वीर है?
+Not that one. Listen again. | وہ نہیں۔ پھر سے سنیے۔ | वह नहीं। फिर से सुनिए।
+This is the story you heard | یہ وہ کہانی ہے جو آپ نے سنی | यह वह कहानी है जो आपने सुनी
+The story is yours now | اب یہ کہانی آپ کی ہے | अब यह कहानी आपकी है
+You needn't understand every word. Try to see it in your mind. | ہر لفظ سمجھنا ضروری نہیں۔ اسے اپنے ذہن میں دیکھنے کی کوشش کیجیے۔ | हर शब्द समझना ज़रूरी नहीं। उसे अपने मन में देखने की कोशिश कीजिए।
+Record it if you like, to hear it again later. It stays on this phone. | چاہیں تو ریکارڈ کر لیجیے، تاکہ بعد میں پھر سن سکیں۔ ریکارڈنگ اسی فون پر رہے گی۔ | चाहें तो रिकॉर्ड कर लीजिए, ताकि बाद में फिर सुन सकें। रिकॉर्डिंग इसी फ़ोन पर रहेगी।
+Record it if you like, to hear it again later. It stays in this browser. | چاہیں تو ریکارڈ کر لیجیے، تاکہ بعد میں پھر سن سکیں۔ ریکارڈنگ اسی براؤزر میں رہے گی۔ | चाहें तो रिकॉर्ड कर लीजिए, ताकि बाद में फिर सुन सकें। रिकॉर्डिंग इसी ब्राउज़र में रहेगी।
+One slipper | ایک چپل | एक चप्पल
+The mango basket | آم کی ٹوکری | आम की टोकरी
+The kite | پتنگ | पतंग
+The red umbrella | لال چھتری | लाल छतरी
+A cow in the road | سڑک پر گائے | सड़क पर गाय
+The bus that left | چھوٹی ہوئی بس | छूटी हुई बस
+By the river | دریا کے کنارے | नदी के किनारे
+Father's rotis | ابو کی روٹی | अब्बू की रोटी
+When the lights went out | جب بجلی گئی | जब बिजली गई
+A letter | ایک خط | एक ख़त
+The bicycle basket | سائیکل کی ٹوکری | साइकिल की टोकरी
+Two red bags | دو لال بیگ | दो लाल बैग
+Look at the pictures and tell what happened, in your own words. | تصویریں دیکھیے اور بتائیے کہ کیا ہوا، اپنے لفظوں میں۔ | तस्वीरें देखिए और बताइए कि क्या हुआ, अपने शब्दों में।

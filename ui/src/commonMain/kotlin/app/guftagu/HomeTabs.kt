@@ -256,6 +256,8 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
                 task(m.label, stepName, "Everyday routine in short steps", "Learn the steps by doing, before speaking.")
             }
             Act.STRIP -> c.strips.find { it.id == id }?.let { task("Everyday situations", it.title, "Four pictures, listened to by ear before seeing the words", "Listen first, put the four pictures in order, then read along.") }
+            Act.UNSEEN -> Unseen.find(id)?.let { if (i.key == it.first) task("Heard first, seen later", it.title, "A story for your ears. The pictures come afterwards.", "Listen without seeing anything. Then find the picture each part belongs to.")
+                else task("Heard first, seen later", it.title, "Now the whole story, told in the past", "You know what happens. Listen to how it's said now that it's over.") }
             Act.PHONEMES -> c.phonemes.find { it.id == id }?.let { task("Train your ear", it.title, it.cue, "Hear two sounds, sort them, and match them by ear.") }
             Act.POINT -> c.pointing.find { it.id == id }?.let { task("First words, one at a time", it.title, it.sub, "Two pictures to begin with. Another joins when you know them by ear.") }
             Act.DO -> c.routines.find { it.id == id }?.let { task("Hear it and do it", it.title, it.sub, "Hear a command and do it. The body remembers what the ear alone forgets.") }
