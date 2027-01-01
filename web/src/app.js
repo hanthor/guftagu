@@ -84,7 +84,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips|phrases|look|shows|shelf|listen)/],
-  ['/recordings', /^\/(sketches|studio|told|pair|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|passon|groups|askmore|sentences|sayings|routines|calls|acts|forms|ways)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|snags|point|pointed|refresh|yesno|market|questions|youask|unseen|do|put|way)$|^\/when(\/|$)/], ['/practise/together', /^\/(sessions|session)(\/|$)|^\/(together|alone|smalltalk|partner|roles|bingo|acting|race|tales|swaps|cinema|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told|pair|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|room|passon|groups|askmore|sentences|sayings|routines|calls|acts|forms|ways)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|snags|point|pointed|refresh|yesno|market|questions|youask|unseen|do|put|way)$|^\/when(\/|$)/], ['/practise/together', /^\/(sessions|session)(\/|$)|^\/(together|alone|smalltalk|partner|roles|bingo|acting|race|tales|swaps|cinema|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -2316,7 +2316,7 @@ function route() {
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/say') return sayAlone()
-  else if (['/alone', '/tell', '/told', '/topics', '/life', '/asking', '/week', '/groups', '/askmore', '/sentences', '/discuss', '/discussed', '/tales', '/stretch', '/swaps', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/cinema', '/ways', '/shelf', '/listen', '/check', '/placement', '/refresh', '/race', '/snags', '/market', '/path', '/questions', '/youask', '/unseen', '/acting', '/passon'].includes(p)) return mine(p.slice(1))
+  else if (['/alone', '/tell', '/told', '/topics', '/life', '/asking', '/week', '/room', '/groups', '/askmore', '/sentences', '/discuss', '/discussed', '/tales', '/stretch', '/swaps', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/cinema', '/ways', '/shelf', '/listen', '/check', '/placement', '/refresh', '/race', '/snags', '/market', '/path', '/questions', '/youask', '/unseen', '/acting', '/passon'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return sitting(tr('Practise with someone'), '/', together)
   else if (p === '/smalltalk') return sitting(tr("What you've learned about people"), '/together', smallNotes)
   else if (p === '/meeting') return openMeeting()

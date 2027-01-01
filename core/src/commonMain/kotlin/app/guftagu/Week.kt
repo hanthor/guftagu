@@ -22,6 +22,15 @@ enum class WeekHow(val wire: String, val label: String, val heading: String) {
     OUT("out", "Leave this part as it is", "Left as it is"),
 }
 
+/** Whose week there is to be more room in. */
+enum class RoomFor(val wire: String, val label: String) { ONE("one", "Just me"), FAMILY("family", "My family"), TEAM("team", "My team") }
+
+/** Where room can be made, and the [part] of the week it belongs to. */
+enum class RoomIn(val wire: String, val label: String, val part: WeekPart) { HOME("home", "Home", WeekPart.HOME), WORK("work", "Work", WeekPart.WORK), STUDY("study", "Study", WeekPart.WORK), FRIENDS("friends", "Friends", WeekPart.FRIENDS) }
+
+/** What a bigger change has besides: [whose] week it is for, [where] in it, and the first step, [start]. */
+data class Making(val whose: RoomFor, val where: RoomIn, val start: Line)
+
 /** One small change the learner has chosen for a [part] of their week: an [idea] of ours by its id, or their [own] words. [kept] once it's an ordinary part of the week, and [note] is how it goes. */
 data class WeekChange(val id: Int, val day: Long, val part: WeekPart, val idea: String = "", val own: String = "", val kept: Boolean = false, val note: String = "")
 
@@ -33,6 +42,8 @@ class MyWeek(initial: String? = null, private val persist: (String) -> Unit = {}
     var how by mutableStateOf(emptyMap<WeekPart, WeekHow>()); private set
     /** The latest chosen first. */
     var changes by mutableStateOf(emptyList<WeekChange>()); private set
+    /** Whose week they last looked for room in, or null before they have said. */
+    var whose by mutableStateOf<RoomFor?>(null); private set
     /** The ideas let go of. They come up again, after the others. */
     private var let = emptyList<String>()
 
@@ -60,13 +71,20 @@ class MyWeek(initial: String? = null, private val persist: (String) -> Unit = {}
     /** It's an ordinary part of the week now, and so that part is lived in the language. */
     fun keep(id: Int) { changes.find { it.id == id }?.let { how = how + (it.part to WeekHow.LIVED) }; change(id) { it.copy(kept = true) } }
     fun drop(id: Int) { changes.find { it.id == id }?.let { c -> if (c.idea.isNotEmpty()) let = let - c.idea + c.idea }; changes = changes.filter { it.id != id }; save() }
-    /** What there is of [all] to take up for [part], for someone who lives at [where]: those never let go of first. */
-    fun ideas(all: List<WeekIdea>, part: WeekPart, where: Living): List<WeekIdea> = all.filter { it.part == part && where in it.where && !has(it.id) }.sortedBy { let.indexOf(it.id) }
+    fun makeRoom(whose: RoomFor) { this.whose = whose; save() }
+    /** Leaves one of our ideas for now. It comes up again after the others. */
+    fun pass(idea: String) { let = let - idea + idea; save() }
+    /** The bigger changes among [all] for [whose] week, [at] one place in it or anywhere, for someone who lives at [where]: those never passed over first. They're shown one at a time. */
+    fun making(all: List<WeekIdea>, whose: RoomFor, at: RoomIn?, where: Living): List<WeekIdea> =
+        all.filter { i -> i.making?.let { it.whose == whose && (at == null || it.where == at) } == true && where in i.where && !has(i.id) }.sortedBy { let.indexOf(it.id) }
+    /** What small changes there are of [all] to take up for [part], for someone who lives at [where]: those never let go of first. */
+    fun ideas(all: List<WeekIdea>, part: WeekPart, where: Living): List<WeekIdea> = all.filter { it.making == null && it.part == part && where in it.where && !has(it.id) }.sortedBy { let.indexOf(it.id) }
 
     private fun change(id: Int, to: (WeekChange) -> WeekChange) { changes = changes.map { if (it.id == id) to(it) else it }; save() }
     private fun save() = persist(buildJsonObject {
         put("how", JsonObject(how.entries.associate { (p, h) -> p.wire to JsonPrimitive(h.wire) }))
         put("changes", JsonArray(changes.map { c -> buildJsonObject { put("id", c.id); put("day", c.day); put("part", c.part.wire); put("idea", c.idea); put("own", c.own); put("kept", c.kept); put("note", c.note) } }))
+        whose?.let { put("whose", it.wire) }
         put("let", JsonArray(let.map(::JsonPrimitive)))
     }.toString())
     private fun decode(json: String) {
@@ -76,12 +94,13 @@ class MyWeek(initial: String? = null, private val persist: (String) -> Unit = {}
             fun text(key: String) = get(key)?.jsonPrimitive?.content.orEmpty()
             WeekChange(text("id").toInt(), text("day").toLong(), WeekPart.entries.find { it.wire == text("part") } ?: return@mapNotNull null, text("idea"), text("own"), text("kept") == "true", text("note"))
         } }
+        whose = o["whose"]?.jsonPrimitive?.content?.let { w -> RoomFor.entries.find { it.wire == w } }
         how = hows; changes = all; let = o["let"]?.jsonArray.orEmpty().map { it.jsonPrimitive.content }
     }
 }
 
-/** One small change to a [part] of the week. [todo] is what to do, and [say] something to say along the way. It suits those who live in one of [where]. */
-data class WeekIdea(val id: String, val part: WeekPart, val where: Set<Living>, val todo: Line, val say: Line)
+/** One change to a [part] of the week. [todo] is what to do, and [say] something to say along the way. It suits those who live in one of [where]. With [making] it is a bigger one, that makes room in the week. */
+data class WeekIdea(val id: String, val part: WeekPart, val where: Set<Living>, val todo: Line, val say: Line, val making: Making? = null)
 
 /** Small changes that let an ordinary week be lived in the language, part by part. The learner chooses which, and nothing is scored. */
 object Week {
@@ -89,12 +108,15 @@ object Week {
     const val PAGE = "week"
     /** The page with one change the learner has chosen, by its id. */
     const val ONE = "change"
+    /** The page that makes room in the week, one bigger change at a time. */
+    const val ROOM = "room"
     /** How many changes someone tries at a time. */
     const val AT_ONCE = 3
 
     /** Reads week.txt. */
     fun read(text: String): List<WeekIdea> = Content.blocks(text.lines().filterNot { it.startsWith("//") }.joinToString("\n")).map { (h, body) ->
-        val (todo, say) = body.map { Content.line(Content.cells(it.drop(1))) }
-        WeekIdea(h[0], WeekPart.entries.first { it.wire == h[1] }, h[2].split(' ').map { w -> Living.entries.first { it.wire == w } }.toSet(), todo, say)
+        val lines = body.map { Content.line(Content.cells(it.drop(1))) }; val where = h[2].split(' ').map { w -> Living.entries.first { it.wire == w } }.toSet()
+        if (h.size < 4) WeekIdea(h[0], WeekPart.entries.first { it.wire == h[1] }, where, lines[0], lines[1])
+        else { val place = RoomIn.entries.first { it.wire == h[1] }; WeekIdea(h[0], place.part, where, lines[0], lines[2], Making(RoomFor.entries.first { it.wire == h[3] }, place, lines[1])) }
     }
 }

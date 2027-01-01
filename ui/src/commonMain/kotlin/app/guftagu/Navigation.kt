@@ -211,6 +211,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "part" -> PartScreen(env, arg, go, env.back)
                     Meeting.ONE -> MetScreen(env, arg.toIntOrNull() ?: 0)
                     Week.PAGE -> WeekPart.entries.find { it.wire == arg }?.let { WeekPartScreen(env, it, go) } ?: WeekScreen(env, go)
+                    Week.ROOM -> RoomScreen(env, go)
                     Week.ONE -> env.week.changes.find { it.id == arg.toIntOrNull() }?.let { WeekChangeScreen(env, it) } ?: WeekScreen(env, go)
                     Groups.PAGE -> Groups.kind(arg)?.let { FindGroupScreen(env, it, go) } ?: GroupsScreen(env, go)
                     Groups.ONE -> env.groups.all.find { it.id == arg.toIntOrNull() }?.let { GroupScreen(env, it.id, go) } ?: GroupsScreen(env, go)
