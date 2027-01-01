@@ -634,7 +634,7 @@ async function mine(name) {
 /** Has the longer stories here. They're only fetched once someone wants one. */
 let taking = null, weekLoading = null, realLoading = null, makesLoading = null, shelving = null, stripping = null, earTraining = null, siLoading = null, pointLoading = null, routinesLoading = null, boardsLoading = null, mapsLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, lifePromptsLoading = null, interviewsLoading = null, rolesLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
 /** What core/src/texts holds: for helper sessions, and for the forms. */
-const holding = {}, holds = name => web.holdsIt(name + '.txt') ? null : holding[name] ??= reading(A[name]).then(t => web.hold(name + '.txt', t)).finally(() => { holding[name] = null }), loadSittings = () => holds('sittings'), loadFrames = () => holds('frames'), loadFilms = () => holds('films'), loadWays = () => holds('ways'), loadMarket = () => holds('market'), loadStretch = () => holds('stretch'), loadAlone = () => holds('alone'), loadWhen = () => Promise.all([holds('when'), loadPointing()]), loadQuestions = () => holds('questions'), loadActing = () => holds('acting'), loadGroups = () => holds('groups')
+const holding = {}, holds = name => web.holdsIt(name + '.txt') ? null : holding[name] ??= reading(A[name]).then(t => web.hold(name + '.txt', t)).finally(() => { holding[name] = null }), loadSittings = () => holds('sittings'), loadFrames = () => holds('frames'), loadFilms = () => holds('films'), loadWays = () => holds('ways'), loadMarket = () => holds('market'), loadStretch = () => holds('stretch'), loadAlone = () => holds('alone'), loadWhen = () => Promise.all([holds('when'), loadPointing()]), loadQuestions = () => holds('questions'), loadActing = () => holds('acting'), loadGroups = () => holds('groups'), loadMeeting = () => holds('meeting')
 /** Opens a page for a learner and a helper once its texts are here. */
 async function sitting(title, back, open) { const mine = here(); try { await loadSittings() } catch { return mine === here() && pointAgain(title, back, () => sitting(title, back, open)) } if (mine === here()) return open() }
 const loadPhrases = () => web.hasPhrases() ? null : phrasesLoading ??= reading(A.phrases).then(t => web.loadPhrases(t)).finally(() => { phrasesLoading = null })
@@ -918,6 +918,7 @@ function smallNotes() {
 
 // ---- Meeting people: a few ideas that suit where the learner lives, and whom they've met, kept in this browser alone.
 let ideas = null, ideasAt = 0
+async function openMeeting() { const mine = here(); try { await loadMeeting() } catch { return mine === here() && pointAgain(tr('Meet new people'), '/practise/speaking', openMeeting) } if (mine === here()) meeting() }
 function meeting(asking = false) {
   const livings = web.livings(), living = livings.find(l => l.on), met = web.met(), wanted = met.find(m => m.next)
   // Put in order once for each place, so that one just tried stays where it is and none is passed over.
@@ -945,8 +946,10 @@ function meetingCard() {
   const no = id => button(tr('Not now'), () => { voice.stop(); web.meetingLater(id); box.remove() }, 'plain')
   if (!livings.some(l => l.on)) box.append(title, quiet("From here on, people teach you most. Say where you live, and there's an idea for you each week."), h('h4', {}, tr('Where do you live?')),
     h('div', { class: 'part' }, livings.map(l => button(tr(l.label), () => { web.live(l.id); box.replaceWith(meetingCard()) }, 'edge'))), quiet('It only decides which ideas you see.'), no(''))
-  else { const i = web.meetingIdeas()[0], row = h('div', { class: 'row' }, button(tr('I tried this'), () => { web.meetingTried(i.id); row.replaceChildren(quiet("You've tried this"), link(tr('I met someone this way'), '/met/0', 'tonal')) }, 'tonal'), no(i.id))
+  else { const fill = () => { const i = web.meetingIdeas()[0], row = h('div', { class: 'row' }, button(tr('I tried this'), () => { web.meetingTried(i.id); row.replaceChildren(quiet("You've tried this"), link(tr('I met someone this way'), '/met/0', 'tonal')) }, 'tonal'), no(i.id))
     box.append(title, web.settings().only ? scripts(i.todo) : h('p', {}, h('b', {}, i.todo.en)), quiet('You could say'), scripts(i.say), ...voice.can() ? [h('div', { class: 'row' }, button(tr('Listen'), () => voice.say('meeting', [i.say], { whole: true }), 'edge', 'play'))] : [], row, link(tr('Other ideas'), '/meeting', 'plain')) }
+    // The ideas come once they're wanted. Without a connection there is no suggestion today.
+    const wait = loadMeeting(); if (wait) { box.hidden = true; wait.then(() => { fill(); box.hidden = false }, () => box.remove()) } else fill() }
   return box
 }
 /** Who somebody is, and what to ask them next time. [id] is somebody noted before, or 0. */
@@ -2305,10 +2308,10 @@ function route() {
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/say') return sayAlone()
-  else if (['/alone', '/tell', '/told', '/topics', '/life', '/asking', '/week', '/askmore', '/sentences', '/discuss', '/discussed', '/tales', '/stretch', '/swaps', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/cinema', '/ways', '/shelf', '/listen', '/check', '/placement', '/refresh', '/race', '/snags', '/market', '/path', '/questions', '/youask', '/unseen', '/acting'].includes(p)) return mine(p.slice(1))
+  else if (['/alone', '/tell', '/told', '/topics', '/life', '/asking', '/week', '/groups', '/askmore', '/sentences', '/discuss', '/discussed', '/tales', '/stretch', '/swaps', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/cinema', '/ways', '/shelf', '/listen', '/check', '/placement', '/refresh', '/race', '/snags', '/market', '/path', '/questions', '/youask', '/unseen', '/acting'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return sitting(tr('Practise with someone'), '/', together)
   else if (p === '/smalltalk') return sitting(tr("What you've learned about people"), '/together', smallNotes)
-  else if (p === '/meeting') return meeting()
+  else if (p === '/meeting') return openMeeting()
   else if (p.startsWith('/met/')) return metOne(+arg)
   else if (p === '/partner') return sitting(tr('Half the facts each'), '/', partner)
   else if (p === '/recordings') return recordings()
