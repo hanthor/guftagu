@@ -465,7 +465,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun talks() = content.dialogues.data { card(it) }
     /** A story to hear, read and answer questions on, or null. */
     fun story(id: String): dynamic { val s = content.allStories.find { it.id == id } ?: return null
-        return json("card" to card(s), "preview" to if (set.urduOnly) "" else content.previewOf(s), "lines" to s.lines.data { json("line" to it.data()) }, "vocab" to s.vocab.data { json("line" to it.data(), "simple" to words.plain(it.en)?.data()) },
+        return json("card" to card(s), "preview" to if (set.urduOnly) "" else content.previewOf(s), "plot" to when { !Plots.on(set) || Plots.stories(content).none { it.id == id } -> ""; Plots.known(id, store) -> "known"; else -> "new" }, "lines" to s.lines.data { json("line" to it.data()) }, "vocab" to s.vocab.data { json("line" to it.data(), "simple" to words.plain(it.en)?.data()) },
             "questions" to s.questions.data { q -> json("line" to q.line.data(), "right" to tongue.say(q.options[0]), "options" to q.options.shuffled().data { tongue.say(it) }) },
             "credit" to s.credit?.run { json("old" to old, "author" to author, "hindi" to hindi, "english" to english, "url" to url, "changed" to changed, "cover" to cover) }) }
     /** A conversation, with what the learner could say each time, in the forms for a man or a woman. [man] is the other person. The replies are shuffled; "+" is the best, "~" will do and "-" misses. */

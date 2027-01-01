@@ -94,6 +94,7 @@ data class FeedbackNote(
                 "strip" -> FeedbackTarget("strip", arg.ifBlank { "strip" })
                 "strips" -> FeedbackTarget("strip", "list")
                 Unseen.KIND, Unseen.FIRST -> FeedbackTarget("page", if (arg.isBlank()) Unseen.KIND else "${Unseen.KIND}:$arg")
+                Plots.KIND -> FeedbackTarget("page", "${Plots.KIND}:${arg.substringBefore(':')}")
                 "together" -> FeedbackTarget("together", arg.ifBlank { "point" })
                 "review" -> FeedbackTarget("phrase", "review")
                 "unit" -> FeedbackTarget("topic", arg.ifBlank { "unit" })
