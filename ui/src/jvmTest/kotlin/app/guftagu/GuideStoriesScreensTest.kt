@@ -66,7 +66,7 @@ class GuideStoriesScreensTest {
         open(GuideStories.PAGE); tap("Draw and tell a new one"); assertTrue(shows(GuideStories.DRAW.ur) || shows(GuideStories.DRAW.hi)); tap("Record story"); tap("Stop recording"); tap("Save sketch story")
         val s = lib.all.single(); assertTrue(s.sketch!!.byGuide); assertTrue(store.finished.keys.none { it.startsWith(Road.SKETCH) }, "that is for the learner's own")
         // Straight on to hearing it, and then it's the learner's turn.
-        assertTrue(shows("If something isn't clear")); tap("Now tell it yourself"); assertTrue(shows("Start talking")); assertTrue(shows("It happened to your guide, so say \"they\", not \"I\"."))
+        assertTrue(shows("If something isn't clear")); tap("Now tell it yourself"); assertTrue(shows("Start talking")); assertTrue(shows("It happened to your guide, so say “they”, not “I”."))
         store.tell(Telling(1, store.day(), 40f, round = GuideStories.key(s.id)))
         go(GuideStories.key(s.id)); assertTrue(shows("Your own telling")); assertTrue(shows("Tell it again")); assertFalse(shows("I've told it without recording"))
     }
