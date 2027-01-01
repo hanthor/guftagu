@@ -60,8 +60,9 @@ test('two people bargain with a card each, and then swap', async t => {
     await mine.getByText(time ? /The large sum is your price/ : /Don't pay more than \d+ rupees/).waitFor(); assert.equal(await theirs.count(), 0); await drawn(p); await p.shot(`market-card-${time}`)
     await p.tap1('Hide it and pass the phone'); assert.equal(await mine.count(), 0); await p.tap1('मेरा कार्ड दिखाइए'); await theirs.waitFor(); await drawn(p); await p.shot(`market-guide-${time}`)
     assert.doesNotMatch(await p.locator('#app, body').first().innerText(), /[A-Za-z]/, 'the guide reads no English'); await p.tap1('छिपाइए और शुरू कीजिए')
+    // These two needn't be the ones on the customer's card, so the second goes for the lowest price: the purse might not hold more.
     for (const k of [1, 2]) {
-      await p.getByText('गाहक क्या ले रहे हैं?').waitFor(); await p.tap1(`Picture ${k}`); const prices = await p.locator('.prices button').allInnerTexts(), price = prices[prices.length >> 1]; if (k === 1) await drawn(p), await p.shot(`market-price-${time}`); await p.tap1(price)
+      await p.getByText('गाहक क्या ले रहे हैं?').waitFor(); await p.tap1(`Picture ${k}`); const prices = await p.locator('.prices button').allInnerTexts(), price = prices[k === 1 ? prices.length >> 1 : 0]; if (k === 1) await drawn(p), await p.shot(`market-price-${time}`); await p.tap1(price)
       await pay(p, +price); if (k === 1) await drawn(p), await p.shot(`market-pay-${time}`); await p.tap1('Hand it over')
       const back = p.locator('main h3', { hasText: 'They give you' }); if (await back.count()) { const [given, due] = sums(await back.innerText()); await count(p, given - due); if (k === 1) await drawn(p), await p.shot(`market-change-${time}`); await p.tap1('Hand it over') }
       assert.ok(await p.getByRole('button', { name: `Picture ${k}`, exact: true }).isDisabled())
