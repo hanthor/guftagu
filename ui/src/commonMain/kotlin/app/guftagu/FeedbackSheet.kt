@@ -22,6 +22,9 @@ import androidx.compose.ui.unit.dp
 /** Active screen's public feedback target, or null on private/nurturer screens. */
 val LocalFeedbackTarget = compositionLocalOf<FeedbackTarget?> { null }
 
+/** The activity that the page on screen belongs to, by [RoadItem.id], so that feedback about it can begin with a vote. */
+val LocalActivity = compositionLocalOf<String?> { null }
+
 /** Compact voluntary feedback overlay with quick tags and optional free-form text (kept in-tree to avoid Popup+TextField bugs). */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable fun FeedbackOverlay(
@@ -63,6 +66,7 @@ val LocalFeedbackTarget = compositionLocalOf<FeedbackTarget?> { null }
                     Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
+                    LocalActivity.current?.takeIf { target.kind != "word" }?.let { Text(tr("Should we keep this activity?"), style = MaterialTheme.typography.titleSmall); Ballot(env, it, bare = true); HorizontalDivider() }
                     if (showLabel) Text(target.label, style = MaterialTheme.typography.titleSmall)
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),

@@ -15,15 +15,13 @@ import androidx.compose.ui.unit.dp
     Entry("Focus sprints & lifestyle", null, sub, false, Pic(env, "world")) { open("sprints") }
 }
 
-/** Phase 6 Needs Matrix, Stage A -> B domain sprint tracker, and 90-day lifestyle check-in. */
+/** Phase 6 Needs Matrix, Stage A -> B domain sprint tracker, and living in the language. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun SprintScreen(env: Env, open: (String) -> Unit) {
     val s = env.store
     val state = s.sprint
     val ranked = Sprints.ranked(state)
     val active = Sprints.activeDomain(state)
-    val today = s.day()
-    val lastCheckin = s.finished["un6:checkin"]
     val doneCount = s.finished.keys.count { it.startsWith("sprint:") }
 
     var expandedId by rememberSaveable { mutableStateOf("") }
@@ -127,11 +125,9 @@ import androidx.compose.ui.unit.dp
         }
 
         Text(tr("Living in the language"), style = MaterialTheme.typography.titleLarge)
+        GrowingEntry(env, open)
         WeekEntry(env, open)
         Panel {
-            val status = if (lastCheckin == null) tr("No check-in logged yet.") else tr("Last check-in: %d days ago", (today - lastCheckin).toInt())
-            Quiet(status)
-            if (Sprints.checkinDue(s.finished, today)) Quiet("Time for a gentle check-in on your everyday habits.")
             OutlinedTextField(
                 value = habitDraft,
                 onValueChange = { habitDraft = it.take(240); s.saveSprint(state.copy(habit = habitDraft)) },
@@ -139,10 +135,6 @@ import androidx.compose.ui.unit.dp
                 minLines = 2,
                 modifier = Modifier.fillMaxWidth(),
             )
-            OutlinedButton({
-                s.finish("un6:checkin")
-                s.saveSprint(state.copy(habit = habitDraft.trim()))
-            }, Modifier.fillMaxWidth()) { Text(tr("Log 90-day check-in")) }
         }
     }
 }

@@ -132,6 +132,8 @@ private fun AskLine.marks(env: Env) = AskStep.entries.map { it.title to moment.s
             opened.forEach { o -> Entry(o.note.ifBlank { if (o.placed) tr("Something they said at %s", clock(o.at)) else tr("Something they mentioned") }, null, "", o.next(env.holds) == null) { open("${AskMore.ONE}:${t.id}:${o.n}") } }
         }
         note?.let { Quiet(it) }
+        // What they mentioned may be one of many: "after supper I read".
+        if (!rec.recording) TextButton({ open("${LifeLists.PAGE}:${LifeLists.line(line.key)}") }, contentPadding = PaddingValues(0.dp)) { Text(tr("Start a list from this")) }
         if (!rec.recording) TextButton({ going = true }, contentPadding = PaddingValues(0.dp)) { Text(tr("Take it off the list")) }
     }
     if (going) AlertDialog({ going = false }, title = { Text(tr("Take it off the list?")) }, text = { Text(tr("What you put down about it goes too. A recording of it stays.")) },

@@ -194,9 +194,34 @@ class WebPlay internal constructor(private val store: Store, private val content
     fun path(n: Int): dynamic {
         val tally = Tally(content, library(), store); val road = Road.of(n, tally, web = true); val here = set.effectivePhase == n; val next = if (here) Road.next(road) else null; val finished = Road.finished(road)
         return json("canDo" to tr(Phase.of(n).canDo), "finished" to finished, "alone" to (set.alone && road.any { it.step.helper }), "offer" to (finished && here && n <= LevelCheck.LAST && !PhaseEngine.snoozed(store, n + 1)),
-            "steps" to road.data { m -> json("title" to tr(m.step.title), "sub" to tr(m.step.sub), "pic" to m.step.picture, "to" to m.step.web(tally), "done" to m.enough, "next" to (m === next),
-                "notes" to listOfNotNull(tr("With a guide").takeIf { m.step.helper }, tr("Only if you'd like to").takeIf { m.step.free }, tr("Finished: %d of %d", m.n, m.step.enough).takeIf { m.n > 0 && !m.enough }).joinToString(" · ")) })
+            "steps" to steps(road, tally, next))
     }
+    private fun steps(road: List<RoadMark>, tally: Tally, next: RoadMark? = null) = road.data { m -> json("title" to tr(m.step.title), "sub" to tr(m.step.sub), "pic" to m.step.picture, "to" to m.step.web(tally), "done" to m.enough, "next" to (m === next),
+        "notes" to listOfNotNull(tr("With a guide").takeIf { m.step.helper }, tr("Only if you'd like to").takeIf { m.step.free }, tr("Finished: %d of %d", m.n, m.step.enough).takeIf { m.n > 0 && !m.enough }).joinToString(" · ")) }
+    // ---- Whether they are still growing, asked every three months.
+    fun growingWaits() = Growing.waiting(store)
+    fun growing(): dynamic = json("asks" to Growing.asks(store), "follows" to Follows.entries.data { json("id" to it.wire, "ask" to tr(it.ask)) }, "hears" to tr(Growing.HEARS))
+    fun grow(follows: String, hears: Boolean) = Growing.answer(store, Follows.entries.find { it.wire == follows }, hears)
+    /** What they said last, with the level whose activities would help, or 0. */
+    fun grown(): dynamic = store.grown!!.let { json("growing" to it.growing, "hears" to it.hears, "from" to (it.from ?: 0), "name" to it.from?.let { n -> tr(Phase.of(n).title) }.orEmpty(), "minutes" to (LookBack.minutes(store).size > 1)) }
+    /** What would help, once the files of that level are here ([pathFiles]). */
+    fun growHelp(): dynamic { val tally = Tally(content, library(), store); val g = store.grown!!
+        return json("help" to steps(g.from?.let { Growing.help(it, tally, web = true) }.orEmpty(), tally), "more" to steps(if (g.hears) emptyList() else Growing.more(tally), tally)) }
+    // ---- Becoming someone's guide. All of it needs newer.txt.
+    private fun gist(l: Line) = if (!set.urduOnly) l.en else if (set.appInHi) l.hi else l.ur
+    /** The learner's own words, in the voice of a man or a woman to match them. */
+    private fun mine(l: Line) = l.forSpeaker(set.feminine).copy(man = !set.feminine)
+    private fun whom(id: String) = NewerFor.entries.first { it.wire == id }
+    private fun asked(whom: String, subject: String) = whom(whom).let { w -> Newer.message(w, Newer.subjects(w).first { it.id == subject }) }
+    fun newerIdeas(level: Int) = Newer.ideas(level, store).data { json("id" to it.id, "todo" to gist(it.todo), "say" to mine(it.say).data(), "tried" to Newer.tried(it.id, store)) }
+    fun newerTried(id: String) = Newer.attempt(id, store)
+    fun newerMost() = Newer.MOST
+    fun newerHelped(level: Int) = Newer.helped(level, Tally(content, library(), store)).data { json("title" to tr(it.step.title), "to" to it.step.link) }
+    fun newerStart(level: Int, picked: Array<String>) = Newer.start(level, picked.toSet()) { tr(it) }
+    fun newerWhom() = NewerFor.entries.data { json("id" to it.wire, "label" to tr(it.label)) }
+    fun newerSubjects(whom: String) = Newer.subjects(whom(whom)).data { json("id" to it.id, "label" to tr(it.label)) }
+    fun newerMessage(whom: String, subject: String) = asked(whom, subject).data { mine(it).data() }
+    fun newerText(whom: String, subject: String, script: String) = Newer.text(asked(whom, subject), script, set.feminine)
     fun moveUp(to: Int) = PhaseEngine.moveUp(store, to)
     fun snooze(to: Int) = PhaseEngine.snooze(store, to)
     /** The files that the check on leaving [level] needs. */

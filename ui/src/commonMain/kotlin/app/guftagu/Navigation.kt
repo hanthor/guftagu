@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.LayoutDirection
         LocalLayoutDirection provides if (urduScript) LayoutDirection.Rtl else LayoutDirection.Ltr,
         LocalAsk provides env::ask,
         LocalFeedbackTarget provides FeedbackNote.targetForRoute(route, env.tab),
+        LocalActivity provides if (route.isEmpty() || !env.course) null else Road.at(route)?.id,
     ) { GuftaguTheme(fonts, dark) {
         LaunchedEffect(asked) {
             val to = asked ?: return@LaunchedEffect
@@ -210,6 +211,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     Shared.PAGE -> RememberScreen(env, go)
                     Shared.ALBUM -> Lists.guide(arg, env.store, env.content)?.takeIf(Shared::day)?.let { PhotosScreen(env, it) } ?: RememberScreen(env, go)
                     Shared.HEAR -> Lists.guide(arg, env.store, env.content)?.takeIf(Shared::day)?.let { RememberedScreen(env, it, go) } ?: RememberScreen(env, go)
+                    Noticing.PAGE -> arg.toIntOrNull()?.let(env.sights::of)?.let { SightScreen(env, it.id, go) } ?: NoticingScreen(env, go)
+                    Noticing.ASK -> arg.toIntOrNull()?.let(env.sights::of)?.let { SightAskScreen(env, it.id) } ?: NoticingScreen(env, go)
                     Familiar.PAGE -> FamiliarScreen(env, go)
                     Tales.STRETCH_PAGE -> StretchScreen(env, go)
                     Ways.PAGE -> WaysScreen(env, go)
@@ -230,10 +233,15 @@ import androidx.compose.ui.unit.LayoutDirection
                     Writing.ONE -> arg.substringBefore(':').toIntOrNull()?.takeIf { env.journal.of(it) != null }?.let { if (arg.endsWith(":${Writing.READ}")) ReadPennedScreen(env, it) else PennedScreen(env, it, go) } ?: WritingScreen(env, go)
                     Groups.PAGE -> Groups.kind(arg)?.let { FindGroupScreen(env, it, go) } ?: GroupsScreen(env, go)
                     Groups.ONE -> env.groups.all.find { it.id == arg.toIntOrNull() }?.let { GroupScreen(env, it.id, go) } ?: GroupsScreen(env, go)
+                    LifeLists.PAGE -> LifeListsScreen(env, arg, go)
+                    LifeLists.ONE -> arg.toLongOrNull()?.takeIf { it in env.store.lifeLists }?.let { LifeListScreen(env, it, go) } ?: LifeListsScreen(env, "", go)
+                    Newer.PAGE -> if (arg == Newer.ASK) AskSpeakerScreen(env, go) else arg.toIntOrNull()?.takeIf { it in Newer.LEVELS }?.let { NewerLevelScreen(env, it, go) } ?: NewerScreen(env, go)
                     Lists.PAGE -> ListKind.entries.find { it.wire == arg }?.let { ListScreen(env, it, go) } ?: ListsScreen(env, go)
                     News.PAGE -> env.store.news[arg]?.let { key(arg) { NewsStoryScreen(env, it, go) } } ?: NewsScreen(env, go)
                     Events.STEP -> Lists.guide(arg.substringBefore(':'), env.store, env.content)?.let { g -> arg.substringAfter(':', "").toIntOrNull()?.let { EventStepScreen(env, g, EventStep.entries[it], go) } ?: EventScreen(env, g, go) } ?: ListsScreen(env, go)
+                    Ratings.PAGE -> RateScreen(env)
                     "sprints" -> SprintScreen(env, go)
+                    Growing.PAGE -> GrowingScreen(env, go)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                 }
             }

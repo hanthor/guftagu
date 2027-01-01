@@ -31,13 +31,14 @@ import androidx.compose.ui.unit.dp
     Quiet("A tick means you've done enough of something to go on. There's more of each, and any order is fine.")
     road.forEach { m -> StepEntry(env, m, m === next) { open(m.step.page(tally)) } }
     if (s.settings.alone && road.any { it.step.helper }) AloneEntry(env, open)
+    RateEntry(env, open)
     Text(tr("Other levels"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Phase.entries.filter { it != level }.forEach { p -> OutlinedButton({ open("phase:${p.number}") }) { Text(tr("Level %d", p.number)) } }
     }
 }
 
-@Composable private fun StepEntry(env: Env, m: RoadMark, next: Boolean, open: () -> Unit) =
+@Composable internal fun StepEntry(env: Env, m: RoadMark, next: Boolean, open: () -> Unit) =
     Panel(color = if (next) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow, onClick = open) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Thumb(env, m.step.picture)

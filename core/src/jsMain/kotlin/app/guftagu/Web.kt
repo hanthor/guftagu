@@ -738,9 +738,13 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
     val more by lazy { WebMore(store, content, clips) { en, args -> tongue.say(en, *args) } }
     /** Listening without stopping, and the short checks. */
     val play by lazy { WebPlay(store, content, { library }) { en, args -> tongue.say(en, *args) } }
+    /** Votes on the activities, from what the browser kept of them. */
+    fun ratings(saved: String?, keep: (String) -> Unit) = WebRatings(saved, keep, store, { Tally(content, library, store) }) { en, args -> tongue.say(en, *args) }
     val market by lazy { WebMarket(store, content, { aim.words }) { en, args -> tongue.say(en, *args) } }
     /** The learner's own talking and other people's stories. */
-    val mine by lazy { WebOwn(store, content, { photos }, { people }, { passed }) { en, args -> tongue.say(en, *args) } }
+    val mine by lazy { WebOwn(store, content, { photos }, { people }, { passed }, { sights }) { en, args -> tongue.say(en, *args) } }
+    private var sights = Sights()
+    fun sights(saved: String?, persist: (String) -> Unit) { sights = Sights(saved, persist) }
     // The names of the learner's photos have a place of their own in the browser, and the photos another.
     private var photos = DayPhotos()
     fun photos(saved: String?, persist: (String) -> Unit) { photos = DayPhotos(saved, persist) }
@@ -831,7 +835,7 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
         BarrierKind.of(kindWire)?.let { Barrier.keep(store, it) }
     }
 
-    // ---- Phase 6 Needs Matrix, Stage A -> B sprints, and 90-day lifestyle check-in.
+    // ---- Phase 6 Needs Matrix, Stage A -> B sprints, and a note on an everyday habit.
     fun sprintState(): dynamic {
         val sp = store.sprint
         val active = Sprints.activeDomain(sp)
@@ -843,8 +847,6 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
             "stageB" to Sprints.STAGE_B_STEPS.mapIndexed { i, label -> json("index" to i, "label" to tongue.say(label), "done" to (i in sp.stageB)) }.toTypedArray(),
             "gapNote" to sp.gapNote,
             "habit" to sp.habit,
-            "lastCheckinDays" to (store.finished["un6:checkin"]?.let { (today - it).toInt() } ?: -1),
-            "checkinDue" to Sprints.checkinDue(store.finished, today),
             "domains" to Sprints.ranked(sp).data { (d, r) ->
                 json(
                     "id" to d.id,
@@ -887,10 +889,6 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
         if (Sprints.DOMAINS.none { it.id == domainId }) return
         store.finish("sprint:$domainId")
         store.saveSprint(store.sprint.copy(activeDomain = domainId, stageA = emptySet(), stageB = emptySet(), gapNote = ""))
-    }
-    fun checkinUn6(habit: String) {
-        store.finish("un6:checkin")
-        store.saveSprint(store.sprint.copy(habit = habit.trim().take(240)))
     }
 }
 

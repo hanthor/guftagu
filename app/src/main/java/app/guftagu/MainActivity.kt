@@ -59,6 +59,8 @@ class GuftaguApp : Application() {
     val passed by lazy { apart("passed.json") { saved, write -> PassedOn(saved, write) } }
     /** The groups the learner belongs to, kept in the same way. */
     val groups by lazy { apart("groups.json") { saved, write -> MyGroups(saved, write) } }
+    /** What the learner noted while they watched something, kept in the same way. */
+    val sights by lazy { apart("noticing.json") { saved, write -> Sights(saved, write) } }
     /** Which photos belong to which shared day, kept in the same way, and the photos themselves. */
     val photos by lazy { apart("photos.json") { saved, write -> DayPhotos(saved, write) } }
     val photoFiles by lazy { PhotoFiles(File(noBackupFilesDir, "photos")) }
@@ -138,6 +140,7 @@ class MainActivity : ComponentActivity() {
                     groups = app.groups,
                     journal = app.journal,
                     photos = app.photos,
+                    sights = app.sights,
                 ).also { env = it }
             }
         }

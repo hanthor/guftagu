@@ -37,7 +37,7 @@ class Wave7BTest {
         assertTrue(content.interviews.filter { it.kind != InterviewKind.WORK }.all { it.asks.isEmpty() && it.before.isEmpty() })
     }
 
-    @Test fun sprintsRankingActiveDomainAndCheckinDueWork() {
+    @Test fun sprintsRankingAndActiveDomainWork() {
         val base = SprintState()
         assertTrue(base.isEmpty)
         assertEquals(Sprints.DOMAINS.first().id, Sprints.activeDomain(base).id)
@@ -56,11 +56,6 @@ class Wave7BTest {
         assertEquals("work", order.last())
         assertEquals("health", Sprints.activeDomain(rated).id)
         assertEquals("humor", Sprints.activeDomain(rated.copy(activeDomain = "humor")).id)
-
-        assertTrue(Sprints.checkinDue(emptyMap(), 100L))
-        assertFalse(Sprints.checkinDue(mapOf("un6:checkin" to 100L), 100L))
-        assertFalse(Sprints.checkinDue(mapOf("un6:checkin" to 100L), 189L))
-        assertTrue(Sprints.checkinDue(mapOf("un6:checkin" to 100L), 190L))
     }
 
     @Test fun storeOmitsEmptySprintRoundTripsAndMerges() {
