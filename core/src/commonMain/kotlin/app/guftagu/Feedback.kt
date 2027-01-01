@@ -58,7 +58,7 @@ data class FeedbackNote(
         private val PRIVATE_ROUTES = setOf(
             "nurturer", "pair", "paired", "studio", "recordings", "tell", "told", "life",
             "ask", "asking", "lifetalk", AskMore.PAGE, AskMore.ONE, Discussions.PAGE, Discussions.ONE, "video", "videos", "scene", "tell-prompt",
-            Events.STEP, Swaps.ONE, Lists.PAGE, News.PAGE, Sentences.PAGE, Tales.PAGE, Tales.ONE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, Meeting.ONE, Week.PAGE, Week.ONE, Week.ROOM, PassOn.PAGE, Groups.PAGE, Groups.ONE, Retellings.PAGE, Retellings.TELL, LookBack.PAGE, LookBack.MINUTES,
+            Events.STEP, Swaps.ONE, Lists.PAGE, News.PAGE, Sentences.PAGE, Tales.PAGE, Tales.ONE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, Meeting.ONE, Week.PAGE, Week.ONE, Week.ROOM, PassOn.PAGE, Groups.PAGE, Groups.ONE, Shared.PAGE, Shared.ALBUM, Shared.HEAR, Retellings.PAGE, Retellings.TELL, GuideStories.PAGE, GuideStories.TELL, LookBack.PAGE, LookBack.MINUTES,
         )
 
         /** Personal recordings, nurturer pairing, and user-private notes never allow remote feedback. */
@@ -94,6 +94,7 @@ data class FeedbackNote(
                 "strip" -> FeedbackTarget("strip", arg.ifBlank { "strip" })
                 "strips" -> FeedbackTarget("strip", "list")
                 Unseen.KIND, Unseen.FIRST -> FeedbackTarget("page", if (arg.isBlank()) Unseen.KIND else "${Unseen.KIND}:$arg")
+                Plots.KIND -> FeedbackTarget("page", "${Plots.KIND}:${arg.substringBefore(':')}")
                 "together" -> FeedbackTarget("together", arg.ifBlank { "point" })
                 "review" -> FeedbackTarget("phrase", "review")
                 "unit" -> FeedbackTarget("topic", arg.ifBlank { "unit" })

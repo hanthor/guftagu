@@ -51,8 +51,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
-import kotlinx.datetime.LocalDate
-import kotlinx.datetime.isoDayNumber
 
 private val LocalFonts = staticCompositionLocalOf<Fonts> { error("No fonts") }
 val Nastaliq: FontFamily @Composable @ReadOnlyComposable get() = LocalFonts.current.nastaliq
@@ -60,7 +58,7 @@ val Mukta: FontFamily @Composable @ReadOnlyComposable get() = LocalFonts.current
 
 @OptIn(ExperimentalTime::class) internal fun now() = Clock.System.now().toEpochMilliseconds()
 /** "Mon" to "Sun", for a day counted from 1970. */
-internal fun weekday(day: Long) = WEEK[LocalDate.fromEpochDays(day).dayOfWeek.isoDayNumber - 1]
+internal fun weekday(day: Long) = WEEK[isoWeekday(day) - 1]
 private val WEEK = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 /** [text] as it can stand in a web address. */
 internal fun encoded(text: String) = text.encodeToByteArray().joinToString("") { b ->
@@ -79,7 +77,8 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
           val people: People = People(),
           val week: MyWeek = MyWeek(),
           val passed: PassedOn = PassedOn(),
-          val groups: MyGroups = MyGroups()) {
+          val groups: MyGroups = MyGroups(),
+          val photos: DayPhotos = DayPhotos()) {
     /** Staged imported audio waiting for review in [StoryStudioScreen]. */
     var pendingImport by mutableStateOf<AudioImport?>(null)
     /** Active Phase 2 split-role paired Together session, if any. */

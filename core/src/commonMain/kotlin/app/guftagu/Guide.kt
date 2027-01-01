@@ -8,14 +8,14 @@ enum class Act(val skill: Skill) {
     RECALL(Skill.WORDS), READ(Skill.READ), AGAIN(Skill.LISTEN), HEAR(Skill.LISTEN), VOICES(Skill.LISTEN),
     BOOK(Skill.LISTEN), STORY(Skill.READ), CONVERSE(Skill.SPEAK), SPEAK(Skill.SPEAK), RETELL(Skill.SPEAK),
     LIFE(Skill.SPEAK), ASK(Skill.SPEAK),
-    WATCH(Skill.LISTEN), TOGETHER(Skill.LISTEN), MAKE(Skill.SPEAK), STRIP(Skill.LISTEN), UNSEEN(Skill.LISTEN), PHONEMES(Skill.LISTEN), POINT(Skill.LISTEN), DO(Skill.LISTEN), PUT(Skill.LISTEN), WAY(Skill.LISTEN), WHEN(Skill.LISTEN), YESNO(Skill.LISTEN), QUESTIONS(Skill.LISTEN), REFRESH(Skill.LISTEN), SNAGS(Skill.LISTEN), SI(Skill.LISTEN), REAL(Skill.WORDS),
+    WATCH(Skill.LISTEN), TOGETHER(Skill.LISTEN), MAKE(Skill.SPEAK), STRIP(Skill.LISTEN), UNSEEN(Skill.LISTEN), PLOT(Skill.LISTEN), PHONEMES(Skill.LISTEN), POINT(Skill.LISTEN), DO(Skill.LISTEN), PUT(Skill.LISTEN), WAY(Skill.LISTEN), WHEN(Skill.LISTEN), YESNO(Skill.LISTEN), QUESTIONS(Skill.LISTEN), REFRESH(Skill.LISTEN), SNAGS(Skill.LISTEN), SI(Skill.LISTEN), REAL(Skill.WORDS),
     TRACK(Skill.WORDS), TELL(Skill.SPEAK), SHOW(Skill.LISTEN), SHELF(Skill.LISTEN), LISTEN(Skill.LISTEN),
 }
 /** The three steps of a day, in order: bring back what's fading, take something new in, and use it. */
 enum class Stage { REMEMBER, TAKE_IN, USE }
 val Act.stage: Stage get() = when (this) {
     Act.RECALL -> Stage.REMEMBER
-    Act.HEAR, Act.AGAIN, Act.WATCH, Act.BOOK, Act.POINT, Act.DO, Act.PUT, Act.WAY, Act.WHEN, Act.YESNO, Act.QUESTIONS, Act.REFRESH, Act.STRIP, Act.UNSEEN, Act.STORY, Act.SHOW, Act.SHELF, Act.LISTEN -> Stage.TAKE_IN
+    Act.HEAR, Act.AGAIN, Act.WATCH, Act.BOOK, Act.POINT, Act.DO, Act.PUT, Act.WAY, Act.WHEN, Act.YESNO, Act.QUESTIONS, Act.REFRESH, Act.STRIP, Act.UNSEEN, Act.PLOT, Act.STORY, Act.SHOW, Act.SHELF, Act.LISTEN -> Stage.TAKE_IN
     else -> Stage.USE
 }
 /** Kinds that are one format, or one way of using it, and so take turns together. */
@@ -103,7 +103,7 @@ object Guide {
     fun minutes(content: Content, library: List<Clip>, store: Store, i: Item): Int = when (i.kind) {
         Act.RECALL -> queue(content, store).let { q -> (q.count { !it.isNew } / 7f + q.count { it.isNew } / 3f).roundToInt().coerceIn(1, 8) }
         Act.READ -> 4; Act.CONVERSE -> 3; Act.SPEAK -> 7; Act.RETELL, Act.LIFE, Act.TELL -> 4; Act.VOICES -> 8; Act.ASK -> 10
-        Act.WATCH -> content.watch.find { "watch:${it.video}" == i.key }?.minutes ?: 5; Act.TOGETHER -> 10; Act.MAKE -> 5; Act.STRIP -> 5; Act.UNSEEN -> 7; Act.PHONEMES -> 6; Act.SI -> 5; Act.YESNO -> 4; Act.QUESTIONS -> 6; Act.REFRESH -> 8; Act.SNAGS -> 4; Act.POINT, Act.DO, Act.PUT, Act.WHEN -> 6; Act.WAY -> 7; Act.REAL -> 5; Act.TRACK -> 4; Act.SHOW -> 6; Act.SHELF -> 5; Act.LISTEN -> Flow.GOAL
+        Act.WATCH -> content.watch.find { "watch:${it.video}" == i.key }?.minutes ?: 5; Act.TOGETHER -> 10; Act.MAKE -> 5; Act.STRIP -> 5; Act.UNSEEN -> 7; Act.PLOT -> 1; Act.PHONEMES -> 6; Act.SI -> 5; Act.YESNO -> 4; Act.QUESTIONS -> 6; Act.REFRESH -> 8; Act.SNAGS -> 4; Act.POINT, Act.DO, Act.PUT, Act.WHEN -> 6; Act.WAY -> 7; Act.REAL -> 5; Act.TRACK -> 4; Act.SHOW -> 6; Act.SHELF -> 5; Act.LISTEN -> Flow.GOAL
         Act.BOOK -> content.books.find { "book:${it.id}" == i.key }?.let { 2 + (it.clip.seconds * 2.5f / 60).roundToInt() } ?: 4
         Act.STORY -> content.allStories.find { "story:${it.id}" == i.key }?.let { (it.lines.size / 4f).roundToInt().coerceIn(3, 8) } ?: 4
         Act.HEAR -> clip(content, library, i)?.let { 2 + (it.seconds * 4 / 60).roundToInt() } ?: 3
@@ -151,6 +151,7 @@ object Guide {
         Act.DO -> content.routines.any { it.key == i.key }
         Act.WHEN -> When.SETS.any { it.key == i.key }
         Act.UNSEEN -> Unseen.stories.any { it.first == i.key || it.key == i.key }
+        Act.PLOT -> Plots.find(i.key.split(':')[1]) != null
         Act.PUT -> content.boards.any { it.key == i.key }
         Act.WAY -> content.maps.any { it.key == i.key }
         Act.SI -> content.structuredInput.any { "si:${it.id}" == i.key }
@@ -225,7 +226,7 @@ object Guide {
                 "clip" -> Act.HEAR; "round" -> Act.VOICES; "story" -> Act.STORY; "book" -> Act.BOOK
                 "talk" -> Act.CONVERSE; "topic" -> Act.SPEAK
                 "tell-prompt" -> Act.TELL; "life" -> Act.LIFE
-                "watch" -> Act.WATCH; "together" -> Act.TOGETHER; "chai", "make" -> Act.MAKE; "strip" -> Act.STRIP; Unseen.KIND, Unseen.FIRST -> Act.UNSEEN; "phonemes" -> Act.PHONEMES; "si" -> Act.SI; PointPack.KIND -> Act.POINT; Routine.KIND -> Act.DO; Board.KIND -> Act.PUT; TownMap.KIND -> Act.WAY; When.KIND -> Act.WHEN; YesNo.KEY -> Act.YESNO; Questions.KEY, Questions.GAME -> Act.QUESTIONS; Refresh.KEY -> Act.REFRESH; Snags.KEY -> Act.SNAGS
+                "watch" -> Act.WATCH; "together" -> Act.TOGETHER; "chai", "make" -> Act.MAKE; "strip" -> Act.STRIP; Unseen.KIND, Unseen.FIRST -> Act.UNSEEN; Plots.KIND -> Act.PLOT; "phonemes" -> Act.PHONEMES; "si" -> Act.SI; PointPack.KIND -> Act.POINT; Routine.KIND -> Act.DO; Board.KIND -> Act.PUT; TownMap.KIND -> Act.WAY; When.KIND -> Act.WHEN; YesNo.KEY -> Act.YESNO; Questions.KEY, Questions.GAME -> Act.QUESTIONS; Refresh.KEY -> Act.REFRESH; Snags.KEY -> Act.SNAGS
                 "form", "keep", "act", "say", "sayings" -> Act.REAL; "track" -> Act.TRACK
                 "show" -> Act.SHOW; "shelf" -> Act.SHELF; "flow", "listened" -> Act.LISTEN
                 "deva", "script" -> Act.READ; else -> null
@@ -234,7 +235,7 @@ object Guide {
             (if (store.asked(d)) listOf(Act.ASK) else emptyList()) +
             store.told.values.filter { it.day == d }.mapNotNull {
                 when {
-                    it.first > 0 || Retellings.asked(it.round) != null -> Act.RETELL
+                    it.first > 0 || Retellings.asked(it.round) != null || GuideStories.holds(it.round) -> Act.RETELL
                     it.round.startsWith("tell-") -> Act.TELL
                     it.round.isNotEmpty() -> Act.LIFE
                     else -> null
@@ -261,6 +262,7 @@ object Guide {
             Triple(k, (if (k in past) minOf(today - past.getValue(k), 60) / 60f else 0.6f) + (if (on) 0.5f else 0f) + (if (mine) 0.4f else 0f) + (if (local) 1.0f else 0f) + frameBoost + 0.2f * luck(k, today), if (on && !first) Cause.THEME else if (mine && !first) Cause.UNIT else Cause.KIND)
         }.maxByOrNull { it.second }?.let { (k, s, c) -> weigh(Item(kind, k, c), s) }
 
+        val ready = Plots.ready(store, ::cool)?.let { "story:$it" }?.takeIf { k -> content.allStories.any { "story:${it.id}" == k } }
         val out = have.toMutableList(); var time = have.sumOf { if (it.kind == Act.LISTEN) 0 else minutes(content, library, store, it) }
         fun candidates() = buildList {
             // ---- Recall (Phase 2+, or Phase 1 only if prior cards are already due)
@@ -409,7 +411,8 @@ object Guide {
             // ---- Stories and tales (Phase 2+)
             if (listenPhase >= 2 && (!first || listenPhase >= 3)) {
                 val pool = content.allStories.filter { Curriculum.storyPhase(it, content.common, content.metadata) <= listenPhase && spec in Curriculum.storyRegister(it, content.metadata) }
-                best(Act.STORY, pool.map { "story:${it.id}" })?.let(::add)
+                // Once its plot is known, a story is due. Until then it waits.
+                if (ready != null) add(weigh(Item(Act.STORY, ready), 3f)) else best(Act.STORY, pool.filter { !Plots.holds(it.id, store) }.map { "story:${it.id}" })?.let(::add)
             }
 
             // ---- Dialogues (Phase 3+, speakPhase >= 3, not listenOnly)
@@ -497,8 +500,8 @@ object Guide {
         // Least recently seen goes first. Saying, hearing and reading take turns as wholes, and then the kinds within them; in the Library each format is its own turn.
         fun next(of: List<Choice>): Choice? = of.filter { c -> out.none { turn(it.kind) == turn(c.item.kind) } }.ifEmpty { of }
             .maxWithOrNull(compareBy<Choice> { if (it.item.kind.stage == Stage.USE) since(it.item.kind).toFloat() else due(it.item.kind) }.thenBy { if (it.item.kind.stage == Stage.USE) luck(turn(it.item.kind), today) else 0f }.thenBy { due(it.item.kind) }.thenBy { it.score + 2 * luck(turn(it.item.kind) + it.item.kind, today) })
-        /** What can't wait: a second listen asked for today, a story due again. */
-        fun urgent(c: Choice) = c.item.cause == Cause.ASKED || c.item.kind == Act.RETELL || (c.item.kind == Act.LIFE && c.score > 8)
+        /** What can't wait: a second listen asked for today, a story due again, or one whose plot is known by now. */
+        fun urgent(c: Choice) = c.item.cause == Cause.ASKED || c.item.key == ready || c.item.kind == Act.RETELL || (c.item.kind == Act.LIFE && c.score > 8)
         fun pick(step: Stage): Choice? {
             val of = all.filter { it.item.kind.stage == step }
             of.filter(::urgent).maxByOrNull { it.score }?.let { return it }
@@ -557,6 +560,11 @@ object Guide {
                 val c = pick(step)?.takeIf { time + cost(it) <= room + SLACK }
                 if (c == null) missed++ else { take(c); missed = 0 }
                 step = if (step == Stage.TAKE_IN && !pictures) Stage.USE else Stage.TAKE_IN
+            }
+            // A few lines of a story's plot take a minute and are no practice, so they take nobody's place.
+            if (out.none { it.kind == Act.PLOT }) {
+                val pool = Plots.stories(content).filter { Curriculum.storyPhase(it, content.common, content.metadata) <= listenPhase && spec in Curriculum.storyRegister(it, content.metadata) }
+                Plots.next(pool, store, listenPhase == 3 && activeDays >= 3, ::cool)?.let { out += Item(Act.PLOT, it) }
             }
         }
         val said = if (theme != null) out else out.map { if (it.cause == Cause.THEME) it.copy(cause = Cause.KIND) else it }

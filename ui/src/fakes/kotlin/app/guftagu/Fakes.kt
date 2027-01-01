@@ -23,6 +23,11 @@ internal class FakePhone(override val reminds: Set<Nudge> = Nudge.entries.toSet(
     override var appSettings: (() -> Unit)? = null
     override var sayFirst: SayFirst? = null
     override fun remind() { reminded++ }
+    /** The photos the learner picks next, or none on a phone that can't add any, and the copies deleted since. */
+    var picked: List<String>? = null; val droppedPhotos = mutableListOf<String>()
+    override val canAddPhotos: Boolean get() = picked != null
+    @Composable override fun photoPicker(room: Int, done: (List<String>, Boolean) -> Unit): () -> Unit = { done(picked.orEmpty(), false) }
+    override fun dropPhotos(names: Collection<String>) { droppedPhotos += names }
     override var canLinkCloudBackup = false
     var cloudName by mutableStateOf<String?>(null)
     var cloudDay by mutableLongStateOf(0L)

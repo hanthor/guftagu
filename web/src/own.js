@@ -8,6 +8,8 @@ import more from './more.js'
 import listening from './play.js'
 import questioning from './questions.js'
 import heardFirst from './unseen.js'
+import guideStories from './theirs.js'
+import plotting from './plots.js'
 import charades from './acting.js'
 import grouping from './groups.js'
 import following from './news.js'
@@ -16,11 +18,13 @@ import asks from './asks.js'
 import beside from './sentences.js'
 import discussing from './discuss.js'
 import lookingBack from './lookback.js'
+import * as photo from './photos.js'
 import passing from './passon.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js). */
 export default function pages(kit) {
   const { tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush } = kit
+  const shown = kit.image; kit.image = p => p.startsWith('mine/') ? photo.address(p) : shown(p)
   const own = () => kit.web().mine, at = () => new URLSearchParams(location.search)
   const FAILED = k("The microphone didn't start. Allow it in the browser's settings and try again."), NOTHING = k('Nothing was recorded this time.'), FULL = k("This browser couldn't keep the recording. Private windows don't, and there may be no room left.")
   // Whatever else is read or played here ends a recording that is playing.
@@ -43,13 +47,19 @@ export default function pages(kit) {
   // ---- Telling something, and listening back.
   /** Has here the texts that what was told is about: an everyday event, or something told to a helper. */
   async function texts(more = '') {
-    const all = [more, ...own().rounds()], { load } = kit, need = [all.some(r => r.startsWith('event-')) && [load.interviews, load.roles, load.knownPlots], all.some(r => r.startsWith('tale-')) && [load.stories, load.bridge, load.tales, load.stretch, load.turns], all.some(r => r.startsWith('form-')) && [load.real], all.some(r => r.startsWith('past:')) && [load.sittings]].flat().filter(Boolean)
+    const all = [more, ...own().rounds()], { load } = kit, need = [all.some(r => r.startsWith('event-')) && [load.interviews, load.roles, load.shared, load.knownPlots], all.some(r => r.startsWith('tale-')) && [load.stories, load.bridge, load.tales, load.stretch, load.turns], all.some(r => r.startsWith('form-')) && [load.real], all.some(r => r.startsWith('past:')) && [load.sittings]].flat().filter(Boolean)
     await Promise.all(need.map(f => f())).catch(() => {})
   }
   const talking = on => document.querySelector('main')?.classList.toggle('talking', on)
+  /** The drawing of the guide's story [id], to tell it from, or null if it's gone. */
+  async function sheet(id) {
+    try { const mod = await kit.sketches(), row = (await mod.listSketches()).find(r => r.id === id); if (!row) return null
+      const canvas = h('canvas', { class: 'sketch-canvas', width: '640', height: '480', role: 'img', 'aria-label': tr('Story sketch') }); mod.renderSketchCanvas(canvas, row.sketch); return canvas } catch { return null }
+  }
   async function tell() {
     const mine = location.href; await texts(at().get('q') || ''); if (mine !== location.href) return
-    const q = at(), a = own().ask(q.get('q') || '', +q.get('again') || 0); if (!a) return lost()
+    const q = at(), a = own().ask(q.get('q') || '', +q.get('again') || 0); if (!a) return lost(); await photo.ready(a.pages).catch(() => {}); if (mine !== location.href) return
+    const their = a.round.startsWith('theirs:'), drawn = their && await sheet(a.round.slice(7)); if (mine !== location.href) return
     const signal = kit.signal(), [time] = timed(), count = h('p', { class: 'clock', role: 'timer' }, '0:00'), problem = h('p', { class: 'hide', role: 'alert' }); let rec = null, busy = false
     const main = button(tr('Start talking'), () => rec ? rec.stop() : start(), 'main', 'mic')
     const wrong = t => { problem.textContent = tr(t); problem.classList.remove('hide') }
@@ -64,8 +74,8 @@ export default function pages(kit) {
       if (!signal.aborted) go(`/told?n=${own().told(take.seconds, a.round, a.topic, a.first)}`, true)
     }
     kit.leave(time)
-    page({ title: a.title, back: a.life ? '/life' : a.round.startsWith('event-') ? `/events?n=${a.round.slice(6)}` : a.round.startsWith('form-') ? '/forms' : a.pages.length ? '/pictures' : a.round.startsWith('tale-') ? `/tales?n=${a.round.split('-')[1]}` : a.round ? '/topics' : '/', bottom: main },
-      h('div', { class: 'look part' }, h('div', { class: 'panel soft' }, scripts(a.line, { big: true }), speak(a.line)), a.pages.length > 0 && h('div', { class: 'whiches' }, a.pages.map((p, i) => h('div', { class: 'which' }, h('img', { src: kit.image(p), alt: tr('Picture %d', i + 1), class: 'leaf' })))), count, problem),
+    page({ title: a.title, back: a.life ? '/life' : a.round.startsWith('event-') ? `/events?n=${a.round.slice(6)}` : their ? `/theirs?n=${a.round.slice(7)}` : a.round.startsWith('form-') ? '/forms' : a.pages.length ? '/pictures' : a.round.startsWith('tale-') ? `/tales?n=${a.round.split('-')[1]}` : a.round ? '/topics' : '/', bottom: main },
+      h('div', { class: 'look part' }, h('div', { class: 'panel soft' }, scripts(a.line, { big: true }), speak(a.line)), a.pages.length > 0 && h('div', { class: 'whiches' }, a.pages.map((p, i) => h('div', { class: 'which' }, h('img', { src: kit.image(p), alt: tr('Picture %d', i + 1), class: 'leaf' })))), drawn, count, problem), their && quiet('It happened to your guide, so say “they”, not “I”.'),
       a.last ? quiet('Last time you talked for %s. Tell it again, as if to someone new.', a.last) : a.long ? quiet("Take five or ten minutes, or up to fifteen. If you don't know a word, say it another way, or say it in English and go on.") : quiet("A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on."),
       a.fixes.length > 0 && h('div', { class: 'panel soft' }, h('h3', {}, tr('This time, say it like this')), meant(a.fixes, signal)),
       a.words.length > 0 && [h('h3', {}, tr('Your words, if they fit')), chips(a.words)],
@@ -352,5 +362,5 @@ export default function pages(kit) {
   }
 
   const sitting = helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, FAILED, NOTHING, FULL })
-  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...following(kit, { at, entry, list, typed, surely, own, PRIVATE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
+  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...following(kit, { at, entry, list, typed, surely, own, PRIVATE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...guideStories(kit, { own, at, play, entry, list, surely, says }), ...plotting(kit, { at, entry, list }), ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
 }

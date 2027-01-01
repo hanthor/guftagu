@@ -1,6 +1,7 @@
 package app.guftagu
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
@@ -13,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import kotlin.random.Random
@@ -80,10 +82,12 @@ internal fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibra
     val run = s.event(g.id)
     val next = env.next(g)
     val there = env.privateLibrary.story(run.story) != null
-    val go: (@Composable ColumnScope.() -> Unit)? = if (next == null) null else { { Primary(Lists.step(g.list ?: ListKind.EVENTS, next).label) { open("${Events.STEP}:${g.id}:${next.ordinal}") } } }
+    // A day together has to happen first.
+    val before = g.list == ListKind.DAYS && !Shared.over(run)
+    val go: (@Composable ColumnScope.() -> Unit)? = if (next == null) null else if (before) { { Primary("We've done it") { s.event(g.id) { it.copy(lived = true) } } } } else { { Primary(Lists.step(g.list ?: ListKind.EVENTS, next).label) { open("${Events.STEP}:${g.id}:${next.ordinal}") } } }
     Page(env.gist(g.line), env, bottom = go) {
         val kind = g.list ?: ListKind.EVENTS
-        if (!Lists.own(g.id)) Panel(color = MaterialTheme.colorScheme.primaryContainer) { Scripts(g.line, s.settings); Listen(env, g.line) }
+        if (!Lists.plain(g.line)) Panel(color = MaterialTheme.colorScheme.primaryContainer) { Scripts(g.line, s.settings); Listen(env, g.line) }
         Lists.cards(s.ideas[g.id]).takeIf { it.isNotEmpty() }?.let { play -> OutlinedButton({ open("${RolePlay.KIND}:$play") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Act it out with the cards first")) } }
         if (kind == ListKind.EVENTS) FilterChip(run.lived, { s.event(g.id) { it.copy(lived = !run.lived) } }, { Text(tr("I've done this myself")) })
         if (kind == ListKind.EVENTS && !run.lived) Quiet("It's much easier to follow when you've been through it. If you haven't yet, go and do it first, or choose another.")
@@ -91,19 +95,21 @@ internal fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibra
             FilterChip(run.lived, { s.event(g.id) { it.copy(lived = !run.lived) } }, { Text(tr(Familiar.lived(kind))) })
             if (!run.lived) Quiet(Familiar.notYet(kind))
         }
+        if (kind == ListKind.DAYS) SharedDay(env, g, before, open)
         EventStep.entries.filter { it >= kind.first }.forEach { st ->
             val over = st.ordinal < (next?.ordinal ?: EventStep.entries.size)
             // Without a recording there's nothing to go back to in the steps that work on it.
             val empty = !there && (st == EventStep.CLEAR || st == EventStep.WORDS)
-            Panel(onClick = if (st == next || over && !empty) ({ open("${Events.STEP}:${g.id}:${st.ordinal}") }) else null) {
+            Panel(onClick = if (!before && (st == next || over && !empty)) ({ open("${Events.STEP}:${g.id}:${st.ordinal}") }) else null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("${st.ordinal - kind.first.ordinal + 1}", Modifier.padding(end = 16.dp), style = MaterialTheme.typography.titleLarge, color = if (st == next) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("${st.ordinal - kind.first.ordinal + if (kind == ListKind.DAYS) 2 else 1}", Modifier.padding(end = 16.dp), style = MaterialTheme.typography.titleLarge, color = if (st == next && !before) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                     Column(Modifier.weight(1f)) { val say = Lists.step(kind, st); Text(tr(say.label), style = MaterialTheme.typography.titleMedium); Quiet(say.sub) }
                     if (over && !empty) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.padding(start = 12.dp).size(20.dp), MaterialTheme.colorScheme.secondary)
                 }
             }
         }
         if (kind == ListKind.PLACES) OutlinedButton({ open("sketch:${Sketches.PLACE}") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Draw a map of it together")) }
+        if (before) return@Page
         if (there && (next == null || next > EventStep.CLEAR)) Quiet("The recording is on your listening shelf now.")
         else Quiet("You can stop after any step and go on another day.")
     }
@@ -115,7 +121,7 @@ internal fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibra
     val next = env.next(g)
     val story = env.privateLibrary.story(s.event(g.id).story)
     // Only as far as they have got.
-    val early = next != null && step > next
+    val early = next != null && step > next || g.list == ListKind.DAYS && !Shared.over(s.event(g.id))
     val over: () -> Unit = { s.event(g.id) { it.copy(done = maxOf(it.done, step.ordinal + 1)) }; env.back() }
     when {
         early || story == null && (step == EventStep.CLEAR || step == EventStep.WORDS) -> EventScreen(env, g, open)
@@ -161,6 +167,7 @@ internal fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibra
     val kind = g.list ?: ListKind.EVENTS; val words = Lists.words(kind)
     Page(Lists.step(kind, EventStep.LIST).label, env, bottom = { Primary("That's the short version", enabled = cues.size >= Events.FEWEST, onClick = over) }) {
         Say(env, Events.ask(g))
+        DayPictures(env, g)
         Quiet(words.put)
         cues.forEachIndexed { i, c -> Cue(i + 1, c) { s.event(g.id) { it.copy(cues = it.cues.filterIndexed { n, _ -> n != i }) } } }
         AddField(words.next, "cue") { t -> s.event(g.id) { it.copy(cues = Events.put(it.cues, it.cues.size, t)) } }
@@ -177,7 +184,7 @@ internal fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibra
     Page(Lists.step(kind, EventStep.EXPAND).label, env, bottom = { Primary("Nothing is missing now", enabled = cues.size >= Events.FEWEST, onClick = over) }) {
         Quiet(words.gaps)
         // Beside the list on a tablet, where they stay in sight as it grows.
-        Look(1f) { Doing(env, g); OneOf(env, Lists.between(g)) }
+        Look(1f) { Doing(env, g); DayPictures(env, g, ask = false); OneOf(env, (if (env.photos.of(g.id).isEmpty()) emptyList() else Shared.asks) + Lists.between(g)) }
         for (i in 0..cues.size) {
             if (cues.size < Events.MOST) {
                 if (at.coerceAtMost(cues.size) == i) key("add") { AddField(words.missing, "cue") { t -> s.event(g.id) { it.copy(cues = Events.put(it.cues, i, t)) }; at = i + 1 } }
@@ -202,14 +209,14 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
     val s = env.store
     RecordHelper(env, EventStep.RECORD.label, if (env.settings.showUr && !env.settings.hindiFirst) g.line.ur else g.line.hi, Lists.whole(g.list ?: ListKind.EVENTS),
         Lists.words(g.list ?: ListKind.EVENTS).record,
-        s.event(g.id).cues, { s.event(g.id) { it.copy(done = maxOf(it.done, EventStep.TELL.ordinal)) }; env.back() }, more = { Doing(env, g) }) { kept ->
+        s.event(g.id).cues, { s.event(g.id) { it.copy(done = maxOf(it.done, EventStep.TELL.ordinal)) }; env.back() }, more = { Doing(env, g) }, photos = if (Shared.day(g)) env.photos.of(g.id) else emptyList()) { kept ->
         // A new recording has to be cleared up from the start.
         s.event(g.id) { it.copy(story = kept.id, done = EventStep.RECORD.ordinal + 1) }; env.back()
     }
 }
 
-/** A helper tells something from beginning to end, and it is kept as [title] on this phone. [ask] is what to say to them, [cues] are the steps they go through, if any. [without] is for a phone that can't record. [more] is shown below that, while recording too. */
-@Composable internal fun RecordHelper(env: Env, page: String, title: String, ask: Line, how: String, cues: List<String>, without: () -> Unit, more: @Composable () -> Unit = {}, keep: (PrivateStory) -> Unit) {
+/** A helper tells something from beginning to end, and it is kept as [title] on this phone. [ask] is what to say to them, [cues] are the steps they go through, if any. [without] is for a phone that can't record. [more] is shown below that, while recording too. With [photos] of it, they go from one to the next instead, and the recording knows when. */
+@Composable internal fun RecordHelper(env: Env, page: String, title: String, ask: Line, how: String, cues: List<String>, without: () -> Unit, more: @Composable () -> Unit = {}, photos: List<String> = emptyList(), keep: (PrivateStory) -> Unit) {
     val lib = env.privateLibrary
     val recorder = env.storyRecorder
     var staged by remember { mutableStateOf<AudioImport?>(null) }
@@ -220,7 +227,7 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
     val script = if (env.settings.showUr && !env.settings.hindiFirst) "ur" else "hi"
     env.phone.StayAwake(recorder.recording)
     DisposableEffect(Unit) { onDispose { env.clips.stop(); if (recorder.recording) recorder.cancel() } }
-    fun story(a: AudioImport) = PrivateStory(PrivateStory.newId(now(), hex()), title, speaker.trim().ifEmpty { "Guide" }, StorySource.NURTURER, a.stagedPath, a.ext, a.seconds.coerceAtLeast(1f), now(), script, Events.pieces(starts, a.seconds))
+    fun story(a: AudioImport) = PrivateStory(PrivateStory.newId(now(), hex()), title, speaker.trim().ifEmpty { "Guide" }, StorySource.NURTURER, a.stagedPath, a.ext, a.seconds.coerceAtLeast(1f), now(), script, Events.pieces(starts, a.seconds), photos = Shared.shown(photos, starts))
     val preview = remember(staged) { staged?.let { story(it).toClip() } }
 
     Page(page, env, bottom = {
@@ -228,7 +235,7 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
         when {
             !recorder.available -> Primary("Go on without a recording") { without() }
             recorder.recording -> {
-                if (starts.size < cues.lastIndex) OutlinedButton({ starts += recorder.elapsedSeconds }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Next step")) }
+                if (starts.size < (if (photos.isEmpty()) cues else photos).lastIndex) OutlinedButton({ starts += recorder.elapsedSeconds }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr(if (photos.isEmpty()) "Next step" else "Next photo")) }
                 Primary("Stop recording", Icons.Filled.Stop) { recorder.stop { r -> r.onSuccess { staged = it; problem = null }.onFailure { problem = "Nothing was recorded. Try again, and check that no other app is using the microphone." } } }
             }
             else -> {
@@ -242,19 +249,25 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
         if (!recorder.available) Quiet("Recording isn't available on this device.")
         if (recorder.recording) {
             Text(tr("Recording…") + " " + clock(recorder.elapsedSeconds), style = MaterialTheme.typography.titleLarge)
-            if (cues.size > 1) Quiet("Tap Next step as your guide goes on to it. Then you can listen a piece at a time.")
+            if (photos.size > 1) Quiet("Tap Next photo when your guide goes on to it. Then the photos can follow their voice.")
+            else if (photos.isEmpty() && cues.size > 1) Quiet("Tap Next step as your guide goes on to it. Then you can listen a piece at a time.")
         } else {
             Say(env, ask)
             Quiet(how)
         }
         problem?.let { Quiet(it) }
+        if (photos.isNotEmpty() && (recorder.recording || staged == null)) Look(1f) {
+            val n = if (recorder.recording) starts.size else 0
+            MarkedPage(env, photos[n], emptyList(), tr("Photo %d", n + 1))
+            if (photos.size > 1) Text(tr("Photo %d of %d", n + 1, photos.size), style = MaterialTheme.typography.titleMedium)
+        }
         if (preview != null && !recorder.recording) {
             PlayBar(env, preview)
             OutlinedTextField(speaker, { speaker = it.take(40) }, Modifier.fillMaxWidth(), textStyle = freeText(), label = { Text(tr("Who is speaking?")) }, singleLine = true)
         }
         more()
         cues.forEachIndexed { i, c ->
-            if (recorder.recording && i == starts.size) Panel(color = MaterialTheme.colorScheme.secondaryContainer) { Cue(i + 1, c) } else Cue(i + 1, c)
+            if (recorder.recording && photos.isEmpty() && i == starts.size) Panel(color = MaterialTheme.colorScheme.secondaryContainer) { Cue(i + 1, c) } else Cue(i + 1, c)
         }
         Quiet("The recording stays on this phone until you delete it.")
     }
@@ -271,8 +284,10 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
         Panel { Text(tr("The whole recording"), style = MaterialTheme.typography.titleMedium); PlayBar(env, clip, alone = false) }
         OneOf(env, ask)
         // The cues say what a piece is about only if there is one for each.
-        val named = run.cues.size == clip.segments.size
+        val named = story.photos.isEmpty() && run.cues.size == clip.segments.size
+        val shown = Shared.still(story.photos, env.photos.of(g.id))
         if (clip.segments.size > 1) clip.segments.forEachIndexed { i, seg -> Panel {
+            Shared.of(shown, seg.start)?.let { Photo(env, it, Modifier.fillMaxWidth().widthIn(max = 420.dp).aspectRatio(1.5f).clip(RoundedCornerShape(14.dp)), tr("Photo %d", i + 1)) }
             if (named) Cue(i + 1, run.cues[i]) else Text(tr("Part %d of %d", i + 1, clip.segments.size), style = MaterialTheme.typography.titleMedium)
             PlayBar(env, clip, seg.start, seg.end, alone = false)
         } }

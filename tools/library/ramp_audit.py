@@ -238,9 +238,9 @@ ARCHETYPES = [
         'phase': 3,
         'subphase': '3B',
         'target_modes': ['solo_input'],
-        'status': 'partial',
-        'built_in': 'stories.txt (9), Pratham tales.txt (22), watch.txt P3 (112 videos)',
-        'gap_note': 'Add optional multi-day English plot-preview mode before first audio listen so unfamiliar local stories act as true shared stories.',
+        'status': 'built',
+        'built_in': 'stories.txt (9), tales.txt (30), watch.txt P3 (112 videos), core/src/texts/plots.txt (39 plots)',
+        'gap_note': '',
     },
     {
         'id': 'expository_and_speed_3c',
