@@ -67,12 +67,12 @@ class MarketScreensTest {
         while (!shows("You understood", part = true)) { assertTrue(steps++ < 60)
             val last = heard.flatten()
             when {
-                shows(Ask.SAY.label) -> { val n = heard.size; assertFalse(can("Listen"), "the words aren't given away"); tap("I've said it"); assertEquals(n + 1, heard.size); tap("Next") }
-                shows(Ask.HEAR.label) -> tap("Next")
-                shows(Ask.THING.label) -> { val pictures = (1..4).filter { can("Picture $it") }; assertEquals(4, pictures.size); var k = 1; while (shows(Ask.THING.label)) tap("Picture ${k++}") }
-                shows(Ask.PAY.label) -> { pay(numbers(text("Price: ")).single()); tap("Hand it over") }
-                shows(Ask.GIVE.label) -> { val (given, price) = numbers(text("They give you")); count(given - price); tap("Hand it over") }
-                shows(Ask.COUNT.label) -> { val (given, price) = numbers(text("You gave")); val back = Money.PIECES.sumOf { p -> p * ui.onAllNodes(hasContentDescription("$p")).fetchSemanticsNodes().size }; tap(if (back == given - price) "Yes" else "No"); assertFalse(shows("So it was right.")) }
+                shows(TradeAsk.SAY.label) -> { val n = heard.size; assertFalse(can("Listen"), "the words aren't given away"); tap("I've said it"); assertEquals(n + 1, heard.size); tap("Next") }
+                shows(TradeAsk.HEAR.label) -> tap("Next")
+                shows(TradeAsk.THING.label) -> { val pictures = (1..4).filter { can("Picture $it") }; assertEquals(4, pictures.size); var k = 1; while (shows(TradeAsk.THING.label)) tap("Picture ${k++}") }
+                shows(TradeAsk.PAY.label) -> { pay(numbers(text("Price: ")).single()); tap("Hand it over") }
+                shows(TradeAsk.GIVE.label) -> { val (given, price) = numbers(text("They give you")); count(given - price); tap("Hand it over") }
+                shows(TradeAsk.COUNT.label) -> { val (given, price) = numbers(text("You gave")); val back = Money.PIECES.sumOf { p -> p * ui.onAllNodes(hasContentDescription("$p")).fetchSemanticsNodes().size }; tap(if (back == given - price) "Yes" else "No"); assertFalse(shows("So it was right.")) }
                 // The number that was said last, or if none was, the one agreed to.
                 else -> { val prices = (5..1000 step 5).filter { can("$it") }; assertEquals(4, prices.size)
                     val said = last.reversed().firstNotNullOfOrNull { l -> prices.filter { market.number(it).hi in l.hi }.maxByOrNull { market.number(it).hi.length } }; assertNotNull(said, "$last"); tap("$said") }
@@ -89,8 +89,8 @@ class MarketScreensTest {
     @Test fun theNextWayLeadsAndASlipCanBePutRight() {
         store.finish("market:buy:ear"); open("part:ear"); go(Market.KEY); assertEquals(2, ui.onAllNodesWithText("Sell, by ear").fetchSemanticsNodes().size)
         tap("Sell, by ear", 1); var slips = 0
-        for (i in 1..4) if (shows(Ask.THING.label)) { val n = heard.size; tap("Picture $i"); if (shows(Ask.THING.label)) { slips++; assertTrue(shows("Not that one. Listen once more.")); assertEquals(n + 1, heard.size); assertFalse(can("Picture $i")) } }
-        assertTrue(shows(Ask.OFFER.label)); assertTrue(slips in 0..3)
+        for (i in 1..4) if (shows(TradeAsk.THING.label)) { val n = heard.size; tap("Picture $i"); if (shows(TradeAsk.THING.label)) { slips++; assertTrue(shows("Not that one. Listen once more.")); assertEquals(n + 1, heard.size); assertFalse(can("Picture $i")) } }
+        assertTrue(shows(TradeAsk.OFFER.label)); assertTrue(slips in 0..3)
     }
 
     @Test fun twoPeopleTakeBothParts() {
