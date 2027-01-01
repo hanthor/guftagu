@@ -84,7 +84,7 @@ internal fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibra
     Page(env.gist(g.line), env, bottom = go) {
         val kind = g.list ?: ListKind.EVENTS
         if (!Lists.own(g.id)) Panel(color = MaterialTheme.colorScheme.primaryContainer) { Scripts(g.line, s.settings); Listen(env, g.line) }
-        s.ideas[g.id]?.play?.takeIf { it.isNotEmpty() }?.let { play -> OutlinedButton({ open("${RolePlay.KIND}:$play") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Act it out with the cards first")) } }
+        Lists.cards(s.ideas[g.id]).takeIf { it.isNotEmpty() }?.let { play -> OutlinedButton({ open("${RolePlay.KIND}:$play") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Act it out with the cards first")) } }
         if (kind == ListKind.EVENTS) FilterChip(run.lived, { s.event(g.id) { it.copy(lived = !run.lived) } }, { Text(tr("I've done this myself")) })
         if (kind == ListKind.EVENTS && !run.lived) Quiet("It's much easier to follow when you've been through it. If you haven't yet, go and do it first, or choose another.")
         if (g.spot != null) {

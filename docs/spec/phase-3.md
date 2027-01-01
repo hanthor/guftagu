@@ -146,11 +146,10 @@ Explanations are harder than stories, unless the subject is yours.
 ### P3-14 · Films, books and news in short
 - Must: a guide is asked for the plot of a film or book both know, and it's recorded and cleared up.
 - Must: steps for following one news story over several days, with links to news in Hindi and Urdu.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P3-09
-- Have: app/src/main/assets/languages/ur/shows.txt
-- Gap: Programmes to listen to, but nothing yet for plots or for news.
+- Have: core/src/commonMain/kotlin/app/guftagu/Lists.kt#PLOTS, core/src/texts/plots.txt, core/src/commonMain/kotlin/app/guftagu/News.kt, core/src/texts/news.txt, docs/news-links.md, ui/src/commonMain/kotlin/app/guftagu/NewsScreen.kt, web/src/news.js
 - Source: Phase 3 guide, 3C
 
 ### P3-15 · The same story told to a friend

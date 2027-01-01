@@ -46,6 +46,8 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **Something to read** (Library): fifty-four short texts for adults in both scripts, in five steps from a notice about a broken lift to newspaper Hindi and literary Urdu: letters, jokes, recipes, stories, old tales, history, science and news. A tap on any word looks it up, and it can be kept; the English of a paragraph shows only when asked for. All of them are our own, apart from three old couplets. [Where they come from, how they are graded, and what is unchecked](docs/graded-reading.md).
 
+**Follow a news story** (Practise, Speaking): one story in the news for several days, with three things to do each day, words that come up in such stories, and twelve places to hear or read the news in Hindi and Urdu. [When each link was looked at](docs/news-links.md).
+
 **One thing, four ways** (Practise, Speaking): twelve things to get said, each to a child, a close friend, an elder and an official. You hear the four, work out who is listening, compare them, and say it to each yourself. Below them are the recordings by setting: at a shop, at school, at the doctor's, at work, at an office, among friends, or answering an interviewer. A recording is marked only when its own words, or the question that comes with it, show where it is.
 
 **Your listening shelf:** what you've finished, from first picture packs to long recordings, plays one after another while you walk or cook, recent ones most. It goes on with the phone locked, with pause and skip on the lock screen. On iPhone this hasn't been tried on a real phone yet.
