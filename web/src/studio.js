@@ -249,7 +249,7 @@ export async function studioPage({ tr, quiet, page, button, link, chip, web, her
 
   /** The button that deletes a recording. Talks about it have pieces of it in them, so where there are any it asks whether they go too. */
   function removing(id) {
-    const box = h('div', { class: 'play' }), gone = async all => { for (const x of [...all ? web.mine.talksWith(id) : [], id]) await deleteStory(x); drawStories() }
+    const box = h('div', { class: 'play' }), gone = async all => { for (const x of [...all ? web.mine.talksWith(id) : [], id]) { await deleteStory(x); web.mine.passForget(x) } drawStories() }
     const still = () => box.replaceChildren(button(tr('Delete story'), () => web.mine.talksWith(id).length ? box.replaceChildren(h('div', { class: 'panel' }, h('p', {}, tr('Pieces of it can still be heard in the talks you recorded about it.')), h('div', { class: 'row' }, button(tr('Delete the talks too'), () => gone(true), 'danger'), button(tr('Delete only this'), () => gone(false), 'danger'), button(tr('Cancel'), still)))) : gone(false), 'danger'))
     still(); return box
   }

@@ -5219,6 +5219,80 @@ A letter | ایک خط | एक ख़त
 The bicycle basket | سائیکل کی ٹوکری | साइकिल की टोकरी
 Two red bags | دو لال بیگ | दो लाल बैग
 Look at the pictures and tell what happened, in your own words. | تصویریں دیکھیے اور بتائیے کہ کیا ہوا، اپنے لفظوں میں۔ | तस्वीरें देखिए और बताइए कि क्या हुआ, अपने शब्दों में।
+Something to read | پڑھنے کو کچھ | पढ़ने को कुछ
+Letters, stories, news and jokes, from easy to hard | خط، کہانیاں، خبریں اور لطیفے، آسان سے مشکل تک | ख़त, कहानियाँ, ख़बरें और लतीफ़े, आसान से मुश्किल तक
+For grown-ups, from easy to hard | بڑوں کے لیے، آسان سے مشکل تک | बड़ों के लिए, आसान से मुश्किल तक
+Letters, notices, jokes, stories and news for grown-ups. Read whatever you like, in any order, and as much as you like. | بڑوں کے لیے خط، اطلاعات، لطیفے، کہانیاں اور خبریں۔ جو چاہیں، جس ترتیب سے چاہیں، اور جتنا چاہیں پڑھیے۔ | बड़ों के लिए ख़त, सूचनाएँ, लतीफ़े, कहानियाँ और ख़बरें। जो चाहें, जिस क्रम से चाहें, और जितना चाहें पढ़िए।
+When nearly every word is easy, reading teaches you the rest. If you have to look up every line, take something easier. | جب تقریباً ہر لفظ آسان ہو تو باقی لفظ پڑھنے سے خود آ جاتے ہیں۔ اگر ہر سطر میں لفظ دیکھنا پڑے تو کچھ آسان پڑھیے۔ | जब लगभग हर शब्द आसान हो तो बाक़ी शब्द पढ़ने से ख़ुद आ जाते हैं। अगर हर पंक्ति में शब्द देखना पड़े तो कुछ आसान पढ़िए।
+We wrote these ourselves, and the people in them are made up, apart from those known from history. No native speaker has checked them yet: if something reads oddly, send us feedback from its page. | یہ سب ہم نے خود لکھا ہے، اور تاریخی شخصیتوں کے سوا ان میں سب لوگ فرضی ہیں۔ ابھی کسی اہلِ زبان نے اسے جانچا نہیں: کچھ عجیب لگے تو اسی صفحے سے ہمیں بتائیے۔ | यह सब हमने ख़ुद लिखा है, और ऐतिहासिक हस्तियों के सिवा इनमें सब लोग काल्पनिक हैं। अभी किसी मातृभाषी ने इसे जाँचा नहीं: कुछ अजीब लगे तो उसी पन्ने से हमें बताइए।
+1. A few short lines | 1. چند چھوٹی سطریں | 1. कुछ छोटी पंक्तियाँ
+Notes, notices and messages, in the plainest words | پرچیاں، اطلاعات اور پیغام، بالکل سادہ لفظوں میں | पर्चियाँ, सूचनाएँ और संदेश, बिल्कुल सादे शब्दों में
+2. A short page | 2. ایک چھوٹا صفحہ | 2. एक छोटा पन्ना
+Everyday things, told simply | روزمرہ کی باتیں، سادہ انداز میں | रोज़मर्रा की बातें, सादे ढंग से
+3. A longer page | 3. ذرا لمبا صفحہ | 3. ज़रा लंबा पन्ना
+More to say, and now and then a word you'll want to look up | کہنے کو زیادہ، اور کہیں کہیں کوئی لفظ جسے آپ دیکھنا چاہیں گے | कहने को ज़्यादा, और कहीं-कहीं कोई शब्द जिसे आप देखना चाहेंगे
+4. For a quiet evening | 4. فرصت کی شام کے لیے | 4. फ़ुरसत की शाम के लिए
+Stories, history and opinions in fuller sentences | کہانیاں، تاریخ اور رائے، ذرا بھرے ہوئے جملوں میں | कहानियाँ, इतिहास और राय, ज़रा भरे हुए वाक्यों में
+5. As it is written | 5. جیسا لکھا جاتا ہے | 5. जैसा लिखा जाता है
+Newspaper Hindi, literary Urdu, and lives worth knowing | اخباری ہندی، ادبی اردو، اور جاننے کے لائق زندگیاں | अख़बारी हिंदी, साहित्यिक उर्दू, और जानने लायक़ ज़िंदगियाँ
+A notice | اطلاع | सूचना
+Messages | پیغامات | संदेश
+A recipe | پکانے کی ترکیب | पकाने की विधि
+Jokes | لطیفے | लतीफ़े
+A story | کہانی | कहानी
+An old tale | پرانی کہانی | पुरानी कहानी
+How it's done | کرنے کا طریقہ | करने का तरीक़ा
+A life | ایک زندگی | एक ज़िंदगी
+A diary | ڈائری | डायरी
+A review | تبصرہ | समीक्षा
+Science | سائنس | विज्ञान
+History | تاریخ | इतिहास
+An essay | مضمون | निबंध
+News | خبر | ख़बर
+An interview | انٹرویو | इंटरव्यू
+In formal Hindi | دفتری ہندی میں | औपचारिक हिंदी में
+In literary Urdu | ادبی اردو میں | साहित्यिक उर्दू में
+Tap any word to see what it means, and to keep it. | کسی بھی لفظ کو چھو کر اس کا مطلب دیکھیے، اور چاہیں تو اسے رکھ لیجیے۔ | किसी भी शब्द को छूकर उसका मतलब देखिए, और चाहें तो उसे रख लीजिए।
+Hide the English | انگریزی چھپائیے | अंग्रेज़ी छिपाइए
+Words you kept from it | اس میں سے رکھے ہوئے لفظ | इसमें से रखे हुए शब्द
+None this time. That's fine: reading on does more than stopping for every word. | اس بار کوئی نہیں۔ کوئی بات نہیں: ہر لفظ پر رکنے سے زیادہ فائدہ پڑھتے رہنے میں ہے۔ | इस बार कोई नहीं। कोई बात नहीं: हर शब्द पर रुकने से ज़्यादा फ़ायदा पढ़ते रहने में है।
+They come back in Recall, each with the line you read it in. | یہ ”یاد کیجیے“ میں پھر آئیں گے، ہر ایک اسی سطر کے ساتھ جس میں آپ نے اسے پڑھا۔ | ये “याद कीजिए” में फिर आएँगे, हर एक उसी पंक्ति के साथ जिसमें आपने उसे पढ़ा।
+Something easier | کچھ آسان | कुछ आसान
+More like this | ایسا ہی کچھ اور | ऐसा ही कुछ और
+Something harder | کچھ مشکل | कुछ मुश्किल
+Tell it to many people | بہت سے لوگوں کو سنائیے | बहुत से लोगों को सुनाइए
+The same story gets better with every person you tell | ایک ہی بات ہر نئے شخص کو سنانے سے بہتر ہوتی جاتی ہے | एक ही बात हर नए व्यक्ति को सुनाने से बेहतर होती जाती है
+Tell this to someone new | یہ کسی نئے شخص کو سنائیے | यह किसी नए व्यक्ति को सुनाइए
+Tell a story to a friend, then to a neighbour, then to someone at work. By the fifth person it comes easily. | کوئی بات پہلے ایک دوست کو سنائیے، پھر پڑوسی کو، پھر کام پر کسی کو۔ پانچویں شخص تک وہ آسانی سے نکلنے لگتی ہے۔ | कोई बात पहले एक दोस्त को सुनाइए, फिर पड़ोसी को, फिर काम पर किसी को। पाँचवें व्यक्ति तक वह आसानी से निकलने लगती है।
+Your own stories | آپ کی اپنی کہانیاں | आपकी अपनी कहानियाँ
+A story you'd like to tell | کوئی بات جو آپ سنانا چاہیں | कोई बात जो आप सुनाना चाहें
+Stories people told you | جو باتیں لوگوں نے آپ کو سنائیں | जो बातें लोगों ने आपको सुनाईं
+None of these is suggested until you've said that you may tell it. | جب تک آپ نہ کہیں کہ یہ سنائی جا سکتی ہے، ان میں سے کوئی تجویز نہیں کی جاتی۔ | जब तक आप न कहें कि यह सुनाई जा सकती है, इनमें से कोई सुझाई नहीं जाती।
+May you pass this on? | کیا یہ آگے سنائی جا سکتی ہے؟ | क्या यह आगे सुनाई जा सकती है?
+Private | نجی | निजी
+People who've heard it: %d | جتنے لوگ سن چکے ہیں: %d | जितने लोग सुन चुके हैं: %d
+Would they mind if others heard this? | اگر اور لوگ یہ سنیں تو کیا انھیں برا لگے گا؟ | अगर और लोग यह सुनें तो क्या उन्हें बुरा लगेगा?
+It's their story. Ask them, and if you aren't sure, keep it private. | یہ ان کی بات ہے۔ ان سے پوچھیے، اور یقین نہ ہو تو اسے نجی رکھیے۔ | यह उनकी बात है। उनसे पूछिए, और यक़ीन न हो तो इसे निजी रखिए।
+What you'll call it, with no names in it | آپ اسے کیا کہیں گے، بغیر کسی نام کے | आप इसे क्या कहेंगे, बिना किसी नाम के
+Their name is in that. Leave it out. | اس میں ان کا نام ہے۔ اسے نکال دیجیے۔ | इसमें उनका नाम है। उसे निकाल दीजिए।
+I may tell it, without names | نام لیے بغیر سنائی جا سکتی ہے | नाम लिए बिना सुनाई जा सकती है
+Keep it private | اسے نجی رکھیے | इसे निजी रखिए
+This one is private, so it's never suggested. | یہ نجی ہے، اس لیے کبھی تجویز نہیں کی جاتی۔ | यह निजी है, इसलिए कभी सुझाई नहीं जाती।
+It isn't private after all | یہ اصل میں نجی نہیں ہے | यह असल में निजी नहीं है
+Leave out names and places, and don't tell it to anyone who could guess whose it is. | نام اور جگہیں مت بتائیے، اور کسی ایسے شخص کو مت سنائیے جو سمجھ جائے کہ یہ کس کی بات ہے۔ | नाम और जगहें मत बताइए, और किसी ऐसे व्यक्ति को मत सुनाइए जो समझ जाए कि यह किसकी बात है।
+Five people have heard it, and it's really yours now. Tell it whenever you like. | پانچ لوگ یہ سن چکے ہیں، اور اب یہ سچ مچ آپ کی ہو گئی ہے۔ جب جی چاہے سنائیے۔ | पाँच लोग यह सुन चुके हैं, और अब यह सचमुच आपकी हो गई है। जब जी चाहे सुनाइए।
+To begin with | شروع میں | शुरू में
+And afterwards | اور بعد میں | और बाद में
+Who did you tell? | آپ نے کس کو سنایا؟ | आपने किसको सुनाया?
+I've told them | میں نے سنا دیا | मैंने सुना दिया
+They haven't heard it yet: | انھوں نے ابھی نہیں سنا: | इन्होंने अभी नहीं सुना:
+Yesterday | کل | कल
+Who has heard it | کس کس نے سنا ہے | किस-किसने सुना है
+Your guide heard it first. | سب سے پہلے آپ کے رہنما نے سنا۔ | सबसे पहले आपके रहनुमा ने सुना।
+Practise it with your guide | رہنما کے ساتھ اس کی مشق کیجیے | रहनुमा के साथ इसका अभ्यास कीजिए
+Tell it, and hear how they'd tell it | سنائیے، اور سنیے کہ وہ اسے کیسے سناتے ہیں | सुनाइए, और सुनिए कि वे इसे कैसे सुनाते हैं
+Hear it again first | پہلے پھر سے سنیے | पहले फिर से सुनिए
+Who has heard what stays on this device only, and out of every backup. | کس نے کیا سنا، یہ صرف اسی آلے پر رہتا ہے اور کسی بیک اپ میں نہیں جاتا۔ | किसने क्या सुना, यह सिर्फ़ इसी डिवाइस पर रहता है और किसी बैकअप में नहीं जाता।
 Join a group | کسی گروپ میں شامل ہوں | किसी ग्रुप में शामिल हों
 Find people who do what you like, and become one of them | جو آپ کو پسند ہے وہی کرنے والے ڈھونڈیے، اور ان میں شامل ہو جائیے | जो आपको पसंद है वही करनेवाले ढूँढिए, और उनमें शामिल हो जाइए
 Your groups: %d | آپ کے گروپ: %d | आपके ग्रुप: %d

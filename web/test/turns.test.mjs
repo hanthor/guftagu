@@ -16,5 +16,6 @@ test('two people make up a story, and the guide tells all of it', async t => {
   await p.tap1('Your guide tells it'); await records(p); for (let i = 0; i < 5; i++) { await p.waitForTimeout(1150); await p.tap1('Next step') } await p.shot('turns-recording', true); await p.waitForTimeout(1300); await p.tap1('Stop recording'); await p.tap1('Keep this recording')
   await p.tap1('Clear it up'); await plays(p.locator('.look')); assert.equal(await p.locator('.pieces button').count(), 6); await p.shot('turns-clear', true); await p.tap1("It's all clear now"); await p.shot('turns-done', true)
   await p.getByRole('link', { name: 'Tell all of it yourself' }).click(); await talks(p); await heading(p, 'Listen back'); await p.getByText(/^An old key: now tell the whole story yourself/).waitFor()
+  await p.goto(U + '/tales'); await p.goto(U + '/tales?kind=turns'); await p.getByRole('link', { name: /^An old key/ }).click(); await p.getByRole('link', { name: /^Now tell it to someone else/ }).click(); await p.reload(); await p.getByText('An old key').first().waitFor()
   await p.goto(U + '/path?level=3'); await p.getByRole('link', { name: /^Make up a story by turns/ }).click(); await heading(p, 'Make up a story by turns')
 })

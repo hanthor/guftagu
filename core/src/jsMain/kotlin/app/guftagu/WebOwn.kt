@@ -8,7 +8,7 @@ import kotlin.js.json
  * The sound itself is in the browser's own storage and never comes through here: [holds] only says which recordings there are.
  */
 @JsExport
-class WebOwn internal constructor(private val store: Store, private val content: Content, private val say: (String, Array<Any>) -> String) {
+class WebOwn internal constructor(private val store: Store, private val content: Content, private val people: () -> People, private val passed: () -> PassedOn, private val say: (String, Array<Any>) -> String) {
     private val set get() = store.settings
     private fun tr(en: String, vararg args: Any) = say(en, arrayOf(*args))
     private fun Line.data(): dynamic = json("ur" to ur, "hi" to hi, "ro" to ro, "en" to en, "man" to man)
@@ -302,7 +302,33 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun taleClear(id: String) { store.tales[id]?.part?.story?.takeIf { it in held }?.let { store.finish("clip:$it") }; store.part(id) { it.copy(clear = true) } }
     fun taleOn(id: String) { store.tales[id]?.let { if (Tales.goesOn(it, stories)) store.tale(Tales.goOn(it)) } }
     fun taleOver(id: String, over: Boolean) { store.tales[id]?.let { store.tale(it.copy(over = over)) } }
-    fun untale(id: String) = store.untale(id)
+    fun untale(id: String) { store.untale(id); passed().forget("tale:$id") }
+
+    // ---- The same story for one person after another.
+    private fun tellable() = PassOn.all(store, stories.filter { held[it.id]?.apart != true }, passed())
+    private fun called(t: Tellable) = if (t.theirs && t.open) t.going.name else t.tale?.let(::titled) ?: t.story!!.toClip().title
+    private fun Tellable.row(): dynamic = json("key" to key, "name" to called(this), "enough" to (people >= PassOn.PEOPLE), "sub" to
+        if (private) tr("Private") else if (undecided) tr("May you pass this on?") else if (people == 0) tr("Not told yet") else tr("People who've heard it: %d", people) + (last?.let { " · " + ago(it) } ?: ""))
+    fun passOn(): dynamic { val all = tellable(); val due = PassOn.due(all, store.day()).firstOrNull(); val rest = all - setOfNotNull(due)
+        return json("due" to due?.row(), "mine" to rest.filter { !it.theirs }.data { it.row() }, "theirs" to rest.filter { it.theirs }.data { it.row() }, "most" to Tales.LETTERS) }
+    /** Whether Today may suggest something. If so, [passToday] says what, or null, once the recordings are known. */
+    fun passTime() = PassOn.time(store) && (store.tales.isNotEmpty() || passed().all.isNotEmpty())
+    fun passToday(): dynamic = PassOn.today(tellable(), store)?.row()
+    fun passLater() = store.pass(PassOn.PAGE)
+    fun passOne(key: String): dynamic = tellable().find { it.key == key }?.let { t ->
+        json("key" to key, "name" to called(t), "private" to t.private, "undecided" to t.undecided, "theirs" to t.theirs, "enough" to (t.people >= PassOn.PEOPLE), "guided" to t.guided, "tale" to t.tale?.id,
+            "begin" to you(if (t.theirs) PassOn.THEIRS else PassOn.MINE).data(), "after" to PassOn.AFTER.data(), "others" to PassOn.others(t, people(), passed()).take(6).toTypedArray(),
+            "told" to t.going.told.withIndex().sortedByDescending { it.value.day }.data { (n, h) -> json("n" to n, "who" to h.who, "when" to ago(h.day)) }, "most" to Tales.LETTERS, "long" to Meeting.WHO)
+    }
+    private fun teller(key: String) = held[key.removePrefix("story:")]?.speaker.orEmpty()
+    fun passNames(key: String, name: String) = PassOn.names(name, teller(key))
+    fun passAllow(key: String, name: String) = passed().allow(key, name, teller(key))
+    fun passClose(key: String) = passed().close(key)
+    fun passReopen(key: String) = passed().reopen(key)
+    fun passTold(key: String, who: String, daysAgo: Int) = PassOn.told(key, who, store.day() - daysAgo, passed(), store)
+    fun passUntold(key: String, n: Int) = passed().untold(key, n)
+    /** A recording was deleted, and what was decided about it goes too. */
+    fun passForget(recording: String) = passed().forget(PassOn.key(recording))
 
     // ---- Everyday events, and the lists a pair keeps to choose from.
     private fun row(l: OnList): dynamic = json("id" to l.id, "name" to if (Lists.own(l.id)) l.guide.line.en else gist(l.guide.line), "told" to l.told, "begun" to l.begun, "list" to tr(l.kind.label), "step" to (l.next ?: l.kind.first).name, "next" to tr(Lists.step(l.kind, l.next ?: l.kind.first).label),
