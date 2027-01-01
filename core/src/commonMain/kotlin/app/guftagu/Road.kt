@@ -21,6 +21,8 @@ class RoadItem(
     internal val address get() = web
     internal val sets get() = ids
     val onWeb get() = web.isNotEmpty()
+    /** Where it is on the web for anybody, whatever they have done: of its sets, the first. */
+    val link get() = web + ids.firstOrNull().orEmpty()
 
     fun page(tally: Tally) = page + next(tally)
     fun web(tally: Tally) = web + next(tally)
@@ -181,6 +183,7 @@ object Road {
         RoadItem("P6-02", "Focus sprints & lifestyle", "Rate real-life domains and track two-stage sprints", "world", "sprints", "/sprints", 1) { of("sprint:") + of("un6:") },
         RoadItem("P6-05", "Shows and podcasts", "Listen there, come back, and talk about it here.", "city", "part:world", "/shows", 4) { shows(beyond = true) },
         RoadItem("P6-06", "Making room in the week", "Bigger changes, one at a time: for you, your family or your team", "family", Week.ROOM, "/room", 0),
+        RoadItem("P6-07", Newer.TITLE, Newer.SUB, "give", Newer.PAGE, "/newer", 3, helper = true) { Newer.count(store) },
     )
 
     /** Each activity that can be voted on, once. */

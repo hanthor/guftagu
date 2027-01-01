@@ -5678,3 +5678,35 @@ You follow what you hear. Now it takes more of it, from people around you. | ج�
 What you practise stays when you hear it all week, from people around you. | جس کی مشق کرتے ہیں وہ تب یاد رہتا ہے جب ہفتے بھر آس پاس کے لوگوں سے سنتے رہیں۔ | जिसका अभ्यास करते हैं वह तब याद रहता है जब हफ़्ते भर आसपास के लोगों से सुनते रहें।
 Ask yourself again in three months. | تین مہینے بعد خود سے پھر پوچھیے۔ | तीन महीने बाद ख़ुद से फिर पूछिए।
 Answer again | پھر سے جواب دیجیے | फिर से जवाब दीजिए
+Be someone's guide | کسی کے رہنما بنیے | किसी के रहनुमा बनिए
+Lend a hand to someone newer, and ask speakers to record | کسی نئے سیکھنے والے کا ہاتھ بٹائیے، اور بولنے والوں سے کچھ ریکارڈ کروائیے | किसी नए सीखनेवाले का हाथ बँटाइए, और बोलनेवालों से कुछ रिकॉर्ड करवाइए
+You remember what helped and what didn't. Someone who has just begun needs exactly that. You needn't be their speaker: bring them to one, and keep them company. | آپ کو یاد ہے کہ کیا کام آیا اور کیا نہیں۔ جس نے ابھی شروع کیا ہے، اسے یہی چاہیے۔ بولنے والوں کی جگہ لینا ضروری نہیں: انہیں کسی بولنے والے سے ملوائیے، اور ان کا ساتھ دیجیے۔ | आपको याद है कि क्या काम आया और क्या नहीं। जिसने अभी शुरू किया है, उसे यही चाहिए। बोलनेवालों की जगह लेना ज़रूरी नहीं: उन्हें किसी बोलनेवाले से मिलवाइए, और उनका साथ दीजिए।
+Where are they now? | وہ ابھی کہاں ہیں؟ | वे अभी कहाँ हैं?
+Voices for both of you | آپ دونوں کے لیے آوازیں | आप दोनों के लिए आवाज़ें
+Ask a speaker to record | کسی بولنے والے سے ریکارڈ کروائیے | किसी बोलनेवाले से रिकॉर्ड करवाइए
+A message to someone you know, ready to send | جسے آپ جانتے ہیں اس کے لیے پیغام، بھیجنے کو تیار | जिसे आप जानते हैं उसके लिए संदेश, भेजने को तैयार
+Pair once, and stories go straight from this browser to their phone. | ایک بار جوڑ لیجیے، پھر کہانیاں اس براؤزر سے سیدھی ان کے فون تک جاتی ہیں۔ | एक बार जोड़ लीजिए, फिर कहानियाँ इस ब्राउज़र से सीधी उनके फ़ोन तक जाती हैं।
+Someone at level %d | مرحلہ %d پر کوئی | चरण %d पर कोई
+To try together | ساتھ کرنے کے لیے | साथ करने के लिए
+What helped you? | آپ کے کیا کام آیا؟ | आपके क्या काम आया?
+Choose up to five activities, and send them as links. What you did yourself comes first. | پانچ تک سرگرمیاں چنیے اور ان کے لنک بھیجیے۔ جو آپ نے خود کیں، وہ پہلے ہیں۔ | पाँच तक गतिविधियाँ चुनिए और उनके लिंक भेजिए। जो आपने ख़ुद कीं, वे पहले हैं।
+Send them these | انہیں یہ بھیجیے | उन्हें ये भेजिए
+These helped me when I was where you are. Try one at a time, and keep the ones you like. | جب میں وہاں تھا جہاں آپ ہیں، تو یہ میرے کام آئیں۔ ایک وقت میں ایک آزمائیے، اور جو پسند آئیں انہیں جاری رکھیے۔ | जब मैं वहाँ था जहाँ आप हैं, तो ये मेरे काम आईं। एक समय में एक आज़माइए, और जो पसंद आएँ उन्हें जारी रखिए।
+Think of someone who'd enjoy being asked: a friend, a neighbour, someone's grandmother. | کسی ایسے کا سوچیے جسے یہ پوچھا جانا اچھا لگے: کوئی دوست، کوئی پڑوسی، کسی کی دادی۔ | किसी ऐसे के बारे में सोचिए जिसे यह पूछा जाना अच्छा लगे: कोई दोस्त, कोई पड़ोसी, किसी की दादी।
+For someone newer | کسی نئے سیکھنے والے کے لیے | किसी नए सीखनेवाले के लिए
+For me | میرے لیے | मेरे लिए
+What could they record? | وہ کیا ریکارڈ کر سکتے ہیں؟ | वे क्या रिकॉर्ड कर सकते हैं?
+Ten things in the kitchen | باورچی خانے کی دس چیزیں | रसोई की दस चीज़ें
+What's in a photo | تصویر میں کیا ہے | तस्वीर में क्या है
+Your day so far | آج کا دن، اب تک | आज का दिन, अब तक
+How to make something you like | اپنی پسند کی چیز کیسے بنائیں | अपनी पसंद की चीज़ कैसे बनाएँ
+Something from your childhood | بچپن کی کوئی بات | बचपन की कोई बात
+Where you grew up | جہاں آپ بڑے ہوئے | जहाँ आप बड़े हुए
+A hard day at work | کام کا ایک مشکل دن | काम का एक मुश्किल दिन
+Two friends talking | دو دوستوں کی باتیں | दो दोस्तों की बातें
+Your message | آپ کا پیغام | आपका संदेश
+Which script do they read? | وہ کون سی لکھائی پڑھتے ہیں؟ | वे कौन सी लिखाई पढ़ते हैं?
+Send the message | پیغام بھیجیے | संदेश भेजिए
+When it comes | جب ریکارڈنگ آ جائے | जब रिकॉर्डिंग आ जाए
+Listen to it first, and then send it on to the one it's for. Anyone else may hear it only if the speaker says so. | پہلے خود سنیے، پھر اسے بھیج دیجیے جس کے لیے یہ ہے۔ کوئی اور اسے تبھی سنے جب بولنے والے اجازت دیں۔ | पहले ख़ुद सुनिए, फिर उसे भेज दीजिए जिसके लिए यह है। कोई और इसे तभी सुने जब बोलनेवाले इजाज़त दें।
+Thank them, and tell them what you understood. Anyone else may hear it only if the speaker says so. | ان کا شکریہ ادا کیجیے، اور بتائیے کہ آپ کیا سمجھے۔ کوئی اور اسے تبھی سنے جب بولنے والے اجازت دیں۔ | उनका शुक्रिया अदा कीजिए, और बताइए कि आप क्या समझे। कोई और इसे तभी सुने जब बोलनेवाले इजाज़त दें।
