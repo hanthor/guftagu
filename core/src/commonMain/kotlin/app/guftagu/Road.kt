@@ -141,6 +141,7 @@ object Road {
         RoadItem("P3-13", "Things to talk about", "A question, and your own answer", "speaking", "things", "/topics", 3, speaks = true) { of("topic:") },
         RoadItem("P3-14", "Plots of films and books", "A film or a book you both know: your guide tells what happens in it.", "poetry", "${Lists.PAGE}:${ListKind.PLOTS.wire}", "/lists?kind=${ListKind.PLOTS.wire}", 2, helper = true) { store.ideas.values.count { it.kind == ListKind.PLOTS && Events.key(it.id) in store.finished } },
         RoadItem("P3-14", "Follow a news story", "The same story for several days, until its words are yours", "radio", News.PAGE, "/news", 1, free = true) { of("${News.PAGE}:") },
+        RoadItem("P3-15", ToFriend.TITLE, ToFriend.SUB, "friends", ToFriend.PAGE, "/friend", 1, helper = true) { of("${ToFriend.PAGE}:") },
         RoadItem("P3-16", "Tell it to your guide", "Your stories, your weekend, a long story in parts", "stories", Tales.PAGE, "/tales", 2, helper = true, speaks = true) { store.tales.values.count { t -> !t.kind.stretch && t.kind != TaleKind.TURNS && t.parts.any { it.told } } },
         RoadItem("P3-17", "Learn to read", "A few letters at a time", "poetry", "part:reading", "/reading", 5, free = true) { Script.entries.sumOf { of("${it.id}:") } },
 

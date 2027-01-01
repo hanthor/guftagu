@@ -20,14 +20,14 @@ class WebOwn internal constructor(private val store: Store, private val content:
     private fun ago(day: Long): String { val n = store.day() - day; return if (n <= 0) tr("Today") else tr("%d days ago", n.toInt()) }
 
     // ---- The recordings of other people that this browser holds.
-    private class Held(val id: String, val title: String, val speaker: String, val seconds: Float, val made: Double, /** Recorded for one activity, so not one to choose for another. */ val apart: Boolean, val talk: Discussion? = null)
+    private class Held(val id: String, val title: String, val speaker: String, val seconds: Float, val made: Double, /** Recorded for one activity, so not one to choose for another. */ val apart: Boolean, val talk: Discussion? = null, val friend: String = "")
     private var held = emptyMap<String, Held>()
     private val has = { id: String -> id in held }
     /** The same for the rules that go by stories. They only ask which there are. */
-    private val stories get() = held.values.map { PrivateStory(it.id, it.title, it.speaker, StorySource.IMPORT, "", seconds = it.seconds, createdAt = it.made.toLong(), segments = emptyList(), discussion = it.talk) }
-    /** Says which recordings are here now, as {id, title, speaker, seconds, createdAt, apart, talk}. Call it before asking about a story, and after recording or deleting one. */
+    private val stories get() = held.values.map { PrivateStory(it.id, it.title, it.speaker, StorySource.IMPORT, "", seconds = it.seconds, createdAt = it.made.toLong(), segments = emptyList(), discussion = it.talk, friend = it.friend) }
+    /** Says which recordings are here now, as {id, title, speaker, seconds, createdAt, apart, talk, friend}. Call it before asking about a story, and after recording or deleting one. */
     fun holds(rows: Array<dynamic>) {
-        held = rows.map { r -> Held(r.id as String, (r.title ?: "") as String, (r.speaker ?: "") as String, ((r.seconds ?: 0.0) as Double).toFloat(), (r.createdAt ?: 0.0) as Double, r.apart == true, talkOf(r.talk)) }.associateBy { it.id }
+        held = rows.map { r -> Held(r.id as String, (r.title ?: "") as String, (r.speaker ?: "") as String, ((r.seconds ?: 0.0) as Double).toFloat(), (r.createdAt ?: 0.0) as Double, r.apart == true || !(r.friend as String?).isNullOrEmpty(), talkOf(r.talk), (r.friend ?: "") as String) }.associateBy { it.id }
     }
     private fun Held.data(): dynamic = json("id" to id, "title" to title, "speaker" to speaker, "seconds" to seconds)
 
@@ -482,6 +482,16 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun wordsKnown(ids: Array<String>) = ids.all { NewWords.key(it) in store.finished }
     fun heardAll(ids: Array<String>) = ids.all { "clip:$it" in store.finished }
     fun heardPast(id: String) = store.finish("clip:$id")
+    // ---- A story the learner knows, told once more to a friend. The page says which recordings are stories.
+    private fun fit(ids: Array<String>) = ids.toSet().let { all -> stories.filter { it.id in all } }
+    private fun teller(s: PrivateStory): dynamic = json("id" to s.id, "title" to s.toClip().title, "sub" to listOf(s.speaker.trim(), clock(s.seconds)).filter { it.isNotEmpty() }.joinToString(" · "), "seconds" to s.seconds, "done" to ToFriend.done(s.id, store))
+    fun friends(ids: Array<String>): dynamic = fit(ids).let { all -> json("both" to ToFriend.both(all, store).data { teller(it) }, "old" to ToFriend.old(all, store).data { teller(it) }) }
+    /** One of them by its first telling, or null if that isn't here. */
+    fun bothWays(id: String, ids: Array<String>): dynamic { val all = fit(ids); val first = all.find { it.id == id } ?: return null; val ur = !set.hindiFirst
+        return json("first" to teller(first), "told" to ToFriend.tellings(all, id).data { teller(it) }, "choices" to ToFriend.choices(all, id).data { teller(it) }, "ask" to ToFriend.ASK.data(), "asks" to ToFriend.ASKS.data { it.data() },
+            "called" to ToFriend.title(first.copy(script = if (ur) "ur" else "hi")), "message" to ToFriend.message(first, ur)) }
+    fun bothDone(id: String) = store.finish(ToFriend.key(id))
+
     // ---- Stories that a guide drew and told. The drawings are in the browser's storage, with the learner's own.
     /** What there is to say about the story [id], and the learner's own last telling of it. */
     fun guideStory(id: String): dynamic = json("round" to GuideStories.key(id), "done" to GuideStories.done(id, store), "mine" to GuideStories.last(store.told.values, id)?.let { short(it) }, "speak" to !set.listenOnly, "help" to GuideStories.HELP.data())
