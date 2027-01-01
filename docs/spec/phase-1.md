@@ -226,28 +226,30 @@ A page of wordless strips in every meeting: meeting someone, spilling tea, being
 ### P1-21 · Asking questions
 - Must: who, what, where, when, whose, how many, how and why, by ear first.
 - Must: a game in which the learner does the asking.
-- Status: partial
+- Status: built
 - Owner: code
-- Have: app/src/main/assets/languages/ur/structured_input.txt#question_words
-- Gap: Eight questions to understand, none to ask.
+- Have: core/src/commonMain/kotlin/app/guftagu/Questions.kt#class AskGame, core/src/texts/questions.txt, core/src/commonTest/kotlin/app/guftagu/QuestionsTest.kt#allEightAreHeardOneAtATime, core/src/commonTest/kotlin/app/guftagu/QuestionsTest.kt#noOneAnswerFindsTheJourney, ui/src/commonMain/kotlin/app/guftagu/QuestionsScreen.kt, web/test/questions.test.mjs, app/src/main/assets/languages/ur/structured_input.txt#question_words
 - Source: Phase 1 guide, meetings 23 and 24
 
 ### P1-22 · Days, dates, clock and weather
 From meeting 31 each session opens with the day, the time and the weather.
 - Must: days, months, yesterday and tomorrow, clock times and times of day by ear, on a calendar and a clock.
-- Must: guide sessions open with today's date, time and weather.
-- Status: missing
+- Must: guide sessions open with today's date, time and weather, once the learner has done one of these sets, and always from level 2. The meetings begin this at the 31st, so a first session doesn't.
+- Must: the two people say what the weather is. The app asks for no location and looks nothing up.
+- Status: built
 - Owner: code
 - Needs: P1-09
+- Have: core/src/texts/when.txt, core/src/commonMain/kotlin/app/guftagu/When.kt#fun opens, ui/src/commonMain/kotlin/app/guftagu/WhenScreen.kt#TodayOpening, web/src/days.js, core/src/commonTest/kotlin/app/guftagu/WhenTest.kt, ui/src/jvmTest/kotlin/app/guftagu/WhenScreensTest.kt, web/test/when.test.mjs
 - Source: Phase 1 guide, meetings 28–34
 
 ### P1-23 · Out and about
 Shops, rooms, places in the neighbourhood, transport, directions, jobs and what is done there.
 - Must: a map game: go, turn, stop, past, across, as far as.
 - Must: packs for places, jobs and transport join the pointing packs.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P1-04, P1-07
+- Have: app/src/main/assets/languages/ur/maps.txt, app/src/main/assets/languages/ur/pointing.txt#at_work, tools/art/town.py, core/src/commonMain/kotlin/app/guftagu/Maps.kt#class WayRun, core/src/commonTest/kotlin/app/guftagu/MapsTest.kt#whatIsSaidMeansOneThing, ui/src/commonMain/kotlin/app/guftagu/WayScreen.kt, web/src/way.js, web/test/way.test.mjs
 - Source: Phase 1 guide, meetings 18–37
 
 ### P1-24 · Buying and selling

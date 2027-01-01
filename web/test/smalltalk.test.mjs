@@ -42,7 +42,7 @@ test('a drawing will do, beside the rest on a laptop, and leaving keeps it', asy
 test('small talk fits a small screen with large text, with no Latin in No English', async t => {
   const p = await person(t, SMALL); await speaks(p); await p.goto(U)
   await p.getByRole('button', { name: 'हिन्दी', exact: true }).click(); await p.locator('.pick').nth(2).click(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*')
-  await p.goto(U + '/together'); await p.locator('main button.main').click(); await p.locator('textarea').waitFor(); await large(p)
+  await p.goto(U + '/together'); await p.locator('main button.main').click(); await p.locator('.calendar').waitFor(); await p.locator('.bottom button.main').click(); await p.locator('textarea').waitFor(); await large(p)
   await fits(p, 'small talk'); assert.deepEqual(await latin(p), [])
   await p.goto(U + '/smalltalk'); await p.locator('main p').first().waitFor(); assert.deepEqual(await latin(p), [])
 })

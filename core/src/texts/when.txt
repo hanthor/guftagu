@@ -1,0 +1,154 @@
+// Days, dates, the clock and the weather (When.kt). Lines go Urdu | Devanagari | roman | English, after an id where there is one.
+// The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+// Nobody has checked the Hindi and Urdu by ear yet.
+//
+// "say" has six lines for each kind of thing: two that name it, then four that ask for it. @ is the thing. In the lines about days, # is the day of the week and {a/b} is for a day that is masculine or feminine.
+
+# say part
+یہ @ کا وقت ہے۔ | यह @ का वक़्त है। | yeh @ ka waqt hai. | This is @.
+دیکھیے، @ ہو گئی ہے۔ | देखिए, @ हो गई है। | dekhiye, @ ho gai hai. | Look, it's @ now.
+کس تصویر میں @ ہے؟ | किस तस्वीर में @ है? | kis tasveer mein @ hai? | Which picture shows @?
+@ کا وقت دکھائیے۔ | @ का वक़्त दिखाइए। | @ ka waqt dikhaaiye. | Show me @.
+@ والی تصویر کون سی ہے؟ | @ वाली तस्वीर कौन-सी है? | @ waali tasveer kaun si hai? | Which is the picture of @?
+اب @ کا وقت ڈھونڈیے۔ | अब @ का वक़्त ढूँढिए। | ab @ ka waqt dhoondiye. | Now find @.
+
+# say day
+یہ @ ہے۔ | यह @ है। | yeh @ hai. | This is @.
+دیکھیے، یہ @ کا دن ہے۔ | देखिए, यह @ का दिन है। | dekhiye, yeh @ ka din hai. | Look, this day is @.
+@ کہاں ہے؟ | @ कहाँ है? | @ kahaan hai? | Where is @?
+@ کا دن دکھائیے۔ | @ का दिन दिखाइए। | @ ka din dikhaaiye. | Show me @.
+@ کون سا دن ہے؟ | @ कौन-सा दिन है? | @ kaun sa din hai? | Which day is @?
+اب @ ڈھونڈیے۔ | अब @ ढूँढिए। | ab @ dhoondiye. | Now find @.
+
+# say past
+@ # {تھا/تھی}۔ | @ # {था/थी}। | @ # {tha/thi}. | @ was #.
+یہ وہ دن ہے جو @ تھا۔ | यह वह दिन है जो @ था। | yeh vo din hai jo @ tha. | This is the day that was @.
+@ کون سا دن تھا؟ | @ कौन-सा दिन था? | @ kaun sa din tha? | Which day was @?
+وہ دن دکھائیے جو @ تھا۔ | वह दिन दिखाइए जो @ था। | vo din dikhaaiye jo @ tha. | Show me the day that was @.
+@ کا دن کہاں ہے، جو گزر گیا؟ | @ का दिन कहाँ है, जो गुज़र गया? | @ ka din kahaan hai, jo guzar gaya? | Where is @, the day that has gone by?
+اب وہ دن ڈھونڈیے جو @ تھا۔ | अब वह दिन ढूँढिए जो @ था। | ab vo din dhoondiye jo @ tha. | Now find the day that was @.
+
+# say now
+@ # ہے۔ | @ # है। | @ # hai. | @ is #.
+یہ @ کا دن ہے۔ | यह @ का दिन है। | yeh @ ka din hai. | This day is @.
+@ کون سا دن ہے؟ | @ कौन-सा दिन है? | @ kaun sa din hai? | Which day is @?
+@ کا دن دکھائیے۔ | @ का दिन दिखाइए। | @ ka din dikhaaiye. | Show me @.
+@ کا دن کہاں ہے؟ | @ का दिन कहाँ है? | @ ka din kahaan hai? | Where is @?
+اب @ کا دن ڈھونڈیے۔ | अब @ का दिन ढूँढिए। | ab @ ka din dhoondiye. | Now find @.
+
+# say ahead
+@ # {ہوگا/ہوگی}۔ | @ # {होगा/होगी}। | @ # {hoga/hogi}. | @ will be #.
+یہ وہ دن ہے جو @ ہوگا۔ | यह वह दिन है जो @ होगा। | yeh vo din hai jo @ hoga. | This is the day that will be @.
+@ کون سا دن ہوگا؟ | @ कौन-सा दिन होगा? | @ kaun sa din hoga? | Which day will be @?
+وہ دن دکھائیے جو @ ہوگا۔ | वह दिन दिखाइए जो @ होगा। | vo din dikhaaiye jo @ hoga. | Show me the day that will be @.
+@ کا دن کہاں ہے، جو آنے والا ہے؟ | @ का दिन कहाँ है, जो आने वाला है? | @ ka din kahaan hai, jo aane waala hai? | Where is @, the day that is still to come?
+اب وہ دن ڈھونڈیے جو @ ہوگا۔ | अब वह दिन ढूँढिए जो @ होगा। | ab vo din dhoondiye jo @ hoga. | Now find the day that will be @.
+
+# say clock
+@۔ | @। | @. | It's @.
+دیکھیے، @۔ | देखिए, @। | dekhiye, @. | Look, it's @.
+کس گھڑی میں @؟ | किस घड़ी में @? | kis ghari mein @? | Which clock says @?
+وہ گھڑی دکھائیے جس میں @۔ | वह घड़ी दिखाइए जिसमें @। | vo ghari dikhaaiye jis mein @. | Show me the clock that says @.
+@۔ یہ کون سی گھڑی ہے؟ | @। यह कौन-सी घड़ी है? | @. yeh kaun si ghari hai? | It's @. Which clock is it?
+اب وہ گھڑی ڈھونڈیے جس میں @۔ | अब वह घड़ी ढूँढिए जिसमें @। | ab vo ghari dhoondiye jis mein @. | Now find the clock that says @.
+
+# say month
+یہ @ ہے۔ | यह @ है। | yeh @ hai. | This is @.
+دیکھیے، یہ @ کا مہینہ ہے۔ | देखिए, यह @ का महीना है। | dekhiye, yeh @ ka maheena hai. | Look, this is the month of @.
+@ کہاں ہے؟ | @ कहाँ है? | @ kahaan hai? | Where is @?
+@ کا مہینہ دکھائیے۔ | @ का महीना दिखाइए। | @ ka maheena dikhaaiye. | Show me the month of @.
+@ کون سا مہینہ ہے؟ | @ कौन-सा महीना है? | @ kaun sa maheena hai? | Which month is @?
+اب @ ڈھونڈیے۔ | अब @ ढूँढिए। | ab @ dhoondiye. | Now find @.
+
+# say date
+یہ @ ہے۔ | यह @ है। | yeh @ hai. | This is @.
+دیکھیے، یہ @ کا دن ہے۔ | देखिए, यह @ का दिन है। | dekhiye, yeh @ ka din hai. | Look, this day is @.
+@ کہاں ہے؟ | @ कहाँ है? | @ kahaan hai? | Where is @?
+کیلنڈر پر @ دکھائیے۔ | कैलेंडर पर @ दिखाइए। | kailendar par @ dikhaaiye. | Show me @ on the calendar.
+@ کس دن ہے؟ | @ किस दिन है? | @ kis din hai? | Which day is @ on?
+اب @ ڈھونڈیے۔ | अब @ ढूँढिए। | ab @ dhoondiye. | Now find @.
+
+# parts
+day_morning | صبح | सुबह | subah | the morning
+day_noon | دوپہر | दोपहर | dopahar | the afternoon
+day_evening | شام | शाम | shaam | the evening
+day_night | رات | रात | raat | the night
+
+// Each day has two names in everyday use: first the one for someone who leans to Urdu, then for someone who leans to Hindi. "f" is for a feminine one.
+# days
+پیر | पीर | peer | Monday | سوموار | सोमवार | somvaar | Monday
+منگل | मंगल | mangal | Tuesday | منگلوار | मंगलवार | mangalvaar | Tuesday
+بدھ | बुध | budh | Wednesday | بدھوار | बुधवार | budhvaar | Wednesday
+جمعرات | जुमेरात | jumeraat | Thursday | گرووار | गुरुवार | guruvaar | Thursday | f
+جمعہ | जुमा | juma | Friday | شکروار | शुक्रवार | shukravaar | Friday
+ہفتہ | हफ़्ता | hafta | Saturday | شنیوار | शनिवार | shanivaar | Saturday
+اتوار | इतवार | itvaar | Sunday | رویوار | रविवार | ravivaar | Sunday
+
+# near
+-2 | پرسوں | परसों | parson | the day before yesterday
+-1 | کل | कल | kal | yesterday
+0 | آج | आज | aaj | today
+1 | کل | कल | kal | tomorrow
+2 | پرسوں | परसों | parson | the day after tomorrow
+
+# months
+جنوری | जनवरी | janvari | January
+فروری | फ़रवरी | farvari | February
+مارچ | मार्च | maarch | March
+اپریل | अप्रैल | aprail | April
+مئی | मई | mai | May
+جون | जून | joon | June
+جولائی | जुलाई | julaai | July
+اگست | अगस्त | agast | August
+ستمبر | सितंबर | sitambar | September
+اکتوبر | अक्तूबर | aktoobar | October
+نومبر | नवंबर | navambar | November
+دسمبر | दिसंबर | disambar | December
+
+# weather
+wx_sunny | دھوپ نکلی ہوئی ہے | धूप निकली हुई है | dhoop nikli hui hai | it's sunny
+rain | بارش ہو رہی ہے | बारिश हो रही है | baarish ho rahi hai | it's raining
+wx_cloudy | بادل چھائے ہوئے ہیں | बादल छाए हुए हैं | baadal chhaae hue hain | it's cloudy
+wx_hot | بہت گرمی ہے | बहुत गर्मी है | bahut garmi hai | it's very hot
+wx_cold | بہت سردی ہے | बहुत सर्दी है | bahut sardi hai | it's very cold
+wx_wind | ہوا چل رہی ہے | हवा चल रही है | hawa chal rahi hai | it's windy
+wx_fog | دھند چھائی ہوئی ہے | धुंध छाई हुई है | dhund chhaai hui hai | it's foggy
+wx_storm | آندھی چل رہی ہے | आँधी चल रही है | aandhi chal rahi hai | there's a dust storm
+lightning | بجلی چمک رہی ہے | बिजली चमक रही है | bijli chamak rahi hai | there's lightning
+wx_snow | برف گر رہی ہے | बर्फ़ गिर रही है | barf gir rahi hai | it's snowing
+
+// @ is the hour, or the one to come, and # is minutes.
+# clock
+one | ایک بجا ہے | एक बजा है | ek baja hai | one o'clock
+hour | @ بجے ہیں | @ बजे हैं | @ baje hain | @ o'clock
+quarter_one | سوا بجا ہے | सवा बजा है | sawa baja hai | a quarter past one
+quarter | سوا @ بجے ہیں | सवा @ बजे हैं | sawa @ baje hain | a quarter past @
+half_one | ڈیڑھ بجا ہے | डेढ़ बजा है | derh baja hai | half past one
+half_two | ڈھائی بجے ہیں | ढाई बजे हैं | dhaai baje hain | half past two
+half | ساڑھے @ بجے ہیں | साढ़े @ बजे हैं | saarhe @ baje hain | half past @
+to_quarter | پونے @ بجے ہیں | पौने @ बजे हैं | paune @ baje hain | a quarter to @
+past_one | @ بج کر ایک منٹ ہوا ہے | @ बजकर एक मिनट हुआ है | @ baj kar ek minute hua hai | a minute past @
+past | @ بج کر # منٹ ہوئے ہیں | @ बजकर # मिनट हुए हैं | @ baj kar # minute hue hain | # minutes past @
+to_one | @ بجنے میں ایک منٹ ہے | @ बजने में एक मिनट है | @ bajne mein ek minute hai | a minute to @
+to | @ بجنے میں # منٹ ہیں | @ बजने में # मिनट हैं | @ bajne mein # minute hain | # minutes to @
+
+// What goes before the time, and after it in English.
+# of
+morning | صبح کے @ | सुबह के @ | subah ke @ | @ in the morning
+noon | دوپہر کے @ | दोपहर के @ | dopahar ke @ | @ in the afternoon
+evening | شام کے @ | शाम के @ | shaam ke @ | @ in the evening
+night | رات کے @ | रात के @ | raat ke @ | @ at night
+
+// How a session opens. @ is what is true today: the lines of "today", one after another.
+# opening
+ask | شروعات آج کے دن سے۔ کیلنڈر اور گھڑی دکھا کر پوچھیے: «آج کون سا دن ہے؟ کیا تاریخ ہے؟ کتنے بجے ہیں؟ باہر موسم کیسا ہے؟» پھر جواب خود بھی بتائیے: «@» | शुरुआत आज के दिन से। कैलेंडर और घड़ी दिखाकर पूछिए: “आज कौन-सा दिन है? क्या तारीख़ है? कितने बजे हैं? बाहर मौसम कैसा है?” फिर जवाब ख़ुद भी बताइए: “@” | shuruaat aaj ke din se. kailendar aur ghari dikha kar poochhiye: "aaj kaun sa din hai? kya taareekh hai? kitne baje hain? baahar mausam kaisa hai?" phir jawaab khud bhi bataaiye: "@" | Begin with today. Show them the calendar and the clock, and ask: "What day is it? What is the date? What time is it? What is the weather like outside?" Then say the answers yourself: "@"
+tell | شروعات آج کے دن سے۔ کیلنڈر، گھڑی اور باہر کا موسم دکھاتے ہوئے کہیے: «@» وہ بس سنیں گے۔ | शुरुआत आज के दिन से। कैलेंडर, घड़ी और बाहर का मौसम दिखाते हुए कहिए: “@” वे बस सुनेंगे। | shuruaat aaj ke din se. kailendar, ghari aur baahar ka mausam dikhaate hue kahiye: "@" vo bas sunenge. | Begin with today. Show them the calendar, the clock and the weather outside, and say: "@" They will only listen.
+answer | کیلنڈر، گھڑی اور موسم پر انگلی رکھ کر جواب دیجیے۔ ایک لفظ بھی کافی ہے۔ | कैलेंडर, घड़ी और मौसम पर उँगली रखकर जवाब दीजिए। एक शब्द भी काफ़ी है। | kailendar, ghari aur mausam par ungli rakh kar jawaab deejiye. ek lafz bhi kaafi hai. | Answer, pointing at the calendar, the clock and the weather. One word is enough.
+listen | سنیے، اور کیلنڈر، گھڑی اور موسم پر انگلی رکھیے۔ بولنا ضروری نہیں۔ | सुनिए, और कैलेंडर, घड़ी और मौसम पर उँगली रखिए। बोलना ज़रूरी नहीं। | suniye, aur kailendar, ghari aur mausam par ungli rakhiye. bolna zaroori nahin. | Listen, and point at the calendar, the clock and the weather. You needn't speak.
+
+# today
+day | آج # ہے، @۔ | आज # है, @। | aaj # hai, @. | Today is #, @.
+time | اس وقت @۔ | इस वक़्त @। | is waqt @. | It's @.
+weather | باہر @۔ | बाहर @। | baahar @. | Outside, @.
+first | پہلی @ | पहली @ | pehli @ | 1 @
+date | # @ | # @ | # @ | # @

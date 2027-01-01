@@ -118,8 +118,8 @@ class SharedScreensTest {
             Triple("talks", c.dialogues[0].title, "talk:${c.dialogues[0].id}"), Triple("stories", c.stories[0].title, "story:${c.stories[0].id}"),
             Triple("phrases", c.decks[0].title, "deck:${c.decks[0].id}"), Triple("books", c.books[0].title, "book:${c.books[0].id}"),
             Triple("films", "Videos for beginners", "watching"), Triple("films", "Wordless shorts to narrate", "silents"), Triple("films", "Clips from YouTube", "videos"),
-            Triple("world", c.shows[0].title, "show:${c.shows[0].id}"), Triple("ear", "First words, one at a time", "point"), Triple("ear", "Yes or no?", YesNo.KEY), Triple("ear", "Hear it and do it", "do"), Triple("ear", "Put it there", "put"), Triple("ear", "Train your ear", "phonemes"), Triple("ear", "Listen and point", "si"), Triple("ear", "At the market", Market.KEY),
-            Triple("together", "Practise with someone", TOGETHER), Triple("together", "Half the facts each", "partner"), Triple("together", "Role-plays for two", "roles"), Triple("together", "Be me for a while", Swaps.PAGE), Triple("together", "Watch a film together", Films.PAGE), Triple("together", "At the market", Market.KEY), Triple("together", "Number bingo", "bingo"), Triple("together", "Who finds it first?", "refresh:two"), Triple("together", "I'm helping someone learn", "nurturer"),
+            Triple("world", c.shows[0].title, "show:${c.shows[0].id}"), Triple("ear", "First words, one at a time", "point"), Triple("ear", "Yes or no?", YesNo.KEY), Triple("ear", "Who, where, when, why?", Questions.KEY), Triple("ear", "Now you ask", Questions.GAME), Triple("ear", "Hear it and do it", "do"), Triple("ear", "Put it there", "put"), Triple("ear", "Find the way", "way"), Triple("ear", "Days, the clock and the weather", When.KIND), Triple("ear", "Train your ear", "phonemes"), Triple("ear", "Listen and point", "si"), Triple("ear", "At the market", Market.KEY),
+            Triple("together", "Practise with someone", TOGETHER), Triple("together", "Half the facts each", "partner"), Triple("together", "Role-plays for two", "roles"), Triple("together", "Be me for a while", Swaps.PAGE), Triple("together", "Watch a film together", Films.PAGE), Triple("together", "Number bingo", "bingo"), Triple("together", "At the market", Market.KEY), Triple("together", "Who finds it first?", "refresh:two"), Triple("together", "I'm helping someone learn", "nurturer"),
             Triple("speaking", "Say what you know by ear", Sayable.PAGE), Triple("speaking", "Start talking", "tell"), Triple("speaking", "Routines", "routines"), Triple("speaking", "Things to talk about", "things"),
             Triple("speaking", "Three stories from your life", "stories3"), Triple("speaking", "Sketch a life story", "sketch"), Triple("speaking", "Ask someone about their life", "asking"),
             Triple("speaking", "Tell it to your guide", Tales.PAGE), Triple("speaking", "Talks that stretch you", Tales.STRETCH_PAGE), Triple("speaking", "Sentence by sentence", Sentences.PAGE), Triple("speaking", "Lists to draw on", Lists.PAGE), Triple("speaking", "How a day goes", Events.PAGE), Triple("speaking", "Places and things we both know", Familiar.PAGE), Triple("speaking", "Interviews & walk-of-life tours", "interviews"), Triple("speaking", "Keep the talk going", "keep"), Triple("speaking", "Ten real lines", "forms"), Triple("speaking", "Sorry, please, would you mind", "acts"),
@@ -155,6 +155,34 @@ class SharedScreensTest {
         onNodeWithText("With a guide").performClick(); onNodeWithText(board.needs).assertExists(); onNodeWithText("Put it there yourself, and say this.").assertExists()
         repeat(2) { onNodeWithText("Next").performClick() }; onNodeWithText(board.needs).assertDoesNotExist(); onNodeWithText("Say this. They point to the place.").assertExists()
         onNodeWithText("Not yet").performClick(); onNodeWithText("Next").performClick(); onNodeWithText("They got it right").performClick()
+    }
+
+    private fun ComposeUiTest.way(map: TownMap) = setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { WayScreen(env, map) } } } }
+    /** With no voice the words are there. The map's own run, asked the same things, says what is right: the seed is the page's, so each stop is tried by what the words mean. */
+    @Test fun `the car goes where the voice says, and a miss is shown`() = runComposeUiTest {
+        val map = content.maps.first(); way(map); var car = map.start; var steps = 0; var missed = false; var shown = false
+        fun here(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        fun press(h: Halt) { onNodeWithContentDescription("Place ${map.halts.indexOf(h) + 1}").performClick(); waitForIdle() }
+        val one = map.ways.flatMap { w -> if (w.placed) map.places.map { Order(w, it) } else listOf(Order(w)) }
+        fun asked(): List<Order> { for (a in one) if (here(map.say(listOf(a)).en)) return listOf(a)
+            for (a in one) for (b in one) { val two = listOf(a, b); if (map.follow(car, two).isEmpty()) continue; if (here(map.say(two).en)) return two; for (c in one) if (map.follow(car, two + c).isNotEmpty() && here(map.say(two + c).en)) return two + c }
+            error("nothing is asked") }
+        while (!here("Finish")) {
+            val goals = map.follow(car, asked())
+            if (here("Listen, then tap the car")) { onAllNodesWithContentDescription("Place", substring = true).assertCountEquals(1); car = goals[0].to; press(car.at) }
+            else if (!missed && steps > 5) { missed = true; press(map.halts.first { h -> h != car.at && goals.none { it.to.at == h } }); assertTrue(here("Listen, then tap the car")); shown = true }
+            else { car = goals[0].to; press(car.at) }
+            assertTrue(++steps < 120, "never ends")
+        }
+        assertTrue(shown); assertTrue(here("You found ${map.ways.size - 1} of ${map.ways.size} by ear")); onNodeWithText("Finish").performClick(); assertTrue(map.key in env.store.finished)
+    }
+
+    @Test fun `a guide sees where the car goes, and the learner drives a toy one`() = runComposeUiTest {
+        val map = content.maps.first(); way(map)
+        onNodeWithText("With a guide").performClick(); onNodeWithText(map.needs).assertExists(); onNodeWithText("Drive there yourself, and say this.").assertExists()
+        fun drive() { do { onNodeWithText("Next").performClick(); waitForIdle() } while (onAllNodesWithText("Next").fetchSemanticsNodes().isNotEmpty()) }
+        drive(); onNodeWithText(map.needs).assertDoesNotExist(); onNodeWithText("Say this. They drive the car.").assertExists()
+        onNodeWithText("Not yet").performClick(); onNodeWithText("Drive there yourself, and say this.").assertExists(); drive(); onNodeWithText("They got it right").performClick()
     }
 
     /** The page of a game with a hidden half, on one phone. The seed is chosen by the page, so the tests go by what it shows. */
@@ -204,6 +232,32 @@ class SharedScreensTest {
         var steps = 0; var misses = 0
         while (!here("Finish")) { if (here("Next")) { misses++; assertTrue(here("Tell them how it is.")); onNodeWithText("Next").performClick() } else onNodeWithText("Yes").performClick(); assertTrue(++steps < 60, "never ends") }
         assertTrue(misses >= 4); assertTrue(YesNo.KEY in env.store.finished); onNodeWithText("Another round").performClick(); assertTrue(here("Is that true?"))
+    }
+
+    @Test fun `question words are heard with a guide and end in the game`() = runComposeUiTest {
+        val opened = mutableListOf<String>()
+        setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { QuestionsScreen(env) { opened += it } } } } }
+        fun here(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        assertTrue(here("A question, and its answer")); onNodeWithText("With a guide").performClick(); assertTrue(here("Say this aloud, and point at the pictures as you go."))
+        // Always the first picture: some are right, and the rest are shown and come back.
+        var steps = 0; var misses = 0
+        while (!here("Now you ask")) { if (here("Not quite. This is the answer:")) misses++; if (here("Next")) onNodeWithText("Next").performClick() else onNodeWithContentDescription("Picture 1").performClick(); assertTrue(++steps < 200, "never ends") }
+        assertTrue(misses > 0); assertTrue(here("Hear these once more")); assertTrue(Questions.KEY in env.store.finished); onNodeWithText("Now you ask").performClick(); assertEquals(listOf(Questions.GAME), opened)
+    }
+
+    @Test fun `the learner asks until the journey is found`() = runComposeUiTest {
+        setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { AskGameScreen(env) } } } }
+        fun here(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        fun word(en: String) = onNode(hasClickAction() and hasAnyDescendant(hasText(en)) or hasClickAction() and hasText(en))
+        onNodeWithContentDescription("Journey 1").assertIsNotEnabled(); word("Who?").run { performScrollTo(); performClick() }; onNodeWithContentDescription("Journey 1").assertIsEnabled()
+        // With a guide, they say whether it is the one.
+        onNodeWithText("With a guide").run { performScrollTo(); performClick() }; assertTrue(here("Ask your guide"))
+        repeat(AskGame.ROUNDS) { n ->
+            onNodeWithContentDescription("Journey 1").performClick(); assertTrue(here("Is it this one?")); onNodeWithText("No").performClick(); onNodeWithContentDescription("Journey 1").assertIsNotEnabled()
+            onNodeWithContentDescription("Journey 2").performClick(); onNodeWithText("Yes").performClick(); assertTrue(here("That's the one!")); onNodeWithText("Next").performClick(); waitForIdle()
+            assertEquals(n == AskGame.ROUNDS - 1, Questions.GAME in env.store.finished)
+        }
+        assertTrue(here("You found all 4 by asking.")); onNodeWithText("Another game").performClick(); assertTrue(here("Ask your guide"))
     }
 
     @Test fun `the big review keeps what was heard when it is left halfway`() = runComposeUiTest {

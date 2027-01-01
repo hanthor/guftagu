@@ -12,8 +12,9 @@ object Numbers {
     fun of(name: String): Int? = name.substringAfterLast('_', "").toIntOrNull()
 }
 
-/** A picture and its name. [many] when speakers use the plural for it: ye chaawal hain. With [doing], [line] is a whole sentence instead of a name: larka daur raha hai. */
-data class PointItem(val picture: String, val line: Line, val many: Boolean = false, val doing: Boolean = false) {
+/** A picture and its name. [many] when speakers use the plural for it: ye chaawal hain. With [doing], [line] is a whole sentence instead of a name: larka daur raha hai.
+ * [own] is for what isn't talked about as pictures are, such as a day: two lines that name it, then [WAYS] that ask for it. */
+data class PointItem(val picture: String, val line: Line, val many: Boolean = false, val doing: Boolean = false, val own: List<Line>? = null) {
     private fun say(ur: String, hi: String, ro: String, en: String): Line {
         val the = "the " + line.en.removePrefix("a ").removePrefix("an ").removePrefix("the ")
         return Line(ur.replace("@", line.ur).replace("#", if (many) "ہیں" else "ہے"), hi.replace("@", line.hi).replace("#", if (many) "हैं" else "है"),
@@ -25,12 +26,13 @@ data class PointItem(val picture: String, val line: Line, val many: Boolean = fa
     private fun around(ur: String, hi: String, ro: String, en: String) = Line(ur.replace("@", line.ur), hi.replace("@", line.hi), ro.replace("@", line.ro), en.replace("@", line.en).replaceFirstChar { it.uppercase() })
     /** "This is a cup." [turn] changes the wording from one time to the next. */
     fun name(turn: Int = 0): Line {
+        if (own != null) return own[turn % 2]
         if (doing) return if (turn % 2 == 0) around("@۔", "@।", "@.", "@.") else around("دیکھیے، @۔", "देखिए, @।", "dekhiye, @.", "Look, @.")
         val hi = if (many) "ये" else "यह"; val ro = if (many) "ye" else "yeh"; val en = (if (manyInEnglish) "These are " else "This is ") + line.en
         return if (turn % 2 == 0) say("یہ @ #۔", "$hi @ #।", "$ro @ #.", "$en.") else say("دیکھیے، یہ @ #۔", "देखिए, $hi @ #।", "dekhiye, $ro @ #.", "Look, ${en.replaceFirstChar { it.lowercase() }}.")
     }
     /** "Where is the cup?" None of the ways to ask needs a different form of the noun, so that each fits every word. */
-    fun ask(turn: Int = 0): Line = if (doing) when (turn % WAYS) {
+    fun ask(turn: Int = 0): Line = if (own != null) own[2 + turn % WAYS] else if (doing) when (turn % WAYS) {
         0 -> around("کس تصویر میں @؟", "किस तस्वीर में @?", "kis tasveer mein @?", "Which is the picture where @?")
         1 -> around("وہ تصویر دکھائیے جس میں @۔", "वह तस्वीर दिखाइए जिसमें @।", "vo tasveer dikhaaiye jis mein @.", "Show me the picture where @.")
         2 -> around("@۔ یہ کون سی تصویر ہے؟", "@। यह कौन-सी तस्वीर है?", "@. yeh kaun si tasveer hai?", "@. Which picture is it?")
@@ -62,7 +64,7 @@ data class PointItem(val picture: String, val line: Line, val many: Boolean = fa
     }
     private val words by lazy { line.hi.split(' ').toSet() }
     /** Whether one name fits both pictures: a big red ball is a red ball too, so nobody could say which is meant. */
-    fun clashes(o: PointItem) = words.containsAll(o.words) || o.words.containsAll(words)
+    fun clashes(o: PointItem) = own == null && (words.containsAll(o.words) || o.words.containsAll(words))
     /** How easily one is taken for the other: by the words both names have, or for two numbers by the digits they share. */
     fun near(o: PointItem): Int {
         val a = Numbers.of(picture); val b = Numbers.of(o.picture)
@@ -188,9 +190,9 @@ data class PointPack(val id: String, val title: String, val sub: String, val ite
     val key get() = "$KIND:$id"
     val cover get() = items.first().picture
 
-    /** This pack's pictures, with two from the packs already [done] mixed in once a few are known. */
+    /** This pack's pictures, with two from the packs already [done] mixed in once a few are known. A plain ball would never come with the coloured ones: its name fits them all. */
     fun order(done: List<PointPack>, seed: Int): List<PointItem> {
-        val old = done.filter { it.id != id }.flatMap { it.items }.filter { o -> items.none { it.picture == o.picture } }.shuffled(Random(seed)).take(2)
+        val old = done.filter { it.id != id }.flatMap { it.items }.filter { o -> items.none { it.picture == o.picture || it.clashes(o) } }.shuffled(Random(seed)).take(2)
         return items.toMutableList().apply { old.forEachIndexed { n, o -> add(minOf(3 + 2 * n, size), o) } }
     }
 

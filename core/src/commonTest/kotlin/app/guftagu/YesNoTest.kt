@@ -29,11 +29,12 @@ class YesNoTest {
         assertEquals(emptySet(), YesNo.NAMED - all.map { it.picture }.toSet(), "pictures that are gone")
     }
 
-    @Test fun everyPictureButOneHasBothSides() {
-        // Nothing in the first pack is false of a crowd.
-        assertEquals(listOf(item("people")), all - rules.usable(all).toSet())
+    @Test fun nearlyEveryPictureHasBothSides() {
+        // Nothing in the first pack is false of a crowd. Each job has its own person and its own work, so another's sentence would be wrong in two ways.
+        val jobs = packs.first { it.id == "at_work" }; val none = all - rules.usable(all).toSet()
+        assertEquals(listOf(item("people")), none - jobs.items.toSet())
         // From the first pack on.
-        packs.forEach { p -> assertTrue(YesNoRun(rules, p.items, 1).total >= YesNo.FEWEST, p.id) }
+        (packs - jobs).forEach { p -> assertTrue(YesNoRun(rules, p.items, 1).total >= YesNo.FEWEST, p.id) }
         assertEquals(0, YesNoRun(rules, emptyList(), 1).total); assertNull(YesNoRun(rules, emptyList(), 1).step)
     }
 

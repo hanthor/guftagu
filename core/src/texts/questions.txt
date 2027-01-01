@@ -1,0 +1,99 @@
+// Asking questions (docs/spec/phase-1.md, P1-21): short journeys, and what can be asked about them. Questions.kt says how they are put together.
+// Lines go Urdu | Devanagari | roman | English. The pictures are drawings from drawings.txt and art.txt.
+// {they}, {goes} and {is} stand for whoever travels, {things} for what they take, and {many} and {whose} agree with that.
+
+# words
+who | کون؟ | कौन? | kaun? | Who?
+where | کہاں؟ | कहाँ? | kahaan? | Where?
+what | کیا؟ | क्या? | kya? | What?
+many | کتنے؟ | कितने? | kitne? | How many?
+when | کب؟ | कब? | kab? | When?
+how | کیسے؟ | कैसे? | kaise? | How?
+whose | کس کی؟ | किसकी? | kis ki? | Whose?
+why | کیوں؟ | क्यों? | kyon? | Why?
+
+// What the learner hears, with the journey in front of them.
+# heard
+who | کون جا رہا ہے؟ | कौन जा रहा है? | kaun jaa raha hai? | Who is going?
+where | وہ کہاں جا {goes}؟ | {they} कहाँ जा {goes}? | vo kahaan jaa {goes}? | Where is {they} going?
+what | وہ کیا لے جا {goes}؟ | {they} क्या ले जा {goes}? | vo kya le jaa {goes}? | What is {they} taking?
+many | {many} {things} ہیں؟ | {many} {things} हैं? | {many} {things} hain? | How many {things} are there?
+when | وہ کب جا {goes}؟ | {they} कब जा {goes}? | vo kab jaa {goes}? | When is {they} going?
+how | وہ کیسے جا {goes}؟ | {they} कैसे जा {goes}? | vo kaise jaa {goes}? | How is {they} going?
+whose | {things} کس {whose} ہیں؟ | {things} किस{whose} हैं? | {things} kis {whose} hain? | Whose are the {things}?
+why | وہ کیوں جا {goes}؟ | {they} क्यों जा {goes}? | vo kyon jaa {goes}? | Why is {they} going?
+
+// What the learner asks in the game. Nothing in it gives away who it is or what they take.
+# asked
+who | کون جا رہا ہے؟ | कौन जा रहा है? | kaun jaa raha hai? | Who is going?
+where | وہ کہاں جا رہے ہیں؟ | वे कहाँ जा रहे हैं? | vo kahaan jaa rahe hain? | Where are they going?
+what | وہ کیا لے جا رہے ہیں؟ | वे क्या ले जा रहे हैं? | vo kya le jaa rahe hain? | What are they taking?
+many | ان کے پاس کتنی چیزیں ہیں؟ | उनके पास कितनी चीज़ें हैं? | un ke paas kitni cheezen hain? | How many things do they have?
+when | وہ کب جا رہے ہیں؟ | वे कब जा रहे हैं? | vo kab jaa rahe hain? | When are they going?
+how | وہ کیسے جا رہے ہیں؟ | वे कैसे जा रहे हैं? | vo kaise jaa rahe hain? | How are they going?
+whose | چیزیں کس کی ہیں؟ | चीज़ें किसकी हैं? | cheezen kis ki hain? | Whose are the things?
+why | وہ کیوں جا رہے ہیں؟ | वे क्यों जा रहे हैं? | vo kyon jaa rahe hain? | Why are they going?
+
+// {they} and {goes} for one man, one woman, and an older man and woman spoken of with respect.
+# goes
+m | وہ | वह | vo | he | رہا ہے | रहा है | raha hai
+f | وہ | वह | vo | she | رہی ہے | रही है | rahi hai
+mm | وہ | वे | vo | he | رہے ہیں | रहे हैं | rahe hain
+ff | وہ | वे | vo | she | رہی ہیں | रही हैं | rahi hain
+
+// {many} and {whose} for a masculine and a feminine thing.
+# agrees
+m | کتنے | कितने | kitne | کے | के | ke
+f | کتنی | कितनी | kitni | کی | की | ki
+
+// Who goes, and what they are called when something is theirs.
+# who
+man | m | ایک آدمی | एक आदमी | ek aadmi | a man | آدمی | आदमी | aadmi | the man's
+woman | f | ایک عورت | एक औरत | ek aurat | a woman | عورت | औरत | aurat | the woman's
+boy | m | ایک لڑکا | एक लड़का | ek larka | a boy | لڑکے | लड़के | larke | the boy's
+girl | f | ایک لڑکی | एक लड़की | ek larki | a girl | لڑکی | लड़की | larki | the girl's
+old_man | mm | دادا | दादा | daada | Grandpa | دادا | दादा | daada | Grandpa's
+old_woman | ff | دادی | दादी | daadi | Grandma | دادی | दादी | daadi | Grandma's
+
+# where
+school | اسکول | स्कूल | school | to school
+park | پارک | पार्क | park | to the park
+river | ندی پر | नदी पर | nadi par | to the river
+bazaar | دکان | दुकान | dukaan | to the shop
+house | گھر | घर | ghar | home
+
+# what
+mango | m | آم | आम | aam | mangoes
+apple | m | سیب | सेब | seb | apples
+umbrella | f | چھتریاں | छतरियाँ | chhatriyaan | umbrellas
+ball | f | گیندیں | गेंदें | genden | balls
+balloon | m | غبارے | ग़ुब्बारे | ghubbaare | balloons
+banana | m | کیلے | केले | kele | bananas
+
+# many
+amount_2 | دو | दो | do | two
+amount_3 | تین | तीन | teen | three
+amount_4 | چار | चार | chaar | four
+amount_5 | پانچ | पाँच | paanch | five
+
+# when
+morning | صبح | सुबह | subah | in the morning
+noon | دوپہر کو | दोपहर को | dopahar ko | in the afternoon
+evening | شام کو | शाम को | shaam ko | in the evening
+night | رات کو | रात को | raat ko | at night
+
+# how
+bus | بس سے | बस से | bus se | by bus
+taxi | گاڑی سے | गाड़ी से | gaari se | by car
+bike | سائیکل سے | साइकिल से | saikil se | by bicycle
+farewell | ٹرین سے | ट्रेन से | tren se | by train
+on_foot | پیدل | पैदल | paidal | on foot
+
+// Why, and the places it is a reason to go to.
+# why
+friends | school park river bazaar house | کیونکہ دوستوں سے ملنا ہے | क्योंकि दोस्तों से मिलना है | kyonki doston se milna hai | to meet friends
+si_girl_read | school house | کیونکہ پڑھنا ہے | क्योंकि पढ़ना है | kyonki parhna hai | to read
+play | school park | کیونکہ کھیلنا ہے | क्योंकि खेलना है | kyonki khelna hai | to play
+swim | river | کیونکہ تیرنا ہے | क्योंकि तैरना है | kyonki tairna hai | to swim
+si_boy_sleep | house | کیونکہ سونا ہے | क्योंकि सोना है | kyonki sona hai | to sleep
+si_boy_eat | bazaar house | کیونکہ کھانا کھانا ہے | क्योंकि खाना खाना है | kyonki khaana khaana hai | to eat

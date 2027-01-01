@@ -418,6 +418,20 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "svg" to { helped: Boolean -> b.picture(art, run.step?.let { if (helped) it.after else it.at } ?: run.now).svg() }, "now" to { run.now.entries.toList().data { (p, t) -> json("place" to p.id, "line" to b.isAt(t, p).data()) } },
             "take" to { answer: String -> run.take(answer) }, "progress" to { run.progress }, "known" to { run.known }, "keep" to { b.keep(store, content.common, aim.words, run.knownLines, run.missedLines) })
     }
+    // ---- Maps to find the way on by ear (Phase 1B).
+    private var mapArt: Drawings? = null
+    fun hasMaps() = mapArt != null
+    /** [file] is maps.txt, and [art] what [mapDrawings] cut out for it. */
+    fun loadMaps(file: String, art: String) { content.maps(file); mapArt = Drawings(art) }
+    fun maps() = content.maps.data { json("id" to it.id, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "done" to (it.key in store.finished)) }
+    /** One session: step() is what to do now, or null at the end, and take() answers it, as WayRun.replay says. svg() draws the map: as it stands, or for a guide with the car where it goes. */
+    fun waySession(id: String, seed: Int): dynamic {
+        val m = content.maps.find { it.id == id } ?: return null; val art = mapArt ?: return null; val run = WayRun(m, seed)
+        return json("title" to tongue.say(m.title), "needs" to tongue.say(m.needs), "count" to m.ways.size, "halts" to m.halts.data { json("id" to it.id, "x" to it.x, "y" to it.y) }, "lines" to m.lines.data { it.data() },
+            "step" to { run.step?.let { s -> json("showing" to s.showing, "say" to s.say.data(), "from" to s.from.at.id, "goals" to s.goals.map { it.to.at.id }.toTypedArray()) } },
+            "svg" to { guided: Boolean -> (run.step?.let { s -> if (guided) m.picture(art, s.goals[0].to, listOf(s.from.at) + s.goals[0].via + s.goals[0].to.at) else m.picture(art, s.car, if (s.showing) s.trail else emptyList()) } ?: m.picture(art, run.car)).svg() },
+            "take" to { answer: String -> run.take(answer) }, "progress" to { run.progress }, "known" to { run.known }, "keep" to { m.keep(store, content.common, aim.words, run.knownLines, run.missedLines) })
+    }
     // ---- Structured input sets (Phase 1B-2A: Listen and point).
     fun hasSi() = content.structuredInput.isNotEmpty()
     fun loadSi(file: String) = content.structuredInput(file)
@@ -867,6 +881,9 @@ fun beats(times: String): dynamic = json(*Times.parse(times).map { (id, rows) ->
 /** For building the web version: only the drawings that the boards in [places] are made of. */
 @JsExport
 fun boardDrawings(places: String, art: String, more: String) = Drawings.only(Board.readAll(places).flatMap { it.drawn }.toSet(), art, more)
+/** The same for the maps. */
+@JsExport
+fun mapDrawings(maps: String, art: String, more: String) = Drawings.only(TownMap.readAll(maps).flatMap { it.drawn }.toSet(), art, more)
 /** The same for the games with a hidden half, which use some of those boards. */
 @JsExport
 fun halfDrawings(places: String, halves: String, art: String, more: String) = Board.readAll(places).let { b -> Drawings.only(b.flatMap { it.drawn }.toSet() + Halves(halves, b).drawn, art, more) }
