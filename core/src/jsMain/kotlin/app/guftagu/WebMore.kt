@@ -66,7 +66,7 @@ class WebMore internal constructor(private val store: Store, private val content
         json("title" to gist(s.title), "notice" to gist(s.notice), "task" to you(s.task).data(), "round" to if (kind == "form") "form-$id" else "",
             "lines" to here.data { (l, c) -> json("clip" to c.id, "place" to tr(c.sub), "who" to if (l.who.isEmpty()) "" else tr(l.who), "before" to l.before?.data(), "said" to l.said.data(), "mark" to l.mark?.let { marks(l.said.line, it) }) },
             "contrasts" to (if (kind == "form") Frames.of(id)?.contrasts.orEmpty() else emptyList()).mapIndexed { i, x -> val right = gist(x.rightOption); val foil = gist(x.foilOption)
-                json("spoken" to x.spoken.data(), "prompt" to gist(x.prompt), "right" to right, "options" to if ((id.hashCode() + i) and 1 == 0) arrayOf(right, foil) else arrayOf(foil, right)) }.toTypedArray()) }
+                json("key" to Snags.form(id, i), "spoken" to x.spoken.data(), "prompt" to gist(x.prompt), "right" to right, "options" to if ((id.hashCode() + i) and 1 == 0) arrayOf(right, foil) else arrayOf(foil, right)) }.toTypedArray()) }
 
     // ---- Podcasts and programmes to listen to somewhere else, and talk about here.
     fun shows(): Array<Any?> = content.shows.filter { it.video == null }.sortedBy { Curriculum.showPhase(it.id, content.metadata) }.data { json("id" to it.id, "title" to tr(it.title), "sub" to tr(it.sub), "done" to done("show:${it.id}")) }

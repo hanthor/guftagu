@@ -20,6 +20,8 @@ data class PhonemeStep(
     val second: Line?,
     val pair: PhonemePair,
     val answerIndex: Int,
+    /** What [Store.snag] calls its pair. */
+    val key: String = "",
 )
 
 /** A minimal-pair contrast pack for the Phase 1B daily phonemic acuity suite. */
@@ -32,11 +34,21 @@ data class PhonemePack(
     val cue: String,
     val pairs: List<PhonemePair>,
 ) {
-    /** Builds a deterministic 12-step session: 4 SAME_DIFF, 4 SORT, and 4 PICK (or 4 extra SORT when [earOnly]). */
-    fun session(seed: Int, earOnly: Boolean = false): List<PhonemeStep> {
+    /** What [Store.snag] calls [pair]. */
+    fun key(pair: PhonemePair) = "phonemes:$id:${pair.a.hi}"
+
+    /** One question about [pair], for a game that mixes it with others. */
+    fun step(pair: PhonemePair, luck: Random, earOnly: Boolean): PhonemeStep {
+        val b = luck.nextBoolean(); val line = if (b) pair.b else pair.a
+        if (luck.nextBoolean()) { val same = luck.nextBoolean(); return PhonemeStep(PhonemeKind.SAME_DIFF, line, if (same) line else if (b) pair.a else pair.b, pair, if (same) 0 else 1, key(pair)) }
+        return PhonemeStep(if (earOnly) PhonemeKind.SORT else PhonemeKind.PICK, line, null, pair, if (b) 1 else 0, key(pair))
+    }
+
+    /** Builds a deterministic 12-step session: 4 SAME_DIFF, 4 SORT, and 4 PICK (or 4 extra SORT when [earOnly]). The pairs called [first] come up in each of the three before any others; see [Snags]. */
+    fun session(seed: Int, earOnly: Boolean = false, first: List<String> = emptyList()): List<PhonemeStep> {
         val luck = Random(seed)
         fun pickPairs(n: Int): List<PhonemePair> {
-            val shuffled = pairs.shuffled(luck)
+            val shuffled = pairs.shuffled(luck).sortedBy { p -> first.indexOf(key(p)).let { if (it < 0) first.size else it } }
             return List(n) { shuffled[it % shuffled.size] }
         }
 
@@ -45,14 +57,14 @@ data class PhonemePack(
             val flip = luck.nextBoolean()
             val first = if (flip) p.b else p.a
             val second = if (isSame) first else if (flip) p.a else p.b
-            PhonemeStep(PhonemeKind.SAME_DIFF, first, second, p, if (isSame) 0 else 1)
+            PhonemeStep(PhonemeKind.SAME_DIFF, first, second, p, if (isSame) 0 else 1, key(p))
         }
 
         fun sortRound(count: Int, kind: PhonemeKind): List<PhonemeStep> {
             val sides = List(count) { it % 2 }.shuffled(luck)
             return pickPairs(count).zip(sides).map { (p, side) ->
                 val spoken = if (side == 0) p.a else p.b
-                PhonemeStep(kind, spoken, null, p, side)
+                PhonemeStep(kind, spoken, null, p, side, key(p))
             }
         }
 

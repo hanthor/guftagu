@@ -4836,6 +4836,13 @@ Enough for now | ابھی اتنا کافی ہے | अभी इतना का
 Go on with the review | دہرائی جاری رکھیے | दोहराई जारी रखिए
 Still to come: %d. They will be the first ones next time. | ابھی باقی: %d۔ اگلی بار یہی پہلے آئیں گی۔ | अभी बाक़ी: %d। अगली बार यही पहले आएँगी।
 Hear these once more | انھیں ایک بار اور سنیے | इन्हें एक बार और सुनिए
+What you missed comes back | جو چھوٹا، وہ پھر آئے گا | जो छूटा, वह फिर आएगा
+The sounds and sentences you miss most, until you have them | جن آوازوں اور جملوں میں زیادہ غلطی ہوتی ہے، وہ تب تک آتے رہیں گے جب تک آ نہ جائیں | जिन आवाज़ों और जुमलों में ज़्यादा ग़लती होती है, वे तब तक आते रहेंगे जब तक आ न जाएँ
+A few at a time, mixed together. Three good days, and each one is settled. | تھوڑے تھوڑے، ملے جلے۔ تین الگ دن صحیح ہوئے، تو سمجھیے پکے ہو گئے۔ | थोड़े-थोड़े, मिले-जुले। तीन अलग दिन सही हुए, तो समझिए पक्के हो गए।
+Nothing has to come back yet. What you miss in these games will wait for you here. | ابھی کچھ دہرانے کو نہیں۔ ان کھیلوں میں جو چھوٹے گا، وہ یہاں ملے گا۔ | अभी कुछ दोहराने को नहीं। इन खेलों में जो छूटेगा, वह यहाँ मिलेगा।
+Waiting to come back: %d | دہرانے کے لیے باقی: %d | दोहराने के लिए बाक़ी: %d
+Not settled yet: %d. They come back by themselves over the next days. | ابھی پکے نہیں ہوئے: %d۔ اگلے دنوں میں یہ خود ہی پھر آئیں گے۔ | अभी पक्के नहीं हुए: %d। अगले दिनों में ये ख़ुद ही फिर आएँगे।
+All of them are settled. | اب سب پکے ہیں۔ | अब सब पक्के हैं।
 # the way through a level
 The same pictures, and how the story sounds once it is over. | وہی تصویریں، اور کہانی جب ہو چکی ہو تو کیسے سنائی جاتی ہے۔ | वही तस्वीरें, और कहानी जब हो चुकी हो तो कैसे सुनाई जाती है।
 Hear them again after the story, one at a time. | کہانی کے بعد انھیں ایک ایک کر کے پھر سنیے۔ | कहानी के बाद उन्हें एक-एक करके फिर सुनिए।
