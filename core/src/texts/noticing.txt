@@ -1,0 +1,52 @@
+// "Look closely, then talk it over": where to sit and watch, what to look for, what to say when describing it, and what to ask the one who knows what it meant.
+// Lines go Urdu | Devanagari | roman | English. The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+
+# places
+چائے کی دکان | चाय की दुकान | chai ki dukaan | A tea stall
+بس اسٹاپ | बस स्टॉप | bus stop | A bus stop
+ریلوے اسٹیشن | रेलवे स्टेशन | railway station | A railway station
+نائی کی دکان | नाई की दुकान | naai ki dukaan | A barber's shop
+سبزی کا ٹھیلا | सब्ज़ी का ठेला | sabzi ka thela | A vegetable cart
+مٹھائی کی دکان | मिठाई की दुकान | mithaai ki dukaan | A sweet shop
+اسکول کا گیٹ، چھٹی کے وقت | स्कूल का गेट, छुट्टी के वक़्त | school ka gate, chhutti ke waqt | A school gate at going-home time
+ڈاکٹر کا ویٹنگ روم | डॉक्टर का वेटिंग रूम | doctor ka waiting room | A doctor's waiting room
+عبادت کی جگہ | इबादत की जगह | ibaadat ki jagah | A place of worship
+شام کو پارک | शाम को पार्क | shaam ko paark | A park in the evening
+شادی کی دعوت | शादी की दावत | shaadi ki daavat | A wedding meal
+کسی کے گھر مہمان آنا | किसी के घर मेहमान आना | kisi ke ghar mehmaan aana | Guests arriving at somebody's home
+پردیس میں دیسی دکان | परदेस में देसी दुकान | pardes mein desi dukaan | A South Asian shop abroad
+خاندان کی ویڈیو کال | परिवार की वीडियो कॉल | parivaar ki video call | A family's video call
+
+# watch
+کون کون ہے؟ کون کہاں بیٹھا یا کھڑا ہے؟ | कौन-कौन है? कौन कहाँ बैठा या खड़ा है? | kaun-kaun hai? kaun kahaan baitha ya khada hai? | Who is there? Who sits or stands where?
+لوگ آتے ہی کیا کرتے ہیں؟ | लोग आते ही क्या करते हैं? | log aate hi kya karte hain? | What do people do as soon as they arrive?
+پہلے کون بولتا ہے، اور کیا کہتا ہے؟ | पहले कौन बोलता है, और क्या कहता है? | pehle kaun bolta hai, aur kya kehta hai? | Who speaks first, and what do they say?
+کون کس کو کیا دیتا ہے؟ کس ہاتھ سے؟ | कौन किसको क्या देता है? किस हाथ से? | kaun kis ko kya deta hai? kis haath se? | Who gives what to whom? With which hand?
+لوگ ایک دوسرے کو کیا کہہ کر بلاتے ہیں؟ | लोग एक-दूसरे को क्या कहकर बुलाते हैं? | log ek doosre ko kya kehkar bulaate hain? | What do people call each other?
+پیسے کون دیتا ہے، اور کب؟ | पैसे कौन देता है, और कब? | paise kaun deta hai, aur kab? | Who pays, and when?
+کون سی چیز بار بار ہوتی ہے؟ | कौन सी चीज़ बार-बार होती है? | kaun si cheez baar-baar hoti hai? | What happens again and again?
+لوگ جاتے وقت کیا کرتے ہیں؟ | लोग जाते वक़्त क्या करते हैं? | log jaate waqt kya karte hain? | What do people do when they leave?
+آپ کو کیا آوازیں اور خوشبوئیں آ رہی ہیں؟ | आपको क्या आवाज़ें और ख़ुशबुएँ आ रही हैं? | aap ko kya aavaazein aur khushbuein aa rahi hain? | What can you hear and smell?
+
+# begin
+میں ایک جگہ بیٹھ کر دیکھ {رہا تھا/رہی تھی}۔ جو دیکھا، وہ {بتاتا/بتاتی} ہوں۔ | मैं एक जगह बैठकर देख {रहा था/रही थी}। जो देखा, वह {बताता/बताती} हूँ। | main ek jagah baithkar dekh {raha tha/rahi thi}. jo dekha, wo {bataata/bataati} hoon. | I sat somewhere and watched. I'll tell you what I saw.
+
+# describe
+پہلے ایک آدمی آیا۔ | पहले एक आदमी आया। | pehle ek aadmi aaya. | First a man came.
+اس کے بعد وہ وہاں بیٹھ گیا۔ | उसके बाद वह वहाँ बैठ गया। | us ke baad wo wahaan baith gaya. | After that he sat down there.
+اس کے ہاتھ میں کچھ تھا۔ | उसके हाथ में कुछ था। | us ke haath mein kuchh tha. | There was something in his hand.
+اس کی شکل ایسی تھی۔ | उसकी शक्ल ऐसी थी। | us ki shakl aisi thi. | It was shaped like this.
+مجھے اس کا نام نہیں معلوم۔ | मुझे उसका नाम नहीं मालूम। | mujhe us ka naam nahin maaloom. | I don't know what it's called.
+انہوں نے کچھ کہا، پر وہ سمجھ میں نہیں آیا۔ | उन्होंने कुछ कहा, पर वह समझ में नहीं आया। | unhone kuchh kaha, par wo samajh mein nahin aaya. | They said something, but I didn't understand it.
+
+# ask
+یہ سب کیا ہو رہا تھا؟ ذرا مجھے سمجھائیے۔ | यह सब क्या हो रहा था? ज़रा मुझे समझाइए। | yeh sab kya ho raha tha? zara mujhe samjhaaiye. | What was going on there? Please explain it to me.
+
+# more
+وہ ایسا کیوں کر رہے تھے؟ | वे ऐसा क्यों कर रहे थे? | wo aisa kyon kar rahe the? | Why were they doing that?
+وہ لوگ ایک دوسرے کے کیا لگتے ہوں گے؟ | वे लोग एक-दूसरे के क्या लगते होंगे? | wo log ek doosre ke kya lagte honge? | How do you think those people are related?
+کیا ہر جگہ ایسا ہی ہوتا ہے؟ | क्या हर जगह ऐसा ही होता है? | kya har jagah aisa hi hota hai? | Is it like that everywhere?
+اگر کوئی ایسا نہ کرے تو لوگ کیا سوچیں گے؟ | अगर कोई ऐसा न करे तो लोग क्या सोचेंगे? | agar koi aisa na kare to log kya sochenge? | If somebody didn't do that, what would people think?
+اس موقعے پر اور کیا کہتے ہیں؟ | इस मौक़े पर और क्या कहते हैं? | is mauqe par aur kya kehte hain? | What else do people say at such a moment?
+میں نے کیا نہیں دیکھا؟ | मैंने क्या नहीं देखा? | main ne kya nahin dekha? | What did I miss?
+آپ وہاں ہوتے تو کیا کرتے؟ | आप वहाँ होते तो क्या करते? | aap wahaan hote to kya karte? | What would you have done if you'd been there?

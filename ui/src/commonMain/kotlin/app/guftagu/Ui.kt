@@ -78,7 +78,9 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
           val week: MyWeek = MyWeek(),
           val passed: PassedOn = PassedOn(),
           val groups: MyGroups = MyGroups(),
-          val photos: DayPhotos = DayPhotos()) {
+          val journal: MyJournal = MyJournal(),
+          val photos: DayPhotos = DayPhotos(),
+          val sights: Sights = Sights()) {
     /** Staged imported audio waiting for review in [StoryStudioScreen]. */
     var pendingImport by mutableStateOf<AudioImport?>(null)
     /** Active Phase 2 split-role paired Together session, if any. */

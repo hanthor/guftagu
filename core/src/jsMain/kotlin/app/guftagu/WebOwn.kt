@@ -8,7 +8,7 @@ import kotlin.js.json
  * The sound itself is in the browser's own storage and never comes through here: [holds] only says which recordings there are.
  */
 @JsExport
-class WebOwn internal constructor(private val store: Store, private val content: Content, private val pictures: () -> DayPhotos, private val people: () -> People, private val passed: () -> PassedOn, private val say: (String, Array<Any>) -> String) {
+class WebOwn internal constructor(private val store: Store, private val content: Content, private val pictures: () -> DayPhotos, private val people: () -> People, private val passed: () -> PassedOn, private val noted: () -> Sights, private val say: (String, Array<Any>) -> String) {
     private val set get() = store.settings
     private fun tr(en: String, vararg args: Any) = say(en, arrayOf(*args))
     private fun Line.data(): dynamic = json("ur" to ur, "hi" to hi, "ro" to ro, "en" to en, "man" to man)
@@ -20,14 +20,14 @@ class WebOwn internal constructor(private val store: Store, private val content:
     private fun ago(day: Long): String { val n = store.day() - day; return if (n <= 0) tr("Today") else tr("%d days ago", n.toInt()) }
 
     // ---- The recordings of other people that this browser holds.
-    private class Held(val id: String, val title: String, val speaker: String, val seconds: Float, val made: Double, /** Recorded for one activity, so not one to choose for another. */ val apart: Boolean, val talk: Discussion? = null)
+    private class Held(val id: String, val title: String, val speaker: String, val seconds: Float, val made: Double, /** Recorded for one activity, so not one to choose for another. */ val apart: Boolean, val talk: Discussion? = null, val friend: String = "")
     private var held = emptyMap<String, Held>()
     private val has = { id: String -> id in held }
     /** The same for the rules that go by stories. They only ask which there are. */
-    private val stories get() = held.values.map { PrivateStory(it.id, it.title, it.speaker, StorySource.IMPORT, "", seconds = it.seconds, createdAt = it.made.toLong(), segments = emptyList(), discussion = it.talk) }
-    /** Says which recordings are here now, as {id, title, speaker, seconds, createdAt, apart, talk}. Call it before asking about a story, and after recording or deleting one. */
+    private val stories get() = held.values.map { PrivateStory(it.id, it.title, it.speaker, StorySource.IMPORT, "", seconds = it.seconds, createdAt = it.made.toLong(), segments = emptyList(), discussion = it.talk, friend = it.friend) }
+    /** Says which recordings are here now, as {id, title, speaker, seconds, createdAt, apart, talk, friend}. Call it before asking about a story, and after recording or deleting one. */
     fun holds(rows: Array<dynamic>) {
-        held = rows.map { r -> Held(r.id as String, (r.title ?: "") as String, (r.speaker ?: "") as String, ((r.seconds ?: 0.0) as Double).toFloat(), (r.createdAt ?: 0.0) as Double, r.apart == true, talkOf(r.talk)) }.associateBy { it.id }
+        held = rows.map { r -> Held(r.id as String, (r.title ?: "") as String, (r.speaker ?: "") as String, ((r.seconds ?: 0.0) as Double).toFloat(), (r.createdAt ?: 0.0) as Double, r.apart == true || !(r.friend as String?).isNullOrEmpty(), talkOf(r.talk), (r.friend ?: "") as String) }.associateBy { it.id }
     }
     private fun Held.data(): dynamic = json("id" to id, "title" to title, "speaker" to speaker, "seconds" to seconds)
 
@@ -84,7 +84,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
     /** What the learner means to say better after [t]: what they wrote, and how a speaker put their sentences, as {text, sound}. */
     private fun meant(t: Telling?): Array<Any?> = if (t == null) emptyArray() else (t.fixes.map { json("text" to it, "sound" to null) } + t.said.filter { it.next }.map { json("text" to it.theirs, "sound" to sound(t, it)) }).toTypedArray()
     /** Every sound the learner's own tellings refer to, as {file, day, seconds}: the tellings themselves and what helpers said beside them. */
-    fun sounds(): Array<Any?> = store.told.values.flatMap { sounds(it) }.toTypedArray()
+    fun sounds(): Array<Any?> = (store.told.values.flatMap { sounds(it) } + noted().all.flatMap { s -> s.of(NoteSort.VOICE).map { sound(s, it) } }).toTypedArray()
     private fun sounds(t: Telling) = listOf(json("file" to t.file, "day" to t.day.toDouble(), "seconds" to t.seconds)) + t.said.mapNotNull { sound(t, it) }
     fun soundsOf(id: Int): Array<Any?> = store.told[id]?.let { sounds(it) }.orEmpty().toTypedArray()
 
@@ -354,6 +354,62 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun newsTalk(id: String, now: Double): String = store.news[id]?.let { News.talk(it, store, now.toLong()) }?.id ?: ""
     fun unfollow(id: String) = store.unfollow(id)
 
+    // ---- Lists of how life is divided up. Their ids are too long for a number here, so they go as texts.
+    private fun life(id: String) = id.toLongOrNull()?.let { store.lifeLists[it] }
+    private fun change(id: String, f: (LifeList) -> LifeList) { life(id)?.let { store.lifeList(f(it)) } }
+    private fun marks(l: LifeList) = ListStep.entries.data { json("label" to tr(it.title), "on" to l.did(it)) }
+    private fun heardIn(story: String, at: Float): dynamic = held[story]?.let { r -> val (from, to) = LifeLists.span(LifeList(0, "", "", story = story, at = at), if (r.seconds > 0) r.seconds else Float.MAX_VALUE); json("story" to r.data(), "from" to from, "to" to to) }
+    fun lifeTies(): Array<Any?> = LifeLists.ties.data { json("id" to it.id, "label" to tr(it.label), "example" to tr(it.example)) }
+    fun lifeLists(): Array<Any?> = LifeLists.order(store.lifeLists.values).data { json("id" to "${it.id}", "title" to it.title, "sub" to tr("On the list: %d", it.items.size) + " · " + tr("People asked: %d", it.people), "steps" to marks(it)) }
+    /** What [arg] says was heard, to begin a list from, or null. */
+    fun lifeHeard(arg: String): dynamic = LifeLists.source(arg, store.lives)?.let { json("about" to it.about, "heard" to heardIn(it.story, it.at)) }
+    fun lifeHere(recording: String, at: Double) = LifeLists.heard(recording, at.toFloat())
+    fun lifeLine(key: String) = LifeLists.line(key)
+    val lifeMost get() = LifeLists.LETTERS
+    fun lifeBegin(about: String, tie: String, now: Double, heard: String): String? = LifeLists.begin(about, tie, now.toLong(), store.lifeLists.values, LifeLists.source(heard, store.lives))?.let { store.lifeList(it); "${it.id}" }
+    /** One list, as person [by] is being asked about it. */
+    fun lifeList(id: String, by: Int): dynamic = life(id)?.let { l -> val who = by.coerceIn(0, l.asked.size)
+        json("title" to l.title, "about" to l.about, "steps" to marks(l), "next" to l.next?.let { tr(it.title) }, "tie" to l.tie, "heard" to heardIn(l.story, l.at), "ordered" to LifeLists.ordered(l), "who" to who,
+            "items" to l.items.data { json("text" to it.text, "by" to l.asked.getOrNull(it.by - 1)) }, "people" to (listOf(tr("Whoever brought it up")) + l.asked).toTypedArray(), "more" to LifeLists.more(l, who).data { it.data() },
+            "naming" to (l.did(ListStep.MORE) || l.did(ListStep.NAME)), "name" to LifeLists.name.data { it.data() }, "names" to l.names.sorted().toTypedArray(), "nameless" to l.nameless, "differ" to LifeLists.differ.data { it.data() })
+    }
+    fun lifeTie(id: String, tie: String) = change(id) { it.copy(tie = tie) }
+    fun lifeAdd(id: String, text: String, by: Int) = change(id) { it.add(text, by) }
+    fun lifeDrop(id: String, n: Int) = change(id) { it.drop(n) }
+    fun lifeEarlier(id: String, n: Int) = change(id) { it.earlier(n) }
+    /** Somebody else is being asked. Gives which of them it is. */
+    fun lifeAsk(id: String, who: String): Int { change(id) { it.ask(who) }; return life(id)?.asked?.size ?: 0 }
+    fun lifeUnask(id: String, by: Int) = change(id) { it.unask(by) }
+    fun lifeName(id: String, text: String) = change(id) { it.name(text) }
+    fun lifeChoose(id: String, name: String) = change(id) { it.choose(name) }
+    fun lifeUnname(id: String, name: String) = change(id) { it.unname(name) }
+    fun lifeNameless(id: String, on: Boolean) = change(id) { it.copy(nameless = on) }
+    fun lifeDelete(id: String) { id.toLongOrNull()?.let(store::unlistLife) }
+    // ---- "Look closely, then talk it over": what the learner noted somewhere, and what people said it meant. Only [sightToday] does without noticing.txt.
+    fun sights(): dynamic = json("most" to Meeting.WHO, "places" to Noticing.places.map(::gist).toTypedArray(), "all" to noted().all.data { json("id" to it.id, "place" to it.place, "sub" to ago(it.day) + " · " + if (it.asked.isEmpty()) tr("Nobody asked yet") else tr("People asked: %d", it.people)) })
+    /** Gives its number, or 0 if [place] says nothing. */
+    fun sightBegin(place: String): Int = noted().begin(place, store.day())?.id ?: 0
+    private fun sound(s: Sight, n: SightNote): dynamic = json("file" to n.what, "day" to s.day.toDouble(), "seconds" to n.seconds)
+    private fun SightNote.data(s: Sight): dynamic = json("n" to n, "sort" to sort.wire, "what" to what, "sound" to (if (sort == NoteSort.VOICE) sound(s, this) else null))
+    fun sight(id: Int): dynamic { val s = noted().of(id) ?: return null
+        return json("place" to s.place, "day" to s.day.toDouble(), "seen" to s.seen, "people" to s.people, "between" to s.between, "next" to Noticing.next(s)?.let { tr(it) }, "most" to Meeting.LETTERS, "notes" to s.notes.data { it.data(s) },
+            "room" to json(*NoteSort.entries.map { it.wire to Noticing.room(s, it) }.toTypedArray()), "asked" to s.asked.withIndex().toList().data { (n, a) -> json("at" to n, "who" to a.who, "when" to ago(a.day), "story" to a.story) }, "others" to Noticing.others(s, noted(), people()).filter { it.length <= 40 }.take(6).toTypedArray(),
+            "watch" to Noticing.watch.data { it.data() }, "begin" to mine(Noticing.begin).data(), "describe" to Noticing.describe.data { it.data() }, "ask" to Noticing.ask.data(), "more" to Noticing.more.data { it.data() }, "compare" to Noticing.compare(content).data { it.data() }) }
+    fun sightSeconds() = Noticing.SECONDS
+    /** What the sound of the next note is called. */
+    fun sightSound(id: Int): String = Noticing.sound(id, noted().next(id))
+    /** Adds a note. A drawing comes as the page has it. False if there is nothing in it or no room. */
+    fun sightNote(id: Int, sort: String, what: String, seconds: Double): Boolean { val kind = NoteSort.entries.find { it.wire == sort } ?: return false
+        return noted().note(id, kind, if (kind == NoteSort.DRAWING) SketchData.decode(what)?.takeIf { it.strokes.isNotEmpty() }?.let(SketchData::encode).orEmpty() else what, seconds.toFloat()) != null }
+    fun sightDrop(id: Int, n: Int): dynamic { val s = noted().of(id) ?: return null; return noted().drop(id, n)?.data(s) }
+    /** Forgets it all. Gives its notes, for their sounds and photos to go too. */
+    fun sightForget(id: Int): Array<Any?> = noted().forget(id)?.let { s -> s.notes.data { it.data(s) } } ?: emptyArray()
+    fun sightAsked(id: Int, who: String, story: String): Boolean = Noticing.explained(id, who, story, noted(), store)
+    fun sightUnasked(id: Int, at: Int) = noted().unexplained(id, at)
+    fun sightCompare(id: Int, text: String) = noted().compare(id, text)
+    fun sightToday(): dynamic = Noticing.today(noted().all, store)?.let { json("id" to it.id, "place" to it.place, "next" to tr(Noticing.next(it)!!), "sub" to tr(if (it.asked.isEmpty()) "You noted what you saw. Now find out what it meant." else "Someone else may see it differently.")) }
+    fun sightLater() = store.pass(Noticing.PAGE)
+
     // ---- Everyday events, and the lists a pair keeps to choose from.
     private fun row(l: OnList): dynamic = json("id" to l.id, "name" to called(l.guide.line), "told" to l.told, "begun" to l.begun, "list" to tr(l.kind.label), "step" to (l.next ?: l.kind.first).name, "next" to tr(Shared.next(l, store.event(l.id))),
         "marks" to listOf("Recorded" to l.recorded, "Cleared up" to l.cleared, "Told back" to l.told).data { (label, done) -> json("label" to tr(label), "done" to done, "said" to tr(label) + ": " + tr(if (done) "Done" else "Not yet")) })
@@ -482,6 +538,16 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun wordsKnown(ids: Array<String>) = ids.all { NewWords.key(it) in store.finished }
     fun heardAll(ids: Array<String>) = ids.all { "clip:$it" in store.finished }
     fun heardPast(id: String) = store.finish("clip:$id")
+    // ---- A story the learner knows, told once more to a friend. The page says which recordings are stories.
+    private fun fit(ids: Array<String>) = ids.toSet().let { all -> stories.filter { it.id in all } }
+    private fun teller(s: PrivateStory): dynamic = json("id" to s.id, "title" to s.toClip().title, "sub" to listOf(s.speaker.trim(), clock(s.seconds)).filter { it.isNotEmpty() }.joinToString(" · "), "seconds" to s.seconds, "done" to ToFriend.done(s.id, store))
+    fun friends(ids: Array<String>): dynamic = fit(ids).let { all -> json("both" to ToFriend.both(all, store).data { teller(it) }, "old" to ToFriend.old(all, store).data { teller(it) }) }
+    /** One of them by its first telling, or null if that isn't here. */
+    fun bothWays(id: String, ids: Array<String>): dynamic { val all = fit(ids); val first = all.find { it.id == id } ?: return null; val ur = !set.hindiFirst
+        return json("first" to teller(first), "told" to ToFriend.tellings(all, id).data { teller(it) }, "choices" to ToFriend.choices(all, id).data { teller(it) }, "ask" to ToFriend.ASK.data(), "asks" to ToFriend.ASKS.data { it.data() },
+            "called" to ToFriend.title(first.copy(script = if (ur) "ur" else "hi")), "message" to ToFriend.message(first, ur)) }
+    fun bothDone(id: String) = store.finish(ToFriend.key(id))
+
     // ---- Stories that a guide drew and told. The drawings are in the browser's storage, with the learner's own.
     /** What there is to say about the story [id], and the learner's own last telling of it. */
     fun guideStory(id: String): dynamic = json("round" to GuideStories.key(id), "done" to GuideStories.done(id, store), "mine" to GuideStories.last(store.told.values, id)?.let { short(it) }, "speak" to !set.listenOnly, "help" to GuideStories.HELP.data())

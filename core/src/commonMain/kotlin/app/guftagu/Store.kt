@@ -186,6 +186,11 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     fun unfollow(id: String) { news.remove(id); save() }
     /** Forgets what the learner was telling. The recordings stay. */
     fun untale(id: String) { tales.remove(id); save() }
+    /** The lists of how life is divided up, by [LifeList.id]; see [LifeLists]. */
+    val lifeLists = mutableStateMapOf<Long, LifeList>()
+    /** Keeps a list. Whatever is added to one came from asking somebody, so it counts as practice today. */
+    fun lifeList(l: LifeList) { val old = lifeLists[l.id]; if (old == l) return; lifeLists[l.id] = l; if (l.reach > (old?.reach ?: 0)) finish(ASKED) else save() }
+    fun unlistLife(id: Long) { if (lifeLists.remove(id) != null) save() }
     /** The days on which a learner and a guide sat down together, with what they noted at the end; see [LookBack]. */
     val looks = mutableStateMapOf<Long, Look>()
     fun look(l: Look) { if (looks[l.day] != l) { looks[l.day] = l; save() } }
@@ -499,11 +504,13 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val o = offer; val more = listOfNotNull(o?.let { "offer" to json("day" to it.day, "sign" to it.sign, "items" to JsonArray(it.items.map { i -> array(listOf(i.kind.name, i.key, i.cause.name, i.note)) })) },
             if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }),
             if (begun.isEmpty()) null else "begun" to JsonObject(begun.mapValues { JsonPrimitive(it.value) }))
-        if (more.isEmpty() && words.isEmpty() && sprint.isEmpty && events.isEmpty() && ideas.isEmpty() && chosen.isEmpty() && tales.isEmpty() && news.isEmpty() && sessions.isEmpty() && looks.isEmpty()) all else JsonObject(
+        if (lifeLists.isEmpty() && more.isEmpty() && words.isEmpty() && sprint.isEmpty && events.isEmpty() && ideas.isEmpty() && chosen.isEmpty() && tales.isEmpty() && news.isEmpty() && sessions.isEmpty() && looks.isEmpty()) all else JsonObject(
             all + more
                 + (if (words.isEmpty()) emptyList() else listOf("words" to JsonObject(words.mapValues { (_, k) -> array(listOf((k.sure * 100).toInt() / 100.0, k.met, k.last)) })))
                 + (if (events.isEmpty()) emptyList() else listOf("events" to JsonObject(events.mapValues { (_, e) -> json("lived" to e.lived, "cues" to array(e.cues), "words" to array(e.words), "story" to e.story, "done" to e.done) })))
                 + (if (ideas.isEmpty()) emptyList() else listOf("ideas" to JsonObject(ideas.mapValues { (_, i) -> json("kind" to i.kind.wire, "text" to i.text, "play" to i.play, "at" to i.at) })))
+                + (if (lifeLists.isEmpty()) emptyList() else listOf("lifeLists" to JsonArray(lifeLists.values.sortedBy { it.id }.map { json("id" to it.id, "about" to it.about, "tie" to it.tie, "items" to JsonArray(it.items.map { i -> array(listOf(i.text, i.by)) }),
+                    "asked" to array(it.asked), "names" to array(it.names), "nameless" to it.nameless, "story" to it.story, "at" to it.at) })))
                 + (if (tales.isEmpty()) emptyList() else listOf("tales" to JsonObject(tales.mapValues { (_, t) -> json("kind" to t.kind.wire, "text" to t.text, "about" to t.about, "at" to t.at, "over" to t.over,
                     "parts" to JsonArray(t.parts.map { json("told" to it.told, "note" to it.note, "story" to it.story, "clear" to it.clear, "day" to it.day, "turns" to array(it.turns)) })) })))
                 + (if (news.isEmpty()) emptyList() else listOf("news" to JsonObject(news.mapValues { (_, n) -> json("name" to n.name, "topic" to n.topic, "at" to n.at, "over" to n.over, "days" to JsonArray(n.days.map { json("day" to it.day, "source" to it.source, "note" to it.note) })) })))
@@ -567,6 +574,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         // The one that got further, whole: its parts belong together.
         other.tales.forEach { (id, t) -> val cur = tales[id]; if (cur == null || t.reach > cur.reach) tales[id] = t }
         other.news.forEach { (id, n) -> val cur = news[id]; if (cur == null || n.days.size > cur.days.size) news[id] = n }
+        // The one that got further, whole.
+        other.lifeLists.forEach { (id, l) -> val cur = lifeLists[id]; if (cur == null || l.reach > cur.reach) lifeLists[id] = l }
         other.looks.forEach { (d, l) -> val cur = looks[d]; looks[d] = Look(d, cur?.well.orEmpty().ifEmpty { l.well }, cur?.next.orEmpty().ifEmpty { l.next }) }
         // The one held last, whole.
         other.sessions.forEach { (n, r) -> val cur = sessions[n]; if (cur == null || r.day > cur.day || r.day == cur.day && r.did.size > cur.did.size) sessions[n] = r }
@@ -678,11 +687,15 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val sit = o["sessions"]?.jsonObject.orEmpty().mapNotNull { (n, v) -> v.jsonObject.run {
             n.toIntOrNull()?.let { it to SessionRun(at("day").jsonPrimitive.long, int("at"), at("did").jsonArray.map { d -> d.jsonPrimitive.content }.toSet(), at("opened").jsonPrimitive.content, flag("over"), flag("back"), at("chosen").jsonArray.map { c -> c.jsonPrimitive.content }) } } }.toMap()
         val sat = o["looks"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run { Look(at("day").jsonPrimitive.long, at("well").jsonPrimitive.content, at("next").jsonPrimitive.content) } }
+        val dom = o["lifeLists"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run { LifeList(at("id").jsonPrimitive.long, at("about").jsonPrimitive.content, at("tie").jsonPrimitive.content,
+            at("items").jsonArray.map { i -> LifeItem(i.jsonArray[0].jsonPrimitive.content, i.jsonArray[1].jsonPrimitive.int) }, at("asked").jsonArray.map { it.jsonPrimitive.content }, at("names").jsonArray.map { it.jsonPrimitive.content },
+            flag("nameless"), at("story").jsonPrimitive.content, at("at").jsonPrimitive.float) } }
         val cho = o["chosen"]?.jsonPrimitive?.content ?: ""
         memory.clear(); memory.putAll(mem)
         ideas.clear(); ideas.putAll(ide); chosen = cho
         tales.clear(); tales.putAll(telling)
         news.clear(); news.putAll(fol)
+        lifeLists.clear(); lifeLists.putAll(dom.associateBy { it.id })
         sessions.clear(); sessions.putAll(sit)
         looks.clear(); looks.putAll(sat.associateBy { it.day })
         events.clear(); events.putAll(eve)

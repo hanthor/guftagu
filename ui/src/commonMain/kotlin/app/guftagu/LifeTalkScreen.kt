@@ -123,7 +123,7 @@ internal fun question(t: LifeTalk) = Asking.OPENERS.find { it.first == t.ask }?.
             LifeStep.AGAIN -> {
                 Text(tr("Now that it's clear, hear all of it again without stopping. Notice how much more you follow."), style = MaterialTheme.typography.bodyLarge)
                 val all = t.recordings.mapNotNull { lib.story(it)?.toClip() }
-                all.forEach { c -> Panel { Text(c.title, style = MaterialTheme.typography.titleMedium); PlayBar(env, c, alone = true); AskHere(env, c) } }
+                all.forEach { c -> Panel { Text(c.title, style = MaterialTheme.typography.titleMedium); PlayBar(env, c, alone = true); AskHere(env, c); ListHere(env, c, open) } }
                 if (all.isEmpty()) Quiet("Play it wherever you kept it.") else Quiet("From here on they're on your listening shelf too.")
             }
             LifeStep.TELL -> {
@@ -199,9 +199,9 @@ internal fun question(t: LifeTalk) = Asking.OPENERS.find { it.first == t.ask }?.
             val face: @Composable RowScope.() -> Unit = { Icon(Icons.Filled.FiberManualRecord, null); Spacer(Modifier.width(8.dp)); Text(tr(if (clip == null) "Start recording" else "Record again")) }
             if (clip == null) Button(start, Modifier.fillMaxWidth().heightIn(min = 54.dp), content = face) else OutlinedButton(start, Modifier.fillMaxWidth(), content = face)
         }
-        // What came from another phone, the latest first, less what this or another story already uses and what was recorded for a picture story, an everyday event or something the learner told.
-        val used = env.store.lives.values.flatMap { it.recordings }.toSet() + env.store.events.values.map { it.story } + env.store.tales.values.flatMap { t -> t.parts.map { it.story } }
-        val others = lib.stories.filter { it.id !in used && it.newWord == null && it.retold == null && it.discussion == null && (it.source != StorySource.NURTURER || it.sent) }.sortedByDescending { it.createdAt }.take(5)
+        // What came from another phone, the latest first, less what this or another story already uses and what was recorded for a picture story, an everyday event, something the learner watched or something they told.
+        val used = env.store.lives.values.flatMap { it.recordings }.toSet() + env.store.events.values.map { it.story } + env.store.tales.values.flatMap { t -> t.parts.map { it.story } } + env.sights.stories()
+        val others = lib.stories.filter { it.id !in used && it.newWord == null && it.retold == null && it.discussion == null && it.friend.isEmpty() && (it.source != StorySource.NURTURER || it.sent) }.sortedByDescending { it.createdAt }.take(5)
         if (others.isNotEmpty()) Text(tr(if (far) "Choose what they sent" else "Or choose one you have"), style = MaterialTheme.typography.titleMedium)
         else if (far) Quiet("When their recording is on this phone, it shows up here.")
         others.forEach { st -> val c = st.toClip(); Entry(c.title, null, clock(st.seconds), false) { take(st.id) } }

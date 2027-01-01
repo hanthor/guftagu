@@ -33,8 +33,8 @@ Read [Google's definitions](https://support.google.com/googleplay/android-develo
 
 | Data type | What it is here | Shared | Purposes |
 |---|---|---|---|
-| App activity: other user-generated content | Votes: how hard, how they sounded, faults; voluntary feedback tags and notes | No | App functionality, analytics |
-| App activity: other actions | Votes: first answers, finished, plays, when to hear it again, level | No | App functionality, analytics |
+| App activity: other user-generated content | Votes: how hard, how they sounded, faults; voluntary feedback tags and notes; voluntary votes on activities, with reasons from a fixed list | No | App functionality, analytics |
+| App activity: other actions | Votes: first answers, finished, plays, when to hear it again, level; how often an activity voted on had been done | No | App functionality, analytics |
 | App activity: app interactions | YouTube: what is watched | Yes | App functionality, analytics, advertising |
 | Device or other IDs | The random number sent with votes/feedback; YouTube's cookies and browser details | Yes, for YouTube | App functionality, analytics, advertising |
 | Location: approximate | YouTube can work it out from the internet address | Yes | App functionality, analytics, advertising |

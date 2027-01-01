@@ -52,6 +52,8 @@ progress::-webkit-progress-bar { background: var(--track); border-radius: 4px; }
 #settings > .panel { margin-top: .75rem; }
 .panel ol { margin: 0; padding-inline-start: 1.4rem; }
 .panel.soft { background: var(--primary-soft); color: var(--on-primary-soft); } .panel.soft .quiet { color: inherit; }
+.rated { flex-wrap: nowrap; align-items: flex-start; } .rated img { width: 4.5rem; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; } .ballot { display: flex; flex-direction: column; gap: .5rem; }
+.tally { display: flex; gap: 2px; height: .75rem; } .tally span { border-radius: 4px; min-width: .5rem; } .tally .keep { background: var(--second); } .tally .improve { background: var(--glow); } .tally .drop { background: var(--error); }
 .card { text-decoration: none; color: var(--text); gap: .125rem; } .card b { font-size: 1.0625rem; }
 .card .fit { color: var(--second); font-size: .9375rem; } .card[aria-disabled=true] { opacity: .55; }
 /* A list of thousands: what's out of sight isn't laid out. */
@@ -124,7 +126,7 @@ dialog .foot:has(.notes:not(:empty)) { flex-wrap: wrap; } dialog .notes:not(:emp
 @media (prefers-reduced-motion: no-preference) { .say { transition: background .15s; } }
 @media (forced-colors: active) { .say.now, .chip[aria-pressed=true] { outline: 3px solid Highlight; } .w.said { outline: 2px solid Highlight; } }
 .leaf { display: block; width: min(100%, 26rem); aspect-ratio: 1; object-fit: cover; border-radius: 18px; background: var(--track); align-self: center; }
-.leaf.wide { aspect-ratio: 3/2; } .leaf.photo { aspect-ratio: 4/3; object-fit: contain; } .leaf.full { aspect-ratio: 4/3; }
+.leaf.wide { aspect-ratio: 3/2; } .leaf.photo { aspect-ratio: 4/3; object-fit: contain; } .leaf.full { aspect-ratio: 4/3; } [data-note] :is(canvas, img) { max-width: 26rem; }
 .whiches { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: min(100%, 30rem); align-self: center; }
 .which { position: relative; padding: 0; border: 3px solid transparent; border-radius: 20px; background: none; } .which .leaf { width: 100%; border-radius: 16px; } .which .wide { aspect-ratio: 3 / 2; } .which.right { border-color: var(--second); } .which.wrong { border-color: var(--error); }
 .answer { position: relative; display: block; } .answer .small { position: absolute; bottom: 4%; inset-inline-end: 3%; width: 42%; } .answer .small .leaf { border-radius: 8px; box-shadow: 0 0 0 2px var(--card); } .journey { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; overflow: hidden; } .journey .leaf { border-radius: 0; } .asks:not(.t) { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; width: 100%; } .asks .choice.picked { background: var(--second-soft); color: var(--on-second-soft); }
@@ -148,7 +150,7 @@ audio { width: 100%; }
 /* A picture with the numbers of its new words on it. Places are measured from the left in every language: a picture doesn't turn round. */
 .marked { position: relative; width: min(100%, 26rem); align-self: center; } .marked .leaf { width: 100%; }
 .dot { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-weight: 700; font-size: 1rem; box-shadow: 0 0 0 2px var(--card); } :is(.marked, .which) .dot { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
-.look .strip { display: flex; gap: .5rem; overflow-x: auto; } .strip .which { flex: 1; min-width: 3.5rem; } .strip .which[aria-current] { border-color: var(--second); } .strip .which:disabled { opacity: .5; }
+.look .strip { display: flex; gap: .5rem; overflow-x: auto; } .strip .which { flex: 1; min-width: 3.5rem; } .twos { display: grid; gap: .875rem; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); } .strip .which[aria-current] { border-color: var(--second); } .strip .which:disabled { opacity: .5; }
 .gist { font-weight: 400; opacity: .85; font-size: .9375rem; }
 .pick:disabled { opacity: .55; cursor: default; } .pick[aria-current] { border: 2px solid var(--second); } .fit { color: var(--second); font-size: .9375rem; } .row > input[type=text] { flex: 1; min-width: 8rem; width: auto; } .cue { border-radius: 12px; padding: .125rem .75rem; } .cue > b { min-width: 1.5rem; color: var(--quiet); } .cue.now { background: var(--second-soft); color: var(--on-second-soft); } .pieces { display: flex; flex-direction: column; gap: .5rem; }
 .replies > .row { flex-wrap: nowrap; } pre { margin: 0; white-space: pre-wrap; font: inherit; } .panel.soft .tonal { align-self: flex-start; }

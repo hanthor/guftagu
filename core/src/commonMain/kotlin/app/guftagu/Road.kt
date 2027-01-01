@@ -14,9 +14,12 @@ class RoadItem(
     val phase get() = entry[1].digitToInt()
     /** Whether the end of the level waits for it. */
     val needed get() = enough > 0 && !helper && !free
+    /** What votes on it go by ([Ratings]). Two steps of one entry that open the same page are one activity. Votes already cast stay with the old name if [entry] or [page] changes. */
+    val id get() = "$entry:${page.trimEnd(':')}"
     /** What its page is called, before any set of it is chosen. */
     internal val start get() = page
     internal val address get() = web
+    internal val sets get() = ids
     val onWeb get() = web.isNotEmpty()
 
     fun page(tally: Tally) = page + next(tally)
@@ -141,6 +144,7 @@ object Road {
         RoadItem("P3-13", "Things to talk about", "A question, and your own answer", "speaking", "things", "/topics", 3, speaks = true) { of("topic:") },
         RoadItem("P3-14", "Plots of films and books", "A film or a book you both know: your guide tells what happens in it.", "poetry", "${Lists.PAGE}:${ListKind.PLOTS.wire}", "/lists?kind=${ListKind.PLOTS.wire}", 2, helper = true) { store.ideas.values.count { it.kind == ListKind.PLOTS && Events.key(it.id) in store.finished } },
         RoadItem("P3-14", "Follow a news story", "The same story for several days, until its words are yours", "radio", News.PAGE, "/news", 1, free = true) { of("${News.PAGE}:") },
+        RoadItem("P3-15", ToFriend.TITLE, ToFriend.SUB, "friends", ToFriend.PAGE, "/friend", 1, helper = true) { of("${ToFriend.PAGE}:") },
         RoadItem("P3-16", "Tell it to your guide", "Your stories, your weekend, a long story in parts", "stories", Tales.PAGE, "/tales", 2, helper = true, speaks = true) { store.tales.values.count { t -> !t.kind.stretch && t.kind != TaleKind.TURNS && t.parts.any { it.told } } },
         RoadItem("P3-17", "Learn to read", "A few letters at a time", "poetry", "part:reading", "/reading", 5, free = true) { Script.entries.sumOf { of("${it.id}:") } },
 
@@ -149,11 +153,12 @@ object Road {
         RoadItem("P4-02", "What to ask more about", "Your plan for the weeks ahead, from what people told you", "other", AskMore.PAGE, "/askmore", 3, helper = true) { store.lives.values.sumOf { l -> l.more.count { it.story.isNotEmpty() } } },
         RoadItem("P4-03", "Talk about the recording", "Talk about it, and record the talk", "talks", RECORDED, "/recordings", 0, helper = true),
         RoadItem("P4-04", "A day in someone's work", GUIDES, "city", "interviews", "/interviews", 3, helper = true) { of("interview:work_") + of("interview:grand_workday") },
-        RoadItem("P4-05", "Lists of life", GUIDES, "tale", "interviews", "/interviews", 1, helper = true) { of("interview:lists_") },
-        RoadItem("P4-06", "Observation & gaps", GUIDES, "bazaar", "interviews", "/interviews", 1, helper = true) { of("interview", listOf("observe_market", "triangulate_topic")) },
+        RoadItem("P4-05", "Lists of life", "What else do people do after supper? And what is all of it called?", "people", LifeLists.PAGE, "/lifelists", 2, helper = true) { store.lifeLists.values.count { it.did(ListStep.OTHERS) } + of("interview:lists_") },
+        RoadItem("P4-06", Noticing.TITLE, Noticing.SUB, "bazaar", Noticing.PAGE, "/noticing", 3, helper = true, speaks = true) { days(Noticing.PAGE) + of("interview", listOf("observe_market", "triangulate_topic")) },
         RoadItem("P4-08", "Tell me about your day", "Talk for a minute or two, listen back, and get help from any AI assistant if you like.", "speaking", "tell", "/tell", 4, speaks = true) { store.told.values.count { it.first == 0 } },
         RoadItem("P4-08", "Sentence by sentence", "Hear yourself with a guide, and how they'd say it", "voices", Sentences.PAGE, "/sentences", 1, helper = true, speaks = true) { store.told.values.count { it.said.isNotEmpty() } },
         RoadItem("P4-09", "Tell it to many people", "The same story gets better with every person you tell", "friends", PassOn.PAGE, "/passon", 3, helper = true, speaks = true) { days(PassOn.PAGE) },
+        RoadItem("P4-10", "Write to someone", "A journal for somebody you know, with room for their answer", "letter", Writing.PAGE, "/writing", 3, helper = true, speaks = true) { days(Writing.PAGE) },
         RoadItem("P4-11", "Sorry, please, would you mind", "Hear how people ask, agree, say no, apologise and promise, and how it changes with who they're talking to", "pl_bump_sorry", "acts", "/acts", 3) { of("act:") },
         RoadItem("P4-12", "Real voices", "People talking about their lives and work", "voices", "part:voices", "/all", 8) { recordings(4) },
         RoadItem("P4-13", "Your week in the language", "Home, work, friends: small changes you choose", "clock", Week.PAGE, "/week", 0),
@@ -175,6 +180,19 @@ object Road {
         RoadItem("P6-05", "Shows and podcasts", "Listen there, come back, and talk about it here.", "city", "part:world", "/shows", 4) { shows(beyond = true) },
         RoadItem("P6-06", "Making room in the week", "Bigger changes, one at a time: for you, your family or your team", "family", Week.ROOM, "/room", 0),
     )
+
+    /** Each activity that can be voted on, once. */
+    val activities: List<RoadItem> = ALL.distinctBy { it.id }
+    /** How often the activity [id] has been done, all its steps together. */
+    fun done(id: String, tally: Tally) = ALL.filter { it.id == id }.sumOf { it.count(tally) }
+    /** The activity that the app's page [route] belongs to, or the web's page if [web], or null where that isn't plain: some pages serve several. */
+    fun at(route: String, web: Boolean = false): RoadItem? {
+        val parts = route.trim('/').split(if (web) '/' else ':'); val head = ONE[parts[0]] ?: parts[0]
+        val here = activities.filter { (if (web) it.address.trim('/').substringBefore('?') else it.start.trimEnd(':')) == head }
+        return here.singleOrNull() ?: here.singleOrNull { parts.getOrNull(1) in it.sets }
+    }
+    /** What one of something is called, where its list has another name. */
+    private val ONE = mapOf("strip" to "strips", "act" to "acts", "form" to "forms", "silent" to "silents", "chai" to "routines", "make" to "routines", Plots.KIND to Plots.PAGE, Sessions.ONE to Sessions.PAGE, RolePlay.KIND to "roles", Ways.ONE to Ways.PAGE, "topic" to "things", "watch" to "watching", "talk" to "part:talks", Unseen.FIRST to Unseen.KIND)
 
     /** What is built, wholly or in part, and has no step of its own, with the reason. */
     val ASIDE = mapOf(
