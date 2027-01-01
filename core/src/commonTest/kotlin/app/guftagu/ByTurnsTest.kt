@@ -46,7 +46,7 @@ class ByTurnsTest {
         val b = Store(saved, { 1L }) {}; assertEquals(t, b.tales.getValue(t.id)); b.tale(b.tales.getValue(t.id).say("letter")); assertTrue(b.tales.getValue(t.id).reach > t.reach)
         assertTrue(t.copy(parts = listOf(t.part.copy(told = true))).reach > b.tales.getValue(t.id).reach, "a finished one counts for more")
         // One saved before there were turns.
-        assertTrue(Store(saved.replace(Regex(",\"turns\":\\[[^]]*]"), ""), { 1L }) {}.tales.getValue(t.id).part.turns.isEmpty())
+        assertTrue(Store(saved.replace(Regex(",\"turns\":\\[[^\\]]*\\]"), ""), { 1L }) {}.tales.getValue(t.id).part.turns.isEmpty())
     }
 
     @Test fun itHasAPlaceOfItsOwnOnThePath() {
