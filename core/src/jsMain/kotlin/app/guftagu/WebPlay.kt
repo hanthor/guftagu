@@ -217,6 +217,24 @@ class WebPlay internal constructor(private val store: Store, private val content
     /** Finds where a newcomer should start. */
     fun placing(): WebPlacing = WebPlacing(PlacementSession(set.effectivePhase)) { PlacementCheck.apply(store, it) }
 
+    // ---- Coming back after a long break. What is laid out needs comeback.txt, and the packs and routines to know what was met.
+    private fun tally() = Tally(content, library(), store)
+    /** Whether Today asks about it, and the session they're at: 0 before the first and after the last. */
+    fun comebackNow(): dynamic = json("due" to Comeback.due(store), "at" to (store.restart?.takeIf { !it.over }?.at ?: 0), "begun" to (store.restart != null), "of" to Comeback.COUNT)
+    fun comebackLater() = Comeback.later(store)
+    /** What there is to say one can still follow, from the first level to the last. */
+    fun follows(): Array<Any?> = Phase.entries.data { json("level" to it.number, "says" to tr(it.canDo)) }
+    /** The checks for somebody who says they can still follow what [level] is about. */
+    fun comebackChecks(level: Int): WebPlacing = WebPlacing(Comeback.checks(level)) { Comeback.start(store, it) }
+    fun comebackStart(level: Int) = Comeback.start(store, level)
+    /** The session they're at, or null before the first. Something opened from it and finished today is ticked. */
+    fun comeback(): dynamic { if (store.restart == null) return null; Comeback.returned(tally(), web = true); val r = store.restart!!
+        return json("at" to r.at, "of" to Comeback.COUNT, "over" to r.over, "parts" to Comeback.parts(r, tally(), web = true).data { x ->
+            json("id" to x.id, "stage" to x.stage.name, "title" to tr(x.title), "sub" to tr(x.sub), "pic" to x.picture, "to" to x.web, "done" to (x.id in r.did)) }) }
+    fun comebackOpen(id: String) = Comeback.open(id, store)
+    fun comebackDid(id: String) = Comeback.did(id, tally(), web = true)
+    fun comebackEnd() = Comeback.end(store)
+
     private companion object {
         val KINDS = listOf("book" to listOf("books"), "point" to listOf("pointing"), "do" to listOf("routines"), "put" to listOf("boards"), "way" to listOf("maps"), "strip" to listOf("strips"), "si" to listOf("si"), "chai" to listOf("makes"), "make" to listOf("makes"), "story" to listOf("stories", "bridge", "tales"), "talk" to listOf("talks"))
     }
@@ -241,7 +259,7 @@ class WebRun internal constructor(private val run: ShelfRun, private val mix: Li
 class WebPlacing internal constructor(private val session: PlacementSession, private val put: (Int) -> Unit) {
     /** The level being tried for now, or 0 at the end. */
     val level get() = session.current ?: 0
-    val far get() = session.done / PlacementSession.MOST.toDouble()
+    val far get() = session.far.toDouble()
     val placed get() = session.placedPhase()
     fun record(passed: Boolean) { session.record(passed) }
     fun apply() = put(placed)

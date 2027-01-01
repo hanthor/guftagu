@@ -38,11 +38,10 @@ The car mechanic, the hairdresser, a wedding speech. Learner first, then guide, 
 ### P6-04 · Coming back after a long gap
 - Must: someone who stopped is asked what they can still follow, and starts from the right phase.
 - Must: they're offered a set of sessions to get going again, and warned that sounding fluent can hide a small vocabulary.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: X-09
-- Have: core/src/commonMain/kotlin/app/guftagu/PlacementCheck.kt
-- Gap: Placement works for a newcomer; nothing meets someone who comes back.
+- Have: core/src/commonMain/kotlin/app/guftagu/Comeback.kt, core/src/texts/comeback.txt, core/src/commonTest/kotlin/app/guftagu/ComebackTest.kt#everySessionHasThreeThingsForEverybody, ui/src/commonMain/kotlin/app/guftagu/ComebackScreen.kt#fun ComebackScreen, ui/src/jvmTest/kotlin/app/guftagu/ComebackScreensTest.kt#todayAsksAndTheSessionsFollow, web/src/comeback.js, web/test/comeback.test.mjs
 - Source: Phase 6 guide, getting off the plateau
 
 ### P6-05 · Radio, television and books as company

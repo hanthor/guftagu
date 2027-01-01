@@ -5512,3 +5512,24 @@ It's in this browser already | یہ اس براؤزر میں پہلے سے ہے 
 Record it here | یہیں ریکارڈ کیجیے | यहीं रिकॉर्ड कीजिए
 Lend them this screen for it. It's best if you aren't there, or they'll go slowly for you again. | اس کے لیے انہیں یہ سکرین دے دیجیے۔ اچھا ہو کہ آپ وہاں نہ ہوں، ورنہ وہ پھر آپ کے لیے آہستہ سنائیں گے۔ | इसके लिए उन्हें यह स्क्रीन दे दीजिए। अच्छा हो कि आप वहाँ न हों, वरना वे फिर आपके लिए धीरे सुनाएँगे।
 If they send you a recording some other way, bring it in under “Recordings and stories” and then choose it here. | اگر وہ کسی اور طرح ریکارڈنگ بھیجیں تو اسے «ریکارڈنگ اور کہانیاں» میں لائیے، پھر یہاں چنیے۔ | अगर वे किसी और तरह रिकॉर्डिंग भेजें तो उसे “रिकॉर्डिंग और कहानियाँ” में लाइए, फिर यहाँ चुनिए।
+Coming back after a break | وقفے کے بعد واپسی | वक़्फ़े के बाद वापसी
+See what you can still follow, then six sessions to get going again | دیکھیے کہ اب کتنا سمجھ آتا ہے، پھر چھ بیٹھکوں میں دوبارہ رواں ہو جائیے | देखिए कि अब कितना समझ आता है, फिर छह बैठकों में दोबारा रवाँ हो जाइए
+It's been a while. What can you still follow? | کافی دن ہو گئے۔ اب آپ کو کتنا سمجھ آتا ہے؟ | काफ़ी दिन हो गए। अब आपको कितना समझ आता है?
+A short check by ear finds where to start again, and six sessions get you going. | سن کر ایک چھوٹی سی جانچ بتائے گی کہ کہاں سے شروع کرنا ہے، اور چھ بیٹھکوں میں آپ پھر رواں ہو جائیں گے۔ | सुनकर एक छोटी-सी जाँच बताएगी कि कहाँ से शुरू करना है, और छह बैठकों में आप फिर रवाँ हो जाएँगे।
+Let's see | دیکھتے ہیں | देखते हैं
+Getting going again | پھر سے رواں ہونا | फिर से रवाँ होना
+Stop the check | جانچ روک دیجیے | जाँच रोक दीजिए
+Start at Level %d, where I was | مرحلہ %d سے شروع کریں، جہاں پہلے تھے | चरण %d से शुरू करें, जहाँ पहले थे
+It's below where you were. What you knew comes back faster than it came, and nothing you did is lost. | یہ پہلے والے مرحلے سے نیچے ہے۔ جو آتا تھا، وہ پہلے سے جلدی واپس آ جاتا ہے، اور آپ کا کیا ہوا کچھ ضائع نہیں ہوا۔ | यह पहले वाले चरण से नीचे है। जो आता था, वह पहले से जल्दी वापस आ जाता है, और आपका किया हुआ कुछ ज़ाया नहीं हुआ।
+Sounding fluent can hide a small vocabulary | روانی کے پیچھے تھوڑے سے لفظ بھی چھپ سکتے ہیں | रवानी के पीछे थोड़े-से लफ़्ज़ भी छिप सकते हैं
+With few words, you use each of them often, and talking soon feels easy. The words you're missing don't show, not even to you. | لفظ تھوڑے ہوں تو ہر لفظ بار بار کام آتا ہے، اور بولنا جلد ہی آسان لگنے لگتا ہے۔ جو لفظ نہیں آتے، وہ نظر نہیں آتے، خود آپ کو بھی نہیں۔ | लफ़्ज़ थोड़े हों तो हर लफ़्ज़ बार-बार काम आता है, और बोलना जल्द ही आसान लगने लगता है। जो लफ़्ज़ नहीं आते, वे नज़र नहीं आते, ख़ुद आपको भी नहीं।
+So listen more than you talk, and find out about every word you don't know. | اس لیے بولنے سے زیادہ سنیے، اور جو لفظ نہ آئے اس کا مطلب معلوم کیجیے۔ | इसलिए बोलने से ज़्यादा सुनिए, और जो लफ़्ज़ न आए उसका मतलब मालूम कीजिए।
+Go on without the check | جانچ کے بغیر آگے بڑھیے | जाँच के बग़ैर आगे बढ़िए
+Welcome back. What can you still follow? | پھر سے خوش آمدید۔ اب آپ کو کتنا سمجھ آتا ہے؟ | फिर से स्वागत है। अब आपको कितना समझ आता है?
+Choose what fits today, not what fitted before. A few things to listen to then show whether it's so. | وہ چنیے جو آج ٹھیک ہے، نہ کہ جو پہلے تھا۔ پھر کچھ سن کر پتا چل جائے گا کہ ایسا ہی ہے یا نہیں۔ | वह चुनिए जो आज ठीक है, न कि जो पहले था। फिर कुछ सुनकर पता चल जाएगा कि ऐसा ही है या नहीं।
+Check again what I can follow | پھر سے جانچیے کہ کتنا سمجھ آتا ہے | फिर से जाँचिए कि कितना समझ आता है
+That's all six. You're going again. | چھ کی چھ ہو گئیں۔ آپ پھر سے رواں ہیں۔ | छह की छह हो गईं। आप फिर से रवाँ हैं।
+From now on Today carries on from here. Little and often keeps it: a few minutes on most days do more than a long evening now and then. | اب سے روز کی مشق یہیں سے آگے چلے گی۔ تھوڑا تھوڑا مگر اکثر: زیادہ تر دنوں کے چند منٹ، کبھی کبھار کی لمبی شام سے زیادہ کام آتے ہیں۔ | अब से रोज़ की मश्क़ यहीं से आगे चलेगी। थोड़ा-थोड़ा मगर अक्सर: ज़्यादातर दिनों के चंद मिनट, कभी-कभार की लंबी शाम से ज़्यादा काम आते हैं।
+Session %d is done. Here's the next one, for now or for another day. | بیٹھک %d ہو گئی۔ یہ رہی اگلی، ابھی کے لیے یا کسی اور دن کے لیے۔ | बैठक %d हो गई। यह रही अगली, अभी के लिए या किसी और दिन के लिए।
+This is session %d of %d. Do it in one go, or a little at a time. | یہ بیٹھک %d ہے، کل %d۔ ایک ساتھ کیجیے یا تھوڑا تھوڑا کر کے۔ | यह बैठक %d है, कुल %d। एक साथ कीजिए या थोड़ा-थोड़ा करके।
+I've done this | یہ میں نے کر لیا | यह मैंने कर लिया

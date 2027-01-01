@@ -171,10 +171,10 @@ private val LEANS = listOf(Triple("ur", "More Urdu", "Its words, and Nastaliq fi
     PlacePicker(env)
 }
 
-@Composable private fun Pick(on: Boolean, title: String, sub: String, onClick: () -> Unit) =
+@Composable internal fun Pick(on: Boolean, title: String, sub: String, onClick: () -> Unit) =
     Panel(Modifier.semantics { selected = on }, if (on) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow, onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) { Text(tr(title), style = MaterialTheme.typography.titleMedium); Quiet(sub) }
+            Column(Modifier.weight(1f)) { Text(tr(title), style = MaterialTheme.typography.titleMedium); if (sub.isNotEmpty()) Quiet(sub) }
             if (on) Icon(Icons.Filled.CheckCircle, null, tint = MaterialTheme.colorScheme.secondary)
         }
     }
@@ -349,7 +349,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
 }
 
 /** What each of the day's three steps is called. */
-private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAKE_IN -> "Take in"; Stage.USE -> "Use it" }
+internal fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAKE_IN -> "Take in"; Stage.USE -> "Use it" }
 
 /** Once the day is done, there's always one more to be had, until there's nothing left that suits. */
 @Composable private fun OneMore(env: Env) {
@@ -389,7 +389,9 @@ private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAK
         val spec = Spectrum.of(set.effectiveSpectrum)
         val phaseSub = tr(spec.label) + if (set.listenOnly) " · " + tr("Listening-only") else ""
         Entry("Where you are", null, tr("Level %d of 6", curPhase.number) + " · " + tr(curPhase.title) + " · " + phaseSub, false) { open("phase") }
-        status.readyFor?.let { next ->
+        ComebackCard(env, open)
+        // Somebody just back from a long break is asked what they can still follow, and not sent on to the next level.
+        status.readyFor?.takeIf { !Comeback.due(s) }?.let { next ->
             Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
                 Text(tr("You're ready for Level %d: %s", next.number, tr(next.title)), style = MaterialTheme.typography.titleMedium)
                 Quiet(next.summary)

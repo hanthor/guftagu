@@ -178,6 +178,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "tell-prompt" -> Telling.PROMPTS.first { it.id == arg }.let { p -> TellScreen(env, null, go, p) }
                     "phase" -> arg.toIntOrNull()?.let { PathScreen(env, Phase.of(it), go) } ?: PhaseScreen(env, go)
                     "placement" -> PlacementScreen(env)
+                    Comeback.PAGE -> ComebackScreen(env, go)
                     "check" -> LevelCheckScreen(env, arg.toInt())
                     RECORDINGS -> RecordingsScreen(env, go)
                     "nurturer" -> NurturerScreen(env, go)

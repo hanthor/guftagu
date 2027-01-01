@@ -1,6 +1,7 @@
 // Listening without stopping: what has been worked through, or new recordings one after another. And the short checks that say which level suits.
 // The rules are the app's (WebPlay in the core). What someone tells back here is only ever in the page's memory.
 import { h } from './dom.js'
+import returning from './comeback.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js) and those of the talking pages (own.js). */
 export default function pages(kit) {
@@ -160,5 +161,5 @@ export default function pages(kit) {
       h('ol', { class: 'list path' }, p.steps.map(step)), p.alone && h('a', { class: 'card', href: '/alone' }, h('b', {}, tr('Learning on your own')), h('span', { class: 'quiet' }, tr('What takes the place of a guide at your level'))),
       h('h2', {}, tr('Other levels')), h('div', { class: 'row' }, [1, 2, 3, 4, 5, 6].filter(x => x !== n).map(x => link(tr('Level %d', x), `/path?level=${x}`, 'edge'))))
   }
-  return { shelf, listen, check, placement, refresh: () => review(1), race: () => review(2), path }
+  return { shelf, listen, check, placement, refresh: () => review(1), race: () => review(2), path, ...returning(kit, { ask, known }) }
 }
