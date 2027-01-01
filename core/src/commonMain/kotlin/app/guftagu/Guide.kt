@@ -235,7 +235,7 @@ object Guide {
             (if (store.asked(d)) listOf(Act.ASK) else emptyList()) +
             store.told.values.filter { it.day == d }.mapNotNull {
                 when {
-                    it.first > 0 || Retellings.asked(it.round) != null -> Act.RETELL
+                    it.first > 0 || Retellings.asked(it.round) != null || GuideStories.holds(it.round) -> Act.RETELL
                     it.round.startsWith("tell-") -> Act.TELL
                     it.round.isNotEmpty() -> Act.LIFE
                     else -> null

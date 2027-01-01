@@ -203,7 +203,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         val scripts = Script.entries.filter { c.lessons[it].orEmpty().isNotEmpty() }
         val routes = buildList {
             addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", RECORDINGS, "flow", "track", "stories3", TOGETHER, "asking", "keep", "acts", "forms", "sayings",
-                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Familiar.PAGE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, "${Meeting.ONE}:0", Week.PAGE, Week.ROOM, "${Week.PAGE}:home", PassOn.PAGE, Groups.PAGE, "${Groups.PAGE}:sport", Alone.PAGE, "roles", Swaps.PAGE, Bingo.KEY, Acting.KEY, Market.KEY, "${Market.KEY}:sell:ear", "${Market.KEY}:buy:say", "${Market.KEY}:${Market.TWO}", YesNo.KEY, Questions.KEY, Questions.GAME, Snags.KEY, Refresh.KEY, "${Refresh.KEY}:${Refresh.TWO}", Sayable.PAGE, "sprints",
+                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", GuideStories.PAGE, GuideStories.HERE, GuideStories.AWAY, "interviews", Events.PAGE, Familiar.PAGE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, "${Meeting.ONE}:0", Week.PAGE, Week.ROOM, "${Week.PAGE}:home", PassOn.PAGE, Groups.PAGE, "${Groups.PAGE}:sport", Alone.PAGE, "roles", Swaps.PAGE, Bingo.KEY, Acting.KEY, Market.KEY, "${Market.KEY}:sell:ear", "${Market.KEY}:buy:say", "${Market.KEY}:${Market.TWO}", YesNo.KEY, Questions.KEY, Questions.GAME, Snags.KEY, Refresh.KEY, "${Refresh.KEY}:${Refresh.TWO}", Sayable.PAGE, "sprints",
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
             addAll(listOf(Reads.PAGE, Reads.all.first().key, Reads.find("waternews")!!.key, Reads.find("ghalib")!!.key))
             addAll(listOf(Ways.PAGE, Ways.all.first().key) + TalkSetting.entries.map { it.key })
@@ -260,7 +260,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         for (r in listOf("review", "day", "talk:${c.dialogues[0].id}", "story:${c.stories[0].id}", "story:${c.longer.last().id}", "book:${c.books[0].id}", "watching", "watch:${c.watch[0].video}", "videos",
             "scene:${store.scenes.keys.first()}", "clip:xa", "clip:xb", "clip:${c.clips[0].id}", "show:${c.shows[0].id}", "word:${store.kept.keys.first()}", "${script.id}:0", "letters:$script", "lines:$script",
             "topic:0", "tell", "told:1", "tell-prompt:${Telling.PROMPTS[0].id}", "life:${Life.STORIES[0].id}", "ask:day", "look", "shelf", "flow", "track", TOGETHER, "make:chai:teach", "strip:${c.strips[0].id}",
-            "phonemes:${c.phonemes[0].id}", "si:${c.structuredInput[0].id}", "placement", "check:2", "phase", "nurturer", "sketch", "silent:${c.silentVideos[0].id}", "interview:${c.interviews.first { it.kind != InterviewKind.ROUTINE }.id}", "interview:${c.interviews.first { it.kind == InterviewKind.WORK }.id}", Events.PAGE, "interview:${c.interviews[0].id}", "sprints", "deck:${c.decks[0].id}")) {
+            "phonemes:${c.phonemes[0].id}", "si:${c.structuredInput[0].id}", "placement", "check:2", "phase", "nurturer", "sketch", GuideStories.HERE, "silent:${c.silentVideos[0].id}", "interview:${c.interviews.first { it.kind != InterviewKind.ROUTINE }.id}", "interview:${c.interviews.first { it.kind == InterviewKind.WORK }.id}", Events.PAGE, "interview:${c.interviews[0].id}", "sprints", "deck:${c.decks[0].id}")) {
             go(r); press(r); env.asked.clear()
         }
     }
@@ -292,6 +292,15 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             for (st in EventStep.entries.filter { it >= k.first }) { store.event(i.id) { EventRun(cues = listOf("ایک", "دو", "تین"), story = "private_1", done = st.ordinal) }; go("${Events.STEP}:${i.id}:${st.ordinal}"); look("${k.wire} $st") }
         }
         store.list(Lists.idea(content.rolePlays[0], 2L)); go("${Events.STEP}:play-${content.rolePlays[0].id}"); look("a role-play on the list"); go(Lists.PAGE); press(Lists.PAGE)
+    }
+
+    @Test fun `a day they shared, and its photos`() = walk {
+        welcomed(); voice = true; val names = listOf("aaaaaa", "bbbbbb").map(Shared::name); phone.picked = names
+        go(Shared.PAGE); look("no days yet"); val i = Lists.idea(ListKind.DAYS, "میلہ", 1L, emptyList())!!; store.list(i)
+        go("${Events.STEP}:${i.id}"); look("before the day"); go("${Shared.ALBUM}:${i.id}"); look("no photos yet")
+        env.photos.add(i.id, names); env.photos.add("own-9", listOf(Shared.name("cccccc"))); go("${Shared.ALBUM}:${i.id}"); look("its photos"); go(Shared.PAGE); look("a day, and lost photos")
+        for (st in EventStep.entries) { store.event(i.id) { EventRun(true, listOf("ایک", "دو", "تین"), story = "private_1", done = st.ordinal) }; go("${Events.STEP}:${i.id}:${st.ordinal}"); look("day $st") }
+        go("${Shared.HEAR}:${i.id}"); look("its recording")
     }
 
     @Test fun `a helper who plays the learner`() = walk {

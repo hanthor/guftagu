@@ -190,6 +190,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     NewWords.PAGE -> NewWordsScreen(env, arg)
                     Retellings.PAGE -> RetoldScreen(env, arg, go)
                     Retellings.TELL -> Retellings.prompt(arg).let { p -> TellScreen(env, remember { Retellings.last(env.store.told.values, arg) }, go, p) }
+                    GuideStories.PAGE -> if (arg.isEmpty()) GuideStoriesScreen(env, go) else GuideStoryScreen(env, arg, go)
+                    GuideStories.TELL -> TellScreen(env, remember { GuideStories.last(env.store.told.values, arg) }, go, GuideStories.prompt(arg))
                     "sketch" -> SketchScreen(env, arg, go)
                     "roles" -> RolePlaysScreen(env, go)
                     Bingo.KEY -> BingoScreen(env)
@@ -203,6 +205,9 @@ import androidx.compose.ui.unit.LayoutDirection
                     "interviews" -> InterviewsListScreen(env, go)
                     "interview" -> env.content.interviews.find { it.id == arg }?.let { if (it.stepped) EventScreen(env, it, go) else InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)
                     Events.PAGE -> EventsScreen(env, go)
+                    Shared.PAGE -> RememberScreen(env, go)
+                    Shared.ALBUM -> Lists.guide(arg, env.store, env.content)?.takeIf(Shared::day)?.let { PhotosScreen(env, it) } ?: RememberScreen(env, go)
+                    Shared.HEAR -> Lists.guide(arg, env.store, env.content)?.takeIf(Shared::day)?.let { RememberedScreen(env, it, go) } ?: RememberScreen(env, go)
                     Familiar.PAGE -> FamiliarScreen(env, go)
                     Tales.STRETCH_PAGE -> StretchScreen(env, go)
                     Ways.PAGE -> WaysScreen(env, go)

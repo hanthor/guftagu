@@ -121,23 +121,25 @@ object Road {
         RoadItem("P2-10", "Role-plays for two", "Two people, two secret cards, and your own words", "friends", "roles", "/roles", 4, helper = true, speaks = true) { of("${RolePlay.KIND}:") },
         RoadItem("P2-11", "What you missed comes back", "The sounds and sentences you miss most, until you have them", "ear", Snags.KEY, "/snags", 0),
         RoadItem("P2-12", "Sketch a life story", "Draw scenes, boxes, or a quick map while recording a personal story", "home", "sketch", "/sketches", 1, helper = true, speaks = true) { of("$SKETCH:") },
+        RoadItem("P2-13", GuideStories.TITLE, GuideStories.SUB, "stories", GuideStories.PAGE, "/theirs", 1, helper = true, speaks = true) { of("${GuideStories.PAGE}:") },
         RoadItem("P2-14", "Keep the talk going", "Short phrases from real phone calls, for when you'd otherwise fall silent", "calls", "keep", "/calls", 3) { of("keep:") },
 
         // ---- Level 3
         RoadItem("P3-01", "Familiar stories", "Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening.", "tale", "part:stories", "/stories", 4) { of("story", content.bridge.map { it.id }) },
         RoadItem("P3-02", "How a day goes", "Buying bread, catching a bus: told step by step by someone who does it", "bazaar", Events.PAGE, "/events", 3, helper = true) { told("event-", "event-place_", "event-way_", "event-thing_") },
-        RoadItem("P3-03", "Shared memories", GUIDES, "friends", "interviews", "/interviews", 1, helper = true) { of("interview", listOf("shared_outing", "old_photo")) },
+        RoadItem("P3-03", "Remember when we…", "Do something together, and next time tell each other what happened", "friends", Shared.PAGE, "/remember", 2, helper = true) { store.ideas.values.count { it.kind == ListKind.DAYS && Events.key(it.id) in store.finished } },
         RoadItem("P3-04", "Wordless shorts to narrate", "Wordless CC-BY shorts to narrate live or retell smoothly", "world", "silents", "/silent", 3, speaks = true) { of("silent:") },
         RoadItem("P3-05", "Be me for a while", "Hear what you could say, then say it yourself", "speaking", Swaps.PAGE, "/swaps", 3, helper = true, speaks = true) { of("${Swaps.ONE}:") },
         RoadItem("P3-05", "Conversations", "You take one side", "talks", "part:talks", "/talks", 4, speaks = true) { of("talk:") },
         RoadItem("P3-06", "Places and things we both know", "Your street, the market, a lock and key: talked through by someone who knows them", "lamp", Familiar.PAGE, "/known", 3, helper = true) { listOf("place", "way", "thing").sumOf { of("interview:${it}_") } },
         RoadItem("P3-07", "Ten real lines", "Hear one form in lines people really said, then tell something with it", "language", "forms", "/forms", 4) { of("form:") },
+        RoadItem("P3-08", "Make up a story by turns", "A sentence each, until it has an ending", "tale", "${Tales.PAGE}:${TaleKind.TURNS.wire}", "/tales?kind=turns", 2, helper = true, speaks = true) { store.tales.values.count { t -> t.kind == TaleKind.TURNS && t.part.told } },
         RoadItem("P3-09", "Lists to draw on", "Events, days, places, things and situations for the two of you", "friends", Lists.PAGE, "/lists", 1, helper = true) { store.ideas.size },
         RoadItem("P3-10", "Know the plot first", "A little of it each day in English, and then the story itself", "tale", Plots.PAGE, "/plots", 2, free = true, english = true) { plots() },
         RoadItem("P3-10", "Stories", "To hear and to read", "stories", "part:stories", "/stories", 4) { of("story", (content.stories + content.longer).map { it.id }) },
         RoadItem("P3-12", "Meet new people", "A few ideas at a time, for where you live", "welcome", Meeting.PAGE, "/meeting", 0),
         RoadItem("P3-13", "Things to talk about", "A question, and your own answer", "speaking", "things", "/topics", 3, speaks = true) { of("topic:") },
-        RoadItem("P3-16", "Tell it to your guide", "Your stories, your weekend, a long story in parts", "stories", Tales.PAGE, "/tales", 2, helper = true, speaks = true) { store.tales.values.count { t -> !t.kind.stretch && t.parts.any { it.told } } },
+        RoadItem("P3-16", "Tell it to your guide", "Your stories, your weekend, a long story in parts", "stories", Tales.PAGE, "/tales", 2, helper = true, speaks = true) { store.tales.values.count { t -> !t.kind.stretch && t.kind != TaleKind.TURNS && t.parts.any { it.told } } },
         RoadItem("P3-17", "Learn to read", "A few letters at a time", "poetry", "part:reading", "/reading", 5, free = true) { Script.entries.sumOf { of("${it.id}:") } },
 
         // ---- Level 4
@@ -175,7 +177,7 @@ object Road {
     /** What is built, wholly or in part, and has no step of its own, with the reason. */
     val ASIDE = mapOf(
         "P1-01" to "the drawings", "P1-03" to "how every sentence is made", "P1-04" to "the packs of P1-02",
-        "P2-04" to "opens each session with a guide", "P2-13" to "the guide's own page",
+        "P2-04" to "opens each session with a guide",
         "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
         "P4-07" to "the films of P3-04",
         "P5-02" to "how each recording is worked through",

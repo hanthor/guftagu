@@ -74,6 +74,7 @@ export async function saveSketch(item) {
     blob: item.blob || null,
     mimeType: item.mimeType || (item.blob?.type || 'audio/webm'),
     createdAt: Number(item.createdAt) || Date.now(),
+    seconds: Number(item.seconds) || 0,
     sketch: item.sketch || { mode: 'live', frameCount: 4, strokes: [], pins: [] },
   }
   await tx('readwrite', store => store.put(record))
@@ -172,9 +173,9 @@ export function renderSketchCanvas(canvas, sketch, playingMs = -1, options = {})
   }
 }
 
-/** The page where someone draws a story from their life and talks about it. Everything it needs from the app comes in with `kit`. */
-export async function sketchPage({ tr, quiet, page, button, chip, scripts, web, here, signal }) {
-  const mine = here()
+/** The page where someone draws a story from their life and talks about it. With ?for=guide that is the guide, and the learner tells it back afterwards (theirs.js). Everything it needs from the app comes in with `kit`. */
+export async function sketchPage({ tr, quiet, page, button, link, chip, scripts, speak, go, web, here, signal }) {
+  const mine = here(), theirs = new URLSearchParams(location.search).get('for') === 'guide'
   const prompts = web.lifePrompts()
   const urls = []
   const revokeAll = () => { while (urls.length) { try { URL.revokeObjectURL(urls.pop()) } catch {} } }
@@ -187,7 +188,7 @@ export async function sketchPage({ tr, quiet, page, button, chip, scripts, web, 
   let mode = selectedPrompt?.mode || 'live'
   let activeColor = 0, activeFrame = 0, frameCount = 4
   let strokes = [], pins = [], draftStroke = null
-  let draftBlob = null, draftName = '', recOn = false, recStartMs = 0
+  let draftBlob = null, draftName = '', draftSeconds = 0, recOn = false, recStartMs = 0
 
   const promptBox = h('div', { class: 'row' })
   const promptCard = h('section', { class: 'panel soft' })
@@ -204,7 +205,7 @@ export async function sketchPage({ tr, quiet, page, button, chip, scripts, web, 
   const statusEl = h('p', { class: 'quiet', role: 'status' })
   const savedBox = h('div', { class: 'play' })
 
-  const sketchObj = () => ({ mode, promptId: selectedPrompt?.id || '', frameCount, strokes, pins })
+  const sketchObj = () => ({ mode, promptId: selectedPrompt?.id || '', frameCount, strokes, pins, ...(theirs && { byGuide: true }) })
   const repaint = () => renderSketchCanvas(canvas, sketchObj(), -1, { interactive: true, activeFrame, draftStroke })
 
   function drawControls() {
@@ -306,7 +307,7 @@ export async function sketchPage({ tr, quiet, page, button, chip, scripts, web, 
 
   fileEl.addEventListener('change', () => {
     const f = fileEl.files?.[0]
-    if (f) { draftBlob = f; draftName = f.name; drawDraftAudio() }
+    if (f) { draftBlob = f; draftSeconds = 0; draftName = f.name; drawDraftAudio() }
   })
   function drawDraftAudio() {
     if (!draftBlob) { draftAudioBox.replaceChildren(); return }
@@ -326,7 +327,7 @@ export async function sketchPage({ tr, quiet, page, button, chip, scripts, web, 
         recOn = false; stream.getTracks().forEach(t => t.stop())
         if (signal.aborted) return
         const b = new Blob(chunks, { type: mr.mimeType || 'audio/webm' })
-        if (b.size > 0) { draftBlob = b; draftName = ''; statusEl.textContent = '' } else statusEl.textContent = tr('Nothing was recorded this time.')
+        if (b.size > 0) { draftBlob = b; draftSeconds = (Date.now() - recStartMs) / 1000; draftName = ''; statusEl.textContent = '' } else statusEl.textContent = tr('Nothing was recorded this time.')
         recBtn.textContent = tr('Record a story'); drawDraftAudio()
       }
       recBtn.textContent = tr('Stop recording'); mr.start()
@@ -336,7 +337,7 @@ export async function sketchPage({ tr, quiet, page, button, chip, scripts, web, 
   }, 'tonal', 'mic')
 
   async function drawSaved() {
-    const rows = await listSketches()
+    const rows = (await listSketches()).filter(r => !r.sketch?.byGuide)
     if (mine !== here() || signal.aborted) return
     if (!rows.length) { savedBox.replaceChildren(quiet('No sketches saved here yet.')); return }
     savedBox.replaceChildren(...rows.map(item => {
@@ -360,12 +361,14 @@ export async function sketchPage({ tr, quiet, page, button, chip, scripts, web, 
 
   const saveBtn = button(tr('Save sketch story'), async () => {
     const t = titleEl.value.trim()
-    if (!t || (!draftBlob && !strokes.length && !pins.length)) {
-      statusEl.textContent = tr('Please enter a title and draw or add audio.')
+    if (theirs ? !t || !draftBlob || recOn : !t || (!draftBlob && !strokes.length && !pins.length)) {
+      statusEl.textContent = theirs ? tr('Give it a title and record the story first.') : tr('Please enter a title and draw or add audio.')
       return
     }
+    const id = `private_sk_${Date.now()}_${Math.random().toString(16).slice(2, 8)}`
     await saveSketch({
-      id: `private_sk_${Date.now()}_${Math.random().toString(16).slice(2, 8)}`,
+      id,
+      seconds: draftSeconds,
       title: t,
       speaker: speakerEl.value.trim(),
       promptId: selectedPrompt?.id || '',
@@ -374,13 +377,16 @@ export async function sketchPage({ tr, quiet, page, button, chip, scripts, web, 
       createdAt: Date.now(),
       sketch: sketchObj(),
     })
+    if (theirs) return go(`/theirs?n=${id}`, true)
     web.finished('sketched', selectedPrompt?.id || 'own')
     strokes = []; pins = []; draftBlob = null; draftName = ''; titleEl.value = ''; speakerEl.value = ''; fileEl.value = ''; statusEl.textContent = ''
     drawDraftAudio(); repaint(); await drawSaved()
   }, 'main')
 
-  page({ title: tr('Sketch a life story'), back: '/' },
+  page({ title: theirs ? tr("Your guide's story, in drawings") : tr('Sketch a life story'), back: theirs ? '/theirs' : '/' },
     quiet('Saved on this browser only. Never uploaded.'),
+    theirs && h('section', { class: 'panel soft' }, h('h3', {}, tr('For your guide')), scripts(web.mine.guideDraws(), { big: true }), speak(web.mine.guideDraws())),
+    theirs && quiet('Help with the drawing, and ask about what you see. These questions can get a story going.'),
     h('h2', {}, tr('Choose a story prompt')),
     promptBox,
     promptCard,
@@ -400,7 +406,6 @@ export async function sketchPage({ tr, quiet, page, button, chip, scripts, web, 
       draftAudioBox,
       statusEl,
       saveBtn),
-    h('h2', {}, tr('Saved on this device only')),
-    savedBox)
-  drawControls(); repaint(); await drawSaved()
+    theirs ? false : [link(tr("Your guide's story, in drawings"), '/theirs', 'edge'), h('h2', {}, tr('Saved on this device only')), savedBox])
+  drawControls(); repaint(); if (!theirs) await drawSaved()
 }

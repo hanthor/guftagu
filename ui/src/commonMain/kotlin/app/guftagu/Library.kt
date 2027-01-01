@@ -146,6 +146,7 @@ val PRACTISE = listOf(
         add(3 to { RealEntries(env, open) })
         add(4 to { Entry("Three stories from your life", null, tr("Told now and every three months, to hear how far you've come"), false, Pic(env, "stories")) { open("stories3") } })
         add(4 to { SketchEntry(env, open) })
+        add(4 to { GuideStoriesEntry(env, open) })
         add(4 to { Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false, Pic(env, "friends")) { open("asking") } })
         add(4 to { SentencesEntry(env, open) })
         add(4 to { WeekEntry(env, open) })
@@ -157,6 +158,7 @@ val PRACTISE = listOf(
         add(5 to { WaysEntry(env, open) })
         add(3 to { ListsEntry(env, open) })
         add(3 to { EventsEntry(env, open) })
+        add(3 to { RememberEntry(env, open) })
         add(3 to { FamiliarEntry(env, open) })
         env.content.interviews.minOfOrNull { it.phase }?.let { add(it to { InterviewsEntry(env, open) }) }
         add(4 to { ActsEntry(env, open) })

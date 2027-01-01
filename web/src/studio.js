@@ -66,6 +66,8 @@ export async function saveStory(story) {
     talk: story.talk || null,
     // Where each step of it begins and ends, for hearing it a piece at a time.
     pieces: Array.isArray(story.pieces) ? story.pieces : [],
+    // The learner's own photos that were looked at, by name (photos.js), with the second each was come to.
+    photos: Array.isArray(story.photos) ? story.photos : [],
   }
   await tx('readwrite', store => store.put(record))
   return record

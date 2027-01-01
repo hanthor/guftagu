@@ -39,7 +39,7 @@ import kotlin.random.Random
             }
         }
     }
-    if (page.startsWith("covers/")) Whole(env, page, says, over)
+    if (page.startsWith("covers/") || Shared.mine(page)) Whole(env, page, says, over)
     else Box(modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(14.dp))) { Photo(env, page, Modifier.matchParentSize(), says); over() }
 }
 

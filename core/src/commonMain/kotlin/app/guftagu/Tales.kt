@@ -7,6 +7,7 @@ enum class TaleKind(val wire: String, val label: String, val sub: String, val hi
     WEEKEND("weekend", "What I did at the weekend", "Or yesterday, if it wasn't like every other day. Tell every little thing.", "What was special about it", "chai"),
     PARTS("parts", "A long story, in parts", "A story that goes on and on. Tell a little more of it each time you meet.", "What the story is about", "books", more = true),
     NEWS("news", "What everyone is talking about", "Your guide tells you what people are discussing. Come back to it for what's new.", "What people are talking about", "bazaar", more = true),
+    TURNS("turns", "Make up a story by turns", "A sentence each, until it has an ending. Then your guide tells all of it.", "What the story is about", "tale"),
     VIEW("view", "Argue for a view", "Say what you think and defend it, while your guide takes the other side.", "Something you have a firm view on", "opinion", more = true, stretch = true),
     WORK("work", "Explain what you do", "Your work, what you studied, or what you love doing, to someone who knows nothing about it.", "What you'll explain", "language", more = true, stretch = true),
     TALK("talk", "Give a short talk", "Five minutes on your feet, and questions at the end.", "What your talk is about", "speaking", more = true, stretch = true)
@@ -15,14 +16,14 @@ enum class TaleKind(val wire: String, val label: String, val sub: String, val hi
 /** What is done with each part, always in this order. */
 enum class TaleStep(val label: String) { TELL("Tell it"), RECORD("Your guide tells it"), CLEAR("Clear it up") }
 
-/** One sitting: whether it was [told], a few words on where it stopped in [note], the id of the helper's recording in [story], and whether that is [clear] now. [day] is when it was told. */
-data class TalePart(val told: Boolean = false, val note: String = "", val story: String = "", val clear: Boolean = false, val day: Long = 0)
+/** One sitting: whether it was [told], a few words on where it stopped in [note], the id of the helper's recording in [story], and whether that is [clear] now. [day] is when it was told. [turns] are the sentences of a story made up by turns, a few words for each or none; see [ByTurns]. */
+data class TalePart(val told: Boolean = false, val note: String = "", val story: String = "", val clear: Boolean = false, val day: Long = 0, val turns: List<String> = emptyList())
 
 /** Something a learner tells a helper. It is about [text], in the pair's own words, or about what [about] names: one of [Tales.IDEAS], or a story from the app. [at] is when it was begun. [over] is set when a long one has come to its end. */
 data class Tale(val id: String, val kind: TaleKind, val text: String, val about: String, val at: Long, val parts: List<TalePart> = listOf(TalePart()), val over: Boolean = false) {
     val part get() = parts.last()
     /** How far it has got, to compare two copies of it. */
-    val reach get() = parts.size * 4 + (if (part.told) 1 else 0) + (if (part.story.isNotEmpty()) 1 else 0) + (if (part.clear) 1 else 0)
+    val reach get() = (parts.size * 4 + (if (part.told) 1 else 0) + (if (part.story.isNotEmpty()) 1 else 0) + (if (part.clear) 1 else 0)) * (ByTurns.MOST + 1) + part.turns.size
     /** Where a long one had got to when it was last told, or "" if nobody put it down. */
     val stopped get() = parts.lastOrNull { it.told && it.note.isNotEmpty() }?.note.orEmpty()
 }
@@ -64,6 +65,8 @@ object Tales {
         return content.allStories.map { STORY + it.id to it }.filter { (k, _) -> k in store.finished && k !in had }.sortedByDescending { (k, _) -> store.finished[k] }
     }
 
+    /** What [step] of [kind] is called. */
+    fun label(kind: TaleKind, step: TaleStep) = if (kind == TaleKind.TURNS && step == TaleStep.TELL) "Make it up" else step.label
     /** What to do next with the part it is at, or null when that is done. If the recording is gone before it was cleared up, it is back to making one. */
     fun next(t: Tale, stories: Collection<PrivateStory>): TaleStep? = t.part.run { when {
         !told -> TaleStep.TELL
@@ -87,7 +90,7 @@ object Tales {
     /** The learner's latest recording of themselves telling part [n]. */
     fun mine(t: Tale, n: Int, all: Collection<Telling>) = all.filter { it.round == round(t, n) }.maxByOrNull { it.id }
     /** The question that part [n] answers. */
-    fun prompt(t: Tale, content: Content, n: Int = t.parts.lastIndex): Prompt? = if (t.kind.stretch && !holdsText("stretch.txt")) null else title(t, content)?.let { l ->
+    fun prompt(t: Tale, content: Content, n: Int = t.parts.lastIndex): Prompt? = if (t.kind.stretch && !holdsText("stretch.txt") || t.kind == TaleKind.TURNS && !holdsText("turns.txt")) null else title(t, content)?.let { l ->
         val ask = if (t.kind.stretch) question(t, n) else ask(t.kind, n)
         Prompt(round(t, n), if (l.hi.isEmpty()) ask else Line("${l.ur}: ${ask.ur}", "${l.hi}: ${ask.hi}", "${l.ro}: ${ask.ro}", "${l.en}: ${ask.en}"), emptySet())
     }
@@ -97,9 +100,9 @@ object Tales {
         return store.tales[id]?.let { prompt(it, content, n.toIntOrNull() ?: return null) }
     }
 
-    private fun said(kind: TaleKind, what: String) = STRETCH.of(kind.wire).filter { it[0] == what }.map { it.line(1) }
+    private fun said(kind: TaleKind, what: String) = (if (kind == TaleKind.TURNS) TURNS else STRETCH).of(kind.wire).filter { it[0] == what }.map { it.line(1) }
     /** Subjects of [kind] to begin with, for whoever can't think of anything, with what each is kept under. */
-    fun ideas(kind: TaleKind): List<Pair<String, Line>> = IDEAS[kind].orEmpty() + if ((kind.stretch || kind == TaleKind.PARTS) && holdsText("stretch.txt")) STRETCH.all(kind.wire).map { (id, lines) -> id to lines[0].line(0) } else emptyList()
+    fun ideas(kind: TaleKind): List<Pair<String, Line>> = IDEAS[kind].orEmpty() + if ((kind.stretch || kind == TaleKind.PARTS) && holdsText("stretch.txt")) STRETCH.all(kind.wire).map { (id, lines) -> id to lines[0].line(0) } else if (kind == TaleKind.TURNS && holdsText("turns.txt")) TURNS.all(kind.wire).map { (id, lines) -> id to lines[0].line(0) } else emptyList()
     /** What there is to say about [t] on each of the days it is come back to. A subject of the learner's own has questions that suit any. */
     fun questions(t: Tale): List<Line> = STRETCH.all(t.kind.wire).find { it.first == t.about }?.second?.drop(1)?.map { it.line(0) } ?: said(t.kind, "then")
     /** The question of day [n], from 0: first all of it, then a question a day, and once those are used up, the whole of it again. */
@@ -112,6 +115,7 @@ object Tales {
         TaleKind.WORK -> "Go slowly and leave nothing out. Where a word is missing, describe the thing, and ask for its name. Go on for ten minutes or more."
         TaleKind.TALK -> "Take a few minutes to get ready, but don't write it out. Then speak without stopping, and leave the questions for the end."
         TaleKind.NEWS -> "Ask what happened, who says what, and why. Then say what you think."
+        TaleKind.TURNS -> "One of you says a sentence, and the other goes on from there. Nobody knows how it will end. Two learners can do it too, with a guide beside them."
         else -> "Tell all of it, the hard parts too. Where a word is missing, find it together and go on."
     }
     /** How long the answer to [round] may be recorded for, in seconds. */
@@ -127,13 +131,14 @@ object Tales {
         TaleKind.NEWS -> if (n == 0) Line("لوگ اس کے بارے میں کیا کہہ رہے ہیں؟ آپ کا کیا خیال ہے؟", "लोग इसके बारे में क्या कह रहे हैं? आपका क्या ख़याल है?", "log iske baare mein kya keh rahe hain? aapka kya khayaal hai?", "what are people saying about it? What do you think?")
             else Line("پچھلی بار کے بعد اس میں کیا نیا ہوا؟ اب لوگ کیا کہہ رہے ہیں؟", "पिछली बार के बाद इसमें क्या नया हुआ? अब लोग क्या कह रहे हैं?", "pichhli baar ke baad ismein kya naya hua? ab log kya keh rahe hain?", "what's new since last time? What are people saying now?")
         TaleKind.VIEW, TaleKind.WORK, TaleKind.TALK -> said(kind, if (n == 0) "ask" else "again").single()
+        TaleKind.TURNS -> said(kind, "ask").single()
     }
     /** What the helper is asked to do while the learner talks. */
-    fun help(kind: TaleKind) = if (kind.stretch) said(kind, "help").single() else if (kind == TaleKind.NEWS) Line("آسان لفظوں میں بتائیے کہ کیا ہوا ہے، اور انہیں بیچ بیچ میں سوال پوچھنے دیجیے۔", "आसान लफ़्ज़ों में बताइए कि क्या हुआ है, और उन्हें बीच-बीच में सवाल पूछने दीजिए।", "aasaan lafzon mein bataaiye ki kya hua hai, aur unhein beech-beech mein sawaal poochhne deejiye.", "Tell them in easy words what has happened, and let them ask questions as you go.")
+    fun help(kind: TaleKind) = if (kind.stretch || kind == TaleKind.TURNS) said(kind, "help").single() else if (kind == TaleKind.NEWS) Line("آسان لفظوں میں بتائیے کہ کیا ہوا ہے، اور انہیں بیچ بیچ میں سوال پوچھنے دیجیے۔", "आसान लफ़्ज़ों में बताइए कि क्या हुआ है, और उन्हें बीच-बीच में सवाल पूछने दीजिए।", "aasaan lafzon mein bataaiye ki kya hua hai, aur unhein beech-beech mein sawaal poochhne deejiye.", "Tell them in easy words what has happened, and let them ask questions as you go.")
         else Line("انہیں پوری بات کہنے دیجیے۔ کوئی لفظ نہ ملے تو مدد کیجیے، پر غلطیاں مت گنیے۔", "उन्हें पूरी बात कहने दीजिए। कोई लफ़्ज़ न मिले तो मदद कीजिए, पर ग़लतियाँ मत गिनिए।", "unhein poori baat kehne deejiye. koi lafz na mile to madad keejiye, par ghaltiyaan mat giniye.", "Let them say all of it. Help when a word is missing, but don't count the mistakes.")
     /** What the helper is asked for before the recording. */
     fun retell(kind: TaleKind) = when (kind) {
-        TaleKind.VIEW, TaleKind.WORK, TaleKind.TALK -> said(kind, "retell").single()
+        TaleKind.VIEW, TaleKind.WORK, TaleKind.TALK, TaleKind.TURNS -> said(kind, "retell").single()
         TaleKind.PARTS -> Line("اب یہی حصہ آپ اپنے انداز میں سنائیے۔ آگے کی کہانی اگلی بار۔", "अब यही हिस्सा आप अपने अंदाज़ में सुनाइए। आगे की कहानी अगली बार।", "ab yahi hissa aap apne andaaz mein sunaaiye. aage ki kahaani agli baar.", "Now tell this same part your own way. The rest of the story is for next time.")
         TaleKind.NEWS -> Line("اب شروع سے بتائیے کہ کیا ہوا ہے، اور اس پر آپ کی کیا رائے ہے۔", "अब शुरू से बताइए कि क्या हुआ है, और इस पर आपकी क्या राय है।", "ab shuru se bataaiye ki kya hua hai, aur is par aapki kya raay hai.", "Now tell from the beginning what has happened, and what your own view of it is.")
         else -> Line("اب یہی بات آپ اپنے انداز میں شروع سے آخر تک سنائیے۔", "अब यही बात आप अपने अंदाज़ में शुरू से आख़िर तक सुनाइए।", "ab yahi baat aap apne andaaz mein shuru se aakhir tak sunaaiye.", "Now tell the same thing your own way, from beginning to end.")

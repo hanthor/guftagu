@@ -4966,6 +4966,24 @@ At school | اسکول میں | स्कूल में
 At work | کام پر | काम पर
 At an office, a bank or the police | دفتر، بینک یا تھانے میں | दफ़्तर, बैंक या थाने में
 Answering an interviewer | سوالوں کے جواب دیتے ہوئے | सवालों के जवाब देते हुए
+Make up a story by turns | باری باری کہانی بنائیے | बारी-बारी कहानी बनाइए
+A sentence each, until it has an ending | ایک ایک جملہ، یہاں تک کہ کہانی پوری ہو جائے | एक-एक जुमला, जब तक कहानी पूरी न हो जाए
+A sentence each, until it has an ending. Then your guide tells all of it. | ایک ایک جملہ، یہاں تک کہ کہانی پوری ہو جائے۔ پھر آپ کے رہنما پوری کہانی سناتے ہیں۔ | एक-एक जुमला, जब तक कहानी पूरी न हो जाए। फिर आपके रहनुमा पूरी कहानी सुनाते हैं।
+Make it up | کہانی بنائیے | कहानी बनाइए
+One of you says a sentence, and the other goes on from there. Nobody knows how it will end. Two learners can do it too, with a guide beside them. | ایک شخص ایک جملہ کہتا ہے اور دوسرا وہیں سے آگے بڑھتا ہے۔ کسی کو نہیں پتا کہ کہانی کہاں پہنچے گی۔ دو سیکھنے والے بھی یہ کر سکتے ہیں، جب رہنما ساتھ ہوں۔ | एक शख़्स एक जुमला कहता है और दूसरा वहीं से आगे बढ़ता है। किसी को नहीं पता कि कहानी कहाँ पहुँचेगी। दो सीखने वाले भी यह कर सकते हैं, जब रहनुमा साथ हों।
+Said it | کہہ دیا | कह दिया
+It begins like this | کہانی یوں شروع ہوتی ہے | कहानी यूँ शुरू होती है
+Your guide's turn | آپ کے رہنما کی باری | आपके रहनुमा की बारी
+You could begin with this: | آپ یوں شروع کر سکتے ہیں: | आप यूँ शुरू कर सकते हैं:
+Or think about this: | یا یہ سوچیے: | या यह सोचिए:
+They begin the story with one sentence. | وہ ایک جملے سے کہانی شروع کرتے ہیں۔ | वे एक जुमले से कहानी शुरू करते हैं।
+They go on from your sentence with one of their own. | وہ آپ کے جملے سے آگے اپنا ایک جملہ کہتے ہیں۔ | वे आपके जुमले से आगे अपना एक जुमला कहते हैं।
+A few words to remember it by, if you like | چاہیں تو یاد رکھنے کے لیے دو چار لفظ | चाहें तो याद रखने के लिए दो-चार लफ़्ज़
+That's a long story! Bring it to its end. | یہ تو لمبی کہانی ہو گئی! اب اسے آخر تک پہنچائیے۔ | यह तो लंबी कहानी हो गई! अब इसे आख़िर तक पहुँचाइए।
+It can end once there are %d sentences. | %d جملوں کے بعد کہانی ختم ہو سکتی ہے۔ | %d जुमलों के बाद कहानी ख़त्म हो सकती है।
+The story so far | اب تک کی کہانی | अब तक की कहानी
+Take back the last sentence | آخری جملہ واپس لیجیے | आख़िरी जुमला वापस लीजिए
+Tell all of it yourself | اب پوری کہانی آپ سنائیے | अब पूरी कहानी आप सुनाइए
 Talks that stretch you | لمبی بات، کھل کر | लंबी बात, खुलकर
 Argue for a view, explain your work, give a short talk | اپنی رائے منوائیے، اپنا کام سمجھائیے، چھوٹی سی تقریر کیجیے | अपनी राय मनवाइए, अपना काम समझाइए, छोटी-सी तक़रीर कीजिए
 Give this twenty or thirty minutes each time you meet. Keep two or three subjects going, and come back to them for days: each day has a new question about them. | ہر ملاقات میں بیس تیس منٹ اسے دیجیے۔ دو تین موضوع ساتھ ساتھ چلائیے اور کئی دن تک انہی پر لوٹیے: ہر دن ان پر ایک نیا سوال ہے۔ | हर मुलाक़ात में बीस-तीस मिनट इसे दीजिए। दो-तीन मौज़ू साथ-साथ चलाइए और कई दिन तक उन्हीं पर लौटिए: हर दिन उन पर एक नया सवाल है।
@@ -5337,6 +5355,65 @@ Listen closely, or delete it | غور سے سنیے، یا مٹا دیجیے | �
 Listen for what comes more easily now. No score, just you. | سنیے کہ اب کیا زیادہ آسانی سے آتا ہے۔ کوئی نمبر نہیں، بس آپ۔ | सुनिए कि अब क्या ज़्यादा आसानी से आता है। कोई नंबर नहीं, बस आप।
 After a few more sessions there's another, and you can hear both. | چند اور ملاقاتوں کے بعد ایک اور ہوگی، پھر دونوں سن سکیں گے۔ | कुछ और मुलाक़ातों के बाद एक और होगी, फिर दोनों सुन सकेंगे।
 Nothing here yet. At the end of a session with your guide, you talk for a minute. | ابھی یہاں کچھ نہیں۔ رہنما کے ساتھ ملاقات کے آخر میں آپ ایک منٹ بولیں گے۔ | अभी यहाँ कुछ नहीं। रहनुमा के साथ मुलाक़ात के आख़िर में आप एक मिनट बोलेंगे।
+Remember when we… | یاد ہے جب ہم نے… | याद है जब हमने…
+Do something together, and next time tell each other what happened | مل کر کچھ کیجیے، اور اگلی بار ایک دوسرے کو بتائیے کہ کیا ہوا | मिलकर कुछ कीजिए, और अगली बार एक-दूसरे को बताइए कि क्या हुआ
+Do something with your guide, and take a few photos. The next time you meet, go back over the day together. You were there, so you know the story before you hear it. | اپنے رہنما کے ساتھ کچھ کیجیے اور چند تصویریں لیجیے۔ اگلی ملاقات میں مل کر اس دن کو یاد کیجیے۔ آپ وہاں تھے، اس لیے کہانی سننے سے پہلے ہی جانتے ہیں۔ | अपने रहनुमा के साथ कुछ कीजिए और कुछ तस्वीरें लीजिए। अगली मुलाक़ात में मिलकर उस दिन को याद कीजिए। आप वहाँ थे, इसलिए कहानी सुनने से पहले ही जानते हैं।
+Things to do together | مل کر کرنے کے کام | मिलकर करने के काम
+From before you knew each other | آپ کی جان پہچان سے پہلے کا | आपकी जान-पहचान से पहले का
+Ask your guide to bring a photo, and hear what is behind it. | اپنے رہنما سے ایک تصویر لانے کو کہیے، اور اس کے پیچھے کی کہانی سنیے۔ | अपने रहनुमा से एक तस्वीर लाने को कहिए, और उसके पीछे की कहानी सुनिए।
+Photos of days that aren't on your list any more: %d | ان دنوں کی تصویریں جو اب آپ کی فہرست میں نہیں: %d | उन दिनों की तस्वीरें जो अब आपकी सूची में नहीं हैं: %d
+Delete these photos | یہ تصویریں مٹا دیجیے | ये तस्वीरें मिटा दीजिए
+Do it together | مل کر کیجیے | मिलकर कीजिए
+Go somewhere or make something, and talk while you're at it. | کہیں جائیے یا کچھ بنائیے، اور ساتھ ساتھ بات کرتے رہیے۔ | कहीं जाइए या कुछ बनाइए, और साथ-साथ बात करते रहिए।
+Take a photo whenever something happens. Don't tell the story of the day yet: leave that for the next time you meet, when it's a memory. | جب بھی کچھ ہو، ایک تصویر لے لیجیے۔ دن کی کہانی ابھی مت سنائیے: اسے اگلی ملاقات کے لیے رکھیے، جب وہ یاد بن چکی ہو۔ | जब भी कुछ हो, एक तस्वीर ले लीजिए। दिन की कहानी अभी मत सुनाइए: उसे अगली मुलाक़ात के लिए रखिए, जब वह याद बन चुकी हो।
+To say while you're at it | اس دوران کہنے کے لیے | इस दौरान कहने के लिए
+Something else to say | کہنے کے لیے کچھ اور | कहने के लिए कुछ और
+Add photos of the day | اس دن کی تصویریں لگائیے | उस दिन की तस्वीरें लगाइए
+Change the photos | تصویریں بدلیے | तस्वीरें बदलिए
+Hear it with the photos | تصویروں کے ساتھ سنیے | तस्वीरों के साथ सुनिए
+The photos follow your guide's voice. | تصویریں آپ کے رہنما کی آواز کے ساتھ چلتی ہیں۔ | तस्वीरें आपके रहनुमा की आवाज़ के साथ चलती हैं।
+Photo %d | تصویر %d | तस्वीर %d
+Photo %d of %d | تصویر %d، کل %d | तस्वीर %d, कुल %d
+Photos of the day | اس دن کی تصویریں | उस दिन की तस्वीरें
+Add photos | تصویریں لگائیے | तस्वीरें लगाइए
+Add more | اور لگائیے | और लगाइए
+They're in order | ترتیب ٹھیک ہے | क्रम ठीक है
+Choose up to %d that show what happened. Put them in order together, and talk about which came first. | زیادہ سے زیادہ %d چنیے جو دکھائیں کہ کیا ہوا۔ مل کر انہیں ترتیب دیجیے، اور بات کیجیے کہ پہلے کیا ہوا تھا۔ | ज़्यादा से ज़्यादा %d चुनिए जो दिखाएँ कि क्या हुआ। मिलकर उन्हें क्रम में लगाइए, और बात कीजिए कि पहले क्या हुआ था।
+Some of the photos couldn't be read. | کچھ تصویریں پڑھی نہیں جا سکیں۔ | कुछ तस्वीरें पढ़ी नहीं जा सकीं।
+Move photo %d earlier | تصویر %d کو پہلے لائیے | तस्वीर %d को पहले लाइए
+Move photo %d later | تصویر %d کو بعد میں لے جائیے | तस्वीर %d को बाद में ले जाइए
+Take out photo %d | تصویر %d ہٹائیے | तस्वीर %d हटाइए
+The app keeps small copies on this phone, without the place where they were taken. They aren't in any backup, and nothing sends them. Ask the people in them if they mind. | ایپ اسی فون پر چھوٹی نقلیں رکھتی ہے، اس جگہ کے بغیر جہاں وہ لی گئی تھیں۔ وہ کسی بیک اپ میں نہیں ہوتیں، اور کوئی چیز انہیں کہیں نہیں بھیجتی۔ جو لوگ ان میں ہیں، ان سے پوچھ لیجیے کہ انہیں اعتراض تو نہیں۔ | ऐप इसी फ़ोन पर छोटी नक़लें रखता है, उस जगह के बिना जहाँ वे ली गई थीं। वे किसी बैकअप में नहीं होतीं, और कोई चीज़ उन्हें कहीं नहीं भेजती। जो लोग उनमें हैं, उनसे पूछ लीजिए कि उन्हें एतराज़ तो नहीं।
+Your browser keeps small copies on this device, without the place where they were taken. They aren't in any backup, and nothing sends them. Ask the people in them if they mind. | آپ کا براؤزر اسی آلے پر چھوٹی نقلیں رکھتا ہے، اس جگہ کے بغیر جہاں وہ لی گئی تھیں۔ وہ کسی بیک اپ میں نہیں ہوتیں، اور کوئی چیز انہیں کہیں نہیں بھیجتی۔ جو لوگ ان میں ہیں، ان سے پوچھ لیجیے کہ انہیں اعتراض تو نہیں۔ | आपका ब्राउज़र इसी डिवाइस पर छोटी नक़लें रखता है, उस जगह के बिना जहाँ वे ली गई थीं। वे किसी बैकअप में नहीं होतीं, और कोई चीज़ उन्हें कहीं नहीं भेजती। जो लोग उनमें हैं, उनसे पूछ लीजिए कि उन्हें एतराज़ तो नहीं।
+Tap a photo to hear its part. | کسی تصویر کا حصہ سننے کے لیے اسے چھوئیے۔ | किसी तस्वीर का हिस्सा सुनने के लिए उसे छुइए।
+Say what happened | بتائیے کیا ہوا | बताइए क्या हुआ
+Your guide goes back over the day, in a few plain steps. | آپ کے رہنما چند سیدھے قدموں میں اس دن کو دہراتے ہیں۔ | आपके रहनुमा कुछ सीधे क़दमों में उस दिन को दोहराते हैं।
+Remember together what you've left out, until it's all there. | جو رہ گیا ہے اسے مل کر یاد کیجیے، یہاں تک کہ سب آ جائے۔ | जो रह गया है उसे मिलकर याद कीजिए, जब तक सब न आ जाए।
+Your guide tells the story of the day. | آپ کے رہنما اس دن کی کہانی سناتے ہیں۔ | आपके रहनुमा उस दिन की कहानी सुनाते हैं।
+For each thing that happened, put down a word or two that will remind your guide, in any script. | جو کچھ ہوا، ہر بات کے لیے ایک دو لفظ لکھیے جو آپ کے رہنما کو یاد دلا دیں، کسی بھی لکھائی میں۔ | जो कुछ हुआ, हर बात के लिए एक-दो शब्द लिखिए जो आपके रहनुमा को याद दिला दें, किसी भी लिपि में।
+What happened next | اس کے بعد کیا ہوا | उसके बाद क्या हुआ
+Go back over the day together. Who was there, what did somebody say, what went wrong? You were there too, so help each other remember. | مل کر اس دن کو دہرائیے۔ وہاں کون تھا، کسی نے کیا کہا، کیا گڑبڑ ہوئی؟ آپ بھی وہاں تھے، تو یاد کرنے میں ایک دوسرے کی مدد کیجیے۔ | मिलकर उस दिन को दोहराइए। वहाँ कौन था, किसी ने क्या कहा, क्या गड़बड़ हुई? आप भी वहाँ थे, तो याद करने में एक-दूसरे की मदद कीजिए।
+Something you'd forgotten | کچھ جو بھول گئے تھے | कुछ जो भूल गए थे
+Let your guide tell it once without recording. Then record it. You were there, so you can put in what they forget. | پہلے اپنے رہنما کو ایک بار ریکارڈنگ کے بغیر سنانے دیجیے۔ پھر ریکارڈ کیجیے۔ آپ وہاں تھے، اس لیے جو وہ بھول جائیں، آپ بتا سکتے ہیں۔ | पहले अपने रहनुमा को एक बार रिकॉर्डिंग के बिना सुनाने दीजिए। फिर रिकॉर्ड कीजिए। आप वहाँ थे, इसलिए जो वे भूल जाएँ, आप बता सकते हैं।
+We've done it | ہم نے یہ کر لیا | हमने यह कर लिया
+Next photo | اگلی تصویر | अगली तस्वीर
+Tap Next photo when your guide goes on to it. Then the photos can follow their voice. | جب آپ کے رہنما اگلی تصویر پر جائیں تو ”اگلی تصویر“ دبائیے۔ پھر تصویریں ان کی آواز کے ساتھ چل سکیں گی۔ | जब आपके रहनुमा अगली तस्वीर पर जाएँ तो “अगली तस्वीर” दबाइए। फिर तस्वीरें उनकी आवाज़ के साथ चल सकेंगी।
+Ideas, and how it goes | خیالات، اور طریقہ | सुझाव, और तरीक़ा
+Its photos go from Guftagu. Your own copies stay where they are. | اس کی تصویریں گفتگو سے چلی جائیں گی۔ آپ کی اپنی تصویریں جہاں ہیں وہیں رہیں گی۔ | इसकी तस्वीरें गुफ़्तगू से चली जाएँगी। आपकी अपनी तस्वीरें जहाँ हैं वहीं रहेंगी।
+Your guide's story, in drawings | رہنما کی کہانی، تصویروں میں | रहनुमा की कहानी, तस्वीरों में
+They draw and tell it. Then you tell it back. | وہ بناتے اور سناتے ہیں۔ پھر آپ وہی کہانی سناتے ہیں۔ | वे बनाते और सुनाते हैं। फिर आप वही कहानी सुनाते हैं।
+Ready to tell back: %s | اب آپ سنا سکتے ہیں: %s | अब आप सुना सकते हैं: %s
+Draw and tell a new one | نئی کہانی بنائیے اور سنائیے | नई कहानी बनाइए और सुनाइए
+When you've drawn something from your own life, it's your guide's turn. A drawing slows a story down, and you can ask about every part of it. | جب آپ اپنی زندگی کی کوئی بات بنا چکیں، تو رہنما کی باری ہے۔ تصویر بنانے سے کہانی آہستہ چلتی ہے، اور آپ ہر حصے کے بارے میں پوچھ سکتے ہیں۔ | जब आप अपनी ज़िंदगी की कोई बात बना चुकें, तो रहनुमा की बारी है। तस्वीर बनाने से कहानी धीरे चलती है, और आप हर हिस्से के बारे में पूछ सकते हैं।
+Listen, and watch the drawing grow as it did when your guide told it. | سنیے، اور تصویر کو ویسے ہی بنتے دیکھیے جیسے رہنما نے سناتے ہوئے بنائی تھی۔ | सुनिए, और तस्वीर को वैसे ही बनते देखिए जैसे रहनुमा ने सुनाते हुए बनाई थी।
+Listen, and find each part in the drawing. | سنیے، اور ہر حصہ تصویر میں ڈھونڈیے۔ | सुनिए, और हर हिस्सा तस्वीर में ढूँढिए।
+If something isn't clear | اگر کوئی بات سمجھ نہ آئے | अगर कोई बात समझ न आए
+For your guide, while you tell it | رہنما کے لیے، جب آپ سنائیں | रहनुमा के लिए, जब आप सुनाएँ
+I've told it without recording | میں نے ریکارڈ کیے بغیر سنا دی | मैंने रिकॉर्ड किए बिना सुना दी
+The drawing goes with it. What you told yourself stays. | تصویر بھی ساتھ مٹ جائے گی۔ جو آپ نے خود سنایا وہ رہے گا۔ | तस्वीर भी साथ मिट जाएगी। जो आपने ख़ुद सुनाया वह रहेगा।
+It happened to your guide, so say “they”, not “I”. | یہ رہنما کے ساتھ ہوا تھا، اس لیے «میں» نہیں، «وہ» کہیے۔ | यह रहनुमा के साथ हुआ था, इसलिए “मैं” नहीं, “वे” कहिए।
+Help with the drawing, and ask about what you see. These questions can get a story going. | تصویر بنانے میں مدد کیجیے، اور جو نظر آئے اس کے بارے میں پوچھیے۔ ان سوالوں سے کہانی شروع ہو سکتی ہے۔ | तस्वीर बनाने में मदद कीजिए, और जो दिखे उसके बारे में पूछिए। इन सवालों से कहानी शुरू हो सकती है।
+Give it a title and record the story first. | پہلے عنوان لکھیے اور کہانی ریکارڈ کیجیے۔ | पहले शीर्षक लिखिए और कहानी रिकॉर्ड कीजिए।
 Know the plot first | پہلے جانیے کہ کیا ہوتا ہے | पहले जानिए कि क्या होता है
 A little of it each day in English, and then the story itself | ہر روز تھوڑا سا انگریزی میں، اور پھر خود کہانی | हर रोज़ थोड़ा सा अंग्रेज़ी में, और फिर ख़ुद कहानी
 People here have known these stories since they were children. Read what happens, a little each day, and then hear the story itself. | یہاں کے لوگ یہ کہانیاں بچپن سے جانتے ہیں۔ ہر روز تھوڑا سا پڑھیے کہ کیا ہوتا ہے، پھر خود کہانی سنیے۔ | यहाँ के लोग ये कहानियाँ बचपन से जानते हैं। हर रोज़ थोड़ा सा पढ़िए कि क्या होता है, फिर ख़ुद कहानी सुनिए।

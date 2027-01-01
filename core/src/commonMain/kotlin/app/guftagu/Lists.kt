@@ -35,8 +35,11 @@ object Lists {
     const val LETTERS = 60
     private const val OWN = "own-"
     private const val PLAY = "play-"
+    private const val OUTING = "shared_outing"
 
     fun own(id: String) = id.startsWith(OWN)
+    /** Whether [line] is as the pair put it down, in one script only. One of the app's own ideas is in all of them. */
+    fun plain(line: Line) = line.ur == line.en
     /** Something new in the pair's own words, or null if there are none, or it's on that list already. */
     fun idea(kind: ListKind, text: String, at: Long, all: Collection<Idea>): Idea? {
         val t = text.trim().take(LETTERS)
@@ -48,8 +51,10 @@ object Lists {
 
     /** The guide to the steps of [idea], or null if its role-play is gone. */
     fun guide(idea: Idea, content: Content): InterviewGuide? {
-        val line = if (idea.play.isEmpty()) idea.text.let { Line(it, it, it, it) } else content.rolePlays.find { it.id == idea.play }?.title ?: return null
-        return InterviewGuide(idea.id, InterviewKind.ROUTINE, 3, line.en, line, QUESTIONS.getValue(idea.kind), emptyList(), list = idea.kind)
+        val line = if (idea.play.isEmpty()) idea.text.let { t -> (if (idea.kind == ListKind.DAYS) Shared.idea(t) else null) ?: Line(t, t, t, t) } else content.rolePlays.find { it.id == idea.play }?.title ?: return null
+        // The app's own questions about a shared day come after those that suit any.
+        val more = if (idea.kind == ListKind.DAYS) content.interviews.filter { it.id == OUTING }.flatMap { it.questions + it.probes } else emptyList()
+        return InterviewGuide(idea.id, InterviewKind.ROUTINE, 3, line.en, line, QUESTIONS.getValue(idea.kind) + more, emptyList(), list = idea.kind)
     }
     /** The guide with [id], from the app or from the lists. */
     fun guide(id: String, store: Store, content: Content) = (Events.all(content) + Familiar.all(content)).find { it.id == id } ?: store.ideas[id]?.let { guide(it, content) }
@@ -117,6 +122,9 @@ object Lists {
         ListKind.THINGS to EventStep.EXPAND -> StepWords("Try everything with it", "Open it, turn it, put it away, and talk about it as you go.")
         ListKind.THINGS to EventStep.RECORD -> StepWords(step.label, "Go on using it while you both talk.")
         ListKind.THINGS to EventStep.TELL -> StepWords(step.label, "Now you hold it and tell all about it.")
+        ListKind.DAYS to EventStep.LIST -> StepWords("Say what happened", "Your guide goes back over the day, in a few plain steps.")
+        ListKind.DAYS to EventStep.EXPAND -> StepWords(step.label, "Remember together what you've left out, until it's all there.")
+        ListKind.DAYS to EventStep.RECORD -> StepWords(step.label, "Your guide tells the story of the day.")
         ListKind.SITUATIONS to EventStep.RECORD -> StepWords(step.label, "Act it out together, from beginning to end.")
         else -> StepWords(step.label, if (kind != ListKind.EVENTS && step == EventStep.TELL) "Now you tell all of it." else step.sub)
     }
@@ -127,7 +135,10 @@ object Lists {
             "Keep it in your hands. One of you does something with it, and you both talk about what happens. One small thing can fill an hour.", "Something that was missing", "Add something here",
             "Both of you talk this time, and keep using it. Ask straight away about words you don't know: the answers are worth recording too.")
         ListKind.SITUATIONS -> STEPS.copy(record = "Act it out once without recording. Your guide plays you, and you play the other person, so that you hear first what you could say. Then record it.")
-        ListKind.EVENTS, ListKind.DAYS -> STEPS
+        ListKind.DAYS -> CueWords("For each thing that happened, put down a word or two that will remind your guide, in any script.", "What happened next", "At least %d things.",
+            "Go back over the day together. Who was there, what did somebody say, what went wrong? You were there too, so help each other remember.", "Something you'd forgotten", "Add something here",
+            "Let your guide tell it once without recording. Then record it. You were there, so you can put in what they forget.")
+        ListKind.EVENTS -> STEPS
     }
     private val STEPS = CueWords("For each step your guide tells, put down a word or two that will remind them of it, in any script.", "The next step", "At least %d steps.",
         "Go through it together and ask what happens in between: who is there, what they say, what you hold in your hand. Even something short can grow to twenty steps.", "A step that was missing", "Add a step here",

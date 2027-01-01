@@ -7,7 +7,7 @@ export default function pages(kit, { own, at, entry, list, hold }) {
   const { tr, quiet, page, button, chip, scripts, speak, go } = kit, HOME = '/passon', ALONE = () => quiet('Who has heard what stays on this device only, and out of every backup.')
   const to = key => `${HOME}?n=${encodeURIComponent(key)}`, say = line => h('div', { class: 'panel soft' }, scripts(line), speak(line)), one = t => entry(to(t.key), t.name, t.sub, t.enough)
   async function passon() {
-    const mine = location.href; await Promise.all([hold(), ...['stories', 'bridge', 'tales', 'stretch'].map(x => kit.load[x]())]); if (mine !== location.href) return
+    const mine = location.href; await Promise.all([hold(), ...['stories', 'bridge', 'tales', 'stretch', 'turns'].map(x => kit.load[x]())]); if (mine !== location.href) return
     const t = at().get('n') && own().passOne(at().get('n')); if (t) return t.private || t.undecided ? may(t) : tell(t)
     const a = own().passOn(), text = h('input', { type: 'text', dir: 'auto', maxlength: a.most, 'aria-label': tr("A story you'd like to tell"), placeholder: tr("A story you'd like to tell") })
     page({ title: tr('Tell it to many people'), back: '/practise/speaking' }, quiet('Tell a story to a friend, then to a neighbour, then to someone at work. By the fifth person it comes easily.'),

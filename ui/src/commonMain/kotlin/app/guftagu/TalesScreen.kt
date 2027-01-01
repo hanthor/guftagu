@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
     val next = Tales.next(t, stories)
     val at = if (t.kind.more && t.parts.size > 1) tr(if (t.kind.stretch) "Day %d" else "Part %d", t.parts.size) + " · " else ""
     val stopped = if (t.stopped.isNotEmpty()) tr("It stopped at: %s", t.stopped) else ""
-    return at + if (next == TaleStep.TELL && stopped.isNotEmpty()) stopped else if (next != null) tr("Next: %s", tr(next.label)) else if (Tales.goesOn(t, stories)) stopped.ifEmpty { tr("Ready to go on") } else tr("Done")
+    return at + if (next == TaleStep.TELL && stopped.isNotEmpty()) stopped else if (next != null) tr("Next: %s", tr(Tales.label(t.kind, next))) else if (Tales.goesOn(t, stories)) stopped.ifEmpty { tr("Ready to go on") } else tr("Done")
 }
 
 @Composable fun TalesEntry(env: Env, open: (String) -> Unit) {
@@ -107,8 +107,8 @@ private fun Env.stretching() = store.tales.values.filter { it.kind.stretch || it
     when {
         // Only as far as they have got.
         step == null || next != null && step > next || step == TaleStep.CLEAR && story == null -> TaleParts(env, t, next, open)
-        step == TaleStep.TELL -> TellPart(env, t, open)
-        step == TaleStep.RECORD -> RecordHelper(env, step.label, recordingName(env, t), Tales.retell(t.kind), "Let them say it the way they'd say it to anyone. Don't stop them. You can ask about it afterwards.", emptyList(),
+        step == TaleStep.TELL -> if (t.kind == TaleKind.TURNS) TurnsPart(env, t) else TellPart(env, t, open)
+        step == TaleStep.RECORD -> RecordHelper(env, step.label, recordingName(env, t), Tales.retell(t.kind), "Let them say it the way they'd say it to anyone. Don't stop them. You can ask about it afterwards.", turnCues(env, t),
             { s.part(id) { it.copy(clear = true) }; env.back() }) { kept -> s.part(id) { it.copy(story = kept.id, clear = false) }; env.back() }
         else -> ClearPart(env, t, story!!)
     }
@@ -130,7 +130,7 @@ private fun Env.stretching() = store.tales.values.filter { it.kind.stretch || it
     DisposableEffect(Unit) { onDispose { env.clips.stop() } }
     val news = t.kind == TaleKind.NEWS
     Page(titled(env, t), env, bottom = if (next == null && !goesOn) null else { {
-        if (next != null) Primary(next.label) { open("${Tales.ONE}:${t.id}:${next.ordinal}") }
+        if (next != null) Primary(Tales.label(t.kind, next)) { open("${Tales.ONE}:${t.id}:${next.ordinal}") }
         else Primary(if (news) "What's new about it?" else if (t.kind.stretch) "Go on with the next question" else "Tell the next part") { env.clips.stop(); s.tale(Tales.goOn(t)); open("${Tales.ONE}:${t.id}:${TaleStep.TELL.ordinal}") }
     } }) {
         Quiet(t.kind.label)
@@ -145,6 +145,7 @@ private fun Env.stretching() = store.tales.values.filter { it.kind.stretch || it
             if (t.kind.stretch) Quiet(env.gist(env.you(Tales.question(t, i))))
             if (p.told) (s.day() - p.day).let { Quiet(if (it <= 0) tr("Today") else tr("%d days ago", it)) }
             if (p.note.isNotEmpty()) { Quiet("It stopped here:"); Written(p.note) }
+            if (p.told && t.kind == TaleKind.TURNS) TurnList(t)
             stories.find { it.id == p.story }?.let { st -> val c = remember(st) { st.toClip() }; Quiet(tr("Your guide's telling") + " · " + c.who); PlayBar(env, c) }
             Tales.mine(t, i, s.told.values)?.let { m ->
                 TextButton({ open("told:${m.id}") }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (t.kind.stretch) "Listen to yourself and mark it" else "Your own telling") + " · " + clock(m.seconds)) }
@@ -157,9 +158,11 @@ private fun Env.stretching() = store.tales.values.filter { it.kind.stretch || it
             }
         } }
         // A guide who would rather not be recorded holds nothing up.
-        if (t.kind.stretch && next == TaleStep.RECORD) TextButton({ s.part(t.id) { it.copy(clear = true) } }) { Text(tr("Go on without a recording")) }
+        if ((t.kind.stretch || t.kind == TaleKind.TURNS) && next == TaleStep.RECORD) TextButton({ s.part(t.id) { it.copy(clear = true) } }) { Text(tr("Go on without a recording")) }
         if (goesOn) OutlinedButton({ s.tale(t.copy(over = true)) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr(if (news) "Nobody talks about it any more" else if (t.kind.stretch) "We've finished with this subject" else "That was the end of the story")) }
         if (t.over) OutlinedButton({ s.tale(t.copy(over = false)) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("There's more to it after all")) }
+        // Once they've heard all of it from the guide, they can tell all of it too.
+        if (t.kind == TaleKind.TURNS && next == null) OutlinedButton({ env.clips.stop(); open("${Tales.ONE}:${t.id}:${Tales.SELF}") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Icon(Icons.Filled.Mic, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr("Tell all of it yourself")) }
         if (Tales.done(t, stories) || goesOn) Entry("Now tell it to someone else too. It gets better every time.", null, "", false) { open("${PassOn.PAGE}:${PassOn.key(t)}") }
         TextButton({ going = true }) { Text(tr("Remove")) }
     }
@@ -209,6 +212,9 @@ private fun Env.stretching() = store.tales.values.filter { it.kind.stretch || it
     Page(TaleStep.CLEAR.label, env, bottom = { Primary("It's all clear now") { env.clips.stop(); s.finish(Shelf.key(clip)); s.part(t.id) { it.copy(clear = true) }; env.back() } }) {
         Quiet("You know what it's about: it's your own story, or one you've just talked over. Listen for how your guide says the things that were hard for you.")
         Panel { Text(tr("The whole recording"), style = MaterialTheme.typography.titleMedium); PlayBar(env, clip) }
+        // Piece by piece, where the guide told it that way.
+        val cues = turnCues(env, t)
+        if (cues.size > 1 && cues.size == clip.segments.size) clip.segments.forEachIndexed { i, seg -> Panel { Written("${i + 1}. ${cues[i]}"); PlayBar(env, clip, seg.start, seg.end, alone = false) } }
         OneOf(env, Events.UNCLEAR)
         Quiet("When it's clear, it goes on your listening shelf.")
     }

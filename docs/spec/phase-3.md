@@ -33,10 +33,10 @@ Buying bread, seeing a doctor, catching a train: told step by step by someone wh
 ### P3-03 · Remember when we…
 - Must: steps for doing something together, and talking it over next time: what happened, in order, and then recorded by the guide.
 - Must: photos from the day can be used as pictures for the story.
-- Status: partial
+- Status: built
 - Owner: code
-- Have: app/src/main/assets/languages/ur/interviews.txt#reminisce
-- Gap: Questions to ask, but no photos.
+- Needs: P3-02, P3-09
+- Have: core/src/commonMain/kotlin/app/guftagu/Shared.kt#object Shared, core/src/texts/shared.txt, app/src/main/assets/languages/ur/interviews.txt#reminisce, ui/src/commonMain/kotlin/app/guftagu/RememberScreen.kt#RememberScreen, app/src/main/java/app/guftagu/PhotoFiles.kt, web/src/remember.js, web/src/photos.js, core/src/commonTest/kotlin/app/guftagu/RememberTest.kt#photosFollowTheVoice, ui/src/jvmTest/kotlin/app/guftagu/RememberScreensTest.kt#fromTheDayItselfToTheLearnersOwnTelling, app/src/test/java/app/guftagu/PhotoFilesTest.kt, web/test/remember.test.mjs
 - Audit: scripts_and_reminiscing_3a
 - Source: Phase 3 guide, reminiscing
 
@@ -85,8 +85,11 @@ When a learner is reaching for a form, flood them with it.
 
 ### P3-08 · Building a story by turns
 - Must: two people make up a story, a sentence each, and the guide records the whole.
-- Status: missing
+- Must: whoever is stuck gets a way to begin the next sentence and a question to think about, and these move with the story from its start to its end.
+- Status: built
 - Owner: code
+- Needs: P3-16
+- Have: core/src/commonMain/kotlin/app/guftagu/ByTurns.kt#object ByTurns, core/src/texts/turns.txt, ui/src/commonMain/kotlin/app/guftagu/TurnsScreen.kt#Your guide's turn, core/src/commonTest/kotlin/app/guftagu/ByTurnsTest.kt#theTwoOfThemTakeTurns, ui/src/jvmTest/kotlin/app/guftagu/TurnsScreensTest.kt#aStoryIsMadeUpByTurnsAndTheGuideTellsAllOfIt, web/test/turns.test.mjs
 - Source: Phase 3 guide, stories made together
 
 ### P3-09 · Lists to draw on
