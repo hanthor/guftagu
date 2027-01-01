@@ -198,6 +198,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     Tales.STRETCH_PAGE -> StretchScreen(env, go)
                     Tales.PAGE -> TaleKind.entries.find { it.wire == arg }?.let { TaleKindScreen(env, it, go) } ?: TalesScreen(env, go)
                     Tales.ONE -> if (arg.endsWith(":${Tales.SELF}")) env.store.tales[arg.substringBefore(':')]?.let { Tales.prompt(it, env.content) }?.let { TellScreen(env, null, go, it) } ?: TalesScreen(env, go) else TaleScreen(env, arg.substringBefore(':'), TaleStep.entries.getOrNull(arg.substringAfter(':', "").toIntOrNull() ?: -1), go)
+                    PassOn.PAGE -> if (arg.isEmpty()) PassOnScreen(env, go) else PassOneScreen(env, arg, go)
                     SmallTalk.PAGE -> SmallNotesScreen(env)
                     Meeting.PAGE -> MeetingScreen(env, go)
                     Alone.PAGE -> AloneScreen(env, go)

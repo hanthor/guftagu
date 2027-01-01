@@ -42,6 +42,12 @@ fun phoneWeek(): MyWeek {
     return MyWeek(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
 }
 
+/** Which stories may be told to others and who has heard them, kept in the same way. */
+fun phonePassed(): PassedOn {
+    val file = outOfBackup("passed") / "passed.json"
+    return PassedOn(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
+}
+
 /** Posts [body] as JSON to [url], or only reads it if there is none. Gives the status and the text, or 0 for any failure. Blocks until it's over. */
 internal fun sendVotes(url: String, body: String?): Pair<Int, String> {
     val u = NSURL.URLWithString(url)

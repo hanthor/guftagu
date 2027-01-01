@@ -114,7 +114,7 @@ export default function pages(kit, bits) {
       i === t.parts.length - 1 && p.told && h('div', { class: 'row' }, t.kind === 'parts' && button(p.note ? tr('Change where it stopped') : tr('Write down where it stopped'), () => step(WAYS.TELL)), p.story && button(tr('Record your guide again'), () => step(record))))).reverse()
     page({ title: t.name, back: TOP, bottom: t.step ? button(t.next, () => step(WAYS[t.step]), 'main') : t.goesOn && button(news ? tr("What's new about it?") : t.stretch ? tr('Go on with the next question') : tr('Tell the next part'), () => { own().taleOn(id); step(() => tellPart(id)) }, 'main') },
       quiet_(t.label), t.over && (t.stretch ? quiet("You've finished with this subject.") : quiet('This story is finished.')), parts, t.goesOn && button(news ? tr('Nobody talks about it any more') : t.stretch ? tr("We've finished with this subject") : tr('That was the end of the story'), () => { own().taleOver(id, true); step(again) }, 'edge'), t.over && button(tr("There's more to it after all"), () => { own().taleOver(id, false); step(again) }, 'edge'),
-      (t.done || t.goesOn) && quiet('Now tell it to someone else too. It gets better every time.'), surely(tr('Remove'), tr('What you put down about it goes. The recordings stay.'), tr('Remove'), () => { own().untale(id); go(TOP, true) }))
+      (t.done || t.goesOn) && link(tr('Now tell it to someone else too. It gets better every time.'), `/passon?n=tale:${id}`, 'edge'), surely(tr('Remove'), tr('What you put down about it goes. The recordings stay.'), tr('Remove'), () => { own().untale(id); go(TOP, true) }))
   }
   /** The learner tells it, face to face. Recording themselves is up to them. */
   async function tellPart(id) {

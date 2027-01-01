@@ -5132,3 +5132,36 @@ A letter | ایک خط | एक ख़त
 The bicycle basket | سائیکل کی ٹوکری | साइकिल की टोकरी
 Two red bags | دو لال بیگ | दो लाल बैग
 Look at the pictures and tell what happened, in your own words. | تصویریں دیکھیے اور بتائیے کہ کیا ہوا، اپنے لفظوں میں۔ | तस्वीरें देखिए और बताइए कि क्या हुआ, अपने शब्दों में।
+Tell it to many people | بہت سے لوگوں کو سنائیے | बहुत से लोगों को सुनाइए
+The same story gets better with every person you tell | ایک ہی بات ہر نئے شخص کو سنانے سے بہتر ہوتی جاتی ہے | एक ही बात हर नए व्यक्ति को सुनाने से बेहतर होती जाती है
+Tell this to someone new | یہ کسی نئے شخص کو سنائیے | यह किसी नए व्यक्ति को सुनाइए
+Tell a story to a friend, then to a neighbour, then to someone at work. By the fifth person it comes easily. | کوئی بات پہلے ایک دوست کو سنائیے، پھر پڑوسی کو، پھر کام پر کسی کو۔ پانچویں شخص تک وہ آسانی سے نکلنے لگتی ہے۔ | कोई बात पहले एक दोस्त को सुनाइए, फिर पड़ोसी को, फिर काम पर किसी को। पाँचवें व्यक्ति तक वह आसानी से निकलने लगती है।
+Your own stories | آپ کی اپنی کہانیاں | आपकी अपनी कहानियाँ
+A story you'd like to tell | کوئی بات جو آپ سنانا چاہیں | कोई बात जो आप सुनाना चाहें
+Stories people told you | جو باتیں لوگوں نے آپ کو سنائیں | जो बातें लोगों ने आपको सुनाईं
+None of these is suggested until you've said that you may tell it. | جب تک آپ نہ کہیں کہ یہ سنائی جا سکتی ہے، ان میں سے کوئی تجویز نہیں کی جاتی۔ | जब तक आप न कहें कि यह सुनाई जा सकती है, इनमें से कोई सुझाई नहीं जाती।
+May you pass this on? | کیا یہ آگے سنائی جا سکتی ہے؟ | क्या यह आगे सुनाई जा सकती है?
+Private | نجی | निजी
+People who've heard it: %d | جتنے لوگ سن چکے ہیں: %d | जितने लोग सुन चुके हैं: %d
+Would they mind if others heard this? | اگر اور لوگ یہ سنیں تو کیا انھیں برا لگے گا؟ | अगर और लोग यह सुनें तो क्या उन्हें बुरा लगेगा?
+It's their story. Ask them, and if you aren't sure, keep it private. | یہ ان کی بات ہے۔ ان سے پوچھیے، اور یقین نہ ہو تو اسے نجی رکھیے۔ | यह उनकी बात है। उनसे पूछिए, और यक़ीन न हो तो इसे निजी रखिए।
+What you'll call it, with no names in it | آپ اسے کیا کہیں گے، بغیر کسی نام کے | आप इसे क्या कहेंगे, बिना किसी नाम के
+Their name is in that. Leave it out. | اس میں ان کا نام ہے۔ اسے نکال دیجیے۔ | इसमें उनका नाम है। उसे निकाल दीजिए।
+I may tell it, without names | نام لیے بغیر سنائی جا سکتی ہے | नाम लिए बिना सुनाई जा सकती है
+Keep it private | اسے نجی رکھیے | इसे निजी रखिए
+This one is private, so it's never suggested. | یہ نجی ہے، اس لیے کبھی تجویز نہیں کی جاتی۔ | यह निजी है, इसलिए कभी सुझाई नहीं जाती।
+It isn't private after all | یہ اصل میں نجی نہیں ہے | यह असल में निजी नहीं है
+Leave out names and places, and don't tell it to anyone who could guess whose it is. | نام اور جگہیں مت بتائیے، اور کسی ایسے شخص کو مت سنائیے جو سمجھ جائے کہ یہ کس کی بات ہے۔ | नाम और जगहें मत बताइए, और किसी ऐसे व्यक्ति को मत सुनाइए जो समझ जाए कि यह किसकी बात है।
+Five people have heard it, and it's really yours now. Tell it whenever you like. | پانچ لوگ یہ سن چکے ہیں، اور اب یہ سچ مچ آپ کی ہو گئی ہے۔ جب جی چاہے سنائیے۔ | पाँच लोग यह सुन चुके हैं, और अब यह सचमुच आपकी हो गई है। जब जी चाहे सुनाइए।
+To begin with | شروع میں | शुरू में
+And afterwards | اور بعد میں | और बाद में
+Who did you tell? | آپ نے کس کو سنایا؟ | आपने किसको सुनाया?
+I've told them | میں نے سنا دیا | मैंने सुना दिया
+They haven't heard it yet: | انھوں نے ابھی نہیں سنا: | इन्होंने अभी नहीं सुना:
+Yesterday | کل | कल
+Who has heard it | کس کس نے سنا ہے | किस-किसने सुना है
+Your guide heard it first. | سب سے پہلے آپ کے رہنما نے سنا۔ | सबसे पहले आपके रहनुमा ने सुना।
+Practise it with your guide | رہنما کے ساتھ اس کی مشق کیجیے | रहनुमा के साथ इसका अभ्यास कीजिए
+Tell it, and hear how they'd tell it | سنائیے، اور سنیے کہ وہ اسے کیسے سناتے ہیں | सुनाइए, और सुनिए कि वे इसे कैसे सुनाते हैं
+Hear it again first | پہلے پھر سے سنیے | पहले फिर से सुनिए
+Who has heard what stays on this device only, and out of every backup. | کس نے کیا سنا، یہ صرف اسی آلے پر رہتا ہے اور کسی بیک اپ میں نہیں جاتا۔ | किसने क्या सुना, यह सिर्फ़ इसी डिवाइस पर रहता है और किसी बैकअप में नहीं जाता।

@@ -308,6 +308,9 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     // ---- The learner's own week, which has a place of its own in the browser as well.
     private var week = MyWeek()
     fun week(saved: String?, persist: (String) -> Unit) { week = MyWeek(saved, persist) }
+    // ---- Which stories may be told to others, and who has heard them: kept in the same way.
+    private var passed = PassedOn()
+    fun passed(saved: String?, persist: (String) -> Unit) { passed = PassedOn(saved, persist) }
     fun hasWeek() = content.week.isNotEmpty()
     fun loadWeek(file: String) = content.week(file)
     private fun weekIdea(id: String) = content.week.find { it.id == id }
@@ -704,7 +707,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     val play by lazy { WebPlay(store, content, { library }) { en, args -> tongue.say(en, *args) } }
     val market by lazy { WebMarket(store, content, { aim.words }) { en, args -> tongue.say(en, *args) } }
     /** The learner's own talking and other people's stories. */
-    val mine by lazy { WebOwn(store, content) { en, args -> tongue.say(en, *args) } }
+    val mine by lazy { WebOwn(store, content, { people }, { passed }) { en, args -> tongue.say(en, *args) } }
 
     // ---- Speaking report lenses & zero-network report generator.
     fun feedbackLenses(): Array<Any?> {
