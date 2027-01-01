@@ -197,6 +197,8 @@ page('plots.html', '/plots', 'Know the plot first · Guftagu', 'Read what happen
 page('questions.html', '/questions', 'Who, where, when, why? · Guftagu', 'Question words in Hindi and Urdu by ear: hear a question about a journey, and tap the picture that answers it.', 'Who, where, when, why?')
 page('youask.html', '/youask', 'Now you ask · Guftagu', 'A game in Hindi and Urdu: ask who, where, when and why until you know which journey is meant.', 'Now you ask')
 page('refresh.html', '/refresh', 'The big review · Guftagu', 'Everything you have met so far in Hindi or Urdu comes back by ear, the longest unheard first.', 'The big review')
+page('rate.html', '/rate', 'Vote on the activities · Guftagu', 'Say which activities for learning Hindi and Urdu to keep, improve or drop, with a tap each.', 'Vote on the activities')
+page('rated.html', '/rated', "Everyone's votes · Guftagu", 'Which activities for learning Hindi and Urdu people would keep, improve or drop.', "Everyone's votes")
 page('snags.html', '/snags', 'What you missed comes back · Guftagu', 'The Hindi and Urdu sounds and sentences you miss most come back by ear, a few at a time, until you have them.', 'What you missed comes back')
 page('race.html', '/race', 'Who finds it first? · Guftagu', 'A game for two on one screen: hear a word in Hindi or Urdu, and be the first to tap its picture.', 'Who finds it first?')
 page('do.html', '/do', 'Hear it and do it · Guftagu', 'Hindi and Urdu commands to hear and act out on your own, two to begin with, then one more at a time.', 'Hear it and do it')
