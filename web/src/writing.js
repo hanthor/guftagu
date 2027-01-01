@@ -3,10 +3,11 @@
 import { h } from './dom.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js) and those of own.js. */
-export default function pages(kit, { at, list, typed, written, surely, pass }) {
+export default function pages(kit, { at, list, typed, surely, pass }) {
   const { tr, k, quiet, page, button, link, chip, scripts, speak, lost, go, hush, said } = kit, HOME = '/writing', WRITE = k('Write to someone')
   const ago = n => n > 0 ? tr('%d days ago', n) : tr('Today'), APART = () => quiet('Your journal stays on this device only, and out of every backup. Nobody sees a page unless you show it or send it.')
   const NAMES = [['deva', 'हिन्दी', 'hi'], ['script', 'اردو', 'ur']], lang = s => s === 'script' ? 'ur' : 'hi', ask = q => kit.ask({ ...q, dict: kit.dict })
+  const spoken = t => /[\u0600-\u06ff]/.test(t) ? 'ur' : /[\u0900-\u097f]/.test(t) ? 'hi' : null, written = t => h('p', { dir: 'auto', lang: spoken(t) }, t)
 
   async function writing() {
     const mine = location.href; let failed = false; try { await kit.load.writing() } catch { failed = true }
@@ -23,7 +24,7 @@ export default function pages(kit, { at, list, typed, written, surely, pass }) {
       h('p', {}, tr('Write a little to somebody you know: a friend, your guide, a neighbour. Then show it to them or send it, and keep what they write back.')), quiet("Don't stop over mistakes. They'll understand, and how they'd say it is what you learn from."),
       whose.length > 1 && h('div', { class: 'row' }, chip(tr('Everyone'), !only, () => journal()), whose.map(w => chip(w, only === w, () => journal(w)))),
       list(all.filter(p => !only || p.to.toLowerCase() === only.toLowerCase()).map(p => { const first = p.text.split('\n')[0]
-        return h('li', {}, h('a', { class: 'card', href: `${HOME}?n=${p.id}` }, h('span', { class: 'quiet' }, tr('To %s', p.to) + ' · ' + ago(p.ago)), h('b', { dir: 'auto' }, first.length > 90 ? first.slice(0, 90).trimEnd() + '…' : first), h('span', { class: 'quiet' }, tr(p.answered ? k("They've answered") : k('No answer yet'))))) })), APART())
+        return h('li', {}, h('a', { class: 'card', href: `${HOME}?n=${p.id}` }, h('span', { class: 'quiet' }, tr('To %s', p.to) + ' · ' + ago(p.ago)), h('b', { dir: 'auto', lang: spoken(first) }, first.length > 90 ? first.slice(0, 90).trimEnd() + '…' : first), h('span', { class: 'quiet' }, tr(p.answered ? k("They've answered") : k('No answer yet'))))) })), APART())
   }
   /** Writing a new page, which is kept letter by letter until it's done, or changing [old]. */
   function write(old) {
@@ -52,9 +53,9 @@ export default function pages(kit, { at, list, typed, written, surely, pass }) {
       h('div', { class: 'row' }, names), before, h('label', {}, tr("What you'd like to tell them"), text), spelled, after, APART()); look()
   }
   /** What somebody wrote, as they wrote it, and on request a line at a time, to hear and to look its words up. */
-  function body(text, script) {
+  function body(text) {
     const box = h('section', { class: 'panel' }), plain = () => text.split('\n').filter(l => l.trim()).map(written)
-    const still = () => box.replaceChildren(...plain(), ...script === null ? [] : [button(tr('Look at it word by word'), close, 'plain')])
+    const still = () => box.replaceChildren(...plain(), ...!spoken(text) ? [] : [button(tr('Look at it word by word'), close, 'plain')])
     async function close() {
       const all = await ask({ both: text }).catch(() => null); if (!box.isConnected) return; if (!all) return said(tr('Check the connection and try again.'))
       box.replaceChildren(quiet('Tap any word to see what it means, and to keep it.'), ...all.flatMap(l => [kit.asking(l, false), speak(l)]).filter(Boolean), button(tr('As it was written'), () => { hush(); still() }, 'plain')); box.querySelector('.w')?.focus()
@@ -64,12 +65,12 @@ export default function pages(kit, { at, list, typed, written, surely, pass }) {
   /** One page: what was written, ways to get it to them, and their answer. */
   function one(id, changing = false) {
     const web = kit.web(), p = web.penned(id), reader = `${HOME}?n=${id}&read`, show = (label, kind) => button(label, () => { hush(); web.penShown(id); go(reader) }, kind); let answer = p.answer, better = p.better
-    const known = t => /[\u0600-\u06ff\u0900-\u097f]/.test(t) ? '' : null, keep = button(tr('Keep their answer'), () => { web.penAnswer(id, answer, better); one(id) }, 'edge'), wrote = body(p.text, p.script), look = () => { keep.disabled = !answer.trim() && !better.trim() && !p.answered }; look()
+    const keep = button(tr('Keep their answer'), () => { web.penAnswer(id, answer, better); one(id) }, 'edge'), wrote = body(p.text), look = () => { keep.disabled = !answer.trim() && !better.trim() && !p.answered }; look()
     page({ title: tr('To %s', p.to), back: HOME, bottom: p.answered ? web.draft().text.trim() ? link(tr('Carry on writing'), HOME + '?new', 'main') : button(tr('Write back to them'), () => { web.drafted(p.to, '', web.draft().script); go(HOME + '?new') }, 'main') : show(tr('Show it to them'), 'main') },
       h('p', { class: 'quiet' }, ago(p.ago)), wrote,
       h('div', { class: 'row' }, navigator.share && button(tr('Share'), () => { web.penShown(id); pass(p.text) }, 'edge'), button(tr('Copy'), async () => { try { await navigator.clipboard.writeText(p.text); said(tr('Copied.')) } catch { getSelection().selectAllChildren(wrote) } }, 'edge'), p.answered ? show(tr('Show it to them'), 'edge') : link(tr('Change it'), `${HOME}?n=${id}&change`, 'edge')),
       p.shown >= 0 && quiet('You last showed or sent it: %s', ago(p.shown)), h('h2', {}, tr('Their answer')),
-      p.answered && !changing ? [p.answer.trim() && body(p.answer, known(p.answer)), p.better.trim() && [h('h3', {}, tr("How they'd write it")), body(p.better, known(p.better)), quiet('Put it beside yours. What did they say in another way?')], button(tr('Change their answer'), () => { hush(); one(id, true) }, 'plain')]
+      p.answered && !changing ? [p.answer.trim() && body(p.answer), p.better.trim() && [h('h3', {}, tr("How they'd write it")), body(p.better), quiet('Put it beside yours. What did they say in another way?')], button(tr('Change their answer'), () => { hush(); one(id, true) }, 'plain')]
         : [quiet('They can write it here, or you can put in what they sent you or told you.'), typed(tr('What they answered'), answer, v => { answer = v; look() }, { maxlength: 4000 }), typed(tr("How they'd write it"), better, v => { better = v; look() }, { maxlength: 4000 }), keep],
       APART(), surely(tr('Remove this page'), tr('Remove this?'), tr('Remove'), () => { hush(); web.penRemove(id); go(HOME, true) }))
   }
