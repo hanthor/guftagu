@@ -157,9 +157,10 @@ Explanations are harder than stories, unless the subject is yours.
 ### P3-15 · The same story told to a friend
 A guide tells an old story again, this time to another speaker. It's faster and looser, and the learner already knows it.
 - Must: a guide is asked to do so, and both recordings are kept side by side.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P2-02, P3-01
+- Have: core/src/commonMain/kotlin/app/guftagu/ToFriend.kt#object ToFriend, ui/src/commonMain/kotlin/app/guftagu/ToFriendScreen.kt#fun BothScreen, ui/src/commonMain/kotlin/app/guftagu/NurturerScreen.kt#TO_FRIEND, core/src/commonTest/kotlin/app/guftagu/ToFriendTest.kt#theSecondTellingStaysBesideTheFirst, ui/src/jvmTest/kotlin/app/guftagu/ToFriendScreensTest.kt#theGuideIsAskedAndBothAreKeptSideBySide, web/src/friend.js, web/test/friend.test.mjs, docs/practise-with-someone.md#told to a friend
 - Source: Phase 3 guide, 3C, stories told between speakers
 
 ### P3-16 · Talking more
@@ -183,7 +184,8 @@ Reading starts with stories already known by ear.
 ### P3-18 · Not only small talk
 Chatting only repeats what one can say already.
 - Must: guide sessions from Phase 3 keep a few minutes for chat and then offer an activity.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P2-04, P3-09
+- Have: core/src/commonMain/kotlin/app/guftagu/AfterChat.kt, core/src/commonTest/kotlin/app/guftagu/AfterChatTest.kt#itBeginsAtTheThirdLevel, core/src/texts/sittings.txt#after chat, ui/src/commonMain/kotlin/app/guftagu/AfterChatScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/SmallTalkScreensTest.kt#laterOnSomethingToDoComesAfterTheChat, web/src/afterchat.js, web/test/afterchat.test.mjs
 - Source: Phase 3 guide, a warning on small talk

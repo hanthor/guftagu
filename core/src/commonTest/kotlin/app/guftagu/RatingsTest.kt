@@ -26,6 +26,8 @@ class RatingsTest {
         assertEquals(a, Road.at("yesno")?.id); assertEquals("P1-06:do", Road.at("do:kitchen")?.id); assertEquals("P1-06:do", Road.at("/do/kitchen", web = true)?.id)
         assertEquals("P1-25:si", Road.at("si:can_cannot")?.id); assertEquals("P1-11:si", Road.at("/si/hello_namaste", web = true)?.id); assertNull(Road.at("si:"))
         assertEquals("P3-07:forms", Road.at("form:3")?.id); assertEquals("P1-19:strips", Road.at("strip:chai")?.id)
+        assertEquals("P3-15:${ToFriend.PAGE}", Road.at(ToFriend.PAGE)?.id); assertEquals("P4-05:${LifeLists.PAGE}", Road.at("/lifelists", web = true)?.id)
+        assertEquals("P4-06:${Noticing.PAGE}", Road.at("${Noticing.PAGE}:1")?.id); assertEquals("P4-10:${Writing.PAGE}", Road.at("/writing", web = true)?.id)
         assertNull(Road.at("together"), "it serves several"); assertNull(Road.at("clip:dar")); assertNull(Road.at(""))
     }
 

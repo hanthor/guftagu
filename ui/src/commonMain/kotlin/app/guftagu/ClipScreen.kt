@@ -183,6 +183,7 @@ fun help(s: Stop) = when (s) {
                 clip.ask?.let { Panel { Quiet("The question they were asked"); Scripts(it, s.settings, big = false) } }
                 PlayBar(env, clip) { heard = true; plays++ }
                 AskHere(env, clip, open)
+                if (clip.private) ListHere(env, clip, open)
                 TalkAbout(env, clip.id, open)
                 Text(tr("Listen right through before you look at anything. Who is speaking, about what, and how do they feel about it?"), style = MaterialTheme.typography.bodyLarge)
                 if (!heard) TextButton({ heard = true }) { Text(tr("Skip ahead")) }

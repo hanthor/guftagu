@@ -64,6 +64,8 @@ export async function saveStory(story) {
     about: story.about || null,
     // Set when it is a talk about another recording: which one, and the stories told inside it.
     talk: story.talk || null,
+    // Set when it tells another recording's story once more, to a friend: which one.
+    friend: String(story.friend || ''),
     // Where each step of it begins and ends, for hearing it a piece at a time.
     pieces: Array.isArray(story.pieces) ? story.pieces : [],
     // The learner's own photos that were looked at, by name (photos.js), with the second each was come to.
@@ -170,7 +172,7 @@ export async function studioPage({ tr, quiet, page, button, link, chip, web, her
     stopAudio()
     const rows = (await listStories()).filter(s => !s.about) // What is of a picture story is on a page of its own, and so is a talk about a recording.
     if (mine !== here() || signal.aborted) return
-    web.mine.holds(rows.map(({ id, title, speaker, seconds, createdAt, apart, talk }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart, talk })))
+    web.mine.holds(rows.map(({ id, title, speaker, seconds, createdAt, apart, talk, friend }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart, talk, friend })))
     const told = rows.filter(s => !s.talk)
     if (!told.length) {
       listBox.replaceChildren(quiet('No stories saved here yet.'))

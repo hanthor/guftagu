@@ -1,4 +1,4 @@
-// What a learner and a guide do together: things to point at and name, things to do, everyday situations, busy pictures, stories without words, small talk, and a look back at the end.
+// What a learner and a guide do together: things to point at and name, things to do, everyday situations, busy pictures, stories without words, small talk, what comes after it, and a look back at the end.
 // Lines go Urdu | Devanagari | roman | English, after an id where there is one. The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
 
 # things
@@ -567,3 +567,7 @@ guide | اب پانچ منٹ کے لیے آپ دونوں جس زبان میں چ
 well | آج کیا اچھا رہا؟ | आज क्या अच्छा रहा? | aaj kya achchha raha? | What went well today?
 stuck | کون سی بات کہنی تھی مگر کہی نہیں گئی؟ | कौन सी बात कहनी थी मगर कही नहीं गई? | kaun si baat kehni thi magar kahi nahin gai? | What did you want to say, and couldn't?
 next | اگلی بار کیا کریں؟ | अगली बार क्या करें? | agli baar kya karen? | What shall we do next time?
+
+# after chat
+guide | گپ شپ تو اچھی رہی۔ مگر گپ شپ میں یہ زیادہ تر وہی کہتے ہیں جو انھیں پہلے سے آتا ہے۔ اب نیچے سے کوئی ایک کام مل کر چنیے۔ اسے کرتے کرتے باتیں نکل آئیں تو نکلنے دیجیے۔ | गपशप तो अच्छी रही। मगर गपशप में ये ज़्यादातर वही कहते हैं जो इन्हें पहले से आता है। अब नीचे से कोई एक काम मिलकर चुनिए। उसे करते-करते बातें निकल आएँ तो निकलने दीजिए। | gapshap to achchhi rahi. magar gapshap mein ye zyaadatar vahi kehte hain jo inhen pehle se aata hai. ab neeche se koi ek kaam mil kar chuniye. use karte karte baaten nikal aaen to nikalne deejiye. | That was a good chat. But in a chat they mostly say what they can say already. Now choose one of the things below together. If doing it sets you both talking, let it.
+two | گپ شپ تو اچھی رہی۔ اب وہ اپنے فون پر دیکھ رہے ہیں کہ آگے کیا کریں۔ مل کر طے کیجیے۔ اگر کوئی اور کام چنا جائے تو اس کے لیے ان کا فون ہی کافی ہے۔ | गपशप तो अच्छी रही। अब वे अपने फ़ोन पर देख रहे हैं कि आगे क्या करें। मिलकर तय कीजिए। अगर कोई और काम चुना जाए तो उसके लिए उनका फ़ोन ही काफ़ी है। | gapshap to achchhi rahi. ab ve apne fon par dekh rahe hain ke aage kya karen. mil kar tay keejiye. agar koi aur kaam chuna jaae to us ke liye un ka fon hi kaafi hai. | That was a good chat. They're now looking on their phone for what to do next. Decide together. If it's something else, their phone alone is enough for it.
