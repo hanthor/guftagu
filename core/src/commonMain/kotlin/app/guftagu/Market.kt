@@ -69,7 +69,7 @@ class Market(private val numbers: Map<Int, Line>) {
 }
 
 /** What to do with the phone between two people, in the order of market.txt. */
-enum class AtTable { PICK, PRICE, PAY, CHANGE, COUNT, NEEDLESS }
+enum class AtTable { PICK, PRICE, PAY, CHANGE, COUNT, NEEDLESS, SHORT }
 
 /** Being at the market alone: buying or selling, by ear or aloud. They come in this order, since both parts are heard before either is said. */
 enum class TradeKind(val id: String, val buys: Boolean, val aloud: Boolean, val label: String, val sub: String) {
@@ -269,11 +269,13 @@ class MarketTable(market: Market, seed: Int, time: Int) {
     /** What to put right about the money, if anything. */
     val problem get() = when (wrong) { null, Paid.RIGHT -> null; Paid.MUCH -> if (at == AtTable.PAY) AtTable.NEEDLESS else AtTable.COUNT; Paid.LITTLE -> AtTable.COUNT }
     val laid get() = if (at == AtTable.PAY) down.sumOf { purse[it] } else down.sum()
+    /** Prices that are more than the buyer has left. They can be seen and not agreed on, and [AtTable.SHORT] says why. */
+    val beyond: Set<Int> get() = if (at == AtTable.PRICE) now!!.prices.filter { it > purse.sum() }.toSet() else emptySet()
     /** Whether the buyer has what they came for. */
     val enough get() = wants.all { w -> sold.any { it.offer == w } }
 
     fun pick(i: Int) { val o = offers.getOrNull(i) ?: return; if (now == null && sold.none { it.offer == o }) now = o }
-    fun agree(p: Int) { if (at == AtTable.PRICE && p in now!!.prices && p <= purse.sum()) price = p }
+    fun agree(p: Int) { if (at == AtTable.PRICE && p in now!!.prices && p !in beyond) price = p }
     fun money(i: Int) {
         if (at == AtTable.PAY && i in purse.indices) down = if (i in down) down - i else down + i
         else if (at == AtTable.CHANGE && i in Money.PIECES && down.size < 12) down = down + i else if (at == AtTable.CHANGE && -i in down) down = down - -i

@@ -196,7 +196,7 @@ private fun sum(b: Beat) = "${b.price + b.due} − ${b.price} = ${b.due}"
                 if (now == null) Looks(t.offers, 1.5f) { i, o -> val sold = t.sold.find { it.offer == o }; Ware(env, o.good, tr("Picture %d", i + 1), Modifier.weight(1f), sold == null, sold?.price?.toString() ?: "") { move("t$i") } }
                 else { Look(1.5f) { Banner(env, now.good.picture) }
                     when (t.at) {
-                        AtTable.PRICE -> Prices(now.prices, emptySet()) { move("p$it") }
+                        AtTable.PRICE -> { Prices(now.prices, t.beyond) { move("p$it") }; if (t.beyond.isNotEmpty()) market.table(AtTable.SHORT).let { l -> Text(env.gist(l), style = MaterialTheme.typography.bodyLarge); if (env.gist(l) != theirs(l)) Text(theirs(l), style = MaterialTheme.typography.bodyLarge) } }
                         AtTable.PAY -> { Text(tr("Price: %d", t.price), style = MaterialTheme.typography.titleMedium); Pieces(env, tr("The customer's purse"), t.purse, { it in t.down }) { move("m$it") }; if (t.down.isNotEmpty()) Text(tr("On the counter: %d", t.laid), style = MaterialTheme.typography.titleMedium) }
                         else -> { Pieces(env, tr("They give you %d. The price is %d.", t.paid.sum(), t.price), t.paid); Till(env, t.down, ::move) }
                     } }
