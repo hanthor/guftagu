@@ -6,7 +6,7 @@ import * as off from './offline.js'
 import { watch } from './tube.js'
 import { FEEDBACK_TAGS, targetForPath, submitFeedback, flushFeedback, hasSentFeedback, queuedFeedbackCount, deleteFeedback } from './feedback.js'
 
-const SAVED = 'guftagu-progress', SMALL = 'guftagu-smalltalk', PEOPLE = 'guftagu-people', WEEK = 'guftagu-week', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
+const SAVED = 'guftagu-progress', SMALL = 'guftagu-smalltalk', PEOPLE = 'guftagu-people', WEEK = 'guftagu-week', GROUPS = 'guftagu-groups', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
 const root = document.getElementById('app'), reading = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text() })
 const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v); return true } catch { return false } } }
 let web = null, words = false, view = new AbortController(), coming = new AbortController(), finder = null, install = null
@@ -84,7 +84,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips|phrases|look|shows|shelf|listen)/],
-  ['/recordings', /^\/(sketches|studio|told|pair|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|askmore|sentences|sayings|routines|calls|acts|forms|ways)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|snags|point|pointed|refresh|yesno|market|questions|youask|unseen|do|put|way)$|^\/when(\/|$)/], ['/practise/together', /^\/(sessions|session)(\/|$)|^\/(together|alone|smalltalk|partner|roles|bingo|acting|race|tales|swaps|cinema|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told|pair|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|groups|askmore|sentences|sayings|routines|calls|acts|forms|ways)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|snags|point|pointed|refresh|yesno|market|questions|youask|unseen|do|put|way)$|^\/when(\/|$)/], ['/practise/together', /^\/(sessions|session)(\/|$)|^\/(together|alone|smalltalk|partner|roles|bingo|acting|race|tales|swaps|cinema|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -272,6 +272,7 @@ const PARTS = {
     ['/sketches', k('Sketch a life story'), k('Draw scenes, boxes, or a quick map while recording a personal story')],
     ['/interviews', k('Interviews & walk-of-life tours'), k('Guided routines, memories, tours, and field listening')],
     ['/meeting', k('Meet new people'), k('A few ideas at a time, for where you live')],
+    ['/groups', k('Join a group'), k('Find people who do what you like, and become one of them')],
     ['/week', k('Your week in the language'), k('Home, work, friends: small changes you choose')],
     ['/studio', k('Private recording studio'), k('Record or import local stories with word clips, kept only in this browser')],
     ['/sprints', k('Focus sprints & lifestyle'), k('Rate real-life domains and track two-stage sprints')]]],
@@ -628,7 +629,7 @@ function recorder(signal) {
 let ownPages = null
 async function mine(name) {
   const at = location.href
-  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio), image: p => { const [at, name] = p.split('/'); return at === 'books' ? BOOKS + name : at === 'strips' ? STRIPS + name : at === 'wordless' ? WORDLESS + name : PICS['cover-' + name.replace('.jpg', '')] }, bar, recorder, sheet, asking, pickers, teller, ask, dict: new URL(A.dict, location).href, fetched, here: () => navigator.onLine ? null : [...off.kept], name: id => web.has(id) ? web.row(id).name : null, tile: p => h('img', { src: PICS[p] || BOOKS + p.replace('books/', ''), alt: '', class: PICS[p] ? 'leaf wide' : 'leaf' }), words: pointWords, recordings: ids => list(ids.map(id => web.row(id))), soundAsk, saySound, sceneAsk, sayScene, load: { phonemes: loadPhonemes, pictures: loadPictures, week: loadWeek, sittings: loadSittings, frames: loadFrames, films: loadFilms, ways: loadWays, reads: () => holds('reads'), market: loadMarket, stretch: loadStretch, pointing: loadPointing, routines: loadRoutines, boards: loadBoards, maps: loadMaps, alone: loadAlone, questions: loadQuestions, acting: loadActing, strips: loadStrips, si: loadSi, talks: loadTalks, real: loadReal, makes: loadMakes, phrases: loadPhrases, shows: loadShows, books: shelf, interviews: loadInterviews, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await Promise.all([voice.ready(), ['pictures', 'newwords', 'past'].includes(name) ? loadSittings() : name === 'forms' && loadFrames(), name === 'unseen' && Promise.all([holds('unseen'), loadSittings()])]) } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
+  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio), image: p => { const [at, name] = p.split('/'); return at === 'books' ? BOOKS + name : at === 'strips' ? STRIPS + name : at === 'wordless' ? WORDLESS + name : PICS['cover-' + name.replace('.jpg', '')] }, bar, recorder, sheet, asking, pickers, teller, ask, dict: new URL(A.dict, location).href, fetched, here: () => navigator.onLine ? null : [...off.kept], name: id => web.has(id) ? web.row(id).name : null, tile: p => h('img', { src: PICS[p] || BOOKS + p.replace('books/', ''), alt: '', class: PICS[p] ? 'leaf wide' : 'leaf' }), words: pointWords, recordings: ids => list(ids.map(id => web.row(id))), soundAsk, saySound, sceneAsk, sayScene, load: { phonemes: loadPhonemes, pictures: loadPictures, week: loadWeek, sittings: loadSittings, frames: loadFrames, films: loadFilms, ways: loadWays, reads: () => holds('reads'), market: loadMarket, stretch: loadStretch, pointing: loadPointing, routines: loadRoutines, boards: loadBoards, maps: loadMaps, alone: loadAlone, questions: loadQuestions, acting: loadActing, groups: loadGroups, strips: loadStrips, si: loadSi, talks: loadTalks, real: loadReal, makes: loadMakes, phrases: loadPhrases, shows: loadShows, books: shelf, interviews: loadInterviews, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await Promise.all([voice.ready(), ['pictures', 'newwords', 'past'].includes(name) ? loadSittings() : name === 'forms' && loadFrames(), name === 'unseen' && Promise.all([holds('unseen'), loadSittings()])]) } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
   if (at === location.href) return ownPages[name]()
 }
 
@@ -636,7 +637,7 @@ async function mine(name) {
 /** Has the longer stories here. They're only fetched once someone wants one. */
 let taking = null, weekLoading = null, realLoading = null, makesLoading = null, shelving = null, stripping = null, earTraining = null, siLoading = null, pointLoading = null, routinesLoading = null, boardsLoading = null, mapsLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, lifePromptsLoading = null, interviewsLoading = null, rolesLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
 /** What core/src/texts holds: for helper sessions, and for the forms. */
-const holding = {}, holds = name => web.holdsIt(name + '.txt') ? null : holding[name] ??= reading(A[name]).then(t => web.hold(name + '.txt', t)).finally(() => { holding[name] = null }), loadSittings = () => holds('sittings'), loadFrames = () => holds('frames'), loadFilms = () => holds('films'), loadWays = () => holds('ways'), loadMarket = () => holds('market'), loadStretch = () => holds('stretch'), loadAlone = () => holds('alone'), loadWhen = () => Promise.all([holds('when'), loadPointing()]), loadQuestions = () => holds('questions'), loadActing = () => holds('acting')
+const holding = {}, holds = name => web.holdsIt(name + '.txt') ? null : holding[name] ??= reading(A[name]).then(t => web.hold(name + '.txt', t)).finally(() => { holding[name] = null }), loadSittings = () => holds('sittings'), loadFrames = () => holds('frames'), loadFilms = () => holds('films'), loadWays = () => holds('ways'), loadMarket = () => holds('market'), loadStretch = () => holds('stretch'), loadAlone = () => holds('alone'), loadWhen = () => Promise.all([holds('when'), loadPointing()]), loadQuestions = () => holds('questions'), loadActing = () => holds('acting'), loadGroups = () => holds('groups'), loadMeeting = () => holds('meeting')
 /** Opens a page for a learner and a helper once its texts are here. */
 async function sitting(title, back, open) { const mine = here(); try { await loadSittings() } catch { return mine === here() && pointAgain(title, back, () => sitting(title, back, open)) } if (mine === here()) return open() }
 const loadPhrases = () => web.hasPhrases() ? null : phrasesLoading ??= reading(A.phrases).then(t => web.loadPhrases(t)).finally(() => { phrasesLoading = null })
@@ -920,6 +921,7 @@ function smallNotes() {
 
 // ---- Meeting people: a few ideas that suit where the learner lives, and whom they've met, kept in this browser alone.
 let ideas = null, ideasAt = 0
+async function openMeeting() { const mine = here(); try { await loadMeeting() } catch { return mine === here() && pointAgain(tr('Meet new people'), '/practise/speaking', openMeeting) } if (mine === here()) meeting() }
 function meeting(asking = false) {
   const livings = web.livings(), living = livings.find(l => l.on), met = web.met(), wanted = met.find(m => m.next)
   // Put in order once for each place, so that one just tried stays where it is and none is passed over.
@@ -938,7 +940,7 @@ function meeting(asking = false) {
     met.map(m => h('section', { class: 'panel' }, h('p', { class: 'quiet' }, m.ago > 0 ? tr('%d days ago', m.ago) : tr('Today')), h('h3', { dir: 'auto' }, m.who), m.note && h('p', { dir: 'auto' }, m.note),
       m.next && [quiet('To ask next'), h('p', { dir: 'auto' }, m.next)], link(tr('Change it'), '/met/' + m.id, 'edge'))),
     link(tr('Add someone'), '/met/0', 'edge'), quiet('These notes stay on this device only, and out of every backup.'),
-    card('/week', k('Your week in the language'), k('Home, work, friends: small changes you choose')), card('/asking', k('Ask someone about their life'), k('Questions for a call to a friend or a relative')))
+    card('/groups', k('Join a group'), k('Find people who do what you like, and become one of them')), card('/week', k('Your week in the language'), k('Home, work, friends: small changes you choose')), card('/asking', k('Ask someone about their life'), k('Questions for a call to a friend or a relative')))
 }
 /** Today's suggestion to find somebody to talk to: one idea about once a week, from the third level on. An idea just tried stays until the page is left. */
 function meetingCard() {
@@ -947,8 +949,10 @@ function meetingCard() {
   const no = id => button(tr('Not now'), () => { voice.stop(); web.meetingLater(id); box.remove() }, 'plain')
   if (!livings.some(l => l.on)) box.append(title, quiet("From here on, people teach you most. Say where you live, and there's an idea for you each week."), h('h4', {}, tr('Where do you live?')),
     h('div', { class: 'part' }, livings.map(l => button(tr(l.label), () => { web.live(l.id); box.replaceWith(meetingCard()) }, 'edge'))), quiet('It only decides which ideas you see.'), no(''))
-  else { const i = web.meetingIdeas()[0], row = h('div', { class: 'row' }, button(tr('I tried this'), () => { web.meetingTried(i.id); row.replaceChildren(quiet("You've tried this"), link(tr('I met someone this way'), '/met/0', 'tonal')) }, 'tonal'), no(i.id))
+  else { const fill = () => { const i = web.meetingIdeas()[0], row = h('div', { class: 'row' }, button(tr('I tried this'), () => { web.meetingTried(i.id); row.replaceChildren(quiet("You've tried this"), link(tr('I met someone this way'), '/met/0', 'tonal')) }, 'tonal'), no(i.id))
     box.append(title, web.settings().only ? scripts(i.todo) : h('p', {}, h('b', {}, i.todo.en)), quiet('You could say'), scripts(i.say), ...voice.can() ? [h('div', { class: 'row' }, button(tr('Listen'), () => voice.say('meeting', [i.say], { whole: true }), 'edge', 'play'))] : [], row, link(tr('Other ideas'), '/meeting', 'plain')) }
+    // The ideas come once they're wanted. Without a connection there is no suggestion today.
+    const wait = loadMeeting(); if (wait) { box.hidden = true; wait.then(() => { fill(); box.hidden = false }, () => box.remove()) } else fill() }
   return box
 }
 /** Who somebody is, and what to ask them next time. [id] is somebody noted before, or 0. */
@@ -2307,10 +2311,10 @@ function route() {
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/say') return sayAlone()
-  else if (['/alone', '/tell', '/told', '/topics', '/life', '/asking', '/week', '/askmore', '/sentences', '/discuss', '/discussed', '/tales', '/stretch', '/swaps', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/cinema', '/ways', '/reads', '/shelf', '/listen', '/check', '/placement', '/refresh', '/race', '/snags', '/market', '/path', '/questions', '/youask', '/unseen', '/acting'].includes(p)) return mine(p.slice(1))
+  else if (['/alone', '/tell', '/told', '/topics', '/life', '/asking', '/week', '/groups', '/askmore', '/sentences', '/discuss', '/discussed', '/tales', '/stretch', '/swaps', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/cinema', '/ways', '/reads', '/shelf', '/listen', '/check', '/placement', '/refresh', '/race', '/snags', '/market', '/path', '/questions', '/youask', '/unseen', '/acting'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return sitting(tr('Practise with someone'), '/', together)
   else if (p === '/smalltalk') return sitting(tr("What you've learned about people"), '/together', smallNotes)
-  else if (p === '/meeting') return meeting()
+  else if (p === '/meeting') return openMeeting()
   else if (p.startsWith('/met/')) return metOne(+arg)
   else if (p === '/partner') return sitting(tr('Half the facts each'), '/', partner)
   else if (p === '/recordings') return recordings()
@@ -2367,7 +2371,7 @@ history.scrollRestoration = 'manual'
 const saved = store.get(SAVED), loaded = (async () => {
   const [core, content, index, titles] = await Promise.all([import('core'), reading(A.content), reading(A.index), reading(A.titles), off.look().catch(() => {})]), parts = JSON.parse(content)
   let full = false
-  web = new core.Web(n => parts[n] || '', index, titles, saved, today, json => { if (!store.set(SAVED, json) && !full) { full = true; said(tr("This browser isn't saving your progress. Private windows don't.")) } }); web.smallNotes(store.get(SMALL), json => store.set(SMALL, json)); web.people(store.get(PEOPLE), json => store.set(PEOPLE, json)); web.week(store.get(WEEK), json => store.set(WEEK, json))
+  web = new core.Web(n => parts[n] || '', index, titles, saved, today, json => { if (!store.set(SAVED, json) && !full) { full = true; said(tr("This browser isn't saving your progress. Private windows don't.")) } }); web.smallNotes(store.get(SMALL), json => store.set(SMALL, json)); web.people(store.get(PEOPLE), json => store.set(PEOPLE, json)); web.week(store.get(WEEK), json => store.set(WEEK, json)); web.groups(store.get(GROUPS), json => store.set(GROUPS, json))
   if (!web.settings().welcomed && !saved) web.reads(first.hi, first.ur, first.app !== 'en')
   await tongues()
 })()

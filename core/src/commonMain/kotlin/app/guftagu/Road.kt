@@ -159,6 +159,7 @@ object Road {
         RoadItem("P5-08", "Talks that stretch you", "Argue for a view, explain your work, give a short talk", "opinion", Tales.STRETCH_PAGE, "/stretch", 3, helper = true, speaks = true) { store.tales.values.count { t -> t.kind.stretch && t.parts.any { it.told } } },
         RoadItem("P5-09", "One thing, four ways", "Say it to a child, a friend, an elder and an official", "people", Ways.PAGE, "/ways", 6) { of("${Ways.ONE}:") },
         RoadItem("P5-10", "Something to read", "Letters, stories, news and jokes, from easy to hard", "newspaper", Reads.PAGE, "/reads", 5) { of("${Reads.PAGE}:") },
+        RoadItem("P5-11", "Join a group", "Find people who do what you like, and become one of them", "people", Groups.PAGE, "/groups", 0),
 
         // ---- Level 6
         RoadItem("P6-02", "Focus sprints & lifestyle", "Rate real-life domains and track two-stage sprints", "world", "sprints", "/sprints", 1) { of("sprint:") + of("un6:") },
