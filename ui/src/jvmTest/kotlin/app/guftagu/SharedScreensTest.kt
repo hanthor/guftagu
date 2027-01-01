@@ -118,8 +118,8 @@ class SharedScreensTest {
             Triple("talks", c.dialogues[0].title, "talk:${c.dialogues[0].id}"), Triple("stories", c.stories[0].title, "story:${c.stories[0].id}"),
             Triple("phrases", c.decks[0].title, "deck:${c.decks[0].id}"), Triple("books", c.books[0].title, "book:${c.books[0].id}"),
             Triple("films", "Videos for beginners", "watching"), Triple("films", "Wordless shorts to narrate", "silents"), Triple("films", "Clips from YouTube", "videos"),
-            Triple("world", c.shows[0].title, "show:${c.shows[0].id}"), Triple("ear", "First words, one at a time", "point"), Triple("ear", "Yes or no?", YesNo.KEY), Triple("ear", "Who, where, when, why?", Questions.KEY), Triple("ear", "Now you ask", Questions.GAME), Triple("ear", "Hear it and do it", "do"), Triple("ear", "Put it there", "put"), Triple("ear", "Find the way", "way"), Triple("ear", "Days, the clock and the weather", When.KIND), Triple("ear", "Train your ear", "phonemes"), Triple("ear", "Listen and point", "si"),
-            Triple("together", "Practise with someone", TOGETHER), Triple("together", "Half the facts each", "partner"), Triple("together", "Role-plays for two", "roles"), Triple("together", "Be me for a while", Swaps.PAGE), Triple("together", "Watch a film together", Films.PAGE), Triple("together", "Number bingo", "bingo"), Triple("together", "Who finds it first?", "refresh:two"), Triple("together", "I'm helping someone learn", "nurturer"),
+            Triple("world", c.shows[0].title, "show:${c.shows[0].id}"), Triple("ear", "First words, one at a time", "point"), Triple("ear", "Yes or no?", YesNo.KEY), Triple("ear", "Who, where, when, why?", Questions.KEY), Triple("ear", "Now you ask", Questions.GAME), Triple("ear", "Heard first, seen later", Unseen.KIND), Triple("ear", "Hear it and do it", "do"), Triple("ear", "Put it there", "put"), Triple("ear", "Find the way", "way"), Triple("ear", "Days, the clock and the weather", When.KIND), Triple("ear", "Train your ear", "phonemes"), Triple("ear", "Listen and point", "si"), Triple("ear", "At the market", Market.KEY),
+            Triple("together", "Practise with someone", TOGETHER), Triple("together", "Half the facts each", "partner"), Triple("together", "Role-plays for two", "roles"), Triple("together", "Be me for a while", Swaps.PAGE), Triple("together", "Watch a film together", Films.PAGE), Triple("together", "Number bingo", "bingo"), Triple("together", "Act it out", Acting.KEY), Triple("together", "At the market", Market.KEY), Triple("together", "Who finds it first?", "refresh:two"), Triple("together", "I'm helping someone learn", "nurturer"),
             Triple("speaking", "Say what you know by ear", Sayable.PAGE), Triple("speaking", "Start talking", "tell"), Triple("speaking", "Routines", "routines"), Triple("speaking", "Things to talk about", "things"),
             Triple("speaking", "Three stories from your life", "stories3"), Triple("speaking", "Sketch a life story", "sketch"), Triple("speaking", "Ask someone about their life", "asking"),
             Triple("speaking", "Tell it to your guide", Tales.PAGE), Triple("speaking", "Talks that stretch you", Tales.STRETCH_PAGE), Triple("speaking", "One thing, four ways", Ways.PAGE), Triple("speaking", "Sentence by sentence", Sentences.PAGE), Triple("speaking", "Lists to draw on", Lists.PAGE), Triple("speaking", "How a day goes", Events.PAGE), Triple("speaking", "Places and things we both know", Familiar.PAGE), Triple("speaking", "Interviews & walk-of-life tours", "interviews"), Triple("speaking", "Keep the talk going", "keep"), Triple("speaking", "Ten real lines", "forms"), Triple("speaking", "Sorry, please, would you mind", "acts"),
@@ -162,14 +162,14 @@ class SharedScreensTest {
     @Test fun `the car goes where the voice says, and a miss is shown`() = runComposeUiTest {
         val map = content.maps.first(); way(map); var car = map.start; var steps = 0; var missed = false; var shown = false
         fun here(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
-        // Three directions in three scripts push the map below the screen, where a tap does nothing.
-        fun press(h: Halt) { onNodeWithContentDescription("Place ${map.halts.indexOf(h) + 1}").performScrollTo().performClick(); waitForIdle() }
+        fun press(h: Halt) { onNodeWithContentDescription("Place ${map.halts.indexOf(h) + 1}").performClick(); waitForIdle() }
         val one = map.ways.flatMap { w -> if (w.placed) map.places.map { Order(w, it) } else listOf(Order(w)) }
         fun asked(): List<Order> { for (a in one) if (here(map.say(listOf(a)).en)) return listOf(a)
             for (a in one) for (b in one) { val two = listOf(a, b); if (map.follow(car, two).isEmpty()) continue; if (here(map.say(two).en)) return two; for (c in one) if (map.follow(car, two + c).isNotEmpty() && here(map.say(two + c).en)) return two + c }
             error("nothing is asked") }
         while (!here("Finish")) {
             val goals = map.follow(car, asked())
+            onAllNodesWithContentDescription("Place", substring = true).fetchSemanticsNodes().forEach { assertTrue(it.positionInRoot.y + it.size.height <= 640, "the map runs off a small phone's screen") }
             if (here("Listen, then tap the car")) { onAllNodesWithContentDescription("Place", substring = true).assertCountEquals(1); car = goals[0].to; press(car.at) }
             else if (!missed && steps > 5) { missed = true; press(map.halts.first { h -> h != car.at && goals.none { it.to.at == h } }); assertTrue(here("Listen, then tap the car")); shown = true }
             else { car = goals[0].to; press(car.at) }
@@ -261,6 +261,23 @@ class SharedScreensTest {
         assertTrue(here("You found all 4 by asking.")); onNodeWithText("Another game").performClick(); assertTrue(here("Ask your guide"))
     }
 
+    @Test fun `one acts from a card only they see and the other says what it was`() = runComposeUiTest {
+        setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { ActingScreen(env) {} } } } }
+        fun here(text: String) = onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
+        fun tap(text: String) = onNodeWithText(text).run { runCatching { performScrollTo() }; performClick() }
+        tap("A woman"); tap("Start")
+        val cards = ActGame.EACH * 2; val show = Acting.guide("show").hi; val hide = Acting.guide("hide").hi
+        repeat(cards) { n -> val learner = n % 2 == 1
+            assertTrue(here(if (learner) "Your turn to act" else "Your guide acts.")); tap(if (learner) "Show my card" else show)
+            // The guide's card is in their script alone, and nothing of a card can be seen once it is hidden.
+            assertEquals(learner, here("This card is only for you.")); assertEquals(!learner, here(Acting.guide("look").hi)); assertEquals(learner, here("I'm ")); tap(if (learner) "Hide it and act" else hide)
+            assertTrue(here(Acting.asked.hi)); assertFalse(here("I'm ")); assertFalse(here("You're "))
+            tap(when (n) { 0 -> "Guessed, with a thing to help"; 1 -> "Not guessed"; else -> "Guessed" }); assertTrue(here("You're ")); assertTrue(here("I'm "))
+            assertTrue(here(if (learner) "Your guide says:" else "You can say:")); assertFalse(Acting.KEY in env.store.finished); tap("Next")
+        }
+        assertTrue(here("Together: 17 of 20 points")); assertTrue(here("Hear these once more")); assertTrue(Acting.KEY in env.store.finished); tap("Another game"); assertTrue(here("Your guide acts."))
+    }
+
     @Test fun `the big review keeps what was heard when it is left halfway`() = runComposeUiTest {
         env.store.meet(content.pointing.take(3).flatMap { it.items }.map { it.picture })
         setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { RefreshScreen(env, false) {} } } } }
@@ -270,6 +287,26 @@ class SharedScreensTest {
         onNodeWithText("Enough for now").performClick(); assertTrue(here("You found 0 of 1 by ear")); assertTrue(here("Hear these once more"))
         assertTrue(here("Still to come: ${env.store.pictures.size - 1}. They will be the first ones next time.")); assertTrue(Refresh.KEY in env.store.finished)
         onNodeWithText("Go on with the review").performClick(); assertTrue(here("Listen, then tap this picture"))
+    }
+
+    @Test fun `what was missed comes back mixed, and each answer is kept`() = runComposeUiTest {
+        val sounds = content.phonemes.first(); val scenes = content.structuredInput.first { it.id == "to_from_spatial" }
+        setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) {
+            var on by remember { mutableStateOf(false) }; if (on) SnagsScreen(env) {} else PhonemesScreen(env, sounds); androidx.compose.material3.TextButton({ on = true }) { androidx.compose.material3.Text("go") } } } } }
+        fun here(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        fun press(m: SemanticsMatcher) { onAllNodes(m and hasClickAction())[0].run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
+        // Two of four are the same, so one answer for all of them misses some. They are kept though the round is left halfway.
+        repeat(4) { press(hasText("Same")); press(hasText("Next")) }; assertEquals(2, env.store.snags.size); assertTrue(env.store.snags.keys.all { it.startsWith("phonemes:retro_dental:") })
+        scenes.items.take(3).forEach { env.store.snag(scenes.key(it), false) }; press(hasText("go"))
+        assertTrue(here("What you missed comes back")); var steps = 0; val seen = mutableSetOf<String>()
+        while (!here("Finish")) { val kind = listOf("Are these two the same sound or different?", "Which word did you hear?", "Tap the picture that matches what you hear").single(::here); seen += kind
+            if (kind.startsWith("Tap")) press(hasContentDescription("Picture 1")) else if (kind.startsWith("Are")) press(hasText("Same")) else press(SemanticsMatcher("a word") { n -> n.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() }.any { t -> sounds.pairs.any { it.a.hi == t.text || it.b.hi == t.text } } })
+            press(hasText("Next")); assertTrue(++steps < 60, "never ends") }
+        assertTrue(seen.size >= 2); assertTrue(Snags.KEY in env.store.finished); assertTrue(here("Hear these once more")); assertTrue(here("Not settled yet: ${env.store.snags.size}. They come back by themselves over the next days."))
+    }
+
+    @Test fun `with nothing missed there is a way to the games`() = runComposeUiTest {
+        show { SnagsScreen(env) { opened += it } }; tap("Train your ear"); assertEquals("phonemes", opened.last())
     }
 
     @Test fun `two players race for the pictures`() = runComposeUiTest {

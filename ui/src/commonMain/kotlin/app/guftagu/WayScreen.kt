@@ -103,9 +103,11 @@ private const val RING = 15f
             else { Primary("They got it right") { answer("+") }; OutlinedButton({ answer("-") }, Modifier.fillMaxWidth()) { Text(tr("Not yet")) } }
         } else {
             Text(tr(if (step.showing) "Listen, then tap the car" else "Listen, and tap where the car goes"), style = MaterialTheme.typography.titleLarge)
-            if (mute) Scripts(step.say, env.settings) else FilledTonalButton({ speak(step.say) }) { Icon(Icons.Filled.PlayArrow, null); Text(tr("Listen")) }
+            // Words in several scripts would push the map off a small screen, so they come after it.
+            if (!mute) FilledTonalButton({ speak(step.say) }) { Icon(Icons.Filled.PlayArrow, null); Text(tr("Listen")) }
             val goal = step.goals[0].to.at
             MapView(env, map, step.car, if (step.showing) step.trail else emptyList(), if (step.showing) listOf(goal) else map.halts.filter { it != step.from.at }, goal.takeIf { step.showing }) { h -> if (!step.showing || h == goal) answer(h.id) }
+            if (mute) Scripts(step.say, env.settings)
             Quiet("The yellow lights are the front of the car. Right and left are the driver's.")
         }
     }

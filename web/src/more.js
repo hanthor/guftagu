@@ -117,7 +117,7 @@ export default function pages(kit, { at, entry, list }) {
   }
   function contrast(x) {
     const after = h('div', { role: 'status' }), picks = x.options.map(o => h('button', { type: 'button', class: 'choice', onclick: e => {
-      if (after.children.length) return; for (const [i, b] of picks.entries()) { b.setAttribute('aria-disabled', 'true'); const good = x.options[i] === x.right; if (good || b === e.currentTarget) { b.classList.add(good ? 'right' : 'wrong'); b.append(h('i', { 'aria-hidden': 'true' }, good ? ' ✓' : ' ✗')) } } after.append(scripts(x.spoken))
+      if (after.children.length) return; for (const [i, b] of picks.entries()) { b.setAttribute('aria-disabled', 'true'); const good = x.options[i] === x.right; if (b === e.currentTarget) kit.web().snag(x.key, good); if (good || b === e.currentTarget) { b.classList.add(good ? 'right' : 'wrong'); b.append(h('i', { 'aria-hidden': 'true' }, good ? ' ✓' : ' ✗')) } } after.append(scripts(x.spoken))
     } }, o)); return panel(speak(x.spoken), h('b', {}, x.prompt), picks, after)
   }
 

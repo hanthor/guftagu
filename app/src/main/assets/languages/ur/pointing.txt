@@ -357,6 +357,48 @@
 = phone_talk | عورت فون پر بات کر رہی ہے | औरत फ़ोन पर बात कर रही है | aurat fon par baat kar rahi hai | the woman is talking on the phone | doing
 = give | لڑکا لڑکی کو تحفہ دے رہا ہے | लड़का लड़की को तोहफ़ा दे रहा है | larka larki ko tohfa de raha hai | the boy is giving the girl a present | doing
 
+# feelings | How does it feel? | Happy or sad, hungry or cold
+= feel_happy | بچہ خوش ہے | बच्चा ख़ुश है | bachcha khush hai | the child is happy | doing
+= feel_sad | بچہ اداس ہے | बच्चा उदास है | bachcha udaas hai | the child is sad | doing
+= feel_angry | بچے کو غصہ آ رہا ہے | बच्चे को ग़ुस्सा आ रहा है | bachche ko ghussa aa raha hai | the child is angry | doing
+= feel_scared | بچے کو ڈر لگ رہا ہے | बच्चे को डर लग रहा है | bachche ko dar lag raha hai | the child is scared | doing
+= feel_tired | بچہ تھک گیا ہے | बच्चा थक गया है | bachcha thak gaya hai | the child is tired | doing
+= feel_surprised | بچہ حیران ہے | बच्चा हैरान है | bachcha hairaan hai | the child is surprised | doing
+= feel_hungry | بچے کو بھوک لگی ہے | बच्चे को भूख लगी है | bachche ko bhook lagi hai | the child is hungry | doing
+= feel_thirsty | بچے کو پیاس لگی ہے | बच्चे को प्यास लगी है | bachche ko pyaas lagi hai | the child is thirsty | doing
+= feel_cold | بچے کو سردی لگ رہی ہے | बच्चे को सर्दी लग रही है | bachche ko sardi lag rahi hai | the child is cold | doing
+= feel_hot | بچے کو گرمی لگ رہی ہے | बच्चे को गर्मी लग रही है | bachche ko garmi lag rahi hai | the child is hot | doing
+= feel_sleepy | بچے کو نیند آ رہی ہے | बच्चे को नींद आ रही है | bachche ko neend aa rahi hai | the child is sleepy | doing
+= feel_worried | بچہ پریشان ہے | बच्चा परेशान है | bachcha pareshaan hai | the child is worried | doing
+= feel_shy | بچہ شرما رہا ہے | बच्चा शरमा रहा है | bachcha sharma raha hai | the child is shy | doing
+= feel_bored | بچہ بور ہو رہا ہے | बच्चा बोर हो रहा है | bachcha bor ho raha hai | the child is bored | doing
+
+# tastes | Sweet, sour, bitter | What something tastes like
+= taste_sweet | بچہ کچھ میٹھا کھا رہا ہے | बच्चा कुछ मीठा खा रहा है | bachcha kuchh meetha kha raha hai | the child is eating something sweet | doing
+= taste_sour | بچہ کچھ کھٹا کھا رہا ہے | बच्चा कुछ खट्टा खा रहा है | bachcha kuchh khatta kha raha hai | the child is eating something sour | doing
+= taste_salty | بچہ کچھ نمکین کھا رہا ہے | बच्चा कुछ नमकीन खा रहा है | bachcha kuchh namkeen kha raha hai | the child is eating something salty | doing
+= taste_bitter | بچہ کچھ کڑوا کھا رہا ہے | बच्चा कुछ कड़वा खा रहा है | bachcha kuchh karwa kha raha hai | the child is eating something bitter | doing
+= taste_spicy | بچہ کچھ تیکھا کھا رہا ہے | बच्चा कुछ तीखा खा रहा है | bachcha kuchh teekha kha raha hai | the child is eating something spicy | doing
+= taste_hot | بچہ کچھ گرم پی رہا ہے | बच्चा कुछ गरम पी रहा है | bachcha kuchh garam pee raha hai | the child is drinking something hot | doing
+= taste_cold | بچہ کچھ ٹھنڈا پی رہا ہے | बच्चा कुछ ठंडा पी रहा है | bachcha kuchh thanda pee raha hai | the child is drinking something cold | doing
+
+# small | Cough, yawn, hug | Small things people do
+= cough | آدمی کھانس رہا ہے | आदमी खाँस रहा है | aadmi khaans raha hai | the man is coughing | doing
+= sneeze | لڑکی چھینک رہی ہے | लड़की छींक रही है | larki chheenk rahi hai | the girl is sneezing | doing
+= yawn | لڑکا جمائی لے رہا ہے | लड़का जम्हाई ले रहा है | larka jamhaai le raha hai | the boy is yawning | doing
+= hug | عورت بچی کو گلے لگا رہی ہے | औरत बच्ची को गले लगा रही है | aurat bachchi ko gale laga rahi hai | the woman is hugging a child | doing
+= whistle | لڑکا سیٹی بجا رہا ہے | लड़का सीटी बजा रहा है | larka seeti baja raha hai | the boy is whistling | doing
+= think | آدمی سوچ رہا ہے | आदमी सोच रहा है | aadmi soch raha hai | the man is thinking | doing
+= scratch | لڑکا سر کھجا رہا ہے | लड़का सर खुजा रहा है | larka sar khuja raha hai | the boy is scratching his head | doing
+= smell | لڑکی پھول سونگھ رہی ہے | लड़की फूल सूँघ रही है | larki phool soongh rahi hai | the girl is smelling a flower | doing
+= stretch | عورت انگڑائی لے رہی ہے | औरत अँगड़ाई ले रही है | aurat angraai le rahi hai | the woman is stretching | doing
+= whisper | لڑکا لڑکی کے کان میں کچھ کہہ رہا ہے | लड़का लड़की के कान में कुछ कह रहा है | larka larki ke kaan mein kuchh keh raha hai | the boy is whispering to the girl | doing
+= shake | دونوں ہاتھ ملا رہے ہیں | दोनों हाथ मिला रहे हैं | donon haath mila rahe hain | they are shaking hands | doing
+= brush | لڑکا دانت صاف کر رہا ہے | लड़का दाँत साफ़ कर रहा है | larka daant saaf kar raha hai | the boy is brushing his teeth | doing
+= comb_hair | عورت کنگھی کر رہی ہے | औरत कंघी कर रही है | aurat kanghi kar rahi hai | the woman is combing her hair | doing
+= balloon_blow | لڑکا غبارہ پھلا رہا ہے | लड़का ग़ुब्बारा फुला रहा है | larka ghubbaara phula raha hai | the boy is blowing up a balloon | doing
+= knock | آدمی دروازہ کھٹکھٹا رہا ہے | आदमी दरवाज़ा खटखटा रहा है | aadmi darwaaza khatkhata raha hai | the man is knocking at the door | doing
+
 # open | Open or shut, full or empty | The same thing in two ways
 = si_door_open | دروازہ کھلا ہے | दरवाज़ा खुला है | darwaaza khula hai | the door is open | doing
 = si_door_closed | دروازہ بند ہے | दरवाज़ा बंद है | darwaaza band hai | the door is shut | doing
