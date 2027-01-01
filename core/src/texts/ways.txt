@@ -1,0 +1,153 @@
+// The same thing said to four people, and where the people in the recordings are talking (Ways.kt).
+// Lines go Urdu | Devanagari | roman | English. The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+//
+// "# way" and an id: "title" is what has to be said, then one line to a child, a friend, an elder and an official, and "notice" is what changed from one to the next.
+//   Each line has to show by its own words who is listening. None shows whether the speaker is a man or a woman.
+// "# in" and an id is a setting: "notice" is what to listen for there, and "clips" are the recordings made there, by their ids.
+//   A recording is marked only if its own words show where it is: somebody asks a price, or calls the other doctor or principal. One that doesn't show it stays unmarked.
+//   The setting "asked" has no ids: it is every recording of one person answering a question, which the recordings say themselves.
+// What is finished is kept by the id of a way: never rename one.
+
+# way wait
+title | انہیں تھوڑی دیر رکنا ہے۔ | उन्हें थोड़ी देर रुकना है। | unhein thodi der rukna hai. | They have to wait a little.
+child | بیٹا، دو منٹ رکو۔ | बेटा, दो मिनट रुको। | beta, do minute ruko. | Wait two minutes, dear.
+friend | یار، دو منٹ رک نا۔ | यार, दो मिनट रुक ना। | yaar, do minute ruk na. | Hang on two minutes, will you?
+elder | انکل، آپ آرام سے بیٹھیے، بس دو منٹ لگیں گے۔ | अंकल, आप आराम से बैठिए, बस दो मिनट लगेंगे। | uncle, aap aaraam se baithiye, bas do minute lagenge. | Please sit comfortably, uncle. It will only take two minutes.
+official | سر، مجھے دو منٹ کا وقت دیجیے۔ | सर, मुझे दो मिनट का वक़्त दीजिए। | sir, mujhe do minute ka waqt deejiye. | Sir, please give me two minutes.
+notice | بچے سے رکو، اور پکے دوست سے رک۔ بزرگ سے رکنے کو نہیں کہتے، بیٹھنے کو کہتے ہیں۔ افسر سے وقت مانگتے ہیں۔ | बच्चे से रुको, और पक्के दोस्त से रुक। बुज़ुर्ग से रुकने को नहीं कहते, बैठने को कहते हैं। अफ़सर से वक़्त माँगते हैं। | bachche se ruko, aur pakke dost se ruk. buzurg se rukne ko nahin kehte, baithne ko kehte hain. afsar se waqt maangte hain. | Ruko to a child, and ruk to a close friend. An elder isn't told to wait but invited to sit. An official is asked for their time.
+
+# way sit
+title | انہیں اندر بلا کر بٹھانا ہے۔ | उन्हें अंदर बुलाकर बिठाना है। | unhein andar bula kar bithaana hai. | Ask them in, and to sit down.
+child | آؤ بیٹا، ادھر بیٹھو۔ | आओ बेटा, इधर बैठो। | aao beta, idhar baitho. | Come, dear, sit here.
+friend | آ جا یار، بیٹھ۔ | आ जा यार, बैठ। | aa ja yaar, baith. | Come on in, sit.
+elder | آئیے آنٹی، تشریف رکھیے۔ | आइए आंटी, तशरीफ़ रखिए। | aaiye aunty, tashreef rakhiye. | Please come in, aunty, and have a seat.
+official | سر، اندر آئیے۔ آپ یہاں بیٹھیں گے؟ | सर, अंदर आइए। आप यहाँ बैठेंगे? | sir, andar aaiye. aap yahaan baithenge? | Please come in, sir. Would you sit here?
+notice | آ، آؤ، آئیے: ایک ہی لفظ کے تین درجے ہیں۔ تشریف رکھیے میں بیٹھنے کا لفظ آتا ہی نہیں، اسی لیے اس میں سب سے زیادہ ادب ہے۔ | आ, आओ, आइए: एक ही लफ़्ज़ के तीन दर्जे हैं। तशरीफ़ रखिए में बैठने का लफ़्ज़ आता ही नहीं, इसीलिए इसमें सबसे ज़्यादा अदब है। | aa, aao, aaiye: ek hi lafz ke teen darje hain. tashreef rakhiye mein baithne ka lafz aata hi nahin, iseeliye ismein sabse zyaada adab hai. | Aa, aao, aaiye: one word at three heights. Tashreef rakhiye never mentions sitting, which is why it is the most respectful.
+
+# way pen
+title | آپ کو ان کا پین چاہیے۔ | आपको उनका पेन चाहिए। | aapko unka pen chaahiye. | You need their pen.
+child | بیٹا، ذرا اپنا پین دینا۔ | बेटा, ज़रा अपना पेन देना। | beta, zara apna pen dena. | Give me your pen a moment, dear.
+friend | پین دے نا یار۔ | पेन दे ना यार। | pen de na yaar. | Give us your pen.
+elder | انکل، ذرا اپنا پین دے دیجیے گا؟ | अंकल, ज़रा अपना पेन दे दीजिएगा? | uncle, zara apna pen de deejiyega? | Uncle, would you let me have your pen a moment?
+official | سر، کیا ایک منٹ کے لیے آپ کا پین مل سکتا ہے؟ | सर, क्या एक मिनट के लिए आपका पेन मिल सकता है? | sir, kya ek minute ke liye aapka pen mil sakta hai? | Sir, might I have your pen for a minute?
+notice | دے، دینا، دے دیجیے گا۔ افسر سے دینے کو کہتے ہی نہیں: پوچھتے ہیں کہ پین مل سکتا ہے یا نہیں۔ | दे, देना, दे दीजिएगा। अफ़सर से देने को कहते ही नहीं: पूछते हैं कि पेन मिल सकता है या नहीं। | de, dena, de deejiyega. afsar se dene ko kehte hi nahin: poochhte hain ki pen mil sakta hai ya nahin. | De, dena, de deejiyega. The official isn't told to give anything: you ask whether the pen can be had.
+
+# way again
+title | آپ نے ان کی بات ٹھیک سے نہیں سنی۔ | आपने उनकी बात ठीक से नहीं सुनी। | aapne unki baat theek se nahin suni. | You didn't quite hear what they said.
+child | کیا کہا بیٹا؟ پھر سے بولو۔ | क्या कहा बेटा? फिर से बोलो। | kya kaha beta? phir se bolo. | What was that, dear? Say it again.
+friend | کیا؟ پھر سے بول نا یار۔ | क्या? फिर से बोल ना यार। | kya? phir se bol na yaar. | What? Say that again.
+elder | جی آنٹی؟ ایک بار پھر سے بتائیے۔ | जी आंटी? एक बार फिर से बताइए। | ji aunty? ek baar phir se bataaiye. | Sorry, aunty? Please tell me once more.
+official | معاف کیجیے سر، کیا آپ آخری بات دوبارہ بتا سکتے ہیں؟ | माफ़ कीजिए सर, क्या आप आख़िरी बात दोबारा बता सकते हैं? | maaf keejiye sir, kya aap aakhiri baat dobaara bata sakte hain? | Excuse me, sir, could you repeat the last thing you said?
+notice | بڑوں سے کیا نہیں کہتے، جی کہتے ہیں۔ ان کے ساتھ بولو بھی بتائیے بن جاتا ہے۔ افسر سے پہلے معافی، پھر سوال۔ | बड़ों से क्या नहीं कहते, जी कहते हैं। उनके साथ बोलो भी बताइए बन जाता है। अफ़सर से पहले माफ़ी, फिर सवाल। | badon se kya nahin kehte, ji kehte hain. unke saath bolo bhi bataaiye ban jaata hai. afsar se pehle maafi, phir sawaal. | To elders it's ji?, not kya? With them even bolo turns into bataaiye. With an official, first the apology and then the question.
+
+# way late
+title | آپ دیر سے پہنچے ہیں۔ | आप देर से पहुँचे हैं। | aap der se pahunche hain. | You've arrived late.
+child | سوری بیٹا، آج دیر ہو گئی۔ | सॉरी बेटा, आज देर हो गई। | sorry beta, aaj der ho gayi. | Sorry, dear, it got late today.
+friend | سوری یار، ٹریفک نے مار ڈالا۔ | सॉरी यार, ट्रैफ़िक ने मार डाला। | sorry yaar, traffic ne maar daala. | Sorry, the traffic was murder.
+elder | معاف کیجیے انکل، آپ کو اتنا انتظار کرنا پڑا۔ | माफ़ कीजिए अंकल, आपको इतना इंतज़ार करना पड़ा। | maaf keejiye uncle, aapko itna intezaar karna pada. | I'm sorry, uncle, that you had to wait so long.
+official | سر، دیر کے لیے معافی چاہتے ہیں۔ راستے میں بہت جام تھا۔ | सर, देर के लिए माफ़ी चाहते हैं। रास्ते में बहुत जाम था। | sir, der ke liye maafi chaahte hain. raaste mein bahut jaam tha. | Sir, we apologise for the delay. There was a big jam on the way.
+notice | بچے اور دوست کے لیے سوری کافی ہے۔ بزرگ سے ان کی تکلیف کی بات کرتے ہیں، اپنی نہیں۔ افسر کو وجہ بھی بتاتے ہیں۔ | बच्चे और दोस्त के लिए सॉरी काफ़ी है। बुज़ुर्ग से उनकी तकलीफ़ की बात करते हैं, अपनी नहीं। अफ़सर को वजह भी बताते हैं। | bachche aur dost ke liye sorry kaafi hai. buzurg se unki takleef ki baat karte hain, apni nahin. afsar ko wajah bhi bataate hain. | Sorry is enough for a child or a friend. With an elder you speak of their trouble, not yours. An official is given the reason too.
+
+# way no
+title | وہ آپ کو آج ساتھ لے جانا چاہتے ہیں، مگر آپ نہیں جا سکتے۔ | वे आपको आज साथ ले जाना चाहते हैं, मगर आप नहीं जा सकते। | ve aapko aaj saath le jaana chaahte hain, magar aap nahin ja sakte. | They want to take you along today, but you can't go.
+child | آج نہیں بیٹا، کل چلیں گے۔ | आज नहीं बेटा, कल चलेंगे। | aaj nahin beta, kal chalenge. | Not today, dear. We'll go tomorrow.
+friend | نہیں یار، آج بہت کام ہے۔ | नहीं यार, आज बहुत काम है। | nahin yaar, aaj bahut kaam hai. | No, I've got loads to do today.
+elder | آنٹی، دل تو بہت ہے، مگر آج نہیں ہو پائے گا۔ | आंटी, दिल तो बहुत है, मगर आज नहीं हो पाएगा। | aunty, dil to bahut hai, magar aaj nahin ho paayega. | Aunty, I'd love to, but it won't be possible today.
+official | سر، آج تو مشکل ہوگا۔ کیا کل کا وقت مل سکتا ہے؟ | सर, आज तो मुश्किल होगा। क्या कल का वक़्त मिल सकता है? | sir, aaj to mushkil hoga. kya kal ka waqt mil sakta hai? | Sir, today would be difficult. Could I have a time tomorrow?
+notice | دوست سے سیدھا نہیں کہہ سکتے ہیں۔ بزرگ کو پہلے بتاتے ہیں کہ دل ہے، اور نہیں ہو پائے گا میں کسی کا نام نہیں آتا۔ افسر سے نہیں کا لفظ کہتے ہی نہیں: مشکل ہوگا۔ | दोस्त से सीधा नहीं कह सकते हैं। बुज़ुर्ग को पहले बताते हैं कि दिल है, और नहीं हो पाएगा में किसी का नाम नहीं आता। अफ़सर से नहीं का लफ़्ज़ कहते ही नहीं: मुश्किल होगा। | dost se seedha nahin keh sakte hain. buzurg ko pehle bataate hain ki dil hai, aur nahin ho paayega mein kisi ka naam nahin aata. afsar se nahin ka lafz kehte hi nahin: mushkil hoga. | A friend can be told a plain no. An elder first hears that you'd like to, and "it won't be possible" blames nobody. With an official the word no isn't said at all: it would be difficult.
+
+# way wrong
+title | وہ کہتے ہیں کہ دکان چھ بجے بند ہوتی ہے۔ پانچ بجے بند ہوتی ہے۔ | वे कहते हैं कि दुकान छह बजे बंद होती है। पाँच बजे बंद होती है। | ve kehte hain ki dukaan chhah baje band hoti hai. paanch baje band hoti hai. | They say the shop closes at six. It closes at five.
+child | نہیں بیٹا، چھ بجے نہیں، پانچ بجے۔ | नहीं बेटा, छह बजे नहीं, पाँच बजे। | nahin beta, chhah baje nahin, paanch baje. | No, dear, not six, five.
+friend | ارے نہیں یار، پانچ بجے! | अरे नहीं यार, पाँच बजे! | are nahin yaar, paanch baje! | No way, it's five!
+elder | انکل، شاید پانچ بجے بند ہو جاتی ہے۔ | अंकल, शायद पाँच बजे बंद हो जाती है। | uncle, shaayad paanch baje band ho jaati hai. | Uncle, perhaps it closes at five.
+official | سر، میرے خیال سے یہاں پانچ بجے لکھا ہے۔ آپ ایک بار دیکھ لیجیے۔ | सर, मेरे ख़याल से यहाँ पाँच बजे लिखा है। आप एक बार देख लीजिए। | sir, mere khayaal se yahaan paanch baje likha hai. aap ek baar dekh leejiye. | Sir, I think it says five here. Would you take a look?
+notice | آپ کو پورا یقین ہے، پھر بھی بڑوں سے شاید اور میرے خیال سے کہتے ہیں۔ افسر کو غلط نہیں کہتے، دکھاتے ہیں کہ کیا لکھا ہے۔ | आपको पूरा यक़ीन है, फिर भी बड़ों से शायद और मेरे ख़याल से कहते हैं। अफ़सर को ग़लत नहीं कहते, दिखाते हैं कि क्या लिखा है। | aapko poora yaqeen hai, phir bhi badon se shaayad aur mere khayaal se kehte hain. afsar ko ghalat nahin kehte, dikhaate hain ki kya likha hai. | You're quite sure, and still you say perhaps and I think to elders. An official isn't told they're wrong, but shown what is written.
+
+# way hurry
+title | دیر ہو رہی ہے، اور انہیں جلدی کرنی ہے۔ | देर हो रही है, और उन्हें जल्दी करनी है। | der ho rahi hai, aur unhein jaldi karni hai. | It's getting late, and they have to hurry.
+child | جلدی کرو بیٹا، دیر ہو رہی ہے۔ | जल्दी करो बेटा, देर हो रही है। | jaldi karo beta, der ho rahi hai. | Hurry up, dear, we're late.
+friend | چل نا یار، کتنی دیر لگے گی؟ | चल ना यार, कितनी देर लगेगी? | chal na yaar, kitni der lagegi? | Come on, how long are you going to be?
+elder | آنٹی، چلیں؟ گاڑی پانچ منٹ میں نکل جائے گی۔ | आंटी, चलें? गाड़ी पाँच मिनट में निकल जाएगी। | aunty, chalein? gaadi paanch minute mein nikal jaayegi. | Shall we go, aunty? The train leaves in five minutes.
+official | سر، اگر آج ہی ہو جائے تو بڑی مہربانی ہوگی۔ | सर, अगर आज ही हो जाए तो बड़ी मेहरबानी होगी। | sir, agar aaj hi ho jaaye to badi meherbaani hogi. | Sir, it would be very kind if it could be done today.
+notice | جلدی کرو صرف بچے سے کہا گیا۔ بزرگ کو گاڑی کا وقت بتا دیا، باقی وہ خود سمجھ گئے۔ افسر سے اگر اور مہربانی کے ساتھ کہتے ہیں۔ | जल्दी करो सिर्फ़ बच्चे से कहा गया। बुज़ुर्ग को गाड़ी का वक़्त बता दिया, बाक़ी वे ख़ुद समझ गए। अफ़सर से अगर और मेहरबानी के साथ कहते हैं। | jaldi karo sirf bachche se kaha gaya. buzurg ko gaadi ka waqt bata diya, baaqi ve khud samajh gaye. afsar se agar aur meherbaani ke saath kehte hain. | Only the child was told to hurry. The elder was told when the train leaves, and understood the rest. With an official it's if, and kindness.
+
+# way thanks
+title | انہوں نے آپ کی مدد کی۔ | उन्होंने आपकी मदद की। | unhonne aapki madad ki. | They helped you.
+child | شاباش بیٹا، بہت اچھا کیا۔ | शाबाश बेटा, बहुत अच्छा किया। | shaabaash beta, bahut achha kiya. | Well done, dear, that was good of you.
+friend | یار، تو نے بچا لیا۔ | यार, तूने बचा लिया। | yaar, toone bacha liya. | You saved me there.
+elder | بہت بہت شکریہ انکل، آپ نے بڑی مدد کی۔ | बहुत-बहुत शुक्रिया अंकल, आपने बड़ी मदद की। | bahut-bahut shukriya uncle, aapne badi madad ki. | Thank you so much, uncle, you've been a great help.
+official | سر، آپ نے اپنا وقت دیا، اس کے لیے شکریہ۔ | सर, आपने अपना वक़्त दिया, इसके लिए शुक्रिया। | sir, aapne apna waqt diya, iske liye shukriya. | Sir, thank you for giving me your time.
+notice | بچے کو شاباش ملتی ہے۔ پکے دوست سے شکریہ کہیں تو وہ ہنس کر کہے گا کہ یہ کیا بات ہوئی۔ شکریہ بزرگ اور افسر کے لیے ہے، اور افسر کو بتاتے ہیں کہ کس بات کا۔ | बच्चे को शाबाशी मिलती है। पक्के दोस्त से शुक्रिया कहें तो वह हँसकर कहेगा कि यह क्या बात हुई। शुक्रिया बुज़ुर्ग और अफ़सर के लिए है, और अफ़सर को बताते हैं कि किस बात का। | bachche ko shaabaashi milti hai. pakke dost se shukriya kahein to woh hans kar kahega ki yeh kya baat hui. shukriya buzurg aur afsar ke liye hai, aur afsar ko bataate hain ki kis baat ka. | A child gets a well done. Say shukriya to a close friend and they may laugh it off. Shukriya is for the elder and the official, and the official hears what it is for.
+
+# way howare
+title | پوچھیے کہ وہ کیسے ہیں۔ | पूछिए कि वे कैसे हैं। | poochhiye ki ve kaise hain. | Ask how they are.
+child | کیسے ہو بیٹا؟ اسکول کیسا چل رہا ہے؟ | कैसे हो बेटा? स्कूल कैसा चल रहा है? | kaise ho beta? school kaisa chal raha hai? | How are you, dear? How's school?
+friend | اور یار، کیا حال ہے؟ | और यार, क्या हाल है? | aur yaar, kya haal hai? | So, how's things?
+elder | آنٹی، اب آپ کی طبیعت کیسی ہے؟ | आंटी, अब आपकी तबीयत कैसी है? | aunty, ab aapki tabeeyat kaisi hai? | Aunty, how is your health now?
+official | سر، کیسے ہیں آپ؟ ایک چھوٹا سا کام تھا۔ | सर, कैसे हैं आप? एक छोटा सा काम था। | sir, kaise hain aap? ek chhota sa kaam tha. | How are you, sir? There was one small thing.
+notice | حال سب کا پوچھتے ہیں، پر بات الگ الگ ہے: بچے سے اسکول، بزرگ سے طبیعت۔ افسر کے ساتھ کام کی بات جلدی آ جاتی ہے، اور چھوٹا سا کہہ کر اسے ہلکا کر دیتے ہیں۔ | हाल सबका पूछते हैं, पर बात अलग-अलग है: बच्चे से स्कूल, बुज़ुर्ग से तबीयत। अफ़सर के साथ काम की बात जल्दी आ जाती है, और छोटा सा कहकर उसे हल्का कर देते हैं। | haal sabka poochhte hain, par baat alag-alag hai: bachche se school, buzurg se tabeeyat. afsar ke saath kaam ki baat jaldi aa jaati hai, aur chhota sa keh kar use halka kar dete hain. | Everyone is asked how they are, but about different things: school for a child, health for an elder. With an official you soon come to your business, and chhota sa makes light of it.
+
+# way water
+title | پوچھیے کہ کیا وہ پانی پئیں گے۔ | पूछिए कि क्या वे पानी पिएँगे। | poochhiye ki kya ve paani piyenge. | Ask if they'd like some water.
+child | بیٹا، پانی چاہیے؟ | बेटा, पानी चाहिए? | beta, paani chaahiye? | Do you want some water, dear?
+friend | پانی وانی پینا ہے یار؟ | पानी-वानी पीना है यार? | paani-vaani peena hai yaar? | Want some water or something?
+elder | انکل، آپ کے لیے پانی لاؤں؟ | अंकल, आपके लिए पानी लाऊँ? | uncle, aapke liye paani laaoon? | Uncle, shall I bring you some water?
+official | سر، آپ پانی لیں گے یا چائے؟ | सर, आप पानी लेंगे या चाय? | sir, aap paani lenge ya chaay? | Sir, will you have water or tea?
+notice | دوست کے ساتھ لفظ بھی کھیلتے ہیں: پانی وانی۔ بزرگ سے پوچھتے ہیں کہ میں لاؤں؟ اور پینا بڑے ادب میں لینا بن جاتا ہے۔ | दोस्त के साथ लफ़्ज़ भी खेलते हैं: पानी-वानी। बुज़ुर्ग से पूछते हैं कि मैं लाऊँ? और पीना बड़े अदब में लेना बन जाता है। | dost ke saath lafz bhi khelte hain: paani-vaani. buzurg se poochhte hain ki main laaoon? aur peena bade adab mein lena ban jaata hai. | With a friend the words play too: paani-vaani. The elder is asked, shall I bring it? And in formal manners you don't drink, you take.
+
+# way leave
+title | اب آپ کو جانا ہے۔ | अब आपको जाना है। | ab aapko jaana hai. | It's time for you to go.
+child | چلو بیٹا، پھر ملیں گے۔ خوب پڑھنا۔ | चलो बेटा, फिर मिलेंगे। ख़ूब पढ़ना। | chalo beta, phir milenge. khoob padhna. | Bye, dear, see you again. Study hard.
+friend | چل یار، ملتے ہیں۔ | चल यार, मिलते हैं। | chal yaar, milte hain. | Right, see you.
+elder | اچھا آنٹی، اب اجازت دیجیے۔ اپنا خیال رکھیے گا۔ | अच्छा आंटी, अब इजाज़त दीजिए। अपना ख़याल रखिएगा। | achha aunty, ab ijaazat deejiye. apna khayaal rakhiyega. | Well, aunty, let me take my leave. Do look after yourself.
+official | سر، آپ کا کافی وقت لیا۔ اب اجازت دیجیے۔ | सर, आपका काफ़ी वक़्त लिया। अब इजाज़त दीजिए। | sir, aapka kaafi waqt liya. ab ijaazat deejiye. | Sir, I've taken a lot of your time. Please allow me to go.
+notice | بڑوں سے یہ نہیں کہتے کہ میں جا رہا ہوں: جانے کی اجازت مانگتے ہیں۔ بچے کو نصیحت ملتی ہے، اور دوست کو بس ایک چل۔ | बड़ों से यह नहीं कहते कि मैं जा रहा हूँ: जाने की इजाज़त माँगते हैं। बच्चे को नसीहत मिलती है, और दोस्त को बस एक चल। | badon se yeh nahin kehte ki main ja raha hoon: jaane ki ijaazat maangte hain. bachche ko naseehat milti hai, aur dost ko bas ek chal. | You don't tell elders that you're going: you ask their leave to go. A child gets advice, and a friend just a chal.
+
+# in friends
+notice | یہاں کسی کو کچھ بیچنا یا مانگنا نہیں ہے، اس لیے بات گھومتی رہتی ہے: ٹریفک، امتحان، پوتے کی سالگرہ۔ سنیے کہ دو طالبات کے بیچ تیرا اور تمہاری آتا ہے، اور باقی لوگ جان پہچان میں بھی آپ کہتے ہیں۔ | यहाँ किसी को कुछ बेचना या माँगना नहीं है, इसलिए बात घूमती रहती है: ट्रैफ़िक, इम्तिहान, पोते की सालगिरह। सुनिए कि दो छात्राओं के बीच तेरा और तुम्हारी आता है, और बाक़ी लोग जान-पहचान में भी आप कहते हैं। | yahaan kisi ko kuchh bechna ya maangna nahin hai, isliye baat ghoomti rehti hai: traffic, imtihaan, pote ki saalgirah. suniye ki do chhaatraaon ke beech tera aur tumhaari aata hai, aur baaqi log jaan-pehchaan mein bhi aap kehte hain. | Nobody here is selling or asking for anything, so the talk wanders: traffic, exams, a grandson's birthday. Two students say tera and tumhaari to each other. The others know each other too, and still say aap.
+clips | x577db9445d x5fa4d47bf5 xc287cc6bd5
+
+# in shop
+notice | گاہک اور دکاندار دونوں آپ کہتے ہیں، اور آدھے سے زیادہ جگہ سر یا میم بھی۔ کہیں کہیں بھیا اور دیدی سنائی دے گا۔ سنیے کہ دام کم کرانے کے لیے لوگ کیا کہتے ہیں۔ | ग्राहक और दुकानदार दोनों आप कहते हैं, और आधे से ज़्यादा जगह सर या मैम भी। कहीं-कहीं भैया और दीदी सुनाई देगा। सुनिए कि दाम कम कराने के लिए लोग क्या कहते हैं। | graahak aur dukaandaar donon aap kehte hain, aur aadhe se zyaada jagah sir ya ma'am bhi. kahin-kahin bhaiya aur didi sunaai dega. suniye ki daam kam karaane ke liye log kya kehte hain. | Customer and seller both say aap, and in more than half of these, sir or ma'am as well. Now and then you'll hear bhaiya or didi. Listen for what people say to bring a price down.
+clips | mol xdc2e0bb159 x8e4b6e0aa0 x6f1f50320a x3261d8c9b5 xcc28fe355e xf891a3042c xd814310f3a xe73d967b7c x05cadd1d65 x3740a108a5 x9b87a7cd7d xe57000cbd3 xbe1a4816fd xeefd69efe9 xe1efdb401b x7afa0560a6 xf48da76a3b x5760096700 xe5b7cd60b7
+clips | xb8c198f266 x536e2f755d x853ff6b1fa xf86619b1f5 x3e6cd1ba51 xc571874501 x3c143e52ff xf8b23ab3da xb172033a5e x9a0ced95b9 x4c6e2fa616 xcbada4ef08 xc0908b6c74 x8e5e2033da x8d3cbaf93a x692501f431 xad5997b9eb x4fd02216f0 xfe915a231d xb0e3336176
+clips | xc1f0da2171 xeb4eaa6410 x35789daad2 xfb98f7c19f xaeb47fabdf xd75ddcc797 x1454eb8e48 xf577693c55 xf23ee5a269 x2c231516dc x84a2b2d957 x2426d95af6 x2881f2f468 xcf86ca3226 x4c3394eca0 x525ba49da8 xc7457103a2 xe0bad9d41d xf84e72fae5 x8a9787da55
+clips | x8db793e620 x0c6cd1dcfd x47360689bc x0606c853b2 x06182e95ed xd3d1cb7d18 x8b640fac60 x66ec56254c x9199e8fd05 x14df59bdf3 xc553ae44d8 x82f5651ccd x146f757def xb0c0784740 xc07f8c5f7e x67fa1d0ed0 xe259105088 x4b373f366f x6220048e17 xb0354c2da7
+clips | x842839d8ca x0322807c01 xa9541efcbe x2e364b55c7 x28c25d3156 x6ac00da95e x5586a449fa xad78690177 x1440bae6b6 xf74d83aa26 x70162476d7 xddedf04332 x3740d97faa x0ddd7dcc25 x5594d6b5b9 x75490a758f xc0ab869cf7 x0168d302c0 xb915308e9f x5e3871639d
+clips | x3c345149ad x81148ad35c xb0748efaef x7c68c878bd x76b62217fc x3f36e46e9a x8c0a078b67 xc93ed62c66 x6407705bce xc61d056d8a x0406f8c13c x2e4fc6b997 xe272275336 xffc85c4248 x11af50d0cb x20e1dcc238 xdd83890e02 xfe47dd2935 x3196a43f53 x4083f1c22e
+clips | x0514f55302 x3e326a3318 x72049dbd32 xa96d4d58c2 x6af4c15ecc x5fced0924e xbbab2ff7dd xf8339f763a xb3d6d8a4af x0e48763488 x7f9c5bafdc x65e00e1b51 x33b1863534 x5ef3bc5f24 x087b06e69f xce2faeb525 xb6804e6241 xb3a1a39d74 x8f31c4f9fa x83a47f7520
+clips | x4885e39c15 x34319373ea xf85fd9dcb1 x20148081c7 x9b0a86a7c6 xeeb3bf2eb3 xa8fcf67092 x587af18c3a x1cd9ed11d5 xc72499657d xe6366e904a xce1a58ee71 xa99d78acf1 xb2808f8737 xa141963e11 xfa10f8321d x4692248ee9 xf44f71c670 x5a1b1dcb83 x16476e2d8d
+clips | xfe4c323243 xdcc0b52a21 x57b9edb7a4 xf9e58107d6 xaba227cfc6 xc791b4fb9f x093d1169c1 x0724fe5a91 x9bcfac302d xfd66d50414 x126c6c8b13 x01b844b649 x0a609c407f x56178217eb x2e53c8157e xbde5f1ed76 x560f49b9ef x1aefe794f0 x5fcaec7357 x33ddf0bb7c
+clips | x0a59068288 x4b0624d577 x47035ce51c x633ce6d09a x37d42713a1 x2211458946 x3cb9a632a4 x39d4820343 x2eb8533972 xe9706936f8 xd506bc48d9 x496d6973fe x6542b35718 x4c9dde1415 x9218cce89d x7e2234d161 x3a035ba1e9 x4febcc5dad x37ce85ffc1 x80d442a1fd
+clips | x77393c1db0 xf3c12c3c53 xb19dc7bb0e xaa36033401 x1ad1ef3add x8a2a3e8cca x28c8279890 x5c82ba478a x110b59d20b x17d2f875a2 x3e14b05976 xdbe4e84c24 x14d669e797 xf6cac141e8 xcc59db4f91 xf2fb188f7f x7f6d67ee79 x62c9454f1a x9d4dfab760 x4efae75913
+clips | xaae6ab06ce xa7de9ed5ed xbed0077b2f x6c14660b22 xb38b04f70b x61b0861b38 x48563ecf5c x7561e0000e x82c7c15d17 x439da67657 xb2bfcd4072 x09757e0c9e x29ad9f67e9 xc4d16b1ef3 xd27c2b0ba5 xbe5fe23e8d x69e4b9eb47 x57ac2ed6ef xf4b508e149 xea9c243c35
+clips | x838155a3ed xd40dc9d442 xe5707ccdce xff605d10de xd3231a6f7b xae7ff8ed46 x7d517a517e x92f54b193b x2e5301cfbb x3c98d911eb x278a807533 x48aa04cf05 x495a761193 x516b82232b x9a3308a317 x4f5f99e054 xa4f98543fe x32a3b3099f x302b77a711 x88af11fe9e
+clips | x9b98018feb x0a8731d015 x85e150957e xa1aa870e0e x133f9b526d x9de2942b5b x440e573a9e xfa982f589d xb91e055653 x953f128679 x9e9bdd5b4e x0404e7cb6b xbe10d1d58b x959e83ec5a x08bdcb0597 x512f032433 x9176554d40 x2f24326118 xe9d32dde16 x48b9c166e4
+clips | x4e26535943 x93f8894d35 x12fef0254e x835c3627da x9d6a320723 xfa3dcb8105 xd8c9bc01e4 x2bca67acc6 xa1bef75c68 x46e245f252 x6f883f746c xe440704bec xd13f54ba55 x0de1b88216 xace7028f9b x9951bea9f9 xed6ac153c5 x35a161ff59 xfafe9e7a1e xa6a4816728
+clips | x19d692fd9c x3418a4f862 x9a32ea106e xe9eb4ad3ed x3286ebbfa4 x6db9719198 x739aa11ddb x4ffb9f2fa1 x95f9ace89a x7306369bef xae99eb47ff xa60e83d9a8 x2f688b9531 x2e251a5b91 xd71ded6e60 xfa3b6af48d x14eee513ff x27a325cdc0 xbde85ef91e xdb8114e9e0
+clips | xa3ef31377b x336e0f1b00 x38e0f3139b xab737177e9 x15be9c7c46 x2079ec1ffb x6e355beac8 x9f16499458 x42037a41a4 xf2b4cd91e5 x1083a79bc5 x4bbca3d63d x2bc73df426 x1daa2abf8f x202684392f xded8b94a05 xc05b1921c4 xc7fb716a3d x877b506e2f x820691f0b0
+clips | x9e1df771ca xa49cc0d583 xe2cb2eb5d7 x3a90033db9 xc805dcffc5 xe6812a0a81 xf28bdc7b78 xc5a0966a5e xf1c1f868e9 x5bdb07a89b x2905dd5a2b xbb4e559243 x3cd382f428 x5b57605bd9 x420a1cef2b x26dd88a23f x484778d32e x1523b4c3e5 x39b0720c81 xccd63de5d1
+clips | x93834b30c8 x05e6a03df8 x666fb1a446 xab66d0f69a xa3670727dc x6969939673 x93ec6d806d x903477365c x92b7bf513b xd95290785d xd7b78be8b4 xc1846150b7 x7f51b7c56e x86348ca9cd x330b2401e3 xc49eb26941 x0d008e13b5 xa2fdf840ed x36c1cbcf3b x6b406aadef
+clips | xb4ae5c728f x9c0584501f x32b3c7693d xba26bf64e6 x34c09f9ec4 x57ea60d19e
+
+# in school
+notice | ماں باپ استاد کو سر یا میم کہتے ہیں، اور استاد انہیں آپ۔ شاگرد کو کبھی کبھی بیٹا بھی کہتے ہیں۔ سنیے کہ چھٹی کیسے مانگتے ہیں، اور استاد منع کیسے کرتے ہیں۔ | माँ-बाप उस्ताद को सर या मैम कहते हैं, और उस्ताद उन्हें आप। शागिर्द को कभी-कभी बेटा भी कहते हैं। सुनिए कि छुट्टी कैसे माँगते हैं, और उस्ताद मना कैसे करते हैं। | maa-baap ustaad ko sir ya ma'am kehte hain, aur ustaad unhein aap. shaagird ko kabhi-kabhi beta bhi kehte hain. suniye ki chhutti kaise maangte hain, aur ustaad mana kaise karte hain. | Parents call the teacher sir or ma'am, and the teacher mostly says aap to them. A pupil is sometimes called beta. Listen for how people ask for leave, and how teachers refuse it.
+clips | x8fb30b0071 x216481031b x0d4e5d9ff2 x1003504a2b xed09487d93 xd30a3749f7 xc0933530cb xe1d299bc43 xedda51ac01 xb44c1ead40 xb22d8b87ef xc941077b78 x08c215f386 x833b9bd2ae x5a04bad698 x6ba7f74240 xe8f69bdca0 x651b4c8aec x31ba930454 xedfd6e54d7
+clips | x631aff853d xd82fc26b33 x7d3153dbe7 x3836275ba3 x3b2c2a7f7e x49f3d02413 x5a51707fdc xaad26d3965 x24b5ec2587 xe8d82ed2de x7b2f7195bb x6021e82a60 xbdfddb17f3 x5909b0b051 x6c66574731 x71f9df842e
+
+# in clinic
+notice | ڈاکٹر چھوٹے چھوٹے سوال پوچھتے ہیں: کب سے، کیا دقت ہے۔ پھر بتاتے ہیں کہ کیا کرنا ہے، اور تب بھی آپ کہتے ہیں۔ سنیے کہ مریض اپنی تکلیف کہاں سے شروع کرتے ہیں۔ | डॉक्टर छोटे-छोटे सवाल पूछते हैं: कब से, क्या दिक़्क़त है। फिर बताते हैं कि क्या करना है, और तब भी आप कहते हैं। सुनिए कि मरीज़ अपनी तकलीफ़ कहाँ से शुरू करते हैं। | doctor chhote-chhote sawaal poochhte hain: kab se, kya diqqat hai. phir bataate hain ki kya karna hai, aur tab bhi aap kehte hain. suniye ki mareez apni takleef kahaan se shuru karte hain. | Doctors ask short questions: since when, what's the trouble. Then they say what to do, and it's still aap. Listen for where patients begin when they say what is wrong.
+clips | xedd291e95d xc0d3796178 xae8e8d9259 x121aac3689 xf9f39d702e x1b5a87c1da x0f0da50034 xf8478ff85e x6cf29735b6 x30b3dd2db6 xa979a455a3 x33f8ea6ff2 xc79c51c2ae xe09ed558a6 x9e629dfce3 xc3daceb1d3 xef25eba9a0 x12a88baeef xe3196ef3be x2d88d97514
+clips | xef60f2c62d xd99e8c4a47 xdb821319b7 x5d5d21003f x1812363859 x3acedee858 x5c685cc658 xa0a0434072 xbd5633c941 xb6a320f8dd xdc0d6ff6c7
+
+# in work
+notice | سنیے کہ سر یا میڈم کون کہتا ہے، اور کس سے۔ ایک مالک صفائی کرنے والے کو بھائی جان کہتے ہیں اور آپ، اور دوسرے سیدھے پوچھتے ہیں کہ آتے کیوں نہیں ہو؟ جواب میں وجہ آتی ہے، پھر وعدہ۔ | सुनिए कि सर या मैडम कौन कहता है, और किससे। एक मालिक सफ़ाई करने वाले को भाई जान कहते हैं और आप, और दूसरे सीधे पूछते हैं कि आते क्यों नहीं हो? जवाब में वजह आती है, फिर वादा। | suniye ki sir ya madam kaun kehta hai, aur kisse. ek maalik safaai karne waale ko bhai jaan kehte hain aur aap, aur doosre seedhe poochhte hain ki aate kyon nahin ho? jawaab mein wajah aati hai, phir vaada. | Listen for who says sir or madam, and to whom. One employer calls the cleaner bhai jaan and aap. Another asks straight out, why don't you come in? What comes back is a reason, and then a promise.
+clips | xe4eaa7ed92 x18b3e1f883 x95b71492ed x694a6baed5 x4490d422c1 xb9d6a50ada
+
+# in office
+notice | بینک میں پوچھتے ہیں کہ کیا سیوا یا کیا خدمت کریں۔ تھانے میں بس ہاں، بتائیے۔ فون کرنے والے بتاتے ہیں کہ کیا ہوا، اور ہر جگہ سر یا میڈم کہا جاتا ہے۔ | बैंक में पूछते हैं कि क्या सेवा या क्या ख़िदमत करें। थाने में बस हाँ, बताइए। फ़ोन करने वाले बताते हैं कि क्या हुआ, और हर जगह सर या मैडम कहा जाता है। | bank mein poochhte hain ki kya seva ya kya khidmat karein. thaane mein bas haan, bataaiye. phone karne waale bataate hain ki kya hua, aur har jagah sir ya madam kaha jaata hai. | At the bank they ask what seva or khidmat they can do for you. At the police station it's just haan, bataaiye. Callers say what has happened, and somebody says sir or madam every time.
+clips | x0df096aa30 xe09ab9f642 x8d82e5a69f x97ffc4d585
+
+# in asked
+notice | یہاں کوئی اکیلا بولتا ہے، اور سننے والا اجنبی ہے۔ سر یا بھیا شاید ہی کبھی آتا ہے، اور بات پورے پورے جملوں میں ہوتی ہے۔ اسے دکان یا دوستوں کی بات کے ساتھ رکھ کر سنیے۔ | यहाँ कोई अकेला बोलता है, और सुनने वाला अजनबी है। सर या भैया शायद ही कभी आता है, और बात पूरे-पूरे जुमलों में होती है। इसे दुकान या दोस्तों की बात के साथ रखकर सुनिए। | yahaan koi akela bolta hai, aur sunne waala ajnabi hai. sir ya bhaiya shaayad hi kabhi aata hai, aur baat poore-poore jumlon mein hoti hai. ise dukaan ya doston ki baat ke saath rakh kar suniye. | Here someone speaks alone, to a stranger. Sir and bhaiya hardly ever come up, and the talk goes on at length. Hear one next to a shop or two friends, and compare.

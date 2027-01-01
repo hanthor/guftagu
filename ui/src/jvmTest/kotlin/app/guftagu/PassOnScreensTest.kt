@@ -57,8 +57,8 @@ class PassOnScreensTest {
     @Test fun toldAndSuggestedAgain() {
         people.keep(Met(0, 90, "Nida")); mount(); go(PassOn.PAGE); ui.onNodeWithTag("pass-new").performTextInput("The night bus"); ui.onNodeWithContentDescription("Add").performSemanticsAction(SemanticsActions.OnClick); ui.waitForIdle()
         val key = PassOn.key(store.tales.values.single()); assertTrue(shows("The night bus")); ui.onNodeWithText("I've told them").assertIsNotEnabled()
-        tap("Nida"); shot("tell"); tap("I've told them"); assertEquals(listOf(Hearer(100, "Nida")), passed.of(key).told); assertTrue(shows("Who has heard it")); ui.onNodeWithText("I've told them").assertIsNotEnabled()
-        ui.onNodeWithTag("pass-who").performTextInput("the tailor"); tap("Yesterday"); tap("I've told them"); assertEquals(Hearer(99, "the tailor"), passed.of(key).told.last()); shot("told")
+        tap("Nida"); shot("tell"); tap("I've told them"); assertEquals(listOf(HeardIt(100, "Nida")), passed.of(key).told); assertTrue(shows("Who has heard it")); ui.onNodeWithText("I've told them").assertIsNotEnabled()
+        ui.onNodeWithTag("pass-who").performTextInput("the tailor"); tap("Yesterday"); tap("I've told them"); assertEquals(HeardIt(99, "the tailor"), passed.of(key).told.last()); shot("told")
         go("progress"); tap("Today"); assertFalse(shows("Tell this to someone new")); today = 103; go(PassOn.PAGE); assertTrue(shows("Tell this to someone new")); assertTrue(shows("People who've heard it: 2")); shot("list")
         go("progress"); tap("Today"); assertTrue(shows("Tell this to someone new")); tap("Open it"); assertTrue(shows("Who did you tell?")); tap("Keep it private"); assertTrue(passed.of(key).may == MayTell.PRIVATE)
         go("${PassOn.PAGE}:$key"); tap("It isn't private after all"); assertTrue(shows("Who did you tell?"))

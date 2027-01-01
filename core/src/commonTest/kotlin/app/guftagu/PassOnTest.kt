@@ -17,7 +17,7 @@ class PassOnTest {
     @Test fun whoHeardItAndWhenAndThenAgain() {
         val key = PassOn.key(tale("The bus", told = 100)); assertEquals(1, of(key).people, "the guide"); assertTrue(due.isEmpty(), "it rests first")
         day = 103; assertEquals(listOf(key), due); assertFalse(PassOn.told(key, "  ", day, passed, store)); assertTrue(PassOn.told(key, " Salim ", day, passed, store))
-        assertEquals(listOf(Hearer(103, "Salim")), of(key).going.told); assertTrue(due.isEmpty())
+        assertEquals(listOf(HeardIt(103, "Salim")), of(key).going.told); assertTrue(due.isEmpty())
         for (who in listOf("salim", "Nida", "the tailor")) { day += 3; assertEquals(listOf(key), due, who); PassOn.told(key, who, day, passed, store) }
         assertEquals(4, of(key).people, "the same person counts once"); day += 3; PassOn.told(key, "Ravi", day, passed, store); day += 30; assertEquals(PassOn.PEOPLE, of(key).people); assertTrue(due.isEmpty(), "five have heard it")
         passed.untold(key, 4); assertEquals(listOf(key), due); assertEquals(passed.all, PassedOn(saved).all)

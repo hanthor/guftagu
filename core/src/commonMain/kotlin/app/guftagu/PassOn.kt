@@ -6,13 +6,13 @@ import androidx.compose.runtime.setValue
 import kotlinx.serialization.json.*
 
 /** Somebody who was told a story: [who] they are, as the learner will remember them, and the [day] they heard it. */
-data class Hearer(val day: Long, val who: String)
+data class HeardIt(val day: Long, val who: String)
 
 /** What the learner decided about a story: it may be told to others, or it's [PRIVATE]. */
 enum class MayTell(val wire: String) { OPEN("open"), PRIVATE("private") }
 
 /** How one story is going round. [name] is what somebody else's story is called, with names left out. It is blank for the learner's own, which have a title already. */
-data class Going(val may: MayTell? = null, val name: String = "", val told: List<Hearer> = emptyList())
+data class Going(val may: MayTell? = null, val name: String = "", val told: List<HeardIt> = emptyList())
 
 /**
  * Which stories may be told, and who has heard each. It is about other people, so like [People] it isn't part of [Store], which goes into backups.
@@ -27,7 +27,7 @@ class PassedOn(initial: String? = null, private val persist: (String) -> Unit = 
     /** [who] has heard it. False if nobody is named. */
     fun told(key: String, who: String, day: Long): Boolean {
         val name = who.trim().take(Meeting.WHO); if (name.isEmpty()) return false
-        put(key, of(key).let { it.copy(told = it.told + Hearer(day, name)) }); return true
+        put(key, of(key).let { it.copy(told = it.told + HeardIt(day, name)) }); return true
     }
     fun untold(key: String, n: Int) = put(key, of(key).let { it.copy(told = it.told.filterIndexed { i, _ -> i != n }) })
     /** Somebody else's story may be told as [name]. False, and nothing is kept, if that is empty or has the name of [teller] in it. */
@@ -50,7 +50,7 @@ class PassedOn(initial: String? = null, private val persist: (String) -> Unit = 
         val may = o["may"]?.jsonPrimitive?.content
         // A decision this version doesn't know is taken for the careful one.
         Going(may?.let { w -> MayTell.entries.find { it.wire == w } ?: MayTell.PRIVATE }, o["name"]?.jsonPrimitive?.content.orEmpty(),
-            o["told"]?.jsonArray.orEmpty().map { it.jsonObject }.map { h -> Hearer(h.getValue("day").jsonPrimitive.long, h.getValue("who").jsonPrimitive.content) })
+            o["told"]?.jsonArray.orEmpty().map { it.jsonObject }.map { h -> HeardIt(h.getValue("day").jsonPrimitive.long, h.getValue("who").jsonPrimitive.content) })
     } }
 }
 

@@ -65,6 +65,9 @@ object Sayable {
     fun things(store: Store, packs: List<PointPack>, seed: Int): List<String> { val met = met(packs, store).map { it.line.ur }.toSet()
         return Together.THINGS.filter { known(it.second, store, met) }.shuffled(Random(seed)).take(Together.NAMES).map { it.first } }
 
+    /** Which of [items] the learner can be asked to name, in the order given. */
+    fun of(items: List<PointItem>, store: Store, packs: List<PointPack>): List<PointItem> { val met = met(packs, store).map { it.line.ur }.toSet(); return items.filter { !it.doing && known(it.line, store, met) } }
+
     /** What to say alone: pictures from the packs and from the helper sessions, no word twice. */
     fun alone(store: Store, packs: List<PointPack>, seed: Int): List<PointItem> { val items = met(packs, store); val met = items.map { it.line.ur }.toSet()
         return (items + Together.THINGS.map { Together.item(it.first) }).distinctBy { it.line.ur }.filter { known(it.line, store, met) }.shuffled(Random(seed)).take(MANY) }

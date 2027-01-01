@@ -124,7 +124,10 @@ import androidx.compose.ui.unit.LayoutDirection
                     "track" -> TrackScreen(env)
                     "stories3" -> LifeScreen(env, go)
                     "life" -> Life.STORIES.first { it.id == arg }.let { p -> TellScreen(env, remember { Life.last(env.store.told.values, p) }, go, p) }
-                    TOGETHER -> TogetherScreen(env, go)
+                    TOGETHER -> TogetherScreen(env, open = go)
+                    Sessions.PAGE -> if (arg == "all") SessionListScreen(env, go) else SessionScreen(env, null, go)
+                    Sessions.ONE -> arg.substringBefore(':').toIntOrNull()?.takeIf { it in 1..Sessions.COUNT }.let { n -> val part = arg.substringAfter(':', "")
+                        if (n == null || part.isEmpty()) SessionScreen(env, n, go) else if (part == CHOOSE) SessionChoiceScreen(env, n) else SessionPartScreen(env, n, part, go) }
                     "asking" -> AskingScreen(env, go)
                     "ask" -> AskScreen(env, arg.substringBefore(':'), arg.substringAfter(':', "").toIntOrNull() ?: 0, go)
                     "lifetalk" -> LifeTalkScreen(env, arg.toIntOrNull() ?: 0, go)
@@ -196,6 +199,9 @@ import androidx.compose.ui.unit.LayoutDirection
                     Events.PAGE -> EventsScreen(env, go)
                     Familiar.PAGE -> FamiliarScreen(env, go)
                     Tales.STRETCH_PAGE -> StretchScreen(env, go)
+                    Ways.PAGE -> WaysScreen(env, go)
+                    Ways.ONE -> Ways.find(arg)?.let { WayScreen(env, it, go) } ?: WaysScreen(env, go)
+                    Ways.SETTING -> SettingScreen(env, Ways.setting(arg) ?: TalkSetting.SHOP, go)
                     Tales.PAGE -> TaleKind.entries.find { it.wire == arg }?.let { TaleKindScreen(env, it, go) } ?: TalesScreen(env, go)
                     Tales.ONE -> if (arg.endsWith(":${Tales.SELF}")) env.store.tales[arg.substringBefore(':')]?.let { Tales.prompt(it, env.content) }?.let { TellScreen(env, null, go, it) } ?: TalesScreen(env, go) else TaleScreen(env, arg.substringBefore(':'), TaleStep.entries.getOrNull(arg.substringAfter(':', "").toIntOrNull() ?: -1), go)
                     PassOn.PAGE -> if (arg.isEmpty()) PassOnScreen(env, go) else PassOneScreen(env, arg, go)
