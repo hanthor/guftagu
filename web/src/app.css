@@ -152,6 +152,13 @@ audio { width: 100%; }
 .scene-stage { display: flex; flex-direction: column; gap: .5rem; align-items: center; }
 .scene-card { display: flex; flex-direction: column; gap: .35rem; align-items: center; text-align: center; }
 .scene-inline { align-self: center; width: min(100%, 24rem); margin-top: .25rem; }
+/* A week, a month or a year. What can be tapped looks like a button, and today has a ring. */
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; width: min(100%, 34rem); align-self: center; text-align: center; } .calendar.year { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.calendar .head { font-size: .8125rem; color: var(--quiet); overflow: hidden; } .calendar > :where(button, .off) { position: relative; min-width: 0; min-height: 3rem; padding: .25rem 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid transparent; border-radius: 12px; background: none; color: var(--text); line-height: 1.2; }
+.calendar > button { background: var(--card); border-color: var(--line); } .calendar > .off { color: var(--quiet); } .calendar > .off b { font-weight: 400; } .calendar > .today { border-color: var(--primary); } .calendar > .right { border-color: var(--second); border-width: 3px; } .calendar small { font-size: .8125rem; overflow-wrap: anywhere; }
+.calendar i { position: absolute; top: 0; inset-inline-end: .25rem; font-style: normal; font-size: .75rem; color: var(--second); }
+.now { align-self: center; width: min(100%, 16rem); } .now svg, .which > svg { display: block; width: 100%; height: auto; border-radius: 16px; }
+.skies { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: .5rem; } .skies .which i { width: 1.75rem; height: 1.75rem; top: .25rem; inset-inline-end: .25rem; }
 /* The four tabs, always in reach at the foot of the screen. */
 .tabs { position: sticky; bottom: 0; z-index: 2; background: var(--card); border-top: 1px solid var(--line); }
 .tabs > div { max-width: 42rem; margin: 0 auto; display: flex; flex-wrap: wrap; padding: .25rem .25rem calc(.25rem + env(safe-area-inset-bottom)); }
@@ -171,9 +178,10 @@ audio { width: 100%; }
     /* The picture spans every row. The last one takes up what it needs, so the others stay close together. */
     .split > .page { grid-template-rows: repeat(60, auto) 1fr; row-gap: 0; align-items: start; }
     .split > .page > * { grid-column: 2; margin-bottom: .875rem; } .split > .bottom > div > * { grid-column: 2; }
-    .split > .page > :is(.look, .leaf, .whiches, .deeds, .board, .bingo, .front, .sketch-canvas) { grid-column: 1; grid-row: 1 / -1; position: sticky; top: 5.5rem; align-self: start; justify-self: center; margin: 0; }
+    .split > .page > :is(.look, .leaf, .whiches, .deeds, .board, .bingo, .calendar, .front, .sketch-canvas) { grid-column: 1; grid-row: 1 / -1; position: sticky; top: 5.5rem; align-self: start; justify-self: center; margin: 0; }
     /* Two buttons share the side, so that they leave the picture its height. */
     .split > .bottom > div:has(> :nth-child(2):last-child) { grid-template-columns: minmax(0, 3fr) minmax(9.5rem, 1fr) minmax(9.5rem, 1fr); column-gap: .5rem; } .split > .bottom > div > :first-child:nth-last-child(2) { margin-inline-start: 1rem; } .split > .bottom > div > :nth-child(2):last-child { grid-column: 3; }
+    .split > .page > .calendar, .split .look > .calendar { width: min(100%, 44rem); }
     .split > .page > .tray { align-self: start; width: 100%; }
     .split > .page > .beside { display: block; } .split > .page > .scene-stage, .split > .page > .scene-card { display: flex; } .split .scene-inline { display: none; }
     .split > .page > .leaf, .split > .page > .front.cover { width: min(100%, var(--tall)); }

@@ -152,6 +152,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     Routine.KIND -> env.content.routines.find { it.id == arg }?.let { CommandScreen(env, it) } ?: CommandListScreen(env, go)
                     Board.KIND -> env.content.boards.find { it.id == arg }?.let { PlacesScreen(env, it) } ?: PlacesListScreen(env, go)
                     YesNo.KEY -> YesNoScreen(env, go)
+                    When.KIND -> if (arg == When.TODAY) TodayScreen(env) else When.find(arg)?.let { WhenScreen(env, it) } ?: WhenListScreen(env, go)
                     Questions.KEY -> QuestionsScreen(env, go)
                     Questions.GAME -> AskGameScreen(env)
                     Refresh.KEY -> RefreshScreen(env, arg == Refresh.TWO, go)
