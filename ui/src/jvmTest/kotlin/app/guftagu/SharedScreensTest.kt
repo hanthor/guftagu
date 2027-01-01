@@ -162,14 +162,14 @@ class SharedScreensTest {
     @Test fun `the car goes where the voice says, and a miss is shown`() = runComposeUiTest {
         val map = content.maps.first(); way(map); var car = map.start; var steps = 0; var missed = false; var shown = false
         fun here(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
-        // Three directions in three scripts push the map below the screen, where a tap does nothing.
-        fun press(h: Halt) { onNodeWithContentDescription("Place ${map.halts.indexOf(h) + 1}").performScrollTo().performClick(); waitForIdle() }
+        fun press(h: Halt) { onNodeWithContentDescription("Place ${map.halts.indexOf(h) + 1}").performClick(); waitForIdle() }
         val one = map.ways.flatMap { w -> if (w.placed) map.places.map { Order(w, it) } else listOf(Order(w)) }
         fun asked(): List<Order> { for (a in one) if (here(map.say(listOf(a)).en)) return listOf(a)
             for (a in one) for (b in one) { val two = listOf(a, b); if (map.follow(car, two).isEmpty()) continue; if (here(map.say(two).en)) return two; for (c in one) if (map.follow(car, two + c).isNotEmpty() && here(map.say(two + c).en)) return two + c }
             error("nothing is asked") }
         while (!here("Finish")) {
             val goals = map.follow(car, asked())
+            onAllNodesWithContentDescription("Place", substring = true).fetchSemanticsNodes().forEach { assertTrue(it.positionInRoot.y + it.size.height <= 640, "the map runs off a small phone's screen") }
             if (here("Listen, then tap the car")) { onAllNodesWithContentDescription("Place", substring = true).assertCountEquals(1); car = goals[0].to; press(car.at) }
             else if (!missed && steps > 5) { missed = true; press(map.halts.first { h -> h != car.at && goals.none { it.to.at == h } }); assertTrue(here("Listen, then tap the car")); shown = true }
             else { car = goals[0].to; press(car.at) }
