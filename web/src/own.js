@@ -1,5 +1,6 @@
 // The learner's own talking, and stories from other people's lives: telling something and listening back, topics told three times, the three stories, and one person's story a step at a time.
 // The rules are the app's (WebOwn in the core). The sound stays in this browser (tape.js, studio.js).
+import market from './market.js'
 import { h, icon } from './dom.js'
 import * as tape from './tape.js'
 import helper from './helper.js'
@@ -312,5 +313,5 @@ export default function pages(kit) {
       button(c.kept ? tr('Remove') : tr('Let it go'), () => { web.weekDrop(id); go('/week') }, 'plain'))
   }
 
-  return { tell, told, topics, life, asking, askmore, week, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...more(kit, { at, entry, list }), ...listening(kit), ...helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, FAILED, NOTHING, FULL }) }
+  return { tell, told, topics, life, asking, askmore, week, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, FAILED, NOTHING, FULL }) }
 }
