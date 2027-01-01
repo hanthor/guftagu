@@ -67,6 +67,8 @@ export function targetForPath(pathname, search = '') {
     if (q) return q.toLowerCase().includes('private_') ? null : { kind: 'round', target: q.slice(0, MAX_TARGET) }
     return { kind: 'page', target: 'speaking' }
   }
+  // Which text it is about, so that a slip in it can be found.
+  if (head === 'reads') { const n = new URLSearchParams(search || '').get('n'); return { kind: 'page', target: (n ? `reads:${n}` : 'reads').slice(0, MAX_TARGET) } }
   return { kind: 'page', target: head.slice(0, 40) }
 }
 

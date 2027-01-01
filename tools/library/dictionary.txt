@@ -777,3 +777,133 @@ not  | راجو,چینو,ٹلو,بلو,مونو,تتی,انو,رچا | *
 # गुल is a flower; Wiktionary's other word is raw sugar and, unlabelled, parts of the body.
 mean | गुल | n | flower; rose
 drop | आँच | n sparkling
+
+# ---- Words of the texts for adults (core/src/texts/reads.txt) that Wiktionary lacks, lacks in one script, or lists without these forms.
+loan | اسٹاپ,سٹاپ | स्टॉप | stop, as for a bus
+gap | نادیہ | नादिया | name | Nadia, a woman's name
+gap | عمران | इमरान | name | Imran, a man's name
+gap | سلیم | सलीम | name | Saleem, a man's name
+gap | موہن | मोहन | name | Mohan, a man's name
+gap | نصرالدین | नसरुद्दीन | name | Nasruddin, the wise fool of many old tales
+gap | اکبر | अकबर | name | Akbar, a man's name; the emperor in the tales of Birbal
+gap | بیربل | बीरबल | name | Birbal, the quick-witted minister in the tales of Akbar
+gap | سنیتا | सुनीता | name | Sunita, a woman's name
+gap | ورما | वर्मा | name | Verma, a family name
+gap | رشید | रशीद | name | Rasheed, a man's name
+gap | زینب | ज़ैनब | name | Zainab, a woman's name
+gap | برہم گپت | ब्रह्मगुप्त | name | Brahmagupta, a mathematician of the seventh century
+gap | گوالیار | ग्वालियर | name | Gwalior, a city in central India
+gap | انور | अनवर | name | Anwar, a man's name
+gap | شیلا | शीला | name | Sheela, a woman's name
+gap | ڈانڈی | दांडी | name | Dandi, a village on the coast of Gujarat
+gap | پاکستان | पाकिस्तान | name | Pakistan
+gap | کابل | काबुल | name | Kabul, the capital of Afghanistan
+gap | امرتسر | अमृतसर | name | Amritsar, a city in Punjab
+gap | لاہور | लाहौर | name | Lahore, a city in Punjab
+gap | پشاور | पेशावर | name | Peshawar, a city in the north-west of Pakistan
+gap | اتراپتھ | उत्तरापथ | name | Uttarapatha, "the northern road", the oldest name of the Grand Trunk Road
+gap | یوسف | यूसुफ़ | name | Yusuf, a man's name; Joseph
+gap | کارل | कार्ल | name | Karl, a man's name
+gap | نوبیل | नोबेल | name | Nobel, as in the Nobel Prize
+gap | کملا | कमला | name | Kamla, a woman's name
+gap | ناظمہ | नाज़िमा | name | Nazima, a woman's name
+gap | کاشی | काशी | name | Kashi, an old name of Varanasi
+gap | رحمت | रहमत | name | Rahmat, a man's name; mercy
+gap | اسلم | असलम | name | Aslam, a man's name
+gap | راولپنڈی | रावलपिंडी | name | Rawalpindi, a city in Pakistan
+gap | بلال | बिलाल | name | Bilal, a man's name
+gap | لدھیانہ,لدھیانے | लुधियाना,लुधियाने | name | Ludhiana, a city in Punjab
+gap | ساوتری بائی,ساوتری | सावित्रीबाई,सावित्री | name | Savitribai, a woman's name
+gap | پھلے | फुले | name | Phule, a family name
+gap | مہاراشٹر | महाराष्ट्र | name | Maharashtra, a state in western India
+gap | رقیہ | रुक़ैया | name | Rokeya, Ruqayya: a woman's name
+gap | سخاوت | सख़ावत | name | Sakhawat, a man's name; generosity
+gap | مرزا | मिर्ज़ा | n m | a title before or after a name, once for princes
+loan | بیرا,بیرے | बैरा,बैरे | waiter (from "bearer")
+loan | اسکوٹر,سکوٹر | स्कूटर | scooter
+loan | ڈولفن | डॉल्फ़िन | dolphin
+loan | بالکنی | बालकनी | balcony
+loan | ریٹائر | रिटायर | retired (retire)
+loan | پیراگراف | पैराग्राफ़ | paragraph
+loan | گرینڈ | ग्रैंड | grand
+loan | ٹرنک | ट्रंक | trunk
+loan | ٹاور | टावर | tower, mast
+loan | وارڈ | वार्ड | ward, of a city or a hospital
+loan | پلیگ | प्लेग | plague
+loan | لیڈر | लीडर | leader
+form | امریکا | अमरीका,अमेरीका | अमेरिका
+form | انگوٹھے,انگوٹھوں | अँगूठे,अँगूठा,अँगूठों | अंगूठा
+form | کٹوریاں,کٹوریوں | कटोरियाँ,कटोरियों | कटोरी
+form | چارپائی,چارپائیاں,چارپائیوں | चारपाइयाँ,चारपाइयों | चारपाई
+form | لکھاوٹیں,لکھاوٹوں | लिखावटें,लिखावटों | लिखावट
+form | چھتے,چھتا,چھتوں | छत्ते,छत्तों | छत्ता
+form | ٹالتا,ٹالتے,ٹالتی,ٹالا,ٹالو | टालता,टालते,टालती,टाला,टालो | टालना
+form | پوجنے,پوجتے,پوجتا,پوجتی | पूजने,पूजते,पूजता,पूजती | पूजना
+form | دوہے,دوہوں | दोहे,दोहों | दोहा
+form | ودھواؤں,ودھوائیں | विधवाओं,विधवाएँ | विधवा
+form | ہچکچایا,ہچکچائے,ہچکچاتا,ہچکچاتے | हिचकिचाया,हिचकिचाए,हिचकिचाता,हिचकिचाते | हिचकिचाना
+form | پانچوں | पाँचों | पाँच
+form | اداریے,اداریوں | इदारिये,इदारियों | इदारिया
+form | دیکھن | देखन | देखना
+form | ملیا | मिलिया | मिलना
+form | کوئے | कोय | कोई
+form | آپنا | आपना | अपना
+gap | کہلوانا | कहलवाना | v | to have somebody say or announce something
+gap | ٹکرانا | टकराना | v | to collide, to bump or strike against; to clash
+form | قطرے,قطروں | क़तरे,क़तरों | क़तरा
+gap | سولہواں,سولہویں | सोलहवाँ,सोलहवीं,सोलहवें | adj | sixteenth
+gap | پندرہواں,پندرہویں | पंद्रहवाँ,पंद्रहवीं,पंद्रहवें | adj | fifteenth
+gap | انیسواں,انیسویں | उन्नीसवाँ,उन्नीसवीं,उन्नीसवें | adj | nineteenth
+gap | بیسواں,بیسویں | बीसवाँ,बीसवीं,बीसवें | adj | twentieth
+gap | نواں,نویں | नवाँ,नवीं,नवें | adj | ninth
+gap | تاجر,تاجروں | ताजिर,ताजिरों | n m | merchant, trader
+gap | پپلی | पिप्पली | n f | long pepper, a hot spice used before chillies came
+gap | کٹوانا | कटवाना | v | to have something cut
+gap | حجام | हज्जाम | n m | barber
+gap | ضرب | ज़रब | n f | multiplication; a blow
+gap | سائفر | साइफ़र | n m | cipher: zero, or a secret writing
+gap | چڑانا | चिढ़ाना | v | to tease, to make fun of (munh chidhaana: to make faces)
+gap | باولی,باولیاں,باولیوں | बावली,बावलियाँ,बावलियों | n f | stepwell, a well with stairs down to the water
+gap | بادشاہی | बादशाही | adj | royal, imperial
+gap | شیروانی | शेरवानी | n f | sherwani, a long formal coat
+gap | ٹین | टीन | n m | tin, sheet metal
+gap | بیشتر | बेशतर | adj | most, the greater part of
+gap | القاب | अलक़ाब | n m | titles, forms of address
+form | لفافے,لفافوں | लिफ़ाफ़े,लिफ़ाफ़ों | लिफ़ाफ़ा
+gap | جلاہا,جلاہے,جلاہوں | जुलाहा,जुलाहे,जुलाहों | n m | weaver
+gap | دیہانت | देहांत | n m | death
+gap | بانا | बाना | n m | weft, the threads that go across (taana-baana: warp and weft)
+gap | نگم | निगम | n m | corporation (nagar nigam: the city's own administration)
+gap | وپکش | विपक्ष | n m | the opposition
+gap | پرشاسن | प्रशासन | n m | administration, the authorities
+gap | آپورتی | आपूर्ति | n f | supply
+gap | نواسی,نواسیوں | निवासी,निवासियों | n m | resident, inhabitant
+gap | راشی | राशि | n f | a sum of money, an amount
+gap | سویکرت | स्वीकृत | adj | approved, sanctioned
+gap | مہاپور | महापौर | n m | mayor
+gap | آشواسن | आश्वासन | n m | assurance, promise
+gap | دوشی,دوشیوں | दोषी,दोषियों | n m | the guilty person, culprit
+gap | وچتر | विचित्र | adj | strange, peculiar
+gap | اتپن | उत्पन्न | adj | arisen, produced (utpann hona: to arise)
+gap | خاکسار | ख़ाकसार | n m | "humble as dust": a modest way to say I
+gap | ترین | तरीन | suf | -est, the most (kam tareen: the least)
+gap | بخدمت | बख़िदमत | adv | to, in the service of: how a formal letter opens
+gap | بتاریخ | बतारीख़ | adv | on the date of, dated
+gap | عین | ऐन | adv | exactly, just, right (ain nawaazish: a great kindness)
+gap | فرماں بردار,فرمانبردار | फ़रमाँबरदार | adj | obedient; "your obedient servant"
+gap | ناساز | नासाज़ | adj | out of sorts, unwell (politely)
+gap | حلوائی | हलवाई | n m | maker and seller of sweets
+gap | وصیت | वसीयत | n f | a will, last wishes
+gap | سیکڑوں,سینکڑوں | सैकड़ों | adj | hundreds of
+gap | آشریہ | आश्रय | n m | shelter, refuge
+gap | روگی,روگیوں | रोगी,रोगियों | n m | sick person, patient
+gap | سنکرمت | संक्रमित | adj | infected
+gap | ندھن | निधन | n m | death, passing away
+gap | سمارک | स्मारक | n m | memorial, monument
+gap | ترغیب | तरग़ीब | n f | encouragement, incentive
+gap | شائع | शाया | adj | published
+gap | ٹوکنا | टोकना | v | to interrupt or check somebody, to point out a fault
+gap | کھنچوانا | खिंचवाना | v | to have drawn or pulled (tasveer khinchvaana: to have one's picture taken)
+gap | تھیلی,تھیلیاں,تھیلیوں | थैली,थैलियाँ,थैलियों | n f | small bag, pouch; plastic bag
+gap | وزنی | वज़नी | adj | heavy, weighty
+gap | مچھیرا,مچھیرے,مچھیروں | मछेरा,मछेरे,मछेरों | n m | fisherman

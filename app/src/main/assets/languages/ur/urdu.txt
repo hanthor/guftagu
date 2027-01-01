@@ -5156,3 +5156,44 @@ A letter | ایک خط | एक ख़त
 The bicycle basket | سائیکل کی ٹوکری | साइकिल की टोकरी
 Two red bags | دو لال بیگ | दो लाल बैग
 Look at the pictures and tell what happened, in your own words. | تصویریں دیکھیے اور بتائیے کہ کیا ہوا، اپنے لفظوں میں۔ | तस्वीरें देखिए और बताइए कि क्या हुआ, अपने शब्दों में।
+Something to read | پڑھنے کو کچھ | पढ़ने को कुछ
+Letters, stories, news and jokes, from easy to hard | خط، کہانیاں، خبریں اور لطیفے، آسان سے مشکل تک | ख़त, कहानियाँ, ख़बरें और लतीफ़े, आसान से मुश्किल तक
+For grown-ups, from easy to hard | بڑوں کے لیے، آسان سے مشکل تک | बड़ों के लिए, आसान से मुश्किल तक
+Letters, notices, jokes, stories and news for grown-ups. Read whatever you like, in any order, and as much as you like. | بڑوں کے لیے خط، اطلاعات، لطیفے، کہانیاں اور خبریں۔ جو چاہیں، جس ترتیب سے چاہیں، اور جتنا چاہیں پڑھیے۔ | बड़ों के लिए ख़त, सूचनाएँ, लतीफ़े, कहानियाँ और ख़बरें। जो चाहें, जिस क्रम से चाहें, और जितना चाहें पढ़िए।
+When nearly every word is easy, reading teaches you the rest. If you have to look up every line, take something easier. | جب تقریباً ہر لفظ آسان ہو تو باقی لفظ پڑھنے سے خود آ جاتے ہیں۔ اگر ہر سطر میں لفظ دیکھنا پڑے تو کچھ آسان پڑھیے۔ | जब लगभग हर शब्द आसान हो तो बाक़ी शब्द पढ़ने से ख़ुद आ जाते हैं। अगर हर पंक्ति में शब्द देखना पड़े तो कुछ आसान पढ़िए।
+We wrote these ourselves, and the people in them are made up, apart from those known from history. No native speaker has checked them yet: if something reads oddly, send us feedback from its page. | یہ سب ہم نے خود لکھا ہے، اور تاریخی شخصیتوں کے سوا ان میں سب لوگ فرضی ہیں۔ ابھی کسی اہلِ زبان نے اسے جانچا نہیں: کچھ عجیب لگے تو اسی صفحے سے ہمیں بتائیے۔ | यह सब हमने ख़ुद लिखा है, और ऐतिहासिक हस्तियों के सिवा इनमें सब लोग काल्पनिक हैं। अभी किसी मातृभाषी ने इसे जाँचा नहीं: कुछ अजीब लगे तो उसी पन्ने से हमें बताइए।
+1. A few short lines | 1. چند چھوٹی سطریں | 1. कुछ छोटी पंक्तियाँ
+Notes, notices and messages, in the plainest words | پرچیاں، اطلاعات اور پیغام، بالکل سادہ لفظوں میں | पर्चियाँ, सूचनाएँ और संदेश, बिल्कुल सादे शब्दों में
+2. A short page | 2. ایک چھوٹا صفحہ | 2. एक छोटा पन्ना
+Everyday things, told simply | روزمرہ کی باتیں، سادہ انداز میں | रोज़मर्रा की बातें, सादे ढंग से
+3. A longer page | 3. ذرا لمبا صفحہ | 3. ज़रा लंबा पन्ना
+More to say, and now and then a word you'll want to look up | کہنے کو زیادہ، اور کہیں کہیں کوئی لفظ جسے آپ دیکھنا چاہیں گے | कहने को ज़्यादा, और कहीं-कहीं कोई शब्द जिसे आप देखना चाहेंगे
+4. For a quiet evening | 4. فرصت کی شام کے لیے | 4. फ़ुरसत की शाम के लिए
+Stories, history and opinions in fuller sentences | کہانیاں، تاریخ اور رائے، ذرا بھرے ہوئے جملوں میں | कहानियाँ, इतिहास और राय, ज़रा भरे हुए वाक्यों में
+5. As it is written | 5. جیسا لکھا جاتا ہے | 5. जैसा लिखा जाता है
+Newspaper Hindi, literary Urdu, and lives worth knowing | اخباری ہندی، ادبی اردو، اور جاننے کے لائق زندگیاں | अख़बारी हिंदी, साहित्यिक उर्दू, और जानने लायक़ ज़िंदगियाँ
+A notice | اطلاع | सूचना
+Messages | پیغامات | संदेश
+A recipe | پکانے کی ترکیب | पकाने की विधि
+Jokes | لطیفے | लतीफ़े
+A story | کہانی | कहानी
+An old tale | پرانی کہانی | पुरानी कहानी
+How it's done | کرنے کا طریقہ | करने का तरीक़ा
+A life | ایک زندگی | एक ज़िंदगी
+A diary | ڈائری | डायरी
+A review | تبصرہ | समीक्षा
+Science | سائنس | विज्ञान
+History | تاریخ | इतिहास
+An essay | مضمون | निबंध
+News | خبر | ख़बर
+An interview | انٹرویو | इंटरव्यू
+In formal Hindi | دفتری ہندی میں | औपचारिक हिंदी में
+In literary Urdu | ادبی اردو میں | साहित्यिक उर्दू में
+Tap any word to see what it means, and to keep it. | کسی بھی لفظ کو چھو کر اس کا مطلب دیکھیے، اور چاہیں تو اسے رکھ لیجیے۔ | किसी भी शब्द को छूकर उसका मतलब देखिए, और चाहें तो उसे रख लीजिए।
+Hide the English | انگریزی چھپائیے | अंग्रेज़ी छिपाइए
+Words you kept from it | اس میں سے رکھے ہوئے لفظ | इसमें से रखे हुए शब्द
+None this time. That's fine: reading on does more than stopping for every word. | اس بار کوئی نہیں۔ کوئی بات نہیں: ہر لفظ پر رکنے سے زیادہ فائدہ پڑھتے رہنے میں ہے۔ | इस बार कोई नहीं। कोई बात नहीं: हर शब्द पर रुकने से ज़्यादा फ़ायदा पढ़ते रहने में है।
+They come back in Recall, each with the line you read it in. | یہ ”یاد کیجیے“ میں پھر آئیں گے، ہر ایک اسی سطر کے ساتھ جس میں آپ نے اسے پڑھا۔ | ये “याद कीजिए” में फिर आएँगे, हर एक उसी पंक्ति के साथ जिसमें आपने उसे पढ़ा।
+Something easier | کچھ آسان | कुछ आसान
+More like this | ایسا ہی کچھ اور | ऐसा ही कुछ और
+Something harder | کچھ مشکل | कुछ मुश्किल

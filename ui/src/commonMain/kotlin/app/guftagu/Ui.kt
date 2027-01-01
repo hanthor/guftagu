@@ -344,7 +344,7 @@ fun Line.one(roman: Boolean, devanagari: Boolean) = (if (roman) ro else if (deva
 fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBlank())
 
 /** A line in whichever scripts the learner has switched on, with the word being spoken picked out, in the recording it comes from or by the phone's voice. When nothing is, [mark] is, where a word stands in its Urdu. */
-@Composable fun Scripts(line: Line, settings: Settings, modifier: Modifier = Modifier, big: Boolean = true, english: Boolean = true, mark: IntRange? = null, onWordTap: ((Float) -> Unit)? = null) {
+@Composable fun Scripts(line: Line, settings: Settings, modifier: Modifier = Modifier, big: Boolean = true, english: Boolean = true, mark: IntRange? = null, /** Whether a short tap on a word asks about it, as pressing and holding always does. */ tapAsks: Boolean = false, onWordTap: ((Float) -> Unit)? = null) {
     // Redraws only when the word changes, not at every tick of the clock.
     val clips = LocalClips.current; val speaker = LocalSpeaker.current; val from = LocalSaid.current?.takeIf { it.segment.line.ur == line.ur }
     val said by remember(clips, from) { derivedStateOf { if (clips != null && from != null) clips.said(from.clip, from.segment) else null } }
@@ -361,7 +361,7 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
             if (onWordTap != null) onWordTap(startAt)
             else clips.play(from.clip, startAt, from.segment.end)
         }
-    } else null
+    } else if (tapAsks) LocalAsk.current?.let { ask -> { range -> ask(Asked(Follow.cut(line, range), line)) } } else null
     @Composable fun lit(s: String): AnnotatedString {
         if (at == null && mark == null) return AnnotatedString(s)
         val text = at?.text ?: line.ur; val map = remember(text, s) { Follow.map(text, s) }
