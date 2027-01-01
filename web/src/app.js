@@ -95,7 +95,7 @@ function tabs() {
 /** What goes on one side of a tablet or a laptop, with the rest of the page beside it. On a phone it stays where it stands among the rest. */
 const LOOK = ['.look', '.leaf', '.whiches', '.deeds', '.board', '.bingo', '.calendar', '.front', '.sketch-canvas'].map(c => ':scope > main > ' + c).join()
 /** Pages of cards, which stand side by side where there's room. */
-const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|sessions\/all|pair|told|topics|life|asking|askmore|sentences|tales|stretch|swaps|cinema|events|known|lists|remember|noticing|watching|silent|books|strips|stories|unseen|talks|interviews|roles|point|pointed|when|do|put|way|phonemes|si|market|phrases|look|shows|routines|calls|acts|forms|ways|reads)$/
+const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|sessions\/all|pair|told|topics|life|asking|askmore|sentences|tales|stretch|swaps|cinema|events|known|lists|remember|watching|silent|books|strips|stories|unseen|talks|interviews|roles|point|pointed|when|do|put|way|phonemes|si|market|phrases|look|shows|routines|calls|acts|forms|ways|reads)$/
 /** The way back to a planned session, on the pages of whatever was opened from it. */
 function seat() {
   const s = JSON.parse(sessionStorage.getItem('guftagu-session') || 'null'), p = here()

@@ -124,7 +124,7 @@ dialog .foot:has(.notes:not(:empty)) { flex-wrap: wrap; } dialog .notes:not(:emp
 @media (prefers-reduced-motion: no-preference) { .say { transition: background .15s; } }
 @media (forced-colors: active) { .say.now, .chip[aria-pressed=true] { outline: 3px solid Highlight; } .w.said { outline: 2px solid Highlight; } }
 .leaf { display: block; width: min(100%, 26rem); aspect-ratio: 1; object-fit: cover; border-radius: 18px; background: var(--track); align-self: center; }
-.leaf.wide { aspect-ratio: 3/2; } .leaf.photo { aspect-ratio: 4/3; object-fit: contain; } .leaf.full { aspect-ratio: 4/3; }
+.leaf.wide { aspect-ratio: 3/2; } .leaf.photo { aspect-ratio: 4/3; object-fit: contain; } .leaf.full { aspect-ratio: 4/3; } [data-note] :is(canvas, img) { max-width: 26rem; }
 .whiches { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: min(100%, 30rem); align-self: center; }
 .which { position: relative; padding: 0; border: 3px solid transparent; border-radius: 20px; background: none; } .which .leaf { width: 100%; border-radius: 16px; } .which .wide { aspect-ratio: 3 / 2; } .which.right { border-color: var(--second); } .which.wrong { border-color: var(--error); }
 .answer { position: relative; display: block; } .answer .small { position: absolute; bottom: 4%; inset-inline-end: 3%; width: 42%; } .answer .small .leaf { border-radius: 8px; box-shadow: 0 0 0 2px var(--card); } .journey { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; overflow: hidden; } .journey .leaf { border-radius: 0; } .asks:not(.t) { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; width: 100%; } .asks .choice.picked { background: var(--second-soft); color: var(--on-second-soft); }
