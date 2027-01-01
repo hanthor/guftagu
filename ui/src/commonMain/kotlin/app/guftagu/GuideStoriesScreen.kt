@@ -60,6 +60,6 @@ import androidx.compose.ui.unit.dp
         TextButton({ sure = true }) { Text(tr("Delete this recording")) }
     }
     if (sure) AlertDialog({ sure = false }, title = { Text(tr("Delete this recording?")) }, text = { Text(tr("The drawing goes with it. What you told yourself stays.")) },
-        confirmButton = { TextButton({ sure = false; p.stop(); env.privateLibrary.delete(id); env.back() }) { Text(tr("Delete")) } },
+        confirmButton = { TextButton({ sure = false; p.stop(); env.privateLibrary.delete(id); env.passed.forget(PassOn.key(id)); env.back() }) { Text(tr("Delete")) } },
         dismissButton = { TextButton({ sure = false }) { Text(tr("Cancel")) } })
 }

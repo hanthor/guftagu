@@ -42,6 +42,12 @@ fun phoneWeek(): MyWeek {
     return MyWeek(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
 }
 
+/** Which stories may be told to others and who has heard them, kept in the same way. */
+fun phonePassed(): PassedOn {
+    val file = outOfBackup("passed") / "passed.json"
+    return PassedOn(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
+}
+
 /** The groups the learner belongs to, kept in the same way. */
 fun phoneGroups(): MyGroups {
     val file = outOfBackup("groups") / "groups.json"
