@@ -97,7 +97,7 @@ data class FeedbackNote(
                 "together" -> FeedbackTarget("together", arg.ifBlank { "point" })
                 "review" -> FeedbackTarget("phrase", "review")
                 "unit" -> FeedbackTarget("topic", arg.ifBlank { "unit" })
-                "form", "act" -> FeedbackTarget("page", if (arg.isBlank()) head else "$head:$arg")
+                "form", "act", Reads.PAGE -> FeedbackTarget("page", if (arg.isBlank()) head else "$head:$arg")
                 else -> FeedbackTarget("page", head.take(40))
             }?.takeIf { !isPrivateTarget(it.kind, it.target) }
         }

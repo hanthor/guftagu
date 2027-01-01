@@ -66,6 +66,7 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
         if (hard > 0 || lessons.any { it.id in s.finished }) Entry("Mixed practice", null, if (due > 0) tr("%d words are due again", due) else if (hard > 0) tr("%d tricky words come first", hard) else tr("Words from the lessons you've finished"), false) { open("${script.id}:-1") }
         val ready = Reading.readable(env.content.phrases.values, script, Reading.met(lessons, s.finished)).size >= Reading.LINES
         Entry("Read whole lines", null, tr(if (ready) "Four lines made only of letters you've met" else "Four short lines. After more lessons they'll use only letters you've met."), s.finished["lines:${script.id}"] == s.day()) { open("lines:$script") }
+        ReadsEntry(env, open)
         lessons.forEach { l -> Panel(onClick = { open(l.id) }) { Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("${l.index + 1}. ${tr(l.title)}", style = MaterialTheme.typography.titleMedium)

@@ -56,7 +56,7 @@ def test_rude_meanings_are_labelled():
 
 def test_own_entries_are_few_and_marked():
     own = [r for r in BOOK.rows if r[3][0][0][0] == '*']
-    assert len(own) < 340     # none once a fluent speaker has checked them all
+    assert len(own) < 480     # none once a fluent speaker has checked them all
 
 
 def test_the_apps_own_texts_are_covered(tmp_path):

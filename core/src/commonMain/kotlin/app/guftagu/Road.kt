@@ -160,6 +160,7 @@ object Road {
         RoadItem("P5-07", "A proverb for the moment", "Six moments, and what people say in them", "poetry", "sayings", "/sayings", 4) { of("say:") },
         RoadItem("P5-08", "Talks that stretch you", "Argue for a view, explain your work, give a short talk", "opinion", Tales.STRETCH_PAGE, "/stretch", 3, helper = true, speaks = true) { store.tales.values.count { t -> t.kind.stretch && t.parts.any { it.told } } },
         RoadItem("P5-09", "One thing, four ways", "Say it to a child, a friend, an elder and an official", "people", Ways.PAGE, "/ways", 6) { of("${Ways.ONE}:") },
+        RoadItem("P5-10", "Something to read", "Letters, stories, news and jokes, from easy to hard", "newspaper", Reads.PAGE, "/reads", 5) { of("${Reads.PAGE}:") },
         RoadItem("P5-11", "Join a group", "Find people who do what you like, and become one of them", "people", Groups.PAGE, "/groups", 0),
 
         // ---- Level 6
@@ -174,7 +175,7 @@ object Road {
         "P2-04" to "opens each session with a guide", "P2-13" to "the guide's own page",
         "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
         "P4-07" to "the films of P3-04",
-        "P5-02" to "how each recording is worked through", "P5-10" to "the dictionary so far",
+        "P5-02" to "how each recording is worked through",
         "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far",
     )
 

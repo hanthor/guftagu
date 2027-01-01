@@ -147,6 +147,7 @@ MEASURES = {
     'shows': lambda: len(heads('shows.txt')),
     'stretch_subjects': lambda: len(re.findall(r'^# (?:view|work|talk|parts) \w', text_of('core/src/texts/stretch.txt'), re.M)),
     'ways_of_speaking': lambda: len(re.findall(r'^# way \w', text_of('core/src/texts/ways.txt'), re.M)),
+    'things_to_read': lambda: len(re.findall(r'^# piece \w', text_of('core/src/texts/reads.txt'), re.M)),
     'recordings_by_setting': lambda: sum(len(l.split()) for l in re.findall(r'^clips \|(.*)$', text_of('core/src/texts/ways.txt'), re.M)),
     'film_guides': lambda: len(re.findall(r'^# film ', text_of('core/src/texts/films.txt'), re.M)),
 }
