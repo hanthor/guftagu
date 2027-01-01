@@ -33,7 +33,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
 
     // ---- Telling something oneself.
     private fun asked(id: String?): Prompt? = content.prompts.find { it.id == id } ?: Life.STORIES.find { it.id == id } ?: LookBack.ASK.takeIf { it.id == id } ?: content.real.prompts.find { it.id == id } ?: Telling.PROMPTS.find { it.id == id }
-        ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Retellings.asked(id) ?: Tales.asked(id.orEmpty(), store, content)
+        ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Retellings.asked(id) ?: GuideStories.asked(id) ?: Tales.asked(id.orEmpty(), store, content)
     private fun about(t: Telling): Line = you((asked(t.round)?.line) ?: (content.topics.getOrNull(t.topic) ?: Telling.DAY).line)
     private fun whenSaid(t: Telling) = store.day().let { today -> (if (today - t.day in 1..6) tr(WEEK[((t.day + 3) % 7).toInt()]) else ago(t.day)) + " · " + clock(t.seconds) }
     private fun short(t: Telling): dynamic = json("id" to t.id, "day" to t.day.toDouble(), "seconds" to t.seconds, "file" to t.file, "gist" to gist(about(t)), "when" to whenSaid(t), "again" to (t.first > 0))
@@ -45,7 +45,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
         val life = prompt in Life.STORIES
         // One of the three stories is told again whenever its time comes, so its last telling is looked up here.
         val old = of ?: prompt?.takeIf { life }?.let { Life.last(store.told.values, it) }
-        val topic = prompt?.let { Topic(it.line, if (Retellings.pages(it.id).isEmpty()) ANSWER else Retellings.HELPERS) } ?: content.topics.getOrNull(old?.topic ?: -1) ?: Telling.DAY
+        val topic = prompt?.let { Topic(it.line, if (Retellings.pages(it.id).isEmpty() && !GuideStories.holds(it.id)) ANSWER else Retellings.HELPERS) } ?: content.topics.getOrNull(old?.topic ?: -1) ?: Telling.DAY
         val most = Tales.most(prompt?.id.orEmpty(), store)
         val ways = if (most > Telling.MOST) Tales.ways(store.tales.getValue(prompt!!.id.split('-')[1]).kind).data { face(you(it)) } else null
         return json("title" to tr(if (life) "Three stories from your life" else if (prompt != null) "Now you" else if (topic === Telling.DAY) "Tell me about your day" else "Speak at length"),
@@ -399,6 +399,13 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun wordsKnown(ids: Array<String>) = ids.all { NewWords.key(it) in store.finished }
     fun heardAll(ids: Array<String>) = ids.all { "clip:$it" in store.finished }
     fun heardPast(id: String) = store.finish("clip:$id")
+    // ---- Stories that a guide drew and told. The drawings are in the browser's storage, with the learner's own.
+    /** What there is to say about the story [id], and the learner's own last telling of it. */
+    fun guideStory(id: String): dynamic = json("round" to GuideStories.key(id), "done" to GuideStories.done(id, store), "mine" to GuideStories.last(store.told.values, id)?.let { short(it) }, "speak" to !set.listenOnly, "help" to GuideStories.HELP.data())
+    fun guideDraws(): dynamic = GuideStories.DRAW.data()
+    /** It was told back face to face. */
+    fun guideStoryTold(id: String) = store.finish(GuideStories.key(id))
+
     /** The story that [page] is from, for telling it in the past: its pages, the ways to tell it, and the learner's own last telling. */
     fun past(page: String): dynamic = json("title" to tr(RETOLD), "pages" to NewWords.pages(page).toTypedArray(), "round" to Retellings.prompt(page).id, "mine" to Retellings.last(store.told.values, page)?.let { short(it) }, "speak" to !set.listenOnly,
         "ways" to Way.entries.data { w -> json("id" to w.name, "label" to tr(w.label), "how" to RetoldSay.HOW.getValue(w).data(), "blind" to (w == Way.MEMORY), "slow" to (w == Way.DETAIL), "hint" to tr(when (w) {

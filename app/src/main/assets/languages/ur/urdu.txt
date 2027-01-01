@@ -5263,3 +5263,17 @@ Listen closely, or delete it | غور سے سنیے، یا مٹا دیجیے | �
 Listen for what comes more easily now. No score, just you. | سنیے کہ اب کیا زیادہ آسانی سے آتا ہے۔ کوئی نمبر نہیں، بس آپ۔ | सुनिए कि अब क्या ज़्यादा आसानी से आता है। कोई नंबर नहीं, बस आप।
 After a few more sessions there's another, and you can hear both. | چند اور ملاقاتوں کے بعد ایک اور ہوگی، پھر دونوں سن سکیں گے۔ | कुछ और मुलाक़ातों के बाद एक और होगी, फिर दोनों सुन सकेंगे।
 Nothing here yet. At the end of a session with your guide, you talk for a minute. | ابھی یہاں کچھ نہیں۔ رہنما کے ساتھ ملاقات کے آخر میں آپ ایک منٹ بولیں گے۔ | अभी यहाँ कुछ नहीं। रहनुमा के साथ मुलाक़ात के आख़िर में आप एक मिनट बोलेंगे।
+Your guide's story, in drawings | رہنما کی کہانی، تصویروں میں | रहनुमा की कहानी, तस्वीरों में
+They draw and tell it. Then you tell it back. | وہ بناتے اور سناتے ہیں۔ پھر آپ وہی کہانی سناتے ہیں۔ | वे बनाते और सुनाते हैं। फिर आप वही कहानी सुनाते हैं।
+Ready to tell back: %s | اب آپ سنا سکتے ہیں: %s | अब आप सुना सकते हैं: %s
+Draw and tell a new one | نئی کہانی بنائیے اور سنائیے | नई कहानी बनाइए और सुनाइए
+When you've drawn something from your own life, it's your guide's turn. A drawing slows a story down, and you can ask about every part of it. | جب آپ اپنی زندگی کی کوئی بات بنا چکیں، تو رہنما کی باری ہے۔ تصویر بنانے سے کہانی آہستہ چلتی ہے، اور آپ ہر حصے کے بارے میں پوچھ سکتے ہیں۔ | जब आप अपनी ज़िंदगी की कोई बात बना चुकें, तो रहनुमा की बारी है। तस्वीर बनाने से कहानी धीरे चलती है, और आप हर हिस्से के बारे में पूछ सकते हैं।
+Listen, and watch the drawing grow as it did when your guide told it. | سنیے، اور تصویر کو ویسے ہی بنتے دیکھیے جیسے رہنما نے سناتے ہوئے بنائی تھی۔ | सुनिए, और तस्वीर को वैसे ही बनते देखिए जैसे रहनुमा ने सुनाते हुए बनाई थी।
+Listen, and find each part in the drawing. | سنیے، اور ہر حصہ تصویر میں ڈھونڈیے۔ | सुनिए, और हर हिस्सा तस्वीर में ढूँढिए।
+If something isn't clear | اگر کوئی بات سمجھ نہ آئے | अगर कोई बात समझ न आए
+For your guide, while you tell it | رہنما کے لیے، جب آپ سنائیں | रहनुमा के लिए, जब आप सुनाएँ
+I've told it without recording | میں نے ریکارڈ کیے بغیر سنا دی | मैंने रिकॉर्ड किए बिना सुना दी
+The drawing goes with it. What you told yourself stays. | تصویر بھی ساتھ مٹ جائے گی۔ جو آپ نے خود سنایا وہ رہے گا۔ | तस्वीर भी साथ मिट जाएगी। जो आपने ख़ुद सुनाया वह रहेगा।
+It happened to your guide, so say "they", not "I". | یہ رہنما کے ساتھ ہوا تھا، اس لیے «میں» نہیں، «وہ» کہیے۔ | यह रहनुमा के साथ हुआ था, इसलिए “मैं” नहीं, “वे” कहिए।
+Help with the drawing, and ask about what you see. These questions can get a story going. | تصویر بنانے میں مدد کیجیے، اور جو نظر آئے اس کے بارے میں پوچھیے۔ ان سوالوں سے کہانی شروع ہو سکتی ہے۔ | तस्वीर बनाने में मदद कीजिए, और जो दिखे उसके बारे में पूछिए। इन सवालों से कहानी शुरू हो सकती है।
+Give it a title and record the story first. | پہلے عنوان لکھیے اور کہانی ریکارڈ کیجیے۔ | पहले शीर्षक लिखिए और कहानी रिकॉर्ड कीजिए।

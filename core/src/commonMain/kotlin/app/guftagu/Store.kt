@@ -377,8 +377,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     /** Adds a telling, or replaces the one with its id. */
     fun tell(t: Telling) {
         told[t.id] = t
-        // Telling it back is the last step of an everyday event.
-        val event = Events.of(t.round)?.let { if (it == chosen) chosen = ""; Events.key(it) }
+        // Telling it back is the last step of an everyday event, and of a story the guide drew.
+        val event = Events.of(t.round)?.let { if (it == chosen) chosen = ""; Events.key(it) } ?: t.round.takeIf(GuideStories::holds)
         if (event != null && event !in finished) finish(event) else save()
     }
     /** Forgets a telling. Its recordings, [Sentences.files], are for whoever calls this to delete. One that repeated it stands alone from then on. */

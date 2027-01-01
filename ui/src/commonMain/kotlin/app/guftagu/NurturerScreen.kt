@@ -179,7 +179,7 @@ private object NurturerCopy {
                 Spacer(Modifier.width(8.dp))
                 Text(say(NurturerCopy.FREE_RECORD))
             }
-            OutlinedButton({ open("sketch") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            OutlinedButton({ open(GuideStories.AWAY) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(say(NurturerCopy.SKETCH_STORY))
             }
             TextButton({ showPrompts = !showPrompts }) {
