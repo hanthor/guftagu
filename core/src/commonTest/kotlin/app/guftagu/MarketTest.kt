@@ -29,9 +29,9 @@ class MarketTest {
     /** Plays [run] to its end without a mistake, and gives every moment of it. */
     private fun play(run: MarketRun): List<Beat> = buildList<Beat> { while (true) { val b = run.beat ?: break; add(b); assertTrue(size < 60)
         when (b.ask) {
-            Ask.PAY -> { pay(b).forEach(run::money); assertTrue(run.hand()) }
-            Ask.GIVE -> { Money.of(b.due).forEach(run::money); assertTrue(run.hand()) }
-            Ask.SAY, Ask.HEAR -> run.goOn()
+            TradeAsk.PAY -> { pay(b).forEach(run::money); assertTrue(run.hand()) }
+            TradeAsk.GIVE -> { Money.of(b.due).forEach(run::money); assertTrue(run.hand()) }
+            TradeAsk.SAY, TradeAsk.HEAR -> run.goOn()
             else -> assertTrue(run.answer(b.answer))
         } } }
     private fun pay(b: Beat): List<Int> { val down = mutableListOf<Int>(); b.money.indices.forEach { if (down.sumOf { i -> b.money[i] } < b.price) down += it }
@@ -41,21 +41,21 @@ class MarketTest {
     @Test fun aVisitCanAlwaysBePlayedToItsEnd() {
         for ((k, seed) in runs) { val run = MarketRun(market, k, seed); val beats = play(run); val name = "$k $seed"
             assertEquals(run.total, run.right, name); assertEquals(1f, run.progress); assertEquals(MarketRun.DEALS, beats.map { it.good }.distinct().size, name)
-            assertEquals(k.aloud, beats.any { it.ask == Ask.SAY }, name)
+            assertEquals(k.aloud, beats.any { it.ask == TradeAsk.SAY }, name)
             for (b in beats) {
                 if (b.prices.isNotEmpty()) { assertEquals(4, b.prices.distinct().size, name); assertTrue(b.answer in b.prices && b.prices.all { it > 0 }, name); assertEquals(b.prices.sorted(), b.prices)
                     // Only the price that was said last is right, and it is said.
-                    assertTrue(b.said.any { market.number(b.answer).hi in it.hi } || b.ask == Ask.LAST, name) }
-                if (b.ask == Ask.THING) { assertTrue(b.good === b.things[b.answer]); assertTrue(b.good.name.hi in b.said.single().hi) }
-                if (b.ask == Ask.COUNT) assertEquals(b.answer == 1, b.money.sum() == b.due, name)
-                if (b.ask == Ask.GIVE) { assertEquals(b.money.sum() - b.price, b.due); assertTrue(b.due > 0, name) }
-                if (b.ask == Ask.PAY) assertTrue(b.money.sum() >= b.price, name)
-                assertEquals(b.ask == Ask.SAY, b.cue != null)
+                    assertTrue(b.said.any { market.number(b.answer).hi in it.hi } || b.ask == TradeAsk.LAST, name) }
+                if (b.ask == TradeAsk.THING) { assertTrue(b.good === b.things[b.answer]); assertTrue(b.good.name.hi in b.said.single().hi) }
+                if (b.ask == TradeAsk.COUNT) assertEquals(b.answer == 1, b.money.sum() == b.due, name)
+                if (b.ask == TradeAsk.GIVE) { assertEquals(b.money.sum() - b.price, b.due); assertTrue(b.due > 0, name) }
+                if (b.ask == TradeAsk.PAY) assertTrue(b.money.sum() >= b.price, name)
+                assertEquals(b.ask == TradeAsk.SAY, b.cue != null)
             } }
     }
 
     @Test fun thereIsChangeToCountAndSometimesTooLittle() {
-        val counts = (0 until 60).flatMap { play(MarketRun(market, TradeKind.BUY_EAR, it)) }.filter { it.ask == Ask.COUNT }
+        val counts = (0 until 60).flatMap { play(MarketRun(market, TradeKind.BUY_EAR, it)) }.filter { it.ask == TradeAsk.COUNT }
         assertTrue(counts.size > 150); assertTrue(counts.count { it.answer == 0 } in 20..80); assertTrue(counts.filter { it.answer == 0 }.all { it.money.sum() < it.due })
     }
 
@@ -66,23 +66,23 @@ class MarketTest {
         s.update { it.copy(listenOnly = true) }; assertTrue(TradeKind.of(s).none { it.aloud })
         // By ear the learner's side is spoken for them; aloud it isn't given away in what they hear next.
         val ear = play(MarketRun(market, TradeKind.BUY_EAR, 3)).first(); val say = play(MarketRun(market, TradeKind.BUY_SAY, 3))
-        assertEquals(2, ear.said.size); assertEquals(Ask.SAY, say[0].ask); assertEquals(1, say[1].said.size)
+        assertEquals(2, ear.said.size); assertEquals(TradeAsk.SAY, say[0].ask); assertEquals(1, say[1].said.size)
     }
 
     @Test fun mistakesAreShownAndPutRight() {
         val run = MarketRun(market, TradeKind.BUY_EAR, 5); val b = run.beat!!; val no = b.prices.first { it != b.answer }
         assertFalse(run.answer(no)); assertEquals(setOf(no), run.missed); assertSame(b, run.beat); assertTrue(run.answer(b.answer)); assertEquals(0, run.right); assertEquals(1, run.total); assertTrue(run.missed.isEmpty())
-        run.answer(run.beat!!.answer); val pay = run.beat!!; assertEquals(Ask.PAY, pay.ask)
+        run.answer(run.beat!!.answer); val pay = run.beat!!; assertEquals(TradeAsk.PAY, pay.ask)
         assertFalse(run.hand()); assertEquals(Paid.LITTLE, run.wrong)
         pay.money.indices.forEach(run::money); assertEquals(pay.money.sum(), run.laid); assertFalse(run.hand()); assertEquals(Paid.MUCH, run.wrong)
         run.money(0); assertEquals(pay.money.sum() - pay.money[0], run.laid)
-        val count = (0..40).firstNotNullOf { s -> MarketRun(market, TradeKind.BUY_EAR, s).takeIf { r -> r.answer(r.beat!!.answer); r.answer(r.beat!!.answer); pay(r.beat!!).forEach(r::money); r.hand(); r.beat!!.ask == Ask.COUNT } }
+        val count = (0..40).firstNotNullOf { s -> MarketRun(market, TradeKind.BUY_EAR, s).takeIf { r -> r.answer(r.beat!!.answer); r.answer(r.beat!!.answer); pay(r.beat!!).forEach(r::money); r.hand(); r.beat!!.ask == TradeAsk.COUNT } }
         assertFalse(count.answer(1 - count.beat!!.answer)); assertTrue(count.telling); count.goOn(); assertFalse(count.telling)
     }
 
     @Test fun movesGiveTheSameVisitAgain() {
         val a = MarketRun(market, TradeKind.SELL_EAR, 9); val first = a.beat!!; val moves = "a${(first.answer + 1) % 4} a${first.answer}"
-        val b = MarketRun.replay(market, TradeKind.SELL_EAR, 9, moves); assertEquals(Ask.OFFER, b.beat!!.ask); assertEquals(0, b.right)
+        val b = MarketRun.replay(market, TradeKind.SELL_EAR, 9, moves); assertEquals(TradeAsk.OFFER, b.beat!!.ask); assertEquals(0, b.right)
         a.take("a${first.answer}"); assertEquals(a.beat!!.said, b.beat!!.said)
     }
 
@@ -94,7 +94,7 @@ class MarketTest {
                 assertTrue(w.least < w.ask && w.prices.last() == w.ask && w.prices.first() < w.least && w.prices.size in 3..13, "$w ${w.prices}")
                 t.pick(t.offers.indexOf(w)); assertEquals(AtTable.PRICE, t.at); t.leave(); assertEquals(AtTable.PICK, t.at); t.pick(t.offers.indexOf(w)); t.agree(w.prices.random(luck)); assertEquals(AtTable.PAY, t.at)
                 val price = t.price; assertTrue(price in w.prices); t.hand(); assertEquals(AtTable.COUNT, t.problem)
-                pay(Beat(Ask.PAY, w.good, emptyList(), money = t.purse, price = price)).forEach(t::money); t.hand()
+                pay(Beat(TradeAsk.PAY, w.good, emptyList(), money = t.purse, price = price)).forEach(t::money); t.hand()
                 if (t.at == AtTable.CHANGE) { val due = t.paid.sum() - price; t.hand(); assertEquals(AtTable.COUNT, t.problem); Money.of(due).forEach(t::money); t.hand() }
                 assertEquals(price, t.sold.last().price)
             }

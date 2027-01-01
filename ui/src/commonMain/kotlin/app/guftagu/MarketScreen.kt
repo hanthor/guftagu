@@ -86,7 +86,7 @@ import kotlin.random.Random
 
     LaunchedEffect(Unit) { env.told = null }
     // Heard again after a slip. What they are to say themselves waits until they've said it.
-    LaunchedEffect(seed, at, run.missed) { env.speaker.stop(); if (b != null && b.ask != Ask.SAY) hear() }
+    LaunchedEffect(seed, at, run.missed) { env.speaker.stop(); if (b != null && b.ask != TradeAsk.SAY) hear() }
     DisposableEffect(Unit) { onDispose { env.speaker.stop() } }
     CountTime(s, moves, 90)
     if (b == null) LaunchedEffect(seed) { run.keep(s, env.content.common, env.aim.words) }
@@ -94,12 +94,12 @@ import kotlin.random.Random
     Page(kind.label, env, run.progress, bottom = {
         when {
             b == null -> { Primary("Finish") { env.back() }; TextButton({ seed = Random.nextInt(); moves = "" }, Modifier.fillMaxWidth()) { Text(tr("Another stall")) } }
-            b.ask == Ask.SAY && !shown -> Primary("I've said it") { shown = true; hear() }
-            b.ask == Ask.SAY || b.ask == Ask.HEAR || run.telling -> Primary("Next") { move("+") }
-            b.ask == Ask.COUNT -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            b.ask == TradeAsk.SAY && !shown -> Primary("I've said it") { shown = true; hear() }
+            b.ask == TradeAsk.SAY || b.ask == TradeAsk.HEAR || run.telling -> Primary("Next") { move("+") }
+            b.ask == TradeAsk.COUNT -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("No" to 0, "Yes" to 1).forEach { (label, a) -> Button({ move("a$a") }, Modifier.weight(1f).heightIn(min = 56.dp)) { Text(tr(label), style = MaterialTheme.typography.titleMedium) } }
             }
-            b.ask == Ask.PAY || b.ask == Ask.GIVE -> Primary("Hand it over", enabled = run.down.isNotEmpty()) { move("k") }
+            b.ask == TradeAsk.PAY || b.ask == TradeAsk.GIVE -> Primary("Hand it over", enabled = run.down.isNotEmpty()) { move("k") }
         }
     }) {
         if (b == null) {
@@ -108,36 +108,36 @@ import kotlin.random.Random
             run.lines.forEach { l -> Panel(onClick = { env.clips.stop(); env.speaker.say(l) }) { Scripts(l, env.settings, big = false) } }
             return@Page
         }
-        if (b.ask != Ask.THING) Look(1.5f) { Banner(env, b.good.picture) }
+        if (b.ask != TradeAsk.THING) Look(1.5f) { Banner(env, b.good.picture) }
         Text(tr(b.ask.label), style = MaterialTheme.typography.titleLarge)
         b.cue?.let { Text(tr(it.text, *(if ("%d" in it.text) arrayOf<Any>(b.due) else emptyArray())), style = MaterialTheme.typography.bodyLarge) }
-        if (b.ask == Ask.SAY && !shown) Quiet("Say it aloud in your own way. Then hear how it can be said.")
+        if (b.ask == TradeAsk.SAY && !shown) Quiet("Say it aloud in your own way. Then hear how it can be said.")
         if (slip) Quiet("Not that one. Listen once more.")
-        val hears = b.said.isNotEmpty() && (b.ask != Ask.SAY || shown)
+        val hears = b.said.isNotEmpty() && (b.ask != TradeAsk.SAY || shown)
         if (hears && !mute) FilledTonalButton({ hear() }) { Icon(Icons.Filled.PlayArrow, null); Text(tr("Listen")) }
         when (b.ask) {
-            Ask.THING -> Looks(b.things, 1.5f) { i, g -> Ware(env, g, tr("Picture %d", i + 1), Modifier.weight(1f), i !in run.missed) { move("a$i") } }
-            Ask.PRICE, Ask.OFFER, Ask.LAST -> Prices(b.prices, run.missed) { move("a$it") }
-            Ask.PAY -> {
+            TradeAsk.THING -> Looks(b.things, 1.5f) { i, g -> Ware(env, g, tr("Picture %d", i + 1), Modifier.weight(1f), i !in run.missed) { move("a$i") } }
+            TradeAsk.PRICE, TradeAsk.OFFER, TradeAsk.LAST -> Prices(b.prices, run.missed) { move("a$it") }
+            TradeAsk.PAY -> {
                 Text(tr("Price: %d", b.price), style = MaterialTheme.typography.titleMedium)
                 Pieces(env, tr("Your purse"), b.money, { it in run.down }) { move("m$it") }
                 if (run.down.isNotEmpty()) Text(tr("On the counter: %d", run.laid), style = MaterialTheme.typography.titleMedium)
             }
-            Ask.COUNT -> {
+            TradeAsk.COUNT -> {
                 Text(tr("You gave %d. The price was %d.", b.price + b.due, b.price), style = MaterialTheme.typography.titleMedium)
                 Pieces(env, tr("Your change"), b.money)
                 if (run.telling) Panel(color = MaterialTheme.colorScheme.secondaryContainer) { Text(sum(b), style = MaterialTheme.typography.titleLarge); Text(tr(if (b.answer == 1) "So it was right." else "You got only %d.", *(if (b.answer == 1) emptyArray() else arrayOf<Any>(b.money.sum())))) }
             }
-            Ask.GIVE -> {
+            TradeAsk.GIVE -> {
                 Pieces(env, tr("They give you %d. The price is %d.", b.money.sum(), b.price), b.money)
                 Till(env, run.down, ::move)
             }
-            Ask.HEAR -> Text(sum(b), style = MaterialTheme.typography.titleLarge)
-            Ask.SAY -> {}
+            TradeAsk.HEAR -> Text(sum(b), style = MaterialTheme.typography.titleLarge)
+            TradeAsk.SAY -> {}
         }
-        run.wrong?.let { Quiet(if (b.ask == Ask.PAY && it == Paid.MUCH) "One of these isn't needed. Take it back." else if (it == Paid.MUCH) "That's too much. Count again." else "That's too little. Count again.") }
+        run.wrong?.let { Quiet(if (b.ask == TradeAsk.PAY && it == Paid.MUCH) "One of these isn't needed. Take it back." else if (it == Paid.MUCH) "That's too much. Count again." else "That's too little. Count again.") }
         // The words wait until they're needed.
-        if (hears) { if (mute || b.ask == Ask.SAY || b.ask == Ask.HEAR || shown) b.said.forEach { Scripts(it, env.settings, big = false) } else if (slip || run.telling) TextButton({ shown = true }, contentPadding = PaddingValues(0.dp)) { Text(tr("Show the words")) } }
+        if (hears) { if (mute || b.ask == TradeAsk.SAY || b.ask == TradeAsk.HEAR || shown) b.said.forEach { Scripts(it, env.settings, big = false) } else if (slip || run.telling) TextButton({ shown = true }, contentPadding = PaddingValues(0.dp)) { Text(tr("Show the words")) } }
     }
 }
 private fun sum(b: Beat) = "${b.price + b.due} − ${b.price} = ${b.due}"

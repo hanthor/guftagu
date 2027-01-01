@@ -87,7 +87,7 @@ enum class TradeKind(val id: String, val buys: Boolean, val aloud: Boolean, val 
 }
 
 /** What is asked of the learner at one moment of a deal. */
-enum class Ask(val label: String) {
+enum class TradeAsk(val label: String) {
     /** Which thing they want. */ THING("What do they want?"),
     /** What it costs. */ PRICE("How much is it?"),
     /** What the other person offers. */ OFFER("How much do they offer?"),
@@ -105,7 +105,7 @@ enum class TradeCue(val text: String) {
 }
 
 /** One moment of a deal over [good]. [said] is what is heard in it, and [answer] the sum, the place in [things], or 1 for yes and 0 for no that is right. [money] is the purse, the change that was given, or what the customer paid. [due] is what to pay or to give back. */
-class Beat(val ask: Ask, val good: Good, val said: List<Line>, val answer: Int = 0, val prices: List<Int> = emptyList(), val things: List<Good> = emptyList(), val money: List<Int> = emptyList(), val due: Int = 0, val price: Int = 0, val cue: TradeCue? = null)
+class Beat(val ask: TradeAsk, val good: Good, val said: List<Line>, val answer: Int = 0, val prices: List<Int> = emptyList(), val things: List<Good> = emptyList(), val money: List<Int> = emptyList(), val due: Int = 0, val price: Int = 0, val cue: TradeCue? = null)
 
 /**
  * One visit to a stall alone: [DEALS] things bought or sold, each asked for, bargained over, paid, and the change counted. In [TradeKind.aloud] the learner's own lines are theirs to say.
@@ -141,14 +141,14 @@ class MarketRun(private val market: Market, val kind: TradeKind, seed: Int) {
     var total = 0; private set
     val progress get() = if (beat == null) 1f else ((deals - 1) + asked / (asked + queue.size).toFloat()) / DEALS
     /** What the pieces on the counter come to. */
-    val laid get() = beat.let { b -> if (b?.ask == Ask.PAY) down.sumOf { b.money[it] } else down.sum() }
+    val laid get() = beat.let { b -> if (b?.ask == TradeAsk.PAY) down.sumOf { b.money[it] } else down.sum() }
 
     private fun mine(what: String, good: Good, n: Int = 0) = market.line(what, good, n, luck.nextInt(market.ways(what)), !man)
     private fun theirs(what: String, good: Good, n: Int = 0) = market.line(what, good, n, luck.nextInt(market.ways(what)), man)
     /** By ear the learner's own [line] is heard before what answers it. Aloud it's a moment of its own. */
     private class Mine(val line: Line, val cue: TradeCue, val n: Int)
     private fun add(own: List<Mine>, good: Good, make: (List<Line>) -> Beat) {
-        if (kind.aloud) own.forEach { queue += Beat(Ask.SAY, good, listOf(it.line), due = it.n, cue = it.cue) }
+        if (kind.aloud) own.forEach { queue += Beat(TradeAsk.SAY, good, listOf(it.line), due = it.n, cue = it.cue) }
         queue += make(if (kind.aloud) emptyList() else own.map { it.line })
     }
 
@@ -161,19 +161,19 @@ class MarketRun(private val market: Market, val kind: TradeKind, seed: Int) {
         fun among(right: Int): List<Int> { val near = (maxOf(1, least - 2)..most + 2).map { it * g.step }
             return (listOf(right) + (listOf(ask, offer, counter).filter { it != right }.take(2) + near.shuffled(luck)).filter { it != right }.distinct().take(3)).sorted() }
         if (kind.buys) {
-            add(listOf(Mine(mine("ask", g), TradeCue.ASK, 0)), g) { Beat(Ask.PRICE, g, it + theirs("price", g, ask), ask, among(ask)) }
+            add(listOf(Mine(mine("ask", g), TradeCue.ASK, 0)), g) { Beat(TradeAsk.PRICE, g, it + theirs("price", g, ask), ask, among(ask)) }
             val gives = luck.nextInt(3) == 0; val price = if (gives) offer else counter
-            add(listOf(Mine(mine("offer", g, offer), TradeCue.OFFER, offer)), g) { Beat(Ask.LAST, g, it + if (gives) theirs("accept", g) else theirs("counter", g, counter), price, among(price)) }
-            add(if (gives) emptyList() else listOf(Mine(mine("agree", g, price), TradeCue.AGREE, price)), g) { Beat(Ask.PAY, g, it, money = Money.purse(price, luck), due = price, price = price) }
+            add(listOf(Mine(mine("offer", g, offer), TradeCue.OFFER, offer)), g) { Beat(TradeAsk.LAST, g, it + if (gives) theirs("accept", g) else theirs("counter", g, counter), price, among(price)) }
+            add(if (gives) emptyList() else listOf(Mine(mine("agree", g, price), TradeCue.AGREE, price)), g) { Beat(TradeAsk.PAY, g, it, money = Money.purse(price, luck), due = price, price = price) }
         } else {
-            queue += Beat(Ask.THING, g, listOf(theirs("want", g)), goods.indexOf(g), things = goods)
-            add(listOf(Mine(mine("price", g, ask), TradeCue.PRICE, ask)), g) { Beat(Ask.OFFER, g, it + theirs("offer", g, offer), offer, among(offer)) }
+            queue += Beat(TradeAsk.THING, g, listOf(theirs("want", g)), goods.indexOf(g), things = goods)
+            add(listOf(Mine(mine("price", g, ask), TradeCue.PRICE, ask)), g) { Beat(TradeAsk.OFFER, g, it + theirs("offer", g, offer), offer, among(offer)) }
             // Now and then the customer meets the seller halfway.
             val half = if (between - least > 1 && luck.nextInt(3) > 0) luck.nextInt(least + 1, between) * g.step else counter
-            add(listOf(Mine(mine("counter", g, counter), TradeCue.COUNTER, counter)), g) { Beat(Ask.LAST, g, it + theirs(if (half == counter) "agree" else "settle", g, half), half, among(half)) }
+            add(listOf(Mine(mine("counter", g, counter), TradeCue.COUNTER, counter)), g) { Beat(TradeAsk.LAST, g, it + theirs(if (half == counter) "agree" else "settle", g, half), half, among(half)) }
             val paid = Money.purse(half, luck).let { purse -> purse.reversed().filter { it > half }.minOrNull()?.let(::listOf) ?: List(half / 500 + 1) { 500 } }
-            add(if (half == counter) emptyList() else listOf(Mine(mine("accept", g), TradeCue.ACCEPT, 0)), g) { Beat(Ask.GIVE, g, it + theirs("pay", g, paid.sum()), money = paid, due = paid.sum() - half, price = half) }
-            if (kind.aloud) (paid.sum() - half).let { back -> queue += Beat(Ask.SAY, g, listOf(mine("back", g, back)), due = back, cue = TradeCue.BACK) }
+            add(if (half == counter) emptyList() else listOf(Mine(mine("accept", g), TradeCue.ACCEPT, 0)), g) { Beat(TradeAsk.GIVE, g, it + theirs("pay", g, paid.sum()), money = paid, due = paid.sum() - half, price = half) }
+            if (kind.aloud) (paid.sum() - half).let { back -> queue += Beat(TradeAsk.SAY, g, listOf(mine("back", g, back)), due = back, cue = TradeCue.BACK) }
         }
     }
 
@@ -182,15 +182,15 @@ class MarketRun(private val market: Market, val kind: TradeKind, seed: Int) {
         val due = paid.sum() - b.price; if (due == 0) return
         val fair = Money.of(due); val short = deals - 1 == shortAt && due > Money.PIECES.last()
         val given = if (!short) fair else if (fair.size > 1) fair - fair[luck.nextInt(fair.size)] else Money.of(Money.PIECES.first { it < fair[0] })
-        add(listOf(Mine(mine("pay", b.good, paid.sum()), TradeCue.PAY, paid.sum())), b.good) { Beat(Ask.COUNT, b.good, it + theirs("back", b.good, given.sum()), if (short) 0 else 1, money = given, due = due, price = b.price) }
+        add(listOf(Mine(mine("pay", b.good, paid.sum()), TradeCue.PAY, paid.sum())), b.good) { Beat(TradeAsk.COUNT, b.good, it + theirs("back", b.good, given.sum()), if (short) 0 else 1, money = given, due = due, price = b.price) }
         if (short) { val say = mine("short", b.good, due); val sorry = theirs("sorry", b.good)
-            if (kind.aloud) queue += Beat(Ask.SAY, b.good, listOf(say, sorry), due = due, cue = TradeCue.SHORT) else queue += Beat(Ask.HEAR, b.good, listOf(say, sorry), due = due) }
+            if (kind.aloud) queue += Beat(TradeAsk.SAY, b.good, listOf(say, sorry), due = due, cue = TradeCue.SHORT) else queue += Beat(TradeAsk.HEAR, b.good, listOf(say, sorry), due = due) }
     }
 
     private fun next() {
         val b = queue.removeFirst(); heard += b.said; asked++
-        if (b.ask != Ask.SAY && b.ask != Ask.HEAR) { total++; if (missed.isEmpty() && wrong == null && !telling) { right++; rightly += b.said } else wrongly += b.said }
-        val paid = if (b.ask == Ask.PAY) down.map { b.money[it] } else null
+        if (b.ask != TradeAsk.SAY && b.ask != TradeAsk.HEAR) { total++; if (missed.isEmpty() && wrong == null && !telling) { right++; rightly += b.said } else wrongly += b.said }
+        val paid = if (b.ask == TradeAsk.PAY) down.map { b.money[it] } else null
         missed = emptySet(); down = emptyList(); wrong = null; telling = false
         if (paid != null) change(b, paid)
         if (queue.isEmpty()) deal()
@@ -199,24 +199,24 @@ class MarketRun(private val market: Market, val kind: TradeKind, seed: Int) {
     fun answer(a: Int): Boolean {
         val b = beat ?: return false; if (b.ask !in CHOSEN || telling || a in missed) return false
         if (a == b.answer) { next(); return true }
-        if (b.ask == Ask.COUNT) telling = true else missed += a
+        if (b.ask == TradeAsk.COUNT) telling = true else missed += a
         return false
     }
     /** Puts a piece on the counter, or takes it back. When paying, [i] is a place in the purse. When giving change, it is a value to add, or below zero, one to take back. */
     fun money(i: Int) {
         val b = beat ?: return
-        if (b.ask == Ask.PAY && i in b.money.indices) down = if (i in down) down - i else down + i
-        else if (b.ask == Ask.GIVE && i in Money.PIECES && down.size < MOST) down = down + i else if (b.ask == Ask.GIVE && -i in down) down = down - -i
+        if (b.ask == TradeAsk.PAY && i in b.money.indices) down = if (i in down) down - i else down + i
+        else if (b.ask == TradeAsk.GIVE && i in Money.PIECES && down.size < MOST) down = down + i else if (b.ask == TradeAsk.GIVE && -i in down) down = down - -i
     }
     /** Hands over what is on the counter, and says whether it was right. */
     fun hand(): Boolean {
-        val b = beat ?: return false; if (b.ask != Ask.PAY && b.ask != Ask.GIVE) return false
-        val how = if (b.ask == Ask.PAY) Money.check(down.map { b.money[it] }, b.price) else if (laid < b.due) Paid.LITTLE else if (laid > b.due) Paid.MUCH else Paid.RIGHT
+        val b = beat ?: return false; if (b.ask != TradeAsk.PAY && b.ask != TradeAsk.GIVE) return false
+        val how = if (b.ask == TradeAsk.PAY) Money.check(down.map { b.money[it] }, b.price) else if (laid < b.due) Paid.LITTLE else if (laid > b.due) Paid.MUCH else Paid.RIGHT
         if (how != Paid.RIGHT) { wrong = how; return false }
         next(); return true
     }
     /** Goes on after something was said, heard or told. */
-    fun goOn() { val b = beat ?: return; if (telling || b.ask == Ask.SAY || b.ask == Ask.HEAR) next() }
+    fun goOn() { val b = beat ?: return; if (telling || b.ask == TradeAsk.SAY || b.ask == TradeAsk.HEAR) next() }
 
     fun take(move: String) { when { move == "+" -> goOn(); move == "k" -> hand(); move[0] == 'a' -> answer(move.drop(1).toInt()); move[0] == 'm' -> money(move.drop(1).toInt()) } }
     /** Tells [store] what was understood. */
@@ -230,7 +230,7 @@ class MarketRun(private val market: Market, val kind: TradeKind, seed: Int) {
         /** How many things change hands in one visit. */
         const val DEALS = 3
         private const val MOST = 12
-        private val CHOSEN = setOf(Ask.THING, Ask.PRICE, Ask.OFFER, Ask.LAST, Ask.COUNT)
+        private val CHOSEN = setOf(TradeAsk.THING, TradeAsk.PRICE, TradeAsk.OFFER, TradeAsk.LAST, TradeAsk.COUNT)
         /** [moves] has "a120" for an answer, "m3" for a piece of money, "k" to hand it over and "+" to go on. */
         fun replay(market: Market, kind: TradeKind, seed: Int, moves: String) = MarketRun(market, kind, seed).also { r -> moves.split(' ').filter { it.isNotEmpty() }.forEach(r::take) }
     }
