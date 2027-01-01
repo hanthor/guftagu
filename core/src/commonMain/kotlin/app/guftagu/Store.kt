@@ -210,6 +210,13 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     fun hear(picture: String) = hear(listOf(picture))
     /** Says whether anything is new. */
     fun hear(all: List<String>): Boolean { val new = all.filter { named[it] != today() }; if (new.isEmpty()) return false; new.forEach { named[it] = today() }; save(); return true }
+    /** The sounds and forms that were missed in a game and haven't settled yet, by what the game calls each; see [Snags]. */
+    val snags = mutableStateMapOf<String, Snag>()
+    /** Keeps how one question about a sound or form went. What was never missed isn't kept. */
+    fun snag(key: String, ok: Boolean) {
+        val old = snags[key]; val new = if (old == null) { if (ok) return; Snag(1, 0, today()) } else old.after(ok, today())
+        if (new == old) return; if (new == null) snags.remove(key) else snags[key] = new; save()
+    }
     /** What has been opened, by its route, with the day: the lists mark what is started and not finished. */
     val begun = mutableStateMapOf<String, Long>()
     fun begin(key: String) { if (key !in begun) { begun[key] = today(); save() } }
@@ -483,7 +490,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         } },
     ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (lives.isEmpty()) it else JsonObject(it + ("lives" to JsonArray(lives.values.sortedBy { t -> t.id }.map(::life)))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.let { if (listened == 0) it else JsonObject(it + ("listened" to JsonPrimitive(listened))) }.let { if (watched == 0) it else JsonObject(it + ("watched" to JsonPrimitive(watched))) }.let { if (helped == 0) it else JsonObject(it + ("helped" to JsonPrimitive(helped))) }.let { if (pictures.isEmpty()) it else JsonObject(it + ("pictures" to array(pictures))) }
         // By day, since many are heard on one.
-        .let { if (named.isEmpty()) it else JsonObject(it + ("named" to JsonObject(named.entries.groupBy({ e -> e.value }, { e -> e.key }).entries.sortedBy { e -> e.key }.associate { (d, l) -> "$d" to array(l.sorted()) }))) }.let { all ->
+        .let { if (named.isEmpty()) it else JsonObject(it + ("named" to JsonObject(named.entries.groupBy({ e -> e.value }, { e -> e.key }).entries.sortedBy { e -> e.key }.associate { (d, l) -> "$d" to array(l.sorted()) }))) }
+        .let { if (snags.isEmpty()) it else JsonObject(it + ("snags" to JsonObject(snags.mapValues { (_, x) -> array(listOf(x.times, x.right, x.day)) }))) }.let { all ->
         val o = offer; val more = listOfNotNull(o?.let { "offer" to json("day" to it.day, "sign" to it.sign, "items" to JsonArray(it.items.map { i -> array(listOf(i.kind.name, i.key, i.cause.name, i.note)) })) },
             if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }),
             if (begun.isEmpty()) null else "begun" to JsonObject(begun.mapValues { JsonPrimitive(it.value) }))
@@ -532,6 +540,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         }
         other.finished.forEach { (k, day) -> finished[k] = maxOf(finished[k] ?: day, day) }
         other.named.forEach { (p, day) -> named[p] = maxOf(named[p] ?: day, day) }
+        other.snags.forEach { (k, x) -> val cur = snags[k]; if (cur == null || x.day > cur.day || x.day == cur.day && x.times > cur.times) snags[k] = x }
         other.begun.forEach { (k, day) -> begun[k] = minOf(begun[k] ?: day, day) }
         other.scriptMisses.forEach { (k, n) -> scriptMisses[k] = maxOf(scriptMisses[k] ?: 0, n) }
         other.heard.forEach { (k, h) -> if (k !in heard) heard[k] = h }
@@ -629,6 +638,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val tas = o["tastes"]?.jsonObject.orEmpty().mapNotNull { (k, v) -> Act.entries.find { it.name == k }?.to(v.jsonArray.map { it.jsonPrimitive.long }.let { Taste(it[0].toInt(), it[1].toInt(), it[2]) }) }.toMap()
         val pas = o["passed"]?.jsonObject.orEmpty().mapValues { it.value.jsonPrimitive.long }
         val nam = o["named"]?.jsonObject.orEmpty().flatMap { (d, l) -> l.jsonArray.map { it.jsonPrimitive.content to d.toLong() } }.toMap()
+        val sna = o["snags"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonArray.map { it.jsonPrimitive }.let { Snag(it[0].int, it[1].int, it[2].long) } }
         val beg = o["begun"]?.jsonObject.orEmpty().mapValues { it.value.jsonPrimitive.long }
         val wor = o["words"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonArray.map { it.jsonPrimitive }.let { Known(it[0].float, it[1].int, it[2].long) } }
         val spr = o["sprint"]?.jsonObject?.run {
@@ -663,6 +673,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         days.clear(); days.putAll(log)
         begun.clear(); begun.putAll(beg)
         named.clear(); named.putAll(nam)
+        snags.clear(); snags.putAll(sna)
         finished.clear(); finished.putAll(fin)
         scriptMisses.clear(); scriptMisses.putAll(mis)
         heard.clear(); heard.putAll(his)

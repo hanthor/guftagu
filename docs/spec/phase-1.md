@@ -256,11 +256,10 @@ Shops, rooms, places in the neighbourhood, transport, directions, jobs and what 
 The first real conversation: ask the price, bargain, pay, count the change.
 - Must: a role-play for two with prices and money, and the learner in both parts.
 - Must: the same alone, by ear and then aloud.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P1-09
-- Have: core/src/commonMain/kotlin/app/guftagu/Barrier.kt#BAZAAR, app/src/main/assets/languages/ur/dialogues.txt
-- Gap: A price-comparing game exists; no money, and no swapping of parts.
+- Have: core/src/commonMain/kotlin/app/guftagu/Market.kt#class MarketTable, core/src/commonMain/kotlin/app/guftagu/Market.kt#class MarketRun, core/src/texts/market.txt, core/src/commonTest/kotlin/app/guftagu/MarketTest.kt, ui/src/commonMain/kotlin/app/guftagu/MarketScreen.kt, web/test/market.test.mjs
 - Source: Phase 1 guide, meetings 8, 15 and 31
 
 ### P1-25 · Can, must, want, because, if

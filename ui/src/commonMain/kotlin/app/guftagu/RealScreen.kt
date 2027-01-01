@@ -189,7 +189,7 @@ private const val SAYING = "A proverb for the moment"
                         Text(env.gist(item.prompt), style = MaterialTheme.typography.titleSmall)
                         picks.forEach { opt ->
                             val label = env.gist(opt)
-                            Choice(chosen, label, env.gist(item.rightOption)) { chosen = label }
+                            Choice(chosen, label, env.gist(item.rightOption)) { chosen = label; s.snag(Snags.form(id, idx), opt == item.rightOption) }
                         }
                         if (chosen != null) Scripts(item.spoken, s.settings, big = false)
                     }
