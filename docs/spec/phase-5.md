@@ -98,11 +98,11 @@ Twenty to thirty minutes in every session: argue for a view, explain one's work,
 ### P5-10 · Reading a lot, alone
 - Must: things worth reading for adults in both scripts, graded, at least 50 of them.
 - Must: any word can be looked up with a tap and kept.
-- Status: partial
+- Check: things_to_read >= 50
+- Status: built
 - Owner: content
 - Needs: P3-17
-- Have: core/src/commonMain/kotlin/app/guftagu/Dictionary.kt, app/src/main/assets/languages/ur/readings.txt
-- Gap: The dictionary works on any text; almost nothing for adults to read.
+- Have: core/src/texts/reads.txt, core/src/commonMain/kotlin/app/guftagu/Reads.kt#enum class ReadStep, core/src/commonTest/kotlin/app/guftagu/ReadsTest.kt#eachStepAsksMore, core/src/jvmTest/kotlin/app/guftagu/DictionaryTest.kt#everyWordToReadIsInIt, ui/src/commonMain/kotlin/app/guftagu/ReadsScreen.kt#fun ReadScreen, ui/src/jvmTest/kotlin/app/guftagu/ReadsScreensTest.kt#aWordIsLookedUpWithATapAndKeptInEitherScript, web/src/more.js#async function reads, docs/graded-reading.md
 - Audit: cultural_talk_and_reading_5
 - Source: Phase 5 guide, reading
 

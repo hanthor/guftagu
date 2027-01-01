@@ -88,6 +88,15 @@ class WebMore internal constructor(private val store: Store, private val content
     /** Where a recording was made, if it shows that. [mark] is what came with its text, which saves fetching all of ways.txt for one word. */
     fun settingOf(id: String, mark: String?): dynamic = clips[id]?.let { c -> Ways.of(c) { mark?.let(Ways::setting) } }?.let { json("id" to it.id, "label" to tr(it.label)) }
 
+    // ---- Things for adults to read alone.
+    private fun row(r: Read): dynamic = json("id" to r.id, "title" to gist(r.title), "done" to done(r.key), "facts" to listOfNotNull(tr(r.kind.label), tr("Words: %d", r.words), when (r.side) { "hi" -> tr("In formal Hindi"); "ur" -> tr("In literary Urdu"); else -> null }).joinToString(" · "))
+    fun reads(): Array<Any?> = ReadStep.entries.data { s -> json("label" to tr(s.label), "sub" to tr(s.sub), "reads" to Reads.of(s).data { row(it) }) }
+    fun nextRead(): dynamic = Reads.next(store.finished.keys)?.let { row(it) }
+    fun read(id: String): dynamic = Reads.find(id)?.let { r -> val d = row(r); d.key = r.key; d.line = r.title.data(); d.lines = r.lines.data { it.data() }; d.from = r.from?.let { gist(it) }; d }
+    /** Once it's read: what was kept from it, and what to read next. */
+    fun readOver(id: String): dynamic = Reads.find(id)?.let { r -> json("kept" to r.kept(store.kept.values).data { k -> json("word" to k.word.data(), "line" to k.line.data(), "meaning" to k.meaning) },
+        "choices" to Reads.choices(r, store.finished.keys).data { (label, to) -> val d = row(to); d.label = tr(label); d }) }
+
     // ---- Films and serials outside the app, scene by scene with a helper.
     private fun facts(f: Film) = listOfNotNull(f.year.toString(), tr(f.kind.label), f.length?.let { (text, n) -> tr(text, n) }).joinToString(" · ")
     fun filmSteps(): Array<Any?> = FilmStep.entries.data { json("title" to tr(it.label), "sub" to tr(it.sub)) }

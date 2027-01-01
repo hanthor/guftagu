@@ -131,11 +131,12 @@ object Road {
         RoadItem("P3-05", "Conversations", "You take one side", "talks", "part:talks", "/talks", 4, speaks = true) { of("talk:") },
         RoadItem("P3-06", "Places and things we both know", "Your street, the market, a lock and key: talked through by someone who knows them", "lamp", Familiar.PAGE, "/known", 3, helper = true) { listOf("place", "way", "thing").sumOf { of("interview:${it}_") } },
         RoadItem("P3-07", "Ten real lines", "Hear one form in lines people really said, then tell something with it", "language", "forms", "/forms", 4) { of("form:") },
+        RoadItem("P3-08", "Make up a story by turns", "A sentence each, until it has an ending", "tale", "${Tales.PAGE}:${TaleKind.TURNS.wire}", "/tales?kind=turns", 2, helper = true, speaks = true) { store.tales.values.count { t -> t.kind == TaleKind.TURNS && t.part.told } },
         RoadItem("P3-09", "Lists to draw on", "Events, days, places, things and situations for the two of you", "friends", Lists.PAGE, "/lists", 1, helper = true) { store.ideas.size },
         RoadItem("P3-10", "Stories", "To hear and to read", "stories", "part:stories", "/stories", 4) { of("story", (content.stories + content.longer).map { it.id }) },
         RoadItem("P3-12", "Meet new people", "A few ideas at a time, for where you live", "welcome", Meeting.PAGE, "/meeting", 0),
         RoadItem("P3-13", "Things to talk about", "A question, and your own answer", "speaking", "things", "/topics", 3, speaks = true) { of("topic:") },
-        RoadItem("P3-16", "Tell it to your guide", "Your stories, your weekend, a long story in parts", "stories", Tales.PAGE, "/tales", 2, helper = true, speaks = true) { store.tales.values.count { t -> !t.kind.stretch && t.parts.any { it.told } } },
+        RoadItem("P3-16", "Tell it to your guide", "Your stories, your weekend, a long story in parts", "stories", Tales.PAGE, "/tales", 2, helper = true, speaks = true) { store.tales.values.count { t -> !t.kind.stretch && t.kind != TaleKind.TURNS && t.parts.any { it.told } } },
         RoadItem("P3-17", "Learn to read", "A few letters at a time", "poetry", "part:reading", "/reading", 5, free = true) { Script.entries.sumOf { of("${it.id}:") } },
 
         // ---- Level 4
@@ -161,6 +162,7 @@ object Road {
         RoadItem("P5-07", "A proverb for the moment", "Six moments, and what people say in them", "poetry", "sayings", "/sayings", 4) { of("say:") },
         RoadItem("P5-08", "Talks that stretch you", "Argue for a view, explain your work, give a short talk", "opinion", Tales.STRETCH_PAGE, "/stretch", 3, helper = true, speaks = true) { store.tales.values.count { t -> t.kind.stretch && t.parts.any { it.told } } },
         RoadItem("P5-09", "One thing, four ways", "Say it to a child, a friend, an elder and an official", "people", Ways.PAGE, "/ways", 6) { of("${Ways.ONE}:") },
+        RoadItem("P5-10", "Something to read", "Letters, stories, news and jokes, from easy to hard", "newspaper", Reads.PAGE, "/reads", 5) { of("${Reads.PAGE}:") },
         RoadItem("P5-11", "Join a group", "Find people who do what you like, and become one of them", "people", Groups.PAGE, "/groups", 0),
 
         // ---- Level 6
@@ -175,7 +177,7 @@ object Road {
         "P2-04" to "opens each session with a guide",
         "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
         "P4-07" to "the films of P3-04",
-        "P5-02" to "how each recording is worked through", "P5-10" to "the dictionary so far",
+        "P5-02" to "how each recording is worked through",
         "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far",
     )
 
