@@ -32,7 +32,7 @@ import androidx.compose.ui.Modifier
         return
     }
     key(current) {
-        Check(env, current - 1, "Check by ear", progress = session.done / PlacementSession.MOST.toFloat(), most = PlacementCheck.ROUNDS, skip = {
+        Check(env, current - 1, "Check by ear", progress = session.far, most = PlacementCheck.ROUNDS, skip = {
             TextButton({ s.update { it.copy(placed = true) }; env.clips.stop(); done() }, Modifier.fillMaxWidth()) { Text(tr("Skip — start here")) }
         }) { level = session.record(it.passed) }
     }

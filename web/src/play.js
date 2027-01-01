@@ -1,6 +1,7 @@
 // Listening without stopping: what has been worked through, or new recordings one after another. And the short checks that say which level suits.
 // The rules are the app's (WebPlay in the core). What someone tells back here is only ever in the page's memory.
 import { h } from './dom.js'
+import returning from './comeback.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js) and those of the talking pages (own.js). */
 export default function pages(kit) {
@@ -184,5 +185,5 @@ export default function pages(kit) {
     }
     q.asks ? ask(0, '') : said()
   }
-  return { growing, shelf, listen, check, placement, refresh: () => review(1), race: () => review(2), path }
+  return { growing, shelf, listen, check, placement, refresh: () => review(1), race: () => review(2), path, ...returning(kit, { ask, known }) }
 }

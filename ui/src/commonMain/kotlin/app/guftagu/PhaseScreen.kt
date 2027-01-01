@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.dp
     }
 
     OutlinedButton({ open("placement") }, Modifier.fillMaxWidth()) { Text(tr("Check by ear")) }
+    Entry(Comeback.TITLE, null, tr(Comeback.SUB), false, Pic(env, "welcome")) { open(Comeback.PAGE) }
 
     Phase.entries.forEach { p ->
         val here = p == current

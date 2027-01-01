@@ -124,7 +124,7 @@ dialog .foot:has(.notes:not(:empty)) { flex-wrap: wrap; } dialog .notes:not(:emp
 :focus-visible { outline: 3px solid var(--second); outline-offset: 2px; }
 @media (hover: hover) { .card:hover, .pick:hover, .say:hover, .choice:enabled:hover { border-color: var(--second); } }
 @media (prefers-reduced-motion: no-preference) { .say { transition: background .15s; } }
-@media (forced-colors: active) { .say.now, .chip[aria-pressed=true] { outline: 3px solid Highlight; } .w.said { outline: 2px solid Highlight; } }
+@media (forced-colors: active) { .say.now, .chip[aria-pressed=true], .pick[aria-pressed=true] { outline: 3px solid Highlight; } .w.said { outline: 2px solid Highlight; } }
 .leaf { display: block; width: min(100%, 26rem); aspect-ratio: 1; object-fit: cover; border-radius: 18px; background: var(--track); align-self: center; }
 .leaf.wide { aspect-ratio: 3/2; } .leaf.photo { aspect-ratio: 4/3; object-fit: contain; } .leaf.full { aspect-ratio: 4/3; } [data-note] :is(canvas, img) { max-width: 26rem; }
 .whiches { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: min(100%, 30rem); align-self: center; }
@@ -152,7 +152,7 @@ audio { width: 100%; }
 .dot { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-weight: 700; font-size: 1rem; box-shadow: 0 0 0 2px var(--card); } :is(.marked, .which) .dot { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
 .look .strip { display: flex; gap: .5rem; overflow-x: auto; } .strip .which { flex: 1; min-width: 3.5rem; } .twos { display: grid; gap: .875rem; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); } .strip .which[aria-current] { border-color: var(--second); } .strip .which:disabled { opacity: .5; }
 .gist { font-weight: 400; opacity: .85; font-size: .9375rem; }
-.pick:disabled { opacity: .55; cursor: default; } .pick[aria-current] { border: 2px solid var(--second); } .fit { color: var(--second); font-size: .9375rem; } .row > input[type=text] { flex: 1; min-width: 8rem; width: auto; } .cue { border-radius: 12px; padding: .125rem .75rem; } .cue > b { min-width: 1.5rem; color: var(--quiet); } .cue.now { background: var(--second-soft); color: var(--on-second-soft); } .pieces { display: flex; flex-direction: column; gap: .5rem; }
+.pick:disabled { opacity: .55; cursor: default; } .pick[aria-current], .pick[aria-pressed=true] { border: 2px solid var(--second); } .fit { color: var(--second); font-size: .9375rem; } .row > input[type=text] { flex: 1; min-width: 8rem; width: auto; } .cue { border-radius: 12px; padding: .125rem .75rem; } .cue > b { min-width: 1.5rem; color: var(--quiet); } .cue.now { background: var(--second-soft); color: var(--on-second-soft); } .pieces { display: flex; flex-direction: column; gap: .5rem; }
 .replies > .row { flex-wrap: nowrap; } pre { margin: 0; white-space: pre-wrap; font: inherit; } .panel.soft .tonal { align-self: flex-start; }
 .sketch-canvas { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; border: 2px solid var(--edge); background: var(--card); touch-action: none; display: block; }
 .scene-stage { display: flex; flex-direction: column; gap: .5rem; align-items: center; }
