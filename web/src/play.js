@@ -149,16 +149,40 @@ export default function pages(kit) {
     next()
   }
   /** The activities of one level in order, with what is done. Every level is open at any time, and the check at the end is an offer. */
+  const step = s => h('li', {}, h('a', { class: 'card pic' + (s.next ? ' next' : ''), href: s.to }, picture(s.pic), h('span', {}, s.next && h('span', { class: 'quiet' }, tr('Next')), h('b', {}, s.title), h('span', { class: 'quiet' }, s.sub), s.notes && h('span', { class: 'quiet' }, s.notes)), s.done && h('span', { class: 'tick-done', role: 'img', 'aria-label': tr('Done') }, '✓')))
   async function path() {
     if (!kit.web().settings().welcomed) return go('/')
     const at = location.href, n = Math.min(6, Math.max(1, Math.trunc(+new URLSearchParams(location.search).get('level')) || play().offer().level)), title = tr('Level %d: %s', n, play().level(n).title), back = '/you'
     if (play().pathFiles(n).length) { page({ title, back }, quiet('One moment…')); await Promise.allSettled(play().pathFiles(n).map(x => kit.load[x]())); if (at !== location.href) return }
-    const p = play().path(n), step = s => h('li', {}, h('a', { class: 'card pic' + (s.next ? ' next' : ''), href: s.to }, picture(s.pic), h('span', {}, s.next && h('span', { class: 'quiet' }, tr('Next')), h('b', {}, s.title), h('span', { class: 'quiet' }, s.sub), s.notes && h('span', { class: 'quiet' }, s.notes)), s.done && h('span', { class: 'tick-done', role: 'img', 'aria-label': tr('Done') }, '✓')))
+    const p = play().path(n)
     page({ title, back }, h('p', { class: 'quiet' }, p.canDo),
       p.finished && soft(h('h2', {}, tr("You've done what's here to do alone.")), p.offer && [h('p', {}, tr('Move on when you like, or stay. Everything here stays open.')), h('div', { class: 'row' }, link(tr('Take the short check'), '/check', 'tonal'), button(tr('Stay here a bit longer'), () => { play().snooze(n + 1); path() }))]),
       quiet("A tick means you've done enough of something to go on. There's more of each, and any order is fine."),
       h('ol', { class: 'list path' }, p.steps.map(step)), p.alone && h('a', { class: 'card', href: '/alone' }, h('b', {}, tr('Learning on your own')), h('span', { class: 'quiet' }, tr('What takes the place of a guide at your level'))),
+      h('a', { class: 'card', href: '/rate' }, h('b', {}, tr('Vote on the activities')), h('span', { class: 'quiet' }, tr('Which should we keep, improve or drop? A tap each is enough.'))),
       h('h2', {}, tr('Other levels')), h('div', { class: 'row' }, [1, 2, 3, 4, 5, 6].filter(x => x !== n).map(x => link(tr('Level %d', x), `/path?level=${x}`, 'edge'))))
   }
-  return { shelf, listen, check, placement, refresh: () => review(1), race: () => review(2), path }
+
+  /** "Am I still growing?": what they follow, from the hardest down, and whether they hear plenty. Then what would help, or that nothing more is needed. */
+  async function growing() {
+    if (!kit.web().settings().welcomed) return go('/')
+    const top = { title: tr('Am I still growing?'), back: '/practise/speaking' }, q = play().growing(), last = q.follows.length
+    const ask = (at, follows) => {
+      const next = (to, follows) => { ask(to, follows); document.querySelector('main h2')?.focus() }, hears = yes => { play().grow(follows, yes); said() }
+      page({ ...top, bottom: [button(tr(at < last ? 'Not yet' : 'No'), () => at < last ? next(at + 1, '') : hears(false), 'edge'), button(tr('Yes'), () => at < last ? next(last, q.follows[at].id) : hears(true), 'main')] },
+        at === 0 && quiet("Think of the last few weeks. There's no score, and your level stays as it is."), h('h2', { tabindex: -1 }, at < last ? q.follows[at].ask : q.hears))
+    }
+    async function said() {
+      const g = play().grown(), mine = location.href; if (g.from) { page(top, quiet('One moment…')); await Promise.allSettled(play().pathFiles(g.from).map(x => kit.load[x]())); if (mine !== location.href) return }
+      const w = play().growHelp(), steps = all => h('ul', { class: 'list path' }, all.map(step))
+      page({ ...top, bottom: link(tr('Finish'), '/', 'main') },
+        g.growing && [h('h2', {}, tr("Yes, you're still growing.")), h('p', {}, tr("You follow most of what you hear, and you hear plenty. That's all it takes: go on living in the language."))],
+        g.from > 0 && [h('h2', {}, tr('What would help you follow more')), h('p', {}, tr("These come from “%s”. Take what you like, even if you've done it before, and give it a few hours each week.", g.name)), steps(w.help), link(tr('See everything there'), `/path?level=${g.from}`, 'plain')],
+        !g.hears && [h('h2', {}, tr('Where you could hear more')), h('p', {}, tr(g.from ? 'What you practise stays when you hear it all week, from people around you.' : 'You follow what you hear. Now it takes more of it, from people around you.')), steps(w.more)],
+        g.minutes && h('a', { class: 'card', href: '/minutes' }, h('b', {}, tr('A minute of you, over the months')), h('span', { class: 'quiet' }, tr("The same question each time, to hear how far you've come"))),
+        quiet('Ask yourself again in three months.'), button(tr('Answer again'), () => ask(0, ''), 'plain'))
+    }
+    q.asks ? ask(0, '') : said()
+  }
+  return { growing, shelf, listen, check, placement, refresh: () => review(1), race: () => review(2), path }
 }

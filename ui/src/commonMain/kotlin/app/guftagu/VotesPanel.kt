@@ -32,7 +32,7 @@ private val SENT = listOf("The recording's number, and what you said about it: h
         }
         val aside = env.store.crowd.hidden.let { h -> if (h.isEmpty()) 0 else (env.content.clips + env.packs.clips).count { it.id in h && it.id !in env.store.hidden } }
         if (aside > 0) Quiet(if (aside == 1) "One recording is set aside, because listeners found something wrong with it." else tr("%d recordings are set aside, because listeners found something wrong with them.", aside))
-        if (votes.sent) TextButton({ if (sure) { sure = false; gone = true; post.forget() } else sure = true }) { Text(tr(if (sure) "Tap again to delete and stop" else "Delete what I sent")) }
+        if (votes.sent || votes.ratings.given.isNotEmpty()) TextButton({ if (sure) { sure = false; gone = true; post.forget() } else sure = true }) { Text(tr(if (sure) "Tap again to delete and stop" else "Delete what I sent")) }
         if (votes.erasing) Quiet("What you sent will be deleted as soon as the phone can reach the service.") else if (gone && !votes.on) Quiet("What you sent has been deleted.")
     }
     if (asking) AskVotes(yes = { asking = false; gone = false; post.yes() }, no = { asking = false })

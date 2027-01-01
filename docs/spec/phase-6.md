@@ -8,10 +8,9 @@ There are no set hours. The phase guide's worry is people who stopped too soon, 
 - Must: a check every three months: do I follow most of what I hear, and do I hear enough of it?
 - Must: when the answer is no, it says which earlier phase's activities would help.
 - Must: no level, no score.
-- Status: partial
+- Status: built
 - Owner: code
-- Have: core/src/commonMain/kotlin/app/guftagu/Sprints.kt, ui/src/commonMain/kotlin/app/guftagu/SprintScreen.kt
-- Gap: The check-in exists; it doesn't lead back to earlier activities.
+- Have: core/src/commonMain/kotlin/app/guftagu/Growing.kt#object Growing, core/src/commonTest/kotlin/app/guftagu/GrowingTest.kt, ui/src/commonMain/kotlin/app/guftagu/GrowingScreen.kt, web/src/play.js#async function growing, web/test/growing.test.mjs
 - Audit: phase6_sprints_media_lifestyle
 - Source: Phase 6 guide, two kinds of Phase 6
 

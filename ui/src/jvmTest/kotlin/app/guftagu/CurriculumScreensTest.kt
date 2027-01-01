@@ -128,7 +128,7 @@ class CurriculumScreensTest {
     @Test fun `the end of a level offers the check and forces nothing`() = runComposeUiTest {
         store.update { Settings().withSpectrum(2).withPhase(6).copy(welcomed = true) }
         // The last level has no check, and the fifth has one only for whoever is in it.
-        (content.shows.map { "show:${it.id}" } + content.clips.map { "clip:${it.id}" } + (0..5).map { "say:$it" } + "sprint:work").forEach(store::finish)
+        (content.shows.map { "show:${it.id}" } + content.clips.map { "clip:${it.id}" } + (0..5).map { "say:$it" } + "sprint:work" + Growing.PAGE).forEach(store::finish)
         show(); tap("Where you are"); tap("See the activities"); assertTrue(has("You've done what's here to do alone.")); assertFalse(has("Take the short check"))
         store.update { it.withPhase(1) }; TradeKind.entries.forEach { store.finish("${Market.KEY}:${it.id}") }; content.run { pointing.map { it.key } + routines.map { it.key } + boards.map { it.key } + maps.map { it.key } + structuredInput.map { "si:${it.id}" } + watch.map { "watch:${it.video}" } + books.map { "book:${it.id}" } + phonemes.map { "phonemes:${it.id}" } + strips.map { "strip:${it.id}" } + When.SETS.map { it.key } }.forEach(store::finish)
         // What counts by days is kept under the name of its page, so a new activity of that kind is in here by itself.

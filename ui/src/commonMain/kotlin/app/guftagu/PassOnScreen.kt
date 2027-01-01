@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 
-private fun Env.tellable() = PassOn.all(store, privateLibrary.stories, passed)
+private fun Env.tellable() = PassOn.all(store, sights.stories().let { used -> privateLibrary.stories.filter { it.id !in used } }, passed)
 /** What it is called. Somebody else's that may be told has the name without names, and a recording's own title is only seen until then. */
 @Composable private fun called(env: Env, t: Tellable): String = if (t.theirs && t.open) t.going.name else t.tale?.let { titled(env, it) } ?: t.story!!.toClip().title
 @Composable private fun far(env: Env, t: Tellable): String = if (t.private) tr("Private") else if (t.undecided) tr("May you pass this on?") else if (t.people == 0) tr("Not told yet")

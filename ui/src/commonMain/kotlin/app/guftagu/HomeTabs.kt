@@ -401,6 +401,7 @@ private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAK
                 }
             }
         }
+        if (Growing.waiting(s)) GrowingEntry(env, open)
         val left = list.filter { !it.done }
         if (left.isNotEmpty()) Primary(if (left.size == list.size) "Start today's practice" else tr("Carry on: %d left", left.size), Icons.Filled.PlayArrow) { open("day\n${left[0].route}") }
         else { Text(tr("That's today's practice."), style = MaterialTheme.typography.titleLarge); OneMore(env) }
@@ -445,6 +446,8 @@ private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAK
         }
         MeetingCard(env, open)
         PassOnCard(env, open)
+        NoticingCard(env, open)
+        RateCard(env)
         if (set.alone) AloneEntry(env, open)
         // Early on, somebody beside you helps more than anything the app can do alone.
         else if (set.effectivePhase in 1..2 && list.none { it.item.kind == Act.TOGETHER }) Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), s.finished[TOGETHER] == s.day()) { open(TOGETHER) }
@@ -718,6 +721,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                     else if (feedbackSent) Quiet("Thanks — your feedback was sent.")
                 }
             }
+            if (env.course) RateEntry(env, route)
             VotesPanel(env)
             Panel {
                 Text(tr("Privacy"), style = MaterialTheme.typography.titleMedium)
@@ -779,7 +783,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                 pending = null
             }) { Text(tr("Merge")) }
             TextButton({
-                message = runCatching { s.restore(json) }.fold({ env.phone.remind(); env.voiceNote.tidy(s.recordings()); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
+                message = runCatching { s.restore(json) }.fold({ env.phone.remind(); env.voiceNote.tidy(s.recordings() + env.sights.sounds()); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
                 pending = null
             }) { Text(tr("Replace")) }
         }, dismissButton = { TextButton({ pending = null }) { Text(tr("Keep current")) } }, title = { Text(tr("Replace progress?")) },

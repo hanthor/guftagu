@@ -22,6 +22,8 @@ import lookingBack from './lookback.js'
 import * as photo from './photos.js'
 import passing from './passon.js'
 import penning from './writing.js'
+import belonging from './lifelists.js'
+import looking from './noticing.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js). */
 export default function pages(kit) {
@@ -214,6 +216,9 @@ export default function pages(kit) {
   /** The way from the recording [id] to talking about it with a second recording on, and the talks there are. Call hold() first. */
   const talkAbout = id => { const all = own().talks(id); return [link(tr('Talk about it, and record the talk'), `/discuss?n=${id}`, 'edge', 'mic'), all.length > 0 && list(all.map(t => entry(`/discussed?n=${t.id}`, t.title, t.sub)))] }
 
+  /** Under the player [p] of a recording: begins a list from what was just said in it. */
+  const listHere = (id, p) => { const b = button(tr('Start a list from this'), () => go(`/lifelists?from=${encodeURIComponent(own().lifeHere(id, p.at()))}`), 'edge'), look = () => { b.disabled = p.at() <= 0 }; p.watch(look); look(); return b }
+
   const { askmore, moreEntry, hearing, marks, recorder, send, spots } = asks(kit, { talkAbout, own, at, play, entry, list, surely, written, hold, pass, talking, says, FAILED, NOTHING, FULL })
 
   /** One story from somebody's life, from the first question to telling it back to them. Whatever is done on it is kept at once, so that it can be left at any step. */
@@ -234,7 +239,8 @@ export default function pages(kit) {
       const getting = (have, elsewhere) => recorder({ signal, rows, have, elsewhere, far: s.far, teller: s.story?.speaker, now: next, problem, began: () => { main.disabled = true; later.classList.add('hide') },
         keep: async r => { rows = await hold(); own().recorded(id, r); if (!signal.aborted) to(draw) }, outside: () => { own().elsewhere(id); to(draw) } })
       const heard = tap => s.recordings.map(r => { const count = h('p', { class: 'quiet', role: 'status' }), show = () => { const n = own().askedHere(r.id).count; count.textContent = n ? tr('On your list from this recording: %d', n) : '' }; if (tap) show()
-        return h('div', { class: 'panel' }, h('h3', { dir: 'auto' }, r.title), play(rows.get(r.id).blob, signal, { seconds: r.seconds, mark: tap && { label: tr('Ask more about this'), act: x => { own().askHere(r.id, x); show() } } }), count) })
+        const p = play(rows.get(r.id).blob, signal, { seconds: r.seconds, mark: tap && { label: tr('Ask more about this'), act: x => { own().askHere(r.id, x); show() } } })
+        return h('div', { class: 'panel' }, h('h3', { dir: 'auto' }, r.title), p, count, tap && listHere(r.id, p)) })
       const question = () => s.line && h('div', { class: 'panel soft' }, scripts(s.line, { big: true }), speak(s.line))
       const steps = {
         RECORD: () => [h('p', {}, tr('One question, and then the story is theirs. Whatever they choose to tell is right.')),
@@ -365,5 +371,5 @@ export default function pages(kit) {
   }
 
   const sitting = helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, talkAbout, pass, FAILED, NOTHING, FULL })
-  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...penning(kit, { at, list, typed, surely, pass }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...newcomers(kit, { at, play: () => kit.web().play, entry, list, pass }), ...following(kit, { at, entry, list, typed, surely, own, PRIVATE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...guideStories(kit, { own, at, play, entry, list, surely, says }), ...plotting(kit, { at, entry, list }), ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
+  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...penning(kit, { at, list, typed, surely, pass }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...newcomers(kit, { at, play: () => kit.web().play, entry, list, pass }), ...following(kit, { at, entry, list, typed, surely, own, PRIVATE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, listHere, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...belonging(kit, { own, at, play, entry, list, surely, hold, says }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...looking(kit, { own, at, play, entry, list, surely, written, hold, talking, ...sitting.bits, FAILED, NOTHING, FULL }), ...guideStories(kit, { own, at, play, entry, list, surely, says }), ...plotting(kit, { at, entry, list }), ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
 }

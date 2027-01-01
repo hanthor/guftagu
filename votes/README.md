@@ -10,6 +10,7 @@ A small Cloudflare Worker and one D1 database. Anonymous recording answers are o
 |---|---|
 | For each vote | Recording, how hard, how they sounded, what was wrong, first answers right and asked, finished or not, plays (up to 9), level from 1 to 4, day, and in how many days they want to hear it again if they said |
 | For each feedback note | Content kind and public ID (never `private_*`), up to 4 quick tags, optional free-form text (up to 1,000 characters), phase (1–6), spectrum stop (0–4), app language (`en`/`hi`/`ur`), surface (`android`/`ios`/`web`), hashed random number, and day |
+| For each vote on an activity | The activity's name, keep, improve or drop, reasons from a fixed list, how often it had been done (up to 9), hashed random number, and day |
 | For each phone | A hash of its random number, the day it first voted, its last day, and that day's count |
 | Never | Internet addresses, times, names, accounts, phone models |
 
@@ -120,6 +121,19 @@ npx wrangler d1 execute guftagu-votes --remote --json \
   > ~/guftagu-export/feedback.json
 python3 ../tools/library/feedback_export.py ~/guftagu-export/feedback.json --markdown
 ```
+
+## Votes on the activities
+
+`POST /activities` takes up to 50 at once, whether or not votes on recordings are on. A later vote replaces an earlier one, and an `id` alone takes it back. `vote` is `keep`, `improve` or `drop`. The ids are `RoadItem.id` in `Road.kt`, and the reasons are in `Ratings.kt`.
+
+```json
+{ "phone": "<32 lowercase hex digits>", "activities": [{ "id": "P1-10:yesno", "vote": "improve", "why": ["too_long"], "done": 3 }] }
+```
+
+- `GET /activities` is public: counts for each activity from the first vote on, and `advice` once five people who first took part before today have voted. It says `drop` or `improve` when more than half of them want that (a wish to drop also counts as one to change). Totals are worked out at most every ten minutes.
+- **To see them:** https://guftagu.org/rated, or the GitHub issue "Activities to improve or drop, by vote", which `tools/library/activity_votes.py` updates once a day. It needs no secret.
+- **To drop an activity,** take its `RoadItem` out of `Road.kt` and name its entry in `ASIDE` with the reason. Votes on it are kept but no longer shown. Nothing is dropped by itself.
+- Limits: 300 votes a day from one phone and 3,000 in all. Made-up phones can still sway a total, as below, so look at the reasons before acting on a sudden change.
 
 ## Can someone cheat?
 
