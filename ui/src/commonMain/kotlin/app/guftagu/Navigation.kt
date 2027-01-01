@@ -192,6 +192,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     Retellings.TELL -> Retellings.prompt(arg).let { p -> TellScreen(env, remember { Retellings.last(env.store.told.values, arg) }, go, p) }
                     GuideStories.PAGE -> if (arg.isEmpty()) GuideStoriesScreen(env, go) else GuideStoryScreen(env, arg, go)
                     GuideStories.TELL -> TellScreen(env, remember { GuideStories.last(env.store.told.values, arg) }, go, GuideStories.prompt(arg))
+                    ToFriend.PAGE -> arg.split(':').let { a -> if (arg.isEmpty()) ToFriendScreen(env, go) else if (a.size == 1) BothScreen(env, a[0], go) else ToFriendRecord(env, a[0], a[1] == ToFriend.AWAY) }
                     "sketch" -> SketchScreen(env, arg, go)
                     "roles" -> RolePlaysScreen(env, go)
                     Bingo.KEY -> BingoScreen(env)
@@ -224,11 +225,14 @@ import androidx.compose.ui.unit.LayoutDirection
                     Week.PAGE -> WeekPart.entries.find { it.wire == arg }?.let { WeekPartScreen(env, it, go) } ?: WeekScreen(env, go)
                     Week.ROOM -> RoomScreen(env, go)
                     Week.ONE -> env.week.changes.find { it.id == arg.toIntOrNull() }?.let { WeekChangeScreen(env, it) } ?: WeekScreen(env, go)
+                    Writing.PAGE -> if (arg.isEmpty()) WritingScreen(env, go) else WriteScreen(env, arg.toIntOrNull()?.takeIf { env.journal.of(it) != null }, go)
+                    Writing.ONE -> arg.substringBefore(':').toIntOrNull()?.takeIf { env.journal.of(it) != null }?.let { if (arg.endsWith(":${Writing.READ}")) ReadPennedScreen(env, it) else PennedScreen(env, it, go) } ?: WritingScreen(env, go)
                     Groups.PAGE -> Groups.kind(arg)?.let { FindGroupScreen(env, it, go) } ?: GroupsScreen(env, go)
                     Groups.ONE -> env.groups.all.find { it.id == arg.toIntOrNull() }?.let { GroupScreen(env, it.id, go) } ?: GroupsScreen(env, go)
                     LifeLists.PAGE -> LifeListsScreen(env, arg, go)
                     LifeLists.ONE -> arg.toLongOrNull()?.takeIf { it in env.store.lifeLists }?.let { LifeListScreen(env, it, go) } ?: LifeListsScreen(env, "", go)
                     Lists.PAGE -> ListKind.entries.find { it.wire == arg }?.let { ListScreen(env, it, go) } ?: ListsScreen(env, go)
+                    News.PAGE -> env.store.news[arg]?.let { key(arg) { NewsStoryScreen(env, it, go) } } ?: NewsScreen(env, go)
                     Events.STEP -> Lists.guide(arg.substringBefore(':'), env.store, env.content)?.let { g -> arg.substringAfter(':', "").toIntOrNull()?.let { EventStepScreen(env, g, EventStep.entries[it], go) } ?: EventScreen(env, g, go) } ?: ListsScreen(env, go)
                     "sprints" -> SprintScreen(env, go)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })

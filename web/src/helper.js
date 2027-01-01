@@ -4,7 +4,9 @@ import { h, icon } from './dom.js'
 import * as tape from './tape.js'
 import pictures from './pictures.js'
 import swaps from './swaps.js'
+import toFriend from './friend.js'
 import remembering from './remember.js'
+import chatted from './afterchat.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js) and those for recording and playing (own.js). */
 export default function pages(kit, bits) {
@@ -23,12 +25,12 @@ export default function pages(kit, bits) {
     const text = h('input', { type: 'text', dir: 'auto', maxlength: most, 'aria-label': label, placeholder: label })
     return h('form', { class: 'row adding', onsubmit: e => { e.preventDefault(); const t = text.value.trim(); if (!t) return; text.value = ''; add(t) } }, text, h('button', { class: 'tonal' }, tr('Add')))
   }
-  const loadGuides = () => Promise.all([kit.load.interviews(), kit.load.roles(), kit.load.shared()])
+  const loadGuides = () => Promise.all([kit.load.interviews(), kit.load.roles(), kit.load.shared(), kit.load.knownPlots()])
   const { bits: shared, ...days } = remembering(kit, { ...bits, loadGuides, oneOf, adding })
   const cue = (n, text, off) => h('div', { class: 'row cue' }, h('b', {}, String(n)), h('p', { class: 'grow', dir: 'auto' }, text), off && button(tr('Remove'), off))
 
-  /** A helper tells something from beginning to end. [ask] is what to say to them, [how] what to know before it, [cues] are the steps they go through, if any, and [more] is what stays in sight all along. With [photos] of it, they go from one to the next instead, and the recording knows when. [keep] gets the id of what was recorded, or "" if they'd rather not be. */
-  function recording({ title, back, called, ask, how, cues = [], more = '', photos = [], apart, keep }) {
+  /** A helper tells something from beginning to end. [ask] is what to say to them, [how] what to know before it, [cues] are the steps they go through, if any, and [more] is what stays in sight all along. [mark] is anything else to keep with it. With [photos] of it, they go from one to the next instead, and the recording knows when. [keep] gets the id of what was recorded, or "" if they'd rather not be. */
+  function recording({ title, back, called, ask, how, cues = [], more = '', photos = [], apart, mark = {}, keep }) {
     const signal = kit.signal(), [time] = timed(), count = h('p', { class: 'clock hide', role: 'timer' }, '0:00'), problem = trouble(), steps = h('div', { class: 'part' }), done = h('div', { class: 'part' }), about = h('div', { class: 'part' }, say(ask), h('p', { class: 'quiet' }, how))
     const face = h('div', { class: 'part' }), turns = () => (photos.length ? photos : cues).length - 1, who = h('input', { type: 'text', maxlength: 40, dir: 'auto' }), foot = h('div', { class: 'play' }); let rec = null, take = null, starts = [], busy = false; kit.leave(time)
     const draw = () => {
@@ -47,7 +49,7 @@ export default function pages(kit, bits) {
     }
     async function save() {
       const id = `private_${Date.now()}_${Math.random().toString(16).slice(2, 8)}`
-      try { await (await kit.studio()).saveStory({ id, title: called, speaker: who.value, script: kit.web().settings().hindiFirst ? 'hi' : 'ur', blob: take.blob, mimeType: take.blob.type, seconds: take.seconds, createdAt: Date.now(), apart, pieces: own().pieces(starts, take.seconds), photos: own().photosShown(photos, starts) }) } catch { return warn(problem, FULL) }
+      try { await (await kit.studio()).saveStory({ id, title: called, speaker: who.value, script: kit.web().settings().hindiFirst ? 'hi' : 'ur', blob: take.blob, mimeType: take.blob.type, seconds: take.seconds, createdAt: Date.now(), apart, pieces: own().pieces(starts, take.seconds), photos: own().photosShown(photos, starts), ...mark }) } catch { return warn(problem, FULL) }
       await hold(); keep(id)
     }
     page({ title, back, bottom: foot }, h('div', { class: 'look part' }, about, more, photos.length > 0 && face, steps), count, done, problem, quiet('The recording stays in this browser until you delete it.')); draw()
@@ -165,7 +167,7 @@ export default function pages(kit, bits) {
   async function event(id) {
     const mine = location.href, rows = await hold(); await shared.ready(own().photosOf(id)).catch(() => {}); if (mine !== location.href) return
     const e = own().event(id), day = e?.list === 'day'; if (!e) return lost()
-    const back = day ? '/remember' : id.startsWith('own-') || id.startsWith('play-') ? `/lists?kind=${e.list}` : e.known ? '/known' : '/events', [time, to] = timed(), over = step => { own().eventOver(id, step); to(() => event(id)) }; kit.leave(time)
+    const back = day ? '/remember' : /^(own|play|plot)-/.test(id) ? `/lists?kind=${e.list}` : e.known ? '/known' : '/events', [time, to] = timed(), over = step => { own().eventOver(id, step); to(() => event(id)) }; kit.leave(time)
     const open = step => step === 'TELL' ? go(`/tell?q=${encodeURIComponent(e.round)}`) : to(WAYS[step])
     /** The steps, in a box that is drawn again whenever one changes. */
     const cues = (box, draw, off = true) => box.replaceChildren(...own().event(id).cues.map((c, i) => cue(i + 1, c, off && (() => { own().uncue(id, i); draw() }))))
@@ -215,7 +217,8 @@ export default function pages(kit, bits) {
     page({ title: a.label, back: '/lists' }, quiet_(a.sub), adding(a.hint, a.most, t => { own().listAdd(kind, t, Date.now()); draw(); document.querySelector('.adding input')?.focus() }), a.events && link(tr('Choose from everyday events'), '/events', 'edge'), a.known && link(tr('Choose from places and things'), '/known', 'edge'), kind === 'day' && link(tr('Ideas, and how it goes'), '/remember', 'edge'),
       list(a.all.map(l => h('li', {}, h('div', { class: 'panel grow', 'data-idea': l.id }, h('a', { href: `/events?n=${l.id}`, dir: 'auto' }, h('b', {}, l.name)), marks(l),
         h('div', { class: 'row' }, l.id === a.next ? h('b', { class: 'grow' }, tr('This is next')) : h('span', { class: 'grow' }, !l.told && button(tr('Do this next'), () => { own().choose(l.id); draw() })), l.begun || l.told || own().photosOf(l.id).length ? surely(tr('Remove'), tr('What you put down about it goes too. A recording of it stays.') + (own().photosOf(l.id).length ? ' ' + tr('Its photos go from Guftagu. Your own copies stay where they are.') : ''), tr('Remove'), () => { shared.drop(own().unlist(l.id)); draw() }) : button(tr('Remove'), () => { own().unlist(l.id); draw() })))))),
-      a.plays.length > 0 && [h('h3', {}, tr('Tap one to put it on the list')), h('div', { class: 'row' }, a.plays.map(p => button(p.name, () => { own().listPlay(p.id, Date.now()); draw() }, 'chip')))], PRIVATE())
+      a.plots && quiet("Tap one that you've both seen or read, in any language. Your guide can watch it again beforehand."),
+      a.offers.map(o => [h('h3', {}, o.label), h('div', { class: 'row' }, o.all.map(p => button(p.name, () => { own().listOffer(kind, p.id, Date.now()); draw() }, 'chip')))]), a.plots && link(tr('Watch a film together'), '/cinema', 'edge'), PRIVATE())
   }
-  return { ...days, tales, stretch, events, known, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }), ...swaps(kit, { ...bits, say, recording, clearing, wording }) }
+  return { ...days, ...toFriend(kit, { ...bits, say, trouble, warn, recording, oneOf }), tales, stretch, events, known, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }), ...swaps(kit, { ...bits, say, recording, clearing, wording }), ...chatted(kit, { own, at, hold, loadGuides }) }
 }

@@ -126,7 +126,7 @@ object Road {
 
         // ---- Level 3
         RoadItem("P3-01", "Familiar stories", "Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening.", "tale", "part:stories", "/stories", 4) { of("story", content.bridge.map { it.id }) },
-        RoadItem("P3-02", "How a day goes", "Buying bread, catching a bus: told step by step by someone who does it", "bazaar", Events.PAGE, "/events", 3, helper = true) { told("event-", "event-place_", "event-way_", "event-thing_") },
+        RoadItem("P3-02", "How a day goes", "Buying bread, catching a bus: told step by step by someone who does it", "bazaar", Events.PAGE, "/events", 3, helper = true) { told("event-", "event-place_", "event-way_", "event-thing_", "event-plot-") },
         RoadItem("P3-03", "Remember when we…", "Do something together, and next time tell each other what happened", "friends", Shared.PAGE, "/remember", 2, helper = true) { store.ideas.values.count { it.kind == ListKind.DAYS && Events.key(it.id) in store.finished } },
         RoadItem("P3-04", "Wordless shorts to narrate", "Wordless CC-BY shorts to narrate live or retell smoothly", "world", "silents", "/silent", 3, speaks = true) { of("silent:") },
         RoadItem("P3-05", "Be me for a while", "Hear what you could say, then say it yourself", "speaking", Swaps.PAGE, "/swaps", 3, helper = true, speaks = true) { of("${Swaps.ONE}:") },
@@ -139,6 +139,9 @@ object Road {
         RoadItem("P3-10", "Stories", "To hear and to read", "stories", "part:stories", "/stories", 4) { of("story", (content.stories + content.longer).map { it.id }) },
         RoadItem("P3-12", "Meet new people", "A few ideas at a time, for where you live", "welcome", Meeting.PAGE, "/meeting", 0),
         RoadItem("P3-13", "Things to talk about", "A question, and your own answer", "speaking", "things", "/topics", 3, speaks = true) { of("topic:") },
+        RoadItem("P3-14", "Plots of films and books", "A film or a book you both know: your guide tells what happens in it.", "poetry", "${Lists.PAGE}:${ListKind.PLOTS.wire}", "/lists?kind=${ListKind.PLOTS.wire}", 2, helper = true) { store.ideas.values.count { it.kind == ListKind.PLOTS && Events.key(it.id) in store.finished } },
+        RoadItem("P3-14", "Follow a news story", "The same story for several days, until its words are yours", "radio", News.PAGE, "/news", 1, free = true) { of("${News.PAGE}:") },
+        RoadItem("P3-15", ToFriend.TITLE, ToFriend.SUB, "friends", ToFriend.PAGE, "/friend", 1, helper = true) { of("${ToFriend.PAGE}:") },
         RoadItem("P3-16", "Tell it to your guide", "Your stories, your weekend, a long story in parts", "stories", Tales.PAGE, "/tales", 2, helper = true, speaks = true) { store.tales.values.count { t -> !t.kind.stretch && t.kind != TaleKind.TURNS && t.parts.any { it.told } } },
         RoadItem("P3-17", "Learn to read", "A few letters at a time", "poetry", "part:reading", "/reading", 5, free = true) { Script.entries.sumOf { of("${it.id}:") } },
 
@@ -152,6 +155,7 @@ object Road {
         RoadItem("P4-08", "Tell me about your day", "Talk for a minute or two, listen back, and get help from any AI assistant if you like.", "speaking", "tell", "/tell", 4, speaks = true) { store.told.values.count { it.first == 0 } },
         RoadItem("P4-08", "Sentence by sentence", "Hear yourself with a guide, and how they'd say it", "voices", Sentences.PAGE, "/sentences", 1, helper = true, speaks = true) { store.told.values.count { it.said.isNotEmpty() } },
         RoadItem("P4-09", "Tell it to many people", "The same story gets better with every person you tell", "friends", PassOn.PAGE, "/passon", 3, helper = true, speaks = true) { days(PassOn.PAGE) },
+        RoadItem("P4-10", "Write to someone", "A journal for somebody you know, with room for their answer", "letter", Writing.PAGE, "/writing", 3, helper = true, speaks = true) { days(Writing.PAGE) },
         RoadItem("P4-11", "Sorry, please, would you mind", "Hear how people ask, agree, say no, apologise and promise, and how it changes with who they're talking to", "pl_bump_sorry", "acts", "/acts", 3) { of("act:") },
         RoadItem("P4-12", "Real voices", "People talking about their lives and work", "voices", "part:voices", "/all", 8) { recordings(4) },
         RoadItem("P4-13", "Your week in the language", "Home, work, friends: small changes you choose", "clock", Week.PAGE, "/week", 0),
@@ -178,7 +182,8 @@ object Road {
     val ASIDE = mapOf(
         "P1-01" to "the drawings", "P1-03" to "how every sentence is made", "P1-04" to "the packs of P1-02",
         "P2-04" to "opens each session with a guide",
-        "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
+        "P3-18" to "what comes after the small talk in a session with a guide",
+        "P3-11" to "how the next recording is chosen",
         "P4-07" to "the films of P3-04",
         "P5-02" to "how each recording is worked through",
         "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far",

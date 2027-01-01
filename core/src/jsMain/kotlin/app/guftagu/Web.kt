@@ -260,7 +260,7 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
     private var small = SmallNotes()
     fun smallNotes(saved: String?, persist: (String) -> Unit) { small = SmallNotes(saved, persist) }
     /** The question to open with, and an older one to come after it, or null. */
-    fun smallTalk(listenOnly: Boolean): dynamic = json("ask" to asked(SmallTalk.next(store), false, listenOnly), "older" to SmallTalk.due(small.all, store.day())?.let { asked(it.ask, true, listenOnly) })
+    fun smallTalk(listenOnly: Boolean): dynamic = json("ask" to asked(SmallTalk.next(store), false, listenOnly), "older" to SmallTalk.due(small.all, store.day())?.let { asked(it.ask, true, listenOnly) }, "chat" to if (AfterChat.due(store)) AfterChat.CHAT else 0)
     private fun asked(id: String, again: Boolean, listenOnly: Boolean) = json("id" to id, "line" to SmallTalk.question(id)!!.data(), "helper" to SmallTalk.helper(id, again, listenOnly)!!.data(), "learner" to SmallTalk.learner(again, listenOnly).data())
     fun smallUsed(id: String) = SmallTalk.use(id, store)
     /** Keeps a note. [sketch] is a drawing as [SketchData] has it, or blank. */
@@ -340,6 +340,31 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
     fun groupWent(id: Int, note: String) = groups.went(id, store.day(), note)
     fun groupUnvisit(id: Int, n: Int) = groups.unvisit(id, n)
     fun groupLeave(id: Int) = groups.leave(id)
+    // ---- The learner's journal, each page written to somebody, which has a place of its own in the browser as well. Ideas and the words for whoever reads it need writing.txt.
+    private var journal = MyJournal()
+    fun journal(saved: String?, persist: (String) -> Unit) { journal = MyJournal(saved, persist) }
+    private fun scriptOf(id: String) = Script.entries.find { it.id == id } ?: Script.DEVANAGARI
+    private fun Line.each(): dynamic = json(Script.DEVANAGARI.id to hi, Script.NASTALIQ.id to ur)
+    private fun Penned.data(): dynamic = json("id" to id, "to" to to, "ago" to (store.day() - day).toInt(), "text" to text, "script" to Writing.script(text)?.id, "shown" to (shown?.let { (store.day() - it).toInt() } ?: -1), "answer" to answer, "better" to better, "answered" to (answered != null))
+    fun pages() = journal.all.data { it.data() }
+    fun penned(id: Int): dynamic = journal.of(id)?.data()
+    fun draft(): dynamic = journal.draft.let { json("who" to it.who, "text" to it.text, "script" to (it.script ?: if (set.appInHi) Script.DEVANAGARI else Script.NASTALIQ).id) }
+    fun drafted(who: String, text: String, script: String) = journal.draft(Draft(who, text, scriptOf(script)))
+    fun penKeep(): Int = journal.keep(store.day())?.also { store.finish(Writing.PAGE) } ?: 0
+    fun penRewrite(id: Int, text: String) = journal.rewrite(id, text)
+    fun penShown(id: Int) = journal.shown(id, store.day())
+    fun penAnswer(id: Int, answer: String, better: String) = journal.answer(id, answer, better, store.day())
+    fun penRemove(id: Int) = journal.remove(id)
+    fun penPeople() = Writing.people(journal, people).take(6).toTypedArray()
+    fun penIdea(n: Int): dynamic = Writing.ideas.let { it[n % it.size] }.let { i -> val begin = i.begin.forSpeaker(set.feminine).copy(man = !set.feminine)
+        json("todo" to i.todo.let { if (!set.urduOnly) it.en else if (set.appInHi) it.hi else it.ur }, "begin" to begin.data(), "begins" to begin.each(), "ask" to i.ask.copy(man = !set.feminine).data(), "asks" to i.ask.each()) }
+    fun penReader(): dynamic = json("hello" to Writing.reader.forSpeaker(set.feminine).each(), "answer" to Writing.theirs.each(), "better" to Writing.better.each(), "most" to Writing.LETTERS, "long" to Meeting.WHO)
+    fun penAdd(text: String, more: String) = Writing.add(text, more)
+    fun penLatin(text: String) = Writing.latin(text)
+    fun penPut(text: String, word: String) = Writing.put(text, word)
+    /** With the dictionary, so beside the page: what a word in Latin letters could be in [script], and a text in both scripts. */
+    fun spell(typed: String, script: String): Array<String> = book?.let { Writing.spell(typed, scriptOf(script), it) }.orEmpty().toTypedArray()
+    fun bothScripts(text: String) = Writing.lines(text, book).data { it.data() }
     // ---- Daily phonemic acuity suite (Phase 1B).
     fun hasPhonemes() = content.phonemes.isNotEmpty()
     fun loadPhonemes(file: String) = content.phonemes(file)

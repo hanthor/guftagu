@@ -12,6 +12,7 @@ import guideStories from './theirs.js'
 import plotting from './plots.js'
 import charades from './acting.js'
 import grouping from './groups.js'
+import following from './news.js'
 import returning from './snags.js'
 import asks from './asks.js'
 import beside from './sentences.js'
@@ -19,6 +20,7 @@ import discussing from './discuss.js'
 import lookingBack from './lookback.js'
 import * as photo from './photos.js'
 import passing from './passon.js'
+import penning from './writing.js'
 import belonging from './lifelists.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js). */
@@ -47,7 +49,7 @@ export default function pages(kit) {
   // ---- Telling something, and listening back.
   /** Has here the texts that what was told is about: an everyday event, or something told to a helper. */
   async function texts(more = '') {
-    const all = [more, ...own().rounds()], { load } = kit, need = [all.some(r => r.startsWith('event-')) && [load.interviews, load.roles, load.shared], all.some(r => r.startsWith('tale-')) && [load.stories, load.bridge, load.tales, load.stretch, load.turns], all.some(r => r.startsWith('form-')) && [load.real], all.some(r => r.startsWith('past:')) && [load.sittings]].flat().filter(Boolean)
+    const all = [more, ...own().rounds()], { load } = kit, need = [all.some(r => r.startsWith('event-')) && [load.interviews, load.roles, load.shared, load.knownPlots], all.some(r => r.startsWith('tale-')) && [load.stories, load.bridge, load.tales, load.stretch, load.turns], all.some(r => r.startsWith('form-')) && [load.real], all.some(r => r.startsWith('past:')) && [load.sittings]].flat().filter(Boolean)
     await Promise.all(need.map(f => f())).catch(() => {})
   }
   const talking = on => document.querySelector('main')?.classList.toggle('talking', on)
@@ -178,7 +180,7 @@ export default function pages(kit) {
 
   // ---- Asking somebody about their life.
   /** Has the core know which of other people's recordings are here. */
-  async function hold() { let rows = []; try { rows = await (await kit.studio()).listStories() } catch { /* A browser that keeps nothing has none. */ } own().holds(rows.map(({ id, title, speaker, seconds, createdAt, apart, talk }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart, talk }))); return new Map(rows.map(r => [r.id, r])) }
+  async function hold() { let rows = []; try { rows = await (await kit.studio()).listStories() } catch { /* A browser that keeps nothing has none. */ } own().holds(rows.map(({ id, title, speaker, seconds, createdAt, apart, talk, friend }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart, talk, friend }))); return new Map(rows.map(r => [r.id, r])) }
   async function asking() {
     const q = at(), mine = location.href; if (q.get('story')) return story(+q.get('story'))
     if (q.get('q')) return ask(q.get('q'), +q.get('n') || 0)
@@ -365,6 +367,6 @@ export default function pages(kit) {
       button(c.kept ? tr('Remove') : tr('Let it go'), () => { web.weekDrop(id); go('/week') }, 'plain'))
   }
 
-  const sitting = helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, FAILED, NOTHING, FULL })
-  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, listHere, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...belonging(kit, { own, at, play, entry, list, surely, hold, says }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...guideStories(kit, { own, at, play, entry, list, surely, says }), ...plotting(kit, { at, entry, list }), ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
+  const sitting = helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, talkAbout, pass, FAILED, NOTHING, FULL })
+  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...penning(kit, { at, list, typed, surely, pass }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...following(kit, { at, entry, list, typed, surely, own, PRIVATE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, listHere, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...belonging(kit, { own, at, play, entry, list, surely, hold, says }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...guideStories(kit, { own, at, play, entry, list, surely, says }), ...plotting(kit, { at, entry, list }), ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
 }

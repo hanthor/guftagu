@@ -10,13 +10,13 @@ class ListsTest {
     private fun Store.rows(records: Boolean = true) = Lists.all(content, this, stories, records)
     private fun Store.next() = Lists.next(rows(), chosen).map { it.id }
 
-    @Test fun thePairKeepsFiveLists() {
+    @Test fun thePairKeepsSixLists() {
         val s = Store(null, { 1L }) {}
         val own = ListKind.entries.map { s.add(it, " ${it.wire} ") }
-        assertEquals(5, own.map { it.id }.distinct().size, "put down in one moment, and still apart"); assertEquals("day", own[1].text)
+        assertEquals(6, own.map { it.id }.distinct().size, "put down in one moment, and still apart"); assertEquals("day", own[1].text)
         assertNull(Lists.idea(ListKind.DAYS, "DAY", 2L, s.ideas.values)); assertNull(Lists.idea(ListKind.DAYS, "  ", 2L, s.ideas.values)); assertNotNull(Lists.idea(ListKind.PLACES, "day", 2L, s.ideas.values))
         s.event("city_bus") { it.copy(lived = true) }; s.list(Lists.idea(content.rolePlays[0], 3L))
-        assertEquals(listOf(2, 1, 1, 1, 2), ListKind.entries.map { k -> s.rows().count { it.kind == k } })
+        assertEquals(listOf(2, 1, 1, 1, 2, 1), ListKind.entries.map { k -> s.rows().count { it.kind == k } })
         assertEquals(content.rolePlays[0].title, s.rows().last().guide.line)
         s.unlist("city_bus"); own.forEach { s.unlist(it.id) }; assertEquals(ListKind.SITUATIONS, s.rows().single().kind)
         s.list(Idea("play-gone", ListKind.SITUATIONS, "", "gone", 4L)); assertEquals(1, s.rows().size, "a role-play that isn't in the app any more")
@@ -50,6 +50,24 @@ class ListsTest {
         s.tell(Telling(1, 1L, 60f, round = Events.round(d))); assertEquals("", s.chosen); assertEquals(listOf(p, e2, e1), s.next(), "what has been told back isn't offered again")
     }
 
+    @Test fun aGuideTellsThePlotOfAFilmOrABookTheyBothKnow() {
+        val s = Store(null, { 1L }) {}; val offers = Lists.offers(ListKind.PLOTS, content, emptyList())
+        assertEquals(KnownPlots.GROUPS.map { it.second }, offers.map { it.first }); assertTrue(offers.all { it.second.size >= 6 })
+        val (idea, title) = offers.first().second.first(); s.list(idea.copy(at = 3L))
+        assertEquals(title, s.rows().single().guide.line); assertEquals(ListKind.PLOTS, s.rows().single().kind); assertEquals(EventStep.LIST, s.rows().single().next)
+        assertFalse(Lists.offers(ListKind.PLOTS, content, s.ideas.values).any { (_, l) -> l.any { it.first.id == idea.id } }, "what is on the list isn't offered again")
+        assertEquals("", Lists.cards(s.ideas[idea.id]), "there are no cards to act it out with"); assertEquals("x", Lists.cards(Idea("play-x", ListKind.SITUATIONS, "", "x", 1L)))
+        // It is recorded and cleared up like any everyday event, and then told back.
+        stories += story("private_1"); s.event(idea.id) { it.copy(story = "private_1", done = EventStep.WORDS.ordinal) }; s.rows().single().run { assertTrue(recorded && cleared); assertFalse(told) }
+        s.tell(Telling(1, 1L, 60f, round = Events.round(idea.id))); assertTrue(s.rows().single().told); assertTrue(Events.key(idea.id) in s.finished)
+        s.list(Lists.plot("gone", 4L)); assertEquals(1, s.rows().size, "a title that isn't in the app any more")
+    }
+
+    @Test fun theTitlesAreWhole() {
+        val all = KnownPlots.GROUPS.flatMap { KnownPlots.of(it.first) }; assertEquals(all.size, all.map { it.first }.toSet().size); assertEquals(all.size, all.map { it.second.en }.toSet().size)
+        for ((id, l) in all) { listOf(l.ur, l.hi, l.ro, l.en).forEach { assertTrue(it.isNotBlank(), id) }; assertFalse(Regex("[A-Za-z]").containsMatchIn(l.ur + l.hi), id); assertEquals(l, KnownPlots.find(id)) }
+    }
+
     @Test fun theyAreKeptInABackup() {
         var saved = ""; val a = Store(null, { 5L }) { saved = it }; a.finish("clip:x"); assertFalse("ideas" in saved || "chosen" in saved)
         val id = a.add(ListKind.DAYS, "میلہ").id; a.list(Lists.idea(content.rolePlays[0], 3L)); a.choose(id)
@@ -61,7 +79,7 @@ class ListsTest {
     @Test fun eachKindAsksInItsOwnWay() {
         val s = Store(null, { 1L }) {}
         val guides = ListKind.entries.map { k -> Lists.guide(s.add(k, "x").id, s, content)!! }
-        assertEquals(5, guides.map { Events.prompt(it).line.hi }.distinct().size); assertTrue(guides.all { Events.prompt(it).line.ur.startsWith("x: ") })
+        assertEquals(6, guides.map { Events.prompt(it).line.hi }.distinct().size); assertTrue(guides.all { Events.prompt(it).line.ur.startsWith("x: ") })
         assertTrue(guides.filter { it.list != ListKind.SITUATIONS }.all { it.questions.size >= 4 })
         assertNull(FeedbackNote.targetForRoute("${Lists.PAGE}:day")); assertNull(FeedbackNote.targetForRoute("${Events.STEP}:${guides[0].id}"))
     }

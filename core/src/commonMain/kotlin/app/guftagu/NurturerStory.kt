@@ -135,6 +135,8 @@ data class PrivateStory(
     val discussion: Discussion? = null,
     /** The learner's own photos that were looked at while this was told, in order; see [Shared]. */
     val photos: List<Shown> = emptyList(),
+    /** The id of a story that this tells once more, to somebody who speaks the language; see [ToFriend]. */
+    val friend: String = "",
 ) {
     fun toClip(): Clip {
         val label = speaker.ifBlank { if (source == StorySource.NURTURER) "Guide" else "Personal" }
@@ -225,6 +227,7 @@ data class PrivateStory(
                 })
             }
             s.discussion?.let { put("discussion", it.json()) }
+            if (s.friend.isNotEmpty()) put("friend", s.friend)
             if (s.photos.isNotEmpty()) put("photos", Shared.write(s.photos))
             s.sketch?.let { sk -> put("sketch", Json.parseToJsonElement(SketchData.encode(sk))) }
         }.toString()
@@ -306,6 +309,7 @@ data class PrivateStory(
                 retold = retold,
                 discussion = o["discussion"]?.jsonObject?.let(Discussion::of),
                 photos = o["photos"]?.jsonArray?.let(Shared::read).orEmpty(),
+                friend = o["friend"]?.jsonPrimitive?.contentOrNull.orEmpty(),
             )
         }
     }

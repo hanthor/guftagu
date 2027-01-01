@@ -73,6 +73,8 @@ class TogetherPart(val title: String, val plan: Together, val keep: (Together) -
     fun busy() = "${Busy.KIND}:" + Busy.next(s.finished)
     // Each meeting opens with small talk, and another round is still the same meeting. Someone who knows nothing yet has the hellos instead.
     var opened by rememberSaveable { mutableStateOf(part != null) }; val small = !none && !opened
+    // From the third level on something to do is offered once they have chatted, and what was chosen at the start is one of the choices.
+    var offering by rememberSaveable { mutableStateOf(false) }; var more by rememberSaveable { mutableStateOf(false) }
     val stripId = tale.removePrefix("strip:")
     // Flat cache key (no '/') so optional helper audio stays on-device and outside backups.
     val noteKey = if (tale.isNotEmpty()) "together-${tale.replace(':', '-')}" else ""
@@ -107,8 +109,8 @@ class TogetherPart(val title: String, val plan: Together, val keep: (Together) -
     CountTime(s, taps.length, 300)
     // What was heard stays, however far they get.
     LaunchedEffect(now.met) { s.meet(now.met) }
-    LaunchedEffect(begun, taps, round, audioFirst, small) {
-        if (begun && !small && audioFirst && env.speaker.available) {
+    LaunchedEffect(begun, taps, round, audioFirst, small, offering) {
+        if (begun && !small && !offering && audioFirst && env.speaker.available) {
             env.speaker.say(now.helper ?: if (tale.isEmpty() || isBusy) Say.THANKS else Say.TOLD)
         }
     }
@@ -149,7 +151,8 @@ class TogetherPart(val title: String, val plan: Together, val keep: (Together) -
         Quiet("Put the phone between you. It takes about 10 minutes, and your guide needs no English.")
         Quiet("Nothing is recorded unless you tap Record, and any recording stays only on this phone.")
     }; return }
-    if (small) { SmallTalkScreen(env, "Practise with someone", reads, audioFirst) { opened = true }; return }
+    if (small) { SmallTalkScreen(env, "Practise with someone", reads, audioFirst, more = more) { opened = true; offering = AfterChat.due(s) }; return }
+    if (offering) { AfterChatScreen(env, title, reads, audioFirst, roundOf(if (isStrip) "strip" else if (isBusy) Busy.KIND else if (tale.isNotEmpty()) "story" else "point"), tale.isNotEmpty(), open, chat = { offering = false; more = true; opened = false }, end = env.back) { offering = false }; return }
 
     if (step == null && part != null) { Page(title, env, bottom = { Primary("Back to the session", onClick = env.back) }) {
         Text(tr("Well done, both of you."), style = MaterialTheme.typography.headlineSmall)

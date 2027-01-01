@@ -203,10 +203,12 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         val scripts = Script.entries.filter { c.lessons[it].orEmpty().isNotEmpty() }
         val routes = buildList {
             addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", RECORDINGS, "flow", "track", "stories3", TOGETHER, "asking", "keep", "acts", "forms", "sayings",
-                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", GuideStories.PAGE, GuideStories.HERE, GuideStories.AWAY, "interviews", Events.PAGE, Familiar.PAGE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, "${Meeting.ONE}:0", Week.PAGE, Week.ROOM, "${Week.PAGE}:home", PassOn.PAGE, LifeLists.PAGE, Groups.PAGE, "${Groups.PAGE}:sport", Alone.PAGE, "roles", Swaps.PAGE, Bingo.KEY, Acting.KEY, Market.KEY, "${Market.KEY}:sell:ear", "${Market.KEY}:buy:say", "${Market.KEY}:${Market.TWO}", YesNo.KEY, Questions.KEY, Questions.GAME, Snags.KEY, Refresh.KEY, "${Refresh.KEY}:${Refresh.TWO}", Sayable.PAGE, "sprints",
+                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", GuideStories.PAGE, ToFriend.PAGE, GuideStories.HERE, GuideStories.AWAY, "interviews", Events.PAGE, Familiar.PAGE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, "${Meeting.ONE}:0", Week.PAGE, Week.ROOM, "${Week.PAGE}:home", PassOn.PAGE, Writing.PAGE, "${Writing.PAGE}:new", LifeLists.PAGE, Groups.PAGE, "${Groups.PAGE}:sport", Alone.PAGE, "roles", Swaps.PAGE, Bingo.KEY, Acting.KEY, Market.KEY, "${Market.KEY}:sell:ear", "${Market.KEY}:buy:say", "${Market.KEY}:${Market.TWO}", YesNo.KEY, Questions.KEY, Questions.GAME, Snags.KEY, Refresh.KEY, "${Refresh.KEY}:${Refresh.TWO}", Sayable.PAGE, "sprints",
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
             addAll(listOf(Reads.PAGE, Reads.all.first().key, Reads.find("waternews")!!.key, Reads.find("ghalib")!!.key))
             addAll(listOf(Ways.PAGE, Ways.all.first().key) + TalkSetting.entries.map { it.key })
+            store.list(Lists.plot("sholay", 1)); addAll(listOf("${Lists.PAGE}:${ListKind.PLOTS.wire}", "${Events.STEP}:plot-sholay") + (0..3).map { "${Events.STEP}:plot-sholay:$it" })
+            News.new("بارش", "weather", 5, emptyList())!!.let { store.news(it.copy(days = listOf(Followed(day - 3, "jang", "تیز"), Followed(day - 2), Followed(day - 1)))) }; store.news(News.new("चुनाव", "vote", 6, emptyList())!!.copy(days = listOf(Followed(day)))); addAll(listOf(News.PAGE, News.key("5"), News.key("6")))
             addAll(listOf(Films.PAGE, "${Films.PAGE}:piku", "${Films.PAGE}:piku:0", "${Films.PAGE}:piku:4"))
             add(Plots.PAGE); add(Unseen.KIND); Unseen.stories.forEach { add(it.key) }; add(When.KIND); add("${When.KIND}:${When.TODAY}"); When.SETS.forEach { add(it.key) }
             add(Board.KIND); c.boards.forEach { add(it.key) }
@@ -337,6 +339,11 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         env.passed.told(PassOn.key(t), "سلیم", day); go(PassOn.PAGE); look("stories, one told"); go("${PassOn.PAGE}:${PassOn.key(t)}"); look("one's own, told")
         go("${PassOn.PAGE}:${PassOn.key(b)}"); look("may it be told"); env.passed.allow(PassOn.key(b), "ایک گھر", ""); go("${PassOn.PAGE}:${PassOn.key(b)}"); look("theirs, to tell")
         env.passed.close(PassOn.key(b)); go(PassOn.PAGE); go("${PassOn.PAGE}:${PassOn.key(b)}"); look("private")
+    }
+
+    @Test fun `a page written to somebody`() = walk {
+        welcomed(); env.journal.draft(Draft("سلیم", "آج بارش ہوئی۔")); go("${Writing.PAGE}:new"); look("writing"); env.journal.keep(day); go(Writing.PAGE); look("the journal"); go("${Writing.ONE}:1"); look("a page"); go("${Writing.ONE}:1:${Writing.READ}"); look("as they read it")
+        env.journal.answer(1, "یہاں بھی!", "آج بہت بارش ہوئی۔", day); go(Writing.PAGE); go("${Writing.ONE}:1"); look("answered")
     }
 
     @Test fun `lists of life`() = walk {

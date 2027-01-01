@@ -105,9 +105,11 @@ The same story told to a fifth person is much better than to the first.
 
 ### P4-10 · Writing to someone
 - Must: a journal in either script, written to a real person, with room for their answer.
-- Status: missing
+- Must: it stays on the device, out of every backup, and the learner decides who sees a page and how.
+- Status: built
 - Owner: code
 - Needs: P3-17
+- Have: core/src/commonMain/kotlin/app/guftagu/Writing.kt#class MyJournal, core/src/texts/writing.txt#reader, core/src/commonTest/kotlin/app/guftagu/WritingTest.kt#aPageIsWrittenToSomebodyAndAnswered, ui/src/commonMain/kotlin/app/guftagu/WritingScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/WritingScreensTest.kt#aPageIsWrittenShownAndAnswered, web/src/writing.js, web/test/writing.test.mjs
 - Source: Phase 4 guide, writing
 
 ### P4-11 · Sorry, please, would you mind
