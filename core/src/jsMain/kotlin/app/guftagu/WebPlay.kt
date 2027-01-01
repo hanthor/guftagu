@@ -65,6 +65,31 @@ class WebPlay internal constructor(private val store: Store, private val content
             "finish" to { if (players == 1) store.finish(Refresh.KEY) else { store.finish("${Refresh.KEY}:${Refresh.TWO}"); store.finish(TOGETHER) } })
     }
 
+    // ---- The forty planned sessions. They need sessions.txt and whatever goes into one.
+    private fun SessionPart.data(did: Set<String>): dynamic = json("id" to id, "slot" to tr(slot.title), "kind" to slot.name.lowercase(), "title" to tr(title), "sub" to if (sub.isEmpty()) "" else tr(sub), "pic" to picture, "web" to web, "here" to (page == null), "tip" to if (tip.isEmpty()) null else Sessions.guide(tip).data(), "done" to (id in did))
+    /** Whether a pair has begun with them, and the one they are at, or 0 once all are done. */
+    fun sessionNext(): dynamic = json("begun" to Sessions.begun(store).isNotEmpty(), "n" to (Sessions.next(store) ?: 0), "of" to Sessions.COUNT)
+    fun sessions(): Array<Any?> = Sessions.next(store).let { next -> Sessions.ALL.data { p -> val l = Sessions.parts(p.n, content, store)
+        json("n" to p.n, "next" to (p.n == next), "done" to ("${Sessions.ONE}:${p.n}" in store.finished), "new" to l.filter { it.slot == Slot.NEW }.joinToString(" · ") { tr(it.title) }, "strip" to tr(l.first { it.slot == Slot.STRIP }.title)) } }
+    /** One session laid out, or for 0 the one the pair is at; null where there is none. */
+    fun session(number: Int): dynamic { if (number !in 0..Sessions.COUNT) return null; val n = if (number > 0) number else Sessions.today(store) ?: Sessions.next(store) ?: Sessions.COUNT
+        val run = store.sessions[n]; return json("n" to n, "of" to Sessions.COUNT, "over" to (run?.over == true), "free" to (n >= Sessions.FREE), "greets" to Sessions.greets(n), "after" to (Sessions.next(store) ?: 0), "start" to Sessions.guide("start").data(), "parts" to Sessions.parts(n, content, store).data { it.data(run?.did.orEmpty()) }) }
+    fun sessionOpen(n: Int, id: String) = Sessions.open(n, id, store)
+    fun sessionReturned(n: Int) = Sessions.returned(n, content, store)
+    fun sessionDid(n: Int, id: String) = Sessions.did(n, id, content, store)
+    fun sessionEnd(n: Int) = Sessions.end(n, store)
+    fun sessionAgain(n: Int) = Sessions.again(n, store)
+    /** What is gone through on the page itself in part [id] of session [n], and keep() for what came of it. */
+    fun sessionRun(n: Int, id: String): dynamic { val seed = store.helped; store.sitDown(); val quiet = set.listenOnly; val plan = Sessions.run(n, id, Sessions.script(n, id, content, store, seed), content, seed, quiet)
+        return json("plan" to plan.data(), "keep" to { knew: Array<dynamic>, notYet: Array<dynamic> -> Sessions.keep(n, id, Together(emptyList(), knew.map(::line), notYet.map(::line), 0, plan.tale), content, store, Ladder.aim(content, library(), store).words) }) }
+    /** What could go into session [n], a group for each kind, with what is in it marked. */
+    fun sessionChoices(n: Int): Array<Any?> = Sessions.chosen(n, content, store).toSet().let { now -> listOf(Slot.NEW, Slot.SOUND, Slot.STRIP).data { s -> json("title" to tr(s.title), "most" to if (s == Slot.NEW) Sessions.MOST else 1, "parts" to Sessions.choices(s, content, store).let { l -> l.filter { it.id in now } + l.filter { it.id !in now } }.data { it.data(emptySet()) }) } }
+    fun sessionChosen(n: Int): Array<String> = Sessions.chosen(n, content, store).toTypedArray()
+    fun sessionToggle(n: Int, id: String) = Sessions.toggle(n, id, content, store)
+    /** Whether the guide would rather hear what they are to say than read it. */
+    fun guideByEar() = set.guideReads == "ear"
+    fun guideReads(ear: Boolean) = store.update { it.copy(guideReads = if (ear) "ear" else "") }
+
     // ---- The sounds and forms missed most in other games.
     /** How many wait to be heard again, and whether that is enough to offer them on the first page. */
     fun snagsDue() = Snags.due(store)

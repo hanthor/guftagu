@@ -5123,6 +5123,38 @@ Sold for %d | %d میں بکا | %d में बिका
 First price %d, lowest %d | پہلا دام %d، سب سے کم %d | पहला दाम %d, सबसे कम %d
 The two things came to %d. The customer wanted to pay %d at most. | دونوں چیزیں %d کی پڑیں۔ گاہک زیادہ سے زیادہ %d دینا چاہتے تھے۔ | दोनों चीज़ें %d की पड़ीं। गाहक ज़्यादा से ज़्यादा %d देना चाहते थे।
 Talk about what was hard to say. | بات کیجیے کہ کیا کہنا مشکل تھا۔ | बात कीजिए कि क्या कहना मुश्किल था।
+Forty sessions with a guide | رہنما کے ساتھ چالیس ملاقاتیں | रहनुमा के साथ चालीस मुलाक़ातें
+An hour each, laid out for the two of you | ہر ملاقات ایک گھنٹے کی، آپ دونوں کے لیے ترتیب سے | हर मुलाक़ात एक घंटे की, आप दोनों के लिए क्रम से
+Next: session %d of %d | اگلی ملاقات: %d، کل %d | अगली मुलाक़ात: %d, कुल %d
+Session %d of %d | ملاقات %d، کل %d | मुलाक़ात %d, कुल %d
+Session %d | ملاقات %d | मुलाक़ात %d
+Session | ملاقات | मुलाक़ात
+Open session %d | ملاقات %d کھولیے | मुलाक़ात %d खोलिए
+Hold this session again | یہ ملاقات پھر سے کیجیے | यह मुलाक़ात फिर से कीजिए
+Leave the rest and end it here | باقی چھوڑ دیجیے، یہیں ختم کیجیے | बाक़ी छोड़ दीजिए, यहीं ख़त्म कीजिए
+What you left out isn't missed. The next session goes by what you did. | جو رہ گیا، اس کی فکر نہ کیجیے۔ اگلی ملاقات اسی پر چلے گی جو آپ نے کیا۔ | जो रह गया, उसकी फ़िक्र न कीजिए। अगली मुलाक़ात उसी पर चलेगी जो आपने किया।
+The next session brings some of this back, in other words. | اگلی ملاقات میں اس میں سے کچھ دوسرے لفظوں میں پھر آئے گا۔ | अगली मुलाक़ात में इसमें से कुछ दूसरे शब्दों में फिर आएगा।
+About an hour, with the phone between you. Stop wherever you like, and go on another day. | تقریباً ایک گھنٹہ، فون آپ دونوں کے بیچ میں۔ جہاں جی چاہے رک جائیے، اور کسی اور دن آگے بڑھیے۔ | लगभग एक घंटा, फ़ोन आप दोनों के बीच में। जहाँ जी चाहे रुक जाइए, और किसी और दिन आगे बढ़िए।
+Choose what goes in | چنیے کہ اس میں کیا ہو | चुनिए कि इसमें क्या हो
+From here on, the two of you decide. | اب سے آپ دونوں طے کیجیے۔ | अब से आप दोनों तय कीजिए।
+All forty sessions | پوری چالیس ملاقاتیں | पूरी चालीस मुलाक़ातें
+They build on each other, but any order works. One you missed can stay missed, and one you liked can be held again. | ایک ملاقات دوسری پر بنتی ہے، مگر ترتیب کوئی بھی چلے گی۔ جو چھوٹ گئی اسے رہنے دیجیے، اور جو پسند آئی اسے پھر کیجیے۔ | एक मुलाक़ात दूसरी पर बनती है, मगर क्रम कोई भी चलेगा। जो छूट गई उसे रहने दीजिए, और जो पसंद आई उसे फिर कीजिए।
+This isn't in the session any more. | یہ اب اس ملاقات میں نہیں ہے۔ | यह अब इस मुलाक़ात में नहीं है।
+We've done this | یہ ہم کر چکے | यह हम कर चुके
+Back to the session | واپس ملاقات پر | वापस मुलाक़ात पर
+Hellos and something from last time always stay. What you haven't done yet comes first. | سلام دعا اور پچھلی بار کی کچھ باتیں ہمیشہ رہتی ہیں۔ جو ابھی نہیں کیا، وہ پہلے آتا ہے۔ | दुआ-सलाम और पिछली बार की कुछ बातें हमेशा रहती हैं। जो अभी नहीं किया, वह पहले आता है।
+Up to %d | زیادہ سے زیادہ %d | ज़्यादा से ज़्यादा %d
+Say hello | سلام دعا | दुआ-सलाम
+From last time | پچھلی بار سے | पिछली बार से
+New today | آج نیا | आज नया
+Sounds to tell apart | آوازوں کی پہچان | आवाज़ों की पहचान
+An everyday situation | روزمرہ کی ایک صورت حال | रोज़मर्रा की एक स्थिति
+Hello, and your names | سلام، اور آپ کے نام | नमस्ते, और आपके नाम
+The day, and a question | آج کا دن، اور ایک سوال | आज का दिन, और एक सवाल
+What you heard last time | جو پچھلی بار سنا | जो पिछली बार सुना
+What you heard last time, now to say too | جو پچھلی بار سنا، اب کہنا بھی ہے | जो पिछली बार सुना, अब कहना भी है
+Today's once more, in other words | آج کی باتیں ایک بار پھر، دوسرے لفظوں میں | आज की बातें एक बार फिर, दूसरे शब्दों में
+Back to session %d | واپس ملاقات %d پر | वापस मुलाक़ात %d पर
 Heard first, seen later | پہلے سنیے، پھر دیکھیے | पहले सुनिए, फिर देखिए
 A story for your ears. The pictures come afterwards. | کانوں کے لیے ایک کہانی۔ تصویریں بعد میں آئیں گی۔ | कानों के लिए एक कहानी। तस्वीरें बाद में आएँगी।
 Listen without seeing anything. Then find the picture each part belongs to. | کچھ دیکھے بغیر سنیے۔ پھر ہر حصے کی تصویر ڈھونڈیے۔ | कुछ देखे बिना सुनिए। फिर हर हिस्से की तस्वीर ढूँढिए।

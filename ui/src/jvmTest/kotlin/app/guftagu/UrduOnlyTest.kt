@@ -211,6 +211,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             add(Unseen.KIND); Unseen.stories.forEach { add(it.key) }; add(When.KIND); add("${When.KIND}:${When.TODAY}"); When.SETS.forEach { add(it.key) }
             add(Board.KIND); c.boards.forEach { add(it.key) }
             add(TownMap.KIND); c.maps.forEach { add(it.key) }
+            addAll(listOf(Sessions.PAGE, "${Sessions.PAGE}:all") + listOf("36", "36:$CHOOSE", "1:hello", "1:point:people", "1:phonemes:retro_dental", "1:strip:farewell", "2:back", "18:busy:kitchen").map { "${Sessions.ONE}:$it" })
             c.dialogues.forEach { add("talk:${it.id}") }
             c.allStories.forEach { add("story:${it.id}") }
             c.books.forEach { add("book:${it.id}") }
