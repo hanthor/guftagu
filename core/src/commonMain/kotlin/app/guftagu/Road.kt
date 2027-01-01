@@ -21,6 +21,8 @@ class RoadItem(
     internal val address get() = web
     internal val sets get() = ids
     val onWeb get() = web.isNotEmpty()
+    /** Where it is on the web for anybody, whatever they have done: of its sets, the first. */
+    val link get() = web + ids.firstOrNull().orEmpty()
 
     fun page(tally: Tally) = page + next(tally)
     fun web(tally: Tally) = web + next(tally)
@@ -166,9 +168,11 @@ object Road {
         // ---- Level 5
         RoadItem("P5-01", "Real voices", "People talking to each other, not to you", "calls", "part:voices", "/all", 8) { recordings(5) },
         RoadItem("P5-01", "Shows and podcasts", "Listen there, come back, and talk about it here.", "world", "part:world", "/shows", 3) { shows(beyond = false) },
+        RoadItem("P5-02", TenSteps.TITLE, TenSteps.SUB, "voices", TenSteps.PAGE, "/steps", 1) { of("${TenSteps.PAGE}:") },
         RoadItem("P5-03", "Recordings and stories", "Record someone you know, or bring in what you have", "friends", RECORDED, "/recordings", 0),
         RoadItem("P5-04", "Watch a film together", "Films and serials, one scene at a time", "poetry", Films.PAGE, "/cinema", 4, helper = true) { scenes() },
         RoadItem("P5-05", "Words that shrink away", "Hear them in real lines, and take out each one as it gets easy", "words", "track", "", 3, free = true) { days("track") },
+        RoadItem("P5-06", "What was really going on?", "Talk over a recording: who they are, why they say it like that, and what you'd have done", "voices", Behind.PAGE, "/behind", 3, free = true) { of("${Behind.PAGE}:") },
         RoadItem("P5-07", "A proverb for the moment", "Six moments, and what people say in them", "poetry", "sayings", "/sayings", 4) { of("say:") },
         RoadItem("P5-08", "Talks that stretch you", "Argue for a view, explain your work, give a short talk", "opinion", Tales.STRETCH_PAGE, "/stretch", 3, helper = true, speaks = true) { store.tales.values.count { t -> t.kind.stretch && t.parts.any { it.told } } },
         RoadItem("P5-09", "One thing, four ways", "Say it to a child, a friend, an elder and an official", "people", Ways.PAGE, "/ways", 6) { of("${Ways.ONE}:") },
@@ -176,9 +180,14 @@ object Road {
         RoadItem("P5-11", "Join a group", "Find people who do what you like, and become one of them", "people", Groups.PAGE, "/groups", 0),
 
         // ---- Level 6
-        RoadItem("P6-02", "Focus sprints & lifestyle", "Rate real-life domains and track two-stage sprints", "world", "sprints", "/sprints", 1) { of("sprint:") + of("un6:") },
+        // The tick goes once it is time to ask again.
+        RoadItem("P6-01", "Am I still growing?", "A few quick questions, every three months", "nature", Growing.PAGE, "/growing", 1) { if (Growing.due(store)) 0 else 1 },
+        RoadItem("P6-02", "Focus sprints & lifestyle", "Rate the parts of your life, and see where to work first", "world", "sprints", "/sprints", 1) { of("sprint:") + of("un6:") + store.sprint.ratings.size },
+        RoadItem("P6-03", Weeks.TITLE, Weeks.SUB, "mechanic", Weeks.PAGE, "/weeks", 1, helper = true, speaks = true) { store.weeks.values.count { Weeks.next(it, store) == null } },
+        RoadItem("P6-04", Comeback.TITLE, Comeback.SUB, "welcome", Comeback.PAGE, "/comeback", Comeback.COUNT, free = true) { days(Comeback.PAGE) },
         RoadItem("P6-05", "Shows and podcasts", "Listen there, come back, and talk about it here.", "city", "part:world", "/shows", 4) { shows(beyond = true) },
         RoadItem("P6-06", "Making room in the week", "Bigger changes, one at a time: for you, your family or your team", "family", Week.ROOM, "/room", 0),
+        RoadItem("P6-07", Newer.TITLE, Newer.SUB, "give", Newer.PAGE, "/newer", 3, helper = true) { Newer.count(store) },
     )
 
     /** Each activity that can be voted on, once. */
@@ -201,8 +210,6 @@ object Road {
         "P3-18" to "what comes after the small talk in a session with a guide",
         "P3-11" to "how the next recording is chosen",
         "P4-07" to "the films of P3-04",
-        "P5-02" to "how each recording is worked through",
-        "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far",
     )
 
     /** The page that keeps what helpers recorded. */

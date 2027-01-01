@@ -179,6 +179,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "tell-prompt" -> Telling.PROMPTS.first { it.id == arg }.let { p -> TellScreen(env, null, go, p) }
                     "phase" -> arg.toIntOrNull()?.let { PathScreen(env, Phase.of(it), go) } ?: PhaseScreen(env, go)
                     "placement" -> PlacementScreen(env)
+                    Comeback.PAGE -> ComebackScreen(env, go)
                     "check" -> LevelCheckScreen(env, arg.toInt())
                     RECORDINGS -> RecordingsScreen(env, go)
                     "nurturer" -> NurturerScreen(env, go)
@@ -194,6 +195,9 @@ import androidx.compose.ui.unit.LayoutDirection
                     GuideStories.PAGE -> if (arg.isEmpty()) GuideStoriesScreen(env, go) else GuideStoryScreen(env, arg, go)
                     GuideStories.TELL -> TellScreen(env, remember { GuideStories.last(env.store.told.values, arg) }, go, GuideStories.prompt(arg))
                     ToFriend.PAGE -> arg.split(':').let { a -> if (arg.isEmpty()) ToFriendScreen(env, go) else if (a.size == 1) BothScreen(env, a[0], go) else ToFriendRecord(env, a[0], a[1] == ToFriend.AWAY) }
+                    TenSteps.PAGE -> if (arg.isEmpty()) TenStepsScreen(env, go) else key(arg) { TenStepScreen(env, arg, go) }
+                    TenSteps.SPEAK -> TenSteps.asked(arg)?.let { p -> TellScreen(env, null, go, p) } ?: TenStepsScreen(env, go)
+                    TenSteps.REPLY -> TenStepsReply(env, arg)
                     "sketch" -> SketchScreen(env, arg, go)
                     "roles" -> RolePlaysScreen(env, go)
                     Bingo.KEY -> BingoScreen(env)
@@ -201,7 +205,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     Market.KEY -> MarketScreen(env, arg, go)
                     RolePlay.KIND -> env.content.rolePlays.find { it.id == arg }?.let { RolePlayScreen(env, it) } ?: RolePlaysScreen(env, go)
                     Swaps.PAGE -> SwapsScreen(env, go)
-                    Swaps.ONE -> arg.split(':').let { a -> env.content.rolePlays.find { it.id == a[0] }?.let { r -> if (a.size == 3) SwapStepScreen(env, r, a[1].toInt(), EventStep.entries[a[2].toInt()], go) else SwapScreen(env, r, go) } } ?: SwapsScreen(env, go)
+                    Swaps.ONE -> arg.split(':').let { a -> Weeks.play(a[0], env.store, env.content)?.let { r -> if (a.size == 3) SwapStepScreen(env, r, a[1].toInt(), EventStep.entries[a[2].toInt()], go) else SwapScreen(env, r, go) } } ?: SwapsScreen(env, go)
                     Films.PAGE -> arg.split(':').let { a -> Films.find(a[0])?.let { f -> a.getOrNull(1)?.toIntOrNull().let { n -> if (n == null) FilmScreen(env, f, go) else if (n in f.scenes.indices) FilmSceneScreen(env, f, n, go) else FilmWholeScreen(env, f, go) } } } ?: FilmsScreen(env, go)
                     Reads.PAGE -> Reads.find(arg)?.let { key(arg) { ReadScreen(env, it, go) } } ?: ReadsScreen(env, go)
                     "interviews" -> InterviewsListScreen(env, go)
@@ -234,11 +238,17 @@ import androidx.compose.ui.unit.LayoutDirection
                     Groups.ONE -> env.groups.all.find { it.id == arg.toIntOrNull() }?.let { GroupScreen(env, it.id, go) } ?: GroupsScreen(env, go)
                     LifeLists.PAGE -> LifeListsScreen(env, arg, go)
                     LifeLists.ONE -> arg.toLongOrNull()?.takeIf { it in env.store.lifeLists }?.let { LifeListScreen(env, it, go) } ?: LifeListsScreen(env, "", go)
+                    Newer.PAGE -> if (arg == Newer.ASK) AskSpeakerScreen(env, go) else arg.toIntOrNull()?.takeIf { it in Newer.LEVELS }?.let { NewerLevelScreen(env, it, go) } ?: NewerScreen(env, go)
                     Lists.PAGE -> ListKind.entries.find { it.wire == arg }?.let { ListScreen(env, it, go) } ?: ListsScreen(env, go)
+                    Behind.PAGE -> if (arg.isEmpty()) BehindScreen(env, go) else key(arg) { BehindTalkScreen(env, arg, go) }
+                    Behind.ASK -> arg.toIntOrNull()?.let { key(it) { AskFriendScreen(env, it) } } ?: AskFriendsScreen(env, go)
                     News.PAGE -> env.store.news[arg]?.let { key(arg) { NewsStoryScreen(env, it, go) } } ?: NewsScreen(env, go)
                     Events.STEP -> Lists.guide(arg.substringBefore(':'), env.store, env.content)?.let { g -> arg.substringAfter(':', "").toIntOrNull()?.let { EventStepScreen(env, g, EventStep.entries[it], go) } ?: EventScreen(env, g, go) } ?: ListsScreen(env, go)
                     Ratings.PAGE -> RateScreen(env)
                     "sprints" -> SprintScreen(env, go)
+                    Weeks.PAGE -> if (arg in env.store.weeks) WeeksPlanScreen(env, arg, go) else WeeksScreen(env, go)
+                    Weeks.TELL -> Weeks.asked(Weeks.round(arg), env.store, env.content)?.let { TellScreen(env, remember { Weeks.last(env.store, arg) }, go, it) } ?: WeeksScreen(env, go)
+                    Growing.PAGE -> GrowingScreen(env, go)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                 }
             }

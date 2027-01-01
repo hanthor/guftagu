@@ -51,7 +51,7 @@ let playing = null   // the one player that sounds
 export const hush = () => playing?.stop()
 /** A recording with a bar to move along, and buttons to play it, stop it and go back a little. [mark] adds a button that marks the place it has reached.
  * Calls [onEnd] when it has played to its end. [words] are the texts to show. The player also plays a stretch, for a place that was marked. */
-export function player(blob, { signal, seconds = 0, words, mark, back = 5, onEnd = () => {}, before = () => {} }) {
+export function player(blob, { signal, seconds = 0, words, mark, back = 5, part, onEnd = () => {}, before = () => {} }) {
   const audio = new Audio(), url = URL.createObjectURL(blob), heard = new Set(); let long = seconds, to = Infinity, on = false, failed = false, held = false
   audio.preload = 'metadata'
   const face = h('span', {}), pic = h('span', { class: 'row' }), time = h('time', {}), trouble = h('p', { class: 'quiet hide', role: 'alert' }, words.failed)
@@ -66,28 +66,30 @@ export function player(blob, { signal, seconds = 0, words, mark, back = 5, onEnd
     }, { once: true })
   })
   audio.src = url
-  const at = () => Math.min(audio.currentTime, long || Infinity)
-  const main = h('button', { type: 'button', class: 'tonal', onclick: () => on ? stop() : play(at() >= long - .3 ? 0 : at()) }, pic, face)
-  const less = h('button', { type: 'button', onclick: () => play(Math.max(0, at() - back)) }, words.back)
+  // Of a [part], from one second to another, nothing else is played or shown.
+  const first = part ? part[0] : 0, last = () => part ? part[1] : long, at = () => Math.max(first, Math.min(audio.currentTime, last() || Infinity))
+  const main = h('button', { type: 'button', class: 'tonal', onclick: () => on ? stop() : play(at() >= last() - .3 ? first : at()) }, pic, face)
+  const less = h('button', { type: 'button', onclick: () => play(Math.max(first, at() - back)) }, words.back)
   const marks = mark && h('button', { type: 'button', class: 'main', onclick: () => mark.act(at()) }, mark.label)
   function draw() {
-    if (!held) far.value = long ? 1000 * at() / long : 0
-    far.setAttribute('aria-valuetext', clock(at())); time.textContent = `${clock(at())} / ${clock(long)}`
-    pic.replaceChildren(icon(on ? 'stop' : 'play')); face.textContent = on ? words.stop : words.play; less.disabled = at() <= 0; if (marks) marks.disabled = at() <= 0
+    if (!held) far.value = long ? 1000 * (at() - first) / (last() - first) : 0
+    far.setAttribute('aria-valuetext', clock(at())); time.textContent = `${clock(at())} / ${clock(last())}`
+    pic.replaceChildren(icon(on ? 'stop' : 'play')); face.textContent = on ? words.stop : words.play; less.disabled = at() <= first; if (marks) marks.disabled = at() <= first
     trouble.classList.toggle('hide', !failed); heard.forEach(f => f())
   }
+  const placed = () => first + far.value / 1000 * (last() - first)
   function stop() { if (playing === me) playing = null; on = false; to = Infinity; audio.pause(); draw() }
   /** Plays from [from], and as far as [until] if that is given. */
   async function play(from, until = Infinity) {
-    if (playing !== me) hush(); before(); playing = me; on = true; failed = false; to = until; draw(); await known
+    if (playing !== me) hush(); before(); playing = me; on = true; failed = false; to = part ? Math.min(until, part[1]) : until; draw(); await known
     if (playing !== me || signal.aborted) return
     if (Math.abs(audio.currentTime - from) > .05) audio.currentTime = from
     try { await audio.play() } catch { if (playing === me) { failed = true; stop() } }
   }
   audio.addEventListener('timeupdate', () => { if (on && audio.currentTime >= to) stop(); else if (on) draw() })
   audio.addEventListener('ended', () => { if (!on) return; stop(); onEnd() })
-  far.addEventListener('input', () => { held = true; time.textContent = `${clock(far.value / 1000 * long)} / ${clock(long)}` })
-  far.addEventListener('change', () => { held = false; play(far.value / 1000 * long) })
+  far.addEventListener('input', () => { held = true; time.textContent = `${clock(placed())} / ${clock(last())}` })
+  far.addEventListener('change', () => { held = false; play(placed()) })
   signal.addEventListener('abort', () => { stop(); audio.removeAttribute('src'); URL.revokeObjectURL(url) })
   const me = h('div', { class: 'play tape' }, far, h('div', { class: 'row' }, main, less, time), trouble, marks)
   Object.assign(me, { play, stop, at, watch: f => heard.add(f), on: () => on, until: () => to, failed: () => failed })

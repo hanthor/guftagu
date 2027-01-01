@@ -29,6 +29,7 @@ internal val Env.gathers get() = storyRecorder.available || phone.canImportAudio
     if (env.privateLibrary.stories.isNotEmpty()) ToFriendEntry(env, open)
     ImportButton(env, open)
     Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false, Pic(env, "speaking")) { open("asking") }
+    AskSpeakerEntry(env, open)
     AskMoreEntry(env, open)
     if (env.phone.canPair) {
         heading("From phone to phone")

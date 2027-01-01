@@ -6,7 +6,7 @@ import { h } from './dom.js'
 export default function pages(kit, { own, at, play, entry, list, say, hold, recording, clearing, wording }) {
   const { tr, quiet, page, button, chip, lost, timed } = kit, HOME = '/swaps', LISTEN = "Listen right through first. Then go back to where you were looking for a word, and ask your guide how it's said."
   async function swaps() {
-    const n = at().get('n'), mine = location.href; await Promise.all([hold(), kit.load.roles()]); if (mine !== location.href) return
+    const n = at().get('n'), mine = location.href; await Promise.all([hold(), kit.load.roles(), n && kit.load.weeks()]); if (mine !== location.href) return
     if (n) return swap(n)
     page({ title: tr('Be me for a while'), back: '/practise/together' }, quiet('Your guide plays you, and you play the other person. So you hear first what you could say. Then you swap.'),
       list(own().swaps().map(s => entry(`${HOME}?n=${s.id}`, s.name, s.sub, s.done, s.pic))))
@@ -21,7 +21,7 @@ export default function pages(kit, { own, at, play, entry, list, say, hold, reco
       if (step === 'RECORD') act(id, s, r); else if (step === 'CLEAR') clearing({ back: HOME, id: r.id, row: rows.get(r.story.id), how: r.n ? LISTEN : "Listen right through first. Then go piece by piece with your guide, and stop wherever something isn't clear.", ask: r.n ? own().better() : own().unclear(), over })
       else wording({ back: HOME, id: r.id, story: r.story.id, rows, over })
     })
-    page({ title: s.name, back: HOME, bottom: now && button(now.nextLabel, () => open(now, now.next), 'main') }, kit.tile(s.pic), h('p', {}, s.scene),
+    page({ title: s.name, back: HOME, bottom: now && button(now.nextLabel, () => open(now, now.next), 'main') }, s.pic && kit.tile(s.pic), h('p', {}, s.scene),
       [...s.rounds].sort((a, b) => (b === now) - (a === now)).map(r => h('section', { class: 'panel' + (r === now ? ' soft' : ''), 'data-round': r.n }, h('div', { class: 'row' }, h('h2', { class: 'grow' }, r.label), r.done && h('span', { class: 'fit' }, tr('Done'))),
         h('p', {}, tr('You: %s', r.you)), h('p', {}, tr('Your guide: %s', r.helper)), r === now && r.next === 'RECORD' && say(r.ask), r.story && play(rows.get(r.story.id).blob, signal, { seconds: r.story.seconds }),
         r.again.length > 0 && h('div', { class: 'row' }, r.again.map(a => button(a.label, () => open(r, a.id)))))), quiet('You can stop after any step and go on another day.'))

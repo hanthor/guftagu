@@ -199,7 +199,7 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['nurturer_1phone', 'solo_input', 'world_bridge'],
         'status': 'built',
-        'built_in': 'interviews.txt (40 everyday events, 15 places, 12 things, 2 reminisce guides), EventScreen (six steps), InterviewScreen, Web /interviews, make:chai, rounds.txt',
+        'built_in': 'interviews.txt (43 everyday events, 15 places, 12 things, 2 reminisce guides), EventScreen (six steps), InterviewScreen, Web /interviews, make:chai, rounds.txt',
         'gap_note': '',
     },
     {
@@ -219,7 +219,7 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['solo_active', 'ai_rehearsal', 'nurturer_1phone'],
         'status': 'built',
-        'built_in': 'dialogues.txt (10), role_plays.txt (12 for two people), RolePlayScreen, SwapScreen (helper first, both rounds recorded), Web /roles and /swaps, AI sla_you_play_me',
+        'built_in': 'dialogues.txt (10), role_plays.txt (18 for two people), RolePlayScreen, SwapScreen (helper first, both rounds recorded), Web /roles and /swaps, AI sla_you_play_me',
         'gap_note': '',
     },
     {
