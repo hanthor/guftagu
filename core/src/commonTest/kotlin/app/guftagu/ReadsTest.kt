@@ -26,9 +26,12 @@ class ReadsTest {
     /** A tap lands on a word of one script, and the word page needs it in the others. */
     @Test fun anyWordCanBeTapped() {
         var words = 0; val lost = ArrayList<String>()
-        for (r in all) for (l in r.lines + r.title) for ((n, at) in Follow.words(l.hi).withIndex()) { val w = l.hi.substring(at); if (w.none { it in '\u0900'..'\u0963' }) continue
-            words++; val cut = Follow.range(l.hi, l.ur, at.first)?.let { Follow.cut(l, it) }
-            if (cut == null || Content.words(cut.ur).isEmpty() || cut.hi.isBlank()) lost += "${r.id} $n $w" }
+        // A line is matched once for all its words, as matching again for each tap took over a minute in Node. The first word goes the whole way a tap does.
+        for (r in all) for (l in r.lines + r.title) { val spots = Follow.words(l.hi); val toUrdu = Follow.map(l.hi, l.ur); val urdu = Follow.words(l.ur); val toHindi = Follow.map(l.ur, l.hi)
+            Follow.range(l.hi, l.ur, 0)?.let { Follow.cut(l, it) }.let { if (it == null || Content.words(it.ur).isEmpty() || it.hi.isBlank()) lost += "${r.id} first word" }
+            for ((n, at) in spots.withIndex()) { val w = l.hi.substring(at); if (w.none { it in '\u0900'..'\u0963' }) continue
+                words++; val part = Follow.pick(l.hi, toUrdu, at.first)
+                if (part == null || Content.words(l.ur.substring(part)).isEmpty() || urdu.filter { it.first in part }.none { u -> Follow.pick(l.ur, toHindi, u.first)?.let { h -> l.hi.substring(h).any { it in '\u0900'..'\u0963' } } == true }) lost += "${r.id} $n $w" } }
         assertTrue(words > 5000, "$words"); assertEquals(emptyList(), lost)
     }
 
