@@ -3862,11 +3862,7 @@ Stage B: Retell & tighten | دوسرا حصہ: دوبارہ سنائیں اور 
 Recurring gaps to work on | بار بار آنے والی کمیاں | बार-बार आने वाली कमियाँ
 Finish sprint | دور مکمل کریں | दौर पूरा करें
 Living in the language | زبان کے ساتھ جینا | भाषा के साथ जीना
-No check-in logged yet. | ابھی کوئی جائزہ درج نہیں۔ | अभी कोई जायज़ा दर्ज नहीं।
-Last check-in: %d days ago | پچھلا جائزہ: %d دن پہلے | पिछला जायज़ा: %d दिन पहले
-Time for a gentle check-in on your everyday habits. | اب اپنی روزمرہ عادتوں کا ہلکا جائزہ لینے کا وقت ہے۔ | अब अपनी रोज़मर्रा आदतों का हल्का जायज़ा लेने का समय है।
 Everyday habit in Hindi or Urdu | ہندی یا اردو میں روز کی عادت | हिन्दी या उर्दू में रोज़ की आदत
-Log 90-day check-in | ۹۰ دن کا جائزہ درج کریں | ९० दिन का जायज़ा दर्ज करें
 Firsthand routines | روز کے معمول | रोज़ के काम
 Shared memories | مشترکہ یادیں | साझा यादें
 Grand tour | بڑا تعارفی سفر | बड़ा परिचयात्मक दौरा
@@ -5512,3 +5508,22 @@ It's in this browser already | یہ اس براؤزر میں پہلے سے ہے 
 Record it here | یہیں ریکارڈ کیجیے | यहीं रिकॉर्ड कीजिए
 Lend them this screen for it. It's best if you aren't there, or they'll go slowly for you again. | اس کے لیے انہیں یہ سکرین دے دیجیے۔ اچھا ہو کہ آپ وہاں نہ ہوں، ورنہ وہ پھر آپ کے لیے آہستہ سنائیں گے۔ | इसके लिए उन्हें यह स्क्रीन दे दीजिए। अच्छा हो कि आप वहाँ न हों, वरना वे फिर आपके लिए धीरे सुनाएँगे।
 If they send you a recording some other way, bring it in under “Recordings and stories” and then choose it here. | اگر وہ کسی اور طرح ریکارڈنگ بھیجیں تو اسے «ریکارڈنگ اور کہانیاں» میں لائیے، پھر یہاں چنیے۔ | अगर वे किसी और तरह रिकॉर्डिंग भेजें तो उसे “रिकॉर्डिंग और कहानियाँ” में लाइए, फिर यहाँ चुनिए।
+Am I still growing? | کیا میری زبان اب بھی بڑھ رہی ہے؟ | क्या मेरी ज़बान अब भी बढ़ रही है?
+A few quick questions, every three months | ہر تین مہینے بعد چند چھوٹے سوال | हर तीन महीने बाद कुछ छोटे सवाल
+People near you are talking to each other. Do you follow most of it? | آپ کے پاس بیٹھے لوگ آپس میں بات کر رہے ہیں۔ کیا زیادہ تر بات سمجھ میں آتی ہے؟ | आपके पास बैठे लोग आपस में बात कर रहे हैं। क्या ज़्यादातर बात समझ में आती है?
+Someone tells you about their life or their work. Do you follow most of it? | کوئی آپ کو اپنی زندگی یا اپنے کام کے بارے میں بتاتا ہے۔ کیا زیادہ تر بات سمجھ میں آتی ہے؟ | कोई आपको अपनी ज़िंदगी या अपने काम के बारे में बताता है। क्या ज़्यादातर बात समझ में आती है?
+Someone tells you about something you both know. Do you follow most of it? | کوئی آپ کو ایسی چیز کے بارے میں بتاتا ہے جسے آپ دونوں جانتے ہیں۔ کیا زیادہ تر بات سمجھ میں آتی ہے؟ | कोई आपको ऐसी चीज़ के बारे में बताता है जिसे आप दोनों जानते हैं। क्या ज़्यादातर बात समझ में आती है?
+Someone tells you a simple story, slowly. Do you follow most of it? | کوئی آپ کو آہستہ آہستہ ایک آسان کہانی سناتا ہے۔ کیا زیادہ تر سمجھ میں آتی ہے؟ | कोई आपको धीरे-धीरे एक आसान कहानी सुनाता है। क्या ज़्यादातर समझ में आती है?
+Someone talks about what's in front of you both. Do you follow most of it? | کوئی ان چیزوں کی بات کرتا ہے جو آپ دونوں کے سامنے ہیں۔ کیا زیادہ تر بات سمجھ میں آتی ہے؟ | कोई उन चीज़ों की बात करता है जो आप दोनों के सामने हैं। क्या ज़्यादातर बात समझ में आती है?
+In an ordinary week, do you hear people speaking Hindi or Urdu for a good part of most days? | کیا عام ہفتے میں آپ زیادہ تر دن کافی دیر تک لوگوں کو ہندی یا اردو بولتے سنتے ہیں؟ | क्या आम हफ़्ते में आप ज़्यादातर दिन काफ़ी देर तक लोगों को हिन्दी या उर्दू बोलते सुनते हैं?
+Think of the last few weeks. There's no score, and your level stays as it is. | پچھلے چند ہفتوں کے بارے میں سوچیے۔ یہاں کوئی نمبر نہیں، اور آپ کی سطح وہی رہتی ہے۔ | पिछले कुछ हफ़्तों के बारे में सोचिए। यहाँ कोई नंबर नहीं, और आपका स्तर वही रहता है।
+Yes, you're still growing. | ہاں، آپ کی زبان اب بھی بڑھ رہی ہے۔ | हाँ, आपकी ज़बान अब भी बढ़ रही है।
+You follow most of what you hear, and you hear plenty. That's all it takes: go on living in the language. | جو سنتے ہیں وہ زیادہ تر سمجھ لیتے ہیں، اور سنتے بھی بہت ہیں۔ بس اتنا ہی چاہیے: اسی زبان میں جیتے رہیے۔ | जो सुनते हैं वह ज़्यादातर समझ लेते हैं, और सुनते भी बहुत हैं। बस इतना ही चाहिए: इसी ज़बान में जीते रहिए।
+What would help you follow more | زیادہ سمجھنے میں کیا مدد دے گا | ज़्यादा समझने में क्या मदद देगा
+These come from “%s”. Take what you like, even if you've done it before, and give it a few hours each week. | یہ «%s» میں سے ہیں۔ جو پسند آئے وہ کیجیے، چاہے پہلے کر چکے ہوں، اور ہر ہفتے اسے چند گھنٹے دیجیے۔ | ये “%s” में से हैं। जो पसंद आए वह कीजिए, चाहे पहले कर चुके हों, और हर हफ़्ते उसे कुछ घंटे दीजिए।
+See everything there | وہاں کا سب کچھ دیکھیے | वहाँ का सब कुछ देखिए
+Where you could hear more | زیادہ کہاں سن سکتے ہیں | ज़्यादा कहाँ सुन सकते हैं
+You follow what you hear. Now it takes more of it, from people around you. | جو سنتے ہیں وہ سمجھ لیتے ہیں۔ اب بس اور سننا ہے، اپنے آس پاس کے لوگوں سے۔ | जो सुनते हैं वह समझ लेते हैं। अब बस और सुनना है, अपने आसपास के लोगों से।
+What you practise stays when you hear it all week, from people around you. | جس کی مشق کرتے ہیں وہ تب یاد رہتا ہے جب ہفتے بھر آس پاس کے لوگوں سے سنتے رہیں۔ | जिसका अभ्यास करते हैं वह तब याद रहता है जब हफ़्ते भर आसपास के लोगों से सुनते रहें।
+Ask yourself again in three months. | تین مہینے بعد خود سے پھر پوچھیے۔ | तीन महीने बाद ख़ुद से फिर पूछिए।
+Answer again | پھر سے جواب دیجیے | फिर से जवाब दीजिए

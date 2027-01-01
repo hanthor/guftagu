@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.dp
     }
 }
 
-@Composable private fun StepEntry(env: Env, m: RoadMark, next: Boolean, open: () -> Unit) =
+@Composable internal fun StepEntry(env: Env, m: RoadMark, next: Boolean, open: () -> Unit) =
     Panel(color = if (next) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow, onClick = open) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Thumb(env, m.step.picture)

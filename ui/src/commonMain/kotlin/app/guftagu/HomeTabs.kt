@@ -401,6 +401,7 @@ private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAK
                 }
             }
         }
+        if (Growing.waiting(s)) GrowingEntry(env, open)
         val left = list.filter { !it.done }
         if (left.isNotEmpty()) Primary(if (left.size == list.size) "Start today's practice" else tr("Carry on: %d left", left.size), Icons.Filled.PlayArrow) { open("day\n${left[0].route}") }
         else { Text(tr("That's today's practice."), style = MaterialTheme.typography.titleLarge); OneMore(env) }

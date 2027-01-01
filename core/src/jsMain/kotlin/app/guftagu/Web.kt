@@ -806,7 +806,7 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
         BarrierKind.of(kindWire)?.let { Barrier.keep(store, it) }
     }
 
-    // ---- Phase 6 Needs Matrix, Stage A -> B sprints, and 90-day lifestyle check-in.
+    // ---- Phase 6 Needs Matrix, Stage A -> B sprints, and a note on an everyday habit.
     fun sprintState(): dynamic {
         val sp = store.sprint
         val active = Sprints.activeDomain(sp)
@@ -818,8 +818,6 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
             "stageB" to Sprints.STAGE_B_STEPS.mapIndexed { i, label -> json("index" to i, "label" to tongue.say(label), "done" to (i in sp.stageB)) }.toTypedArray(),
             "gapNote" to sp.gapNote,
             "habit" to sp.habit,
-            "lastCheckinDays" to (store.finished["un6:checkin"]?.let { (today - it).toInt() } ?: -1),
-            "checkinDue" to Sprints.checkinDue(store.finished, today),
             "domains" to Sprints.ranked(sp).data { (d, r) ->
                 json(
                     "id" to d.id,
@@ -862,10 +860,6 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
         if (Sprints.DOMAINS.none { it.id == domainId }) return
         store.finish("sprint:$domainId")
         store.saveSprint(store.sprint.copy(activeDomain = domainId, stageA = emptySet(), stageB = emptySet(), gapNote = ""))
-    }
-    fun checkinUn6(habit: String) {
-        store.finish("un6:checkin")
-        store.saveSprint(store.sprint.copy(habit = habit.trim().take(240)))
     }
 }
 

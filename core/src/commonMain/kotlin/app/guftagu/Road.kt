@@ -172,6 +172,8 @@ object Road {
         RoadItem("P5-11", "Join a group", "Find people who do what you like, and become one of them", "people", Groups.PAGE, "/groups", 0),
 
         // ---- Level 6
+        // The tick goes once it is time to ask again.
+        RoadItem("P6-01", "Am I still growing?", "A few quick questions, every three months", "nature", Growing.PAGE, "/growing", 1) { if (Growing.due(store)) 0 else 1 },
         RoadItem("P6-02", "Focus sprints & lifestyle", "Rate real-life domains and track two-stage sprints", "world", "sprints", "/sprints", 1) { of("sprint:") + of("un6:") },
         RoadItem("P6-05", "Shows and podcasts", "Listen there, come back, and talk about it here.", "city", "part:world", "/shows", 4) { shows(beyond = true) },
         RoadItem("P6-06", "Making room in the week", "Bigger changes, one at a time: for you, your family or your team", "family", Week.ROOM, "/room", 0),
@@ -185,7 +187,7 @@ object Road {
         "P3-11" to "how the next recording is chosen",
         "P4-07" to "the films of P3-04",
         "P5-02" to "how each recording is worked through",
-        "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far",
+        "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far",
     )
 
     /** The page that keeps what helpers recorded. */
