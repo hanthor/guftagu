@@ -8,7 +8,7 @@ private fun Line.data(): dynamic = json("ur" to ur, "hi" to hi, "ro" to ro, "en"
 private fun <T> List<T>.data(f: (T) -> Any?): Array<Any?> = map(f).toTypedArray()
 /** The titles as a table again. The site sends them a column at a time, which packs a fifth smaller. */
 private fun rows(table: String): String { val columns = table.split('\u000c').map { it.split('\n') }; return if (columns.size < 2) table else columns[0].indices.joinToString("\n") { i -> columns.joinToString("|") { it[i] } } }
-private fun line(d: dynamic) = Line(d.ur as String, d.hi as String, d.ro as String, (d.en ?: "") as String)
+internal fun line(d: dynamic) = Line(d.ur as String, d.hi as String, d.ro as String, (d.en ?: "") as String)
 
 /**
  * What the web version (web/) sees of the shared code: plain values in and out, and no rules of its own.
@@ -239,32 +239,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun together(none: Boolean, listenOnly: Boolean, busy: Boolean = false): dynamic {
         val seed = store.helped; if (!busy) store.sitDown()
         val plan = if (busy) Busy.session(Busy.next(store.finished), listenOnly) else Together.plan(Together.choose(store, seed), seed, none, listenOnly, Sayable.things(store, content.pointing, seed))
-        val steps = ArrayList<dynamic>()
-        var cur = plan
-        while (cur.step != null) {
-            val s = cur.step!!
-            steps.add(json(
-                "id" to s.id,
-                "doing" to s.part.name,
-                "checked" to s.part.checked,
-                "helper" to s.helper.data(),
-                "again" to s.again?.helper?.data(),
-                "learner" to s.learner.data(),
-                "word" to s.word.data(),
-                "tries" to if (s.part == Doing.NAME) ladder(s.said) else null,
-                "pic" to (s.picture ?: ""),
-                "meets" to s.named,
-                "among" to s.among.toTypedArray(),
-                "pages" to s.pages.toTypedArray(),
-            ))
-            cur = cur.tap(true)
-        }
-        return json("steps" to steps.toTypedArray(), "rescue" to Together.RESCUE.data { it.data() }, "tale" to plan.tale)
-    }
-    /** The tries at saying [said]: tap() takes the number of a rung, and the rest tells what comes of it. */
-    private fun ladder(said: Line): dynamic { var t = Tries()
-        return json("rungs" to Rung.entries.toList().data { it.label.data() }, "tap" to { rung: Int -> t = t.tried(Rung.entries[rung]) }, "over" to { t.over }, "came" to { t.best > Rung.NOT_YET },
-            "helper" to { t.helper(said)?.data() }, "learner" to { t.learner?.data() })
+        return plan.data()
     }
     /** What to say alone, up to [sayMost] tries each. */
     fun sayAlone(seed: Int) = Sayable.alone(store, content.pointing, seed).data { it.data() }

@@ -14,6 +14,9 @@ class RoadItem(
     val phase get() = entry[1].digitToInt()
     /** Whether the end of the level waits for it. */
     val needed get() = enough > 0 && !helper && !free
+    /** What its page is called, before any set of it is chosen. */
+    internal val start get() = page
+    internal val address get() = web
     val onWeb get() = web.isNotEmpty()
 
     fun page(tally: Tally) = page + next(tally)
@@ -99,6 +102,7 @@ object Road {
         RoadItem("P1-24", "Buy and sell aloud", "Ask the price and bargain in your own voice", "bazaar", Market.KEY, "/market", 2, speaks = true) { of(Market.KEY, TradeKind.entries.filter { it.aloud }.map { it.id }) },
         RoadItem("P1-24", "Buy and sell together", "A secret card each, and money on the table. Then you swap.", "friends", "${Market.KEY}:${Market.TWO}", "/market?n=${Market.TWO}", helper = true, speaks = true) { of("${Market.KEY}:${Market.TWO}") },
         sets("P1-25", "Can they or can't they?", POINT, "gr_can_reach", 6, GRAMMAR),
+        RoadItem("P1-27", "Forty sessions with a guide", "An hour each, laid out for the two of you", "friends", Sessions.PAGE, "/sessions", 40, helper = true) { of("${Sessions.ONE}:") },
 
         // ---- Level 2
         RoadItem("P2-01", "Make up a story from pictures", "A story in pictures, and the words are yours", "stories", TOGETHER, "/pictures", 4, helper = true) { of("$TOGETHER:", "$TOGETHER:strip:", "$TOGETHER:${Busy.KIND}:") },
