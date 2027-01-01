@@ -85,6 +85,12 @@ The words are in [`when.txt`](../core/src/texts/when.txt) and the rules in [`Whe
 
 The rules are in [`LookBack.kt`](../core/src/commonMain/kotlin/app/guftagu/LookBack.kt), and the questions in [`sittings.txt`](../core/src/texts/sittings.txt). Every fourth session is our own choice.
 
+## Your guide's story, in drawings
+
+**The guide tells something from their own life and draws it as they go,** just as the learner does in "Sketch a life story". The learner helps with the drawing and asks about it. Then they hear the recording while the drawing grows again with the voice, and tell the story back with the drawing in front of them. They can record that, or only say it to their guide.
+
+**A story drawn on the guide's own phone** comes to the learner's phone with its drawing, and waits there to be told back in the same way. What the learner drew about their own life is never on this page.
+
 ## Two sides to each step
 
 - **Guide:** what to say and do, in Hindi or Urdu, written and read aloud. No English is needed.

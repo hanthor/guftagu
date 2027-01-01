@@ -47,6 +47,8 @@ data class SketchData(
     val frameCount: Int = 4,
     val strokes: List<SketchStroke> = emptyList(),
     val pins: List<SketchPin> = emptyList(),
+    /** Whether it is from the guide's life, and not the learner's; see [GuideStories]. */
+    val byGuide: Boolean = false,
 ) {
     fun visibleStrokesAt(ms: Long): List<SketchStroke> =
         if (mode == SketchMode.LIVE && ms >= 0L) strokes.filter { it.atMs <= ms } else strokes
@@ -61,6 +63,7 @@ data class SketchData(
             put("mode", data.mode.wire)
             put("promptId", data.promptId)
             put("frameCount", data.frameCount.coerceIn(4, 6))
+            if (data.byGuide) put("byGuide", true)
             put("strokes", JsonArray(data.strokes.map { s ->
                 buildJsonObject {
                     put("color", s.color.coerceIn(0, 2))
@@ -122,7 +125,7 @@ data class SketchData(
                     atMs = (po["atMs"]?.jsonPrimitive?.longOrNull ?: 0L).coerceAtLeast(0L),
                 )
             }
-            SketchData(mode = mode, promptId = promptId, frameCount = frameCount, strokes = strokes, pins = pins)
+            SketchData(mode = mode, promptId = promptId, frameCount = frameCount, strokes = strokes, pins = pins, byGuide = o["byGuide"]?.jsonPrimitive?.booleanOrNull == true)
         }.getOrNull()
     }
 }

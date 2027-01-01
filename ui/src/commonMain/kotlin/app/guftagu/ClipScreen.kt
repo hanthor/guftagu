@@ -310,6 +310,7 @@ fun help(s: Stop) = when (s) {
                             Text(tr("Story sketch"), style = MaterialTheme.typography.titleMedium)
                             val playingMs = if (p.playing && p.on(clip)) (p.position * 1000f).toLong() else -1L
                             SketchCanvas(sketch = sk, interactive = false, playingMs = playingMs)
+                            if (sk.byGuide && !s.settings.listenOnly) OutlinedButton({ p.stop(); open("${GuideStories.TELL}:${clip.id}") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Now tell it yourself")) }
                         }
                     }
                     val book = env.book()

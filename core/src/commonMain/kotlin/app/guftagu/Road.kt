@@ -119,6 +119,7 @@ object Road {
         RoadItem("P2-10", "Role-plays for two", "Two people, two secret cards, and your own words", "friends", "roles", "/roles", 4, helper = true, speaks = true) { of("${RolePlay.KIND}:") },
         RoadItem("P2-11", "What you missed comes back", "The sounds and sentences you miss most, until you have them", "ear", Snags.KEY, "/snags", 0),
         RoadItem("P2-12", "Sketch a life story", "Draw scenes, boxes, or a quick map while recording a personal story", "home", "sketch", "/sketches", 1, helper = true, speaks = true) { of("$SKETCH:") },
+        RoadItem("P2-13", GuideStories.TITLE, GuideStories.SUB, "stories", GuideStories.PAGE, "/theirs", 1, helper = true, speaks = true) { of("${GuideStories.PAGE}:") },
         RoadItem("P2-14", "Keep the talk going", "Short phrases from real phone calls, for when you'd otherwise fall silent", "calls", "keep", "/calls", 3) { of("keep:") },
 
         // ---- Level 3
@@ -173,7 +174,7 @@ object Road {
     /** What is built, wholly or in part, and has no step of its own, with the reason. */
     val ASIDE = mapOf(
         "P1-01" to "the drawings", "P1-03" to "how every sentence is made", "P1-04" to "the packs of P1-02",
-        "P2-04" to "opens each session with a guide", "P2-13" to "the guide's own page",
+        "P2-04" to "opens each session with a guide",
         "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
         "P4-07" to "the films of P3-04",
         "P5-02" to "how each recording is worked through",

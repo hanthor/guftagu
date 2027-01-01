@@ -85,6 +85,11 @@ private val SKETCH_COLORS = listOf(
             Modifier.fillMaxSize()
         } else {
             Modifier.fillMaxSize().pointerInput(currentSketch.mode, currentSketch.frameCount) {
+                // In frames, a point counts from the corner of its own frame, where it is drawn.
+                fun point(at: Offset, frame: Int): SketchPoint {
+                    val x = at.x / size.width.coerceAtLeast(1); val y = at.y / size.height.coerceAtLeast(1)
+                    return if (currentSketch.mode == SketchMode.FRAMES) SketchPoint((x * cols - frame % cols).coerceIn(0f, 1f), (y * rows - frame / cols).coerceIn(0f, 1f)) else SketchPoint(x.coerceIn(0f, 1f), y.coerceIn(0f, 1f))
+                }
                 if (currentSketch.mode == SketchMode.MAP) {
                     detectTapGestures { offset ->
                         val nx = (offset.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
@@ -96,17 +101,13 @@ private val SKETCH_COLORS = listOf(
                 } else {
                     detectDragGestures(
                         onDragStart = { start ->
-                            val nx = (start.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
-                            val ny = (start.y / size.height.coerceAtLeast(1)).coerceIn(0f, 1f)
                             draftColor = currentColor
                             draftFrame = currentFrame
-                            draftPoints = listOf(SketchPoint(nx, ny))
+                            draftPoints = listOf(point(start, draftFrame))
                         },
                         onDrag = { change, _ ->
                             change.consume()
-                            val nx = (change.position.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
-                            val ny = (change.position.y / size.height.coerceAtLeast(1)).coerceIn(0f, 1f)
-                            draftPoints = draftPoints + SketchPoint(nx, ny)
+                            draftPoints = draftPoints + point(change.position, draftFrame)
                         },
                         onDragEnd = {
                             if (draftPoints.isNotEmpty()) {
@@ -232,15 +233,16 @@ private val SKETCH_COLORS = listOf(
     }
 }
 
-/** Phase 2C sketch-anchored personal life story studio (Draw-as-you-go, Story frames, Setting map). */
+/** Phase 2C sketch-anchored personal life story studio (Draw-as-you-go, Story frames, Setting map). [arg] is the prompt to begin with, or says that the guide tells a story of their own; see [GuideStories]. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun SketchScreen(env: Env, arg: String, open: (String) -> Unit) {
     val prompts = env.content.lifePrompts
+    val here = "sketch:$arg" == GuideStories.HERE; val theirs = here || "sketch:$arg" == GuideStories.AWAY
     val recorder = env.storyRecorder
     val lib = env.privateLibrary
     val transport = env.peerTransport
 
-    var selectedId by rememberSaveable { mutableStateOf(arg.ifBlank { prompts.firstOrNull()?.id.orEmpty() }) }
+    var selectedId by rememberSaveable { mutableStateOf(arg.takeUnless { theirs }.orEmpty().ifBlank { prompts.firstOrNull()?.id.orEmpty() }) }
     val prompt = prompts.find { it.id == selectedId } ?: prompts.firstOrNull()
     var modeName by rememberSaveable(prompt?.id) { mutableStateOf((prompt?.mode ?: SketchMode.LIVE).wire) }
     val mode = SketchMode.fromWire(modeName)
@@ -262,6 +264,7 @@ private val SKETCH_COLORS = listOf(
         frameCount = frameCount,
         strokes = strokes.toList(),
         pins = pins.toList(),
+        byGuide = theirs,
     )
     val asrLang = if (env.settings.showUr && !env.settings.hindiFirst) "ur" else "hi"
     val previewClip = remember(staged, title, speaker) {
@@ -310,7 +313,8 @@ private val SKETCH_COLORS = listOf(
             sketch = currentSketch,
         )
         val saved = lib.saveStory(story)
-        env.store.finish("${Road.SKETCH}:${prompt?.id ?: "own"}")
+        if (here) { env.back(); open(GuideStories.key(saved.id)); return }
+        if (!theirs) env.store.finish("${Road.SKETCH}:${prompt?.id ?: "own"}")
         if (sendNow && transport.state == PeerConnectionState.CONNECTED) {
             busy = true
             transport.sendStory(saved) { ok, err ->
@@ -323,14 +327,20 @@ private val SKETCH_COLORS = listOf(
         }
     }
 
-    val connected = transport.state == PeerConnectionState.CONNECTED
-    Page("Sketch a life story", env, bottom = {
+    // What was told here is for this phone, whoever it is paired with.
+    val connected = !here && transport.state == PeerConnectionState.CONNECTED
+    Page(if (here) GuideStories.TITLE else "Sketch a life story", env, bottom = {
         Primary(
             if (connected) "Save & send" else "Save sketch story",
             enabled = staged != null && !recorder.recording && !busy,
         ) { persist(sendNow = connected) }
     }) {
         Quiet("Kept privately on this device only.")
+        if (theirs) Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
+            if (here) Text(tr("For your guide"), style = MaterialTheme.typography.titleMedium)
+            Helper(GuideStories.DRAW, env.nurturerScript, true); Hear(env, GuideStories.DRAW, env.nurturerScript)
+        }
+        if (here) Quiet("Help with the drawing, and ask about what you see. These questions can get a story going.")
         if (prompts.isNotEmpty()) {
             Text(tr("Choose a story prompt"), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
