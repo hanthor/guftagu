@@ -227,6 +227,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     Week.ONE -> env.week.changes.find { it.id == arg.toIntOrNull() }?.let { WeekChangeScreen(env, it) } ?: WeekScreen(env, go)
                     Groups.PAGE -> Groups.kind(arg)?.let { FindGroupScreen(env, it, go) } ?: GroupsScreen(env, go)
                     Groups.ONE -> env.groups.all.find { it.id == arg.toIntOrNull() }?.let { GroupScreen(env, it.id, go) } ?: GroupsScreen(env, go)
+                    Newer.PAGE -> if (arg == Newer.ASK) AskSpeakerScreen(env, go) else arg.toIntOrNull()?.takeIf { it in Newer.LEVELS }?.let { NewerLevelScreen(env, it, go) } ?: NewerScreen(env, go)
                     Lists.PAGE -> ListKind.entries.find { it.wire == arg }?.let { ListScreen(env, it, go) } ?: ListsScreen(env, go)
                     News.PAGE -> env.store.news[arg]?.let { key(arg) { NewsStoryScreen(env, it, go) } } ?: NewsScreen(env, go)
                     Events.STEP -> Lists.guide(arg.substringBefore(':'), env.store, env.content)?.let { g -> arg.substringAfter(':', "").toIntOrNull()?.let { EventStepScreen(env, g, EventStep.entries[it], go) } ?: EventScreen(env, g, go) } ?: ListsScreen(env, go)

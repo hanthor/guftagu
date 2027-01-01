@@ -66,7 +66,9 @@ The car mechanic, the hairdresser, a wedding speech. Learner first, then guide, 
 ### P6-07 · Becoming someone's guide
 A learner this far on knows what helped.
 - Must: they can lend a hand to a newer learner, and invite speakers to record.
-- Status: missing
+- Must: everything passes between people who know each other. Nothing is published, and nobody is matched with a stranger.
+- Status: built
 - Owner: code
 - Needs: X-11
+- Have: core/src/commonMain/kotlin/app/guftagu/Newer.kt#object Newer, core/src/texts/newer.txt#level 1, core/src/commonTest/kotlin/app/guftagu/NewerTest.kt#aSpeakerIsAskedForSomethingThatSuitsWhoItIsFor, ui/src/commonMain/kotlin/app/guftagu/NewerScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/NewerScreensTest.kt#theyHelpSomeoneWhoHasJustBegun, web/src/newer.js, web/test/newer.test.mjs
 - Source: our own rule, from the guides' idea of growing together
