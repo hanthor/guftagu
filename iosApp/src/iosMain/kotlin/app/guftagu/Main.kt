@@ -31,7 +31,7 @@ fun mainViewController(): UIViewController = App.run {
     ComposeUIViewController {
         Practice(words, fonts, asked = null, arrived = {}, nudges = { RemindersScreen(it, notify) }) { back ->
             // Leaving a page may be the end of a practice, which is when the phone's permission for reminders is asked, if the learner has chosen any.
-            Env(content, store, speaker, listener, voiceNote, clips, downloads, packs, post, IPhone(packs, shelf, Plans.replans::now), dictionary, listener::withMic, back = { back(); notify.mayAsk() }, smallNotes = smallNotes, people = people, week = week)
+            Env(content, store, speaker, listener, voiceNote, clips, downloads, packs, post, IPhone(packs, shelf, Plans.replans::now), dictionary, listener::withMic, back = { back(); notify.mayAsk() }, smallNotes = smallNotes, people = people, week = week, groups = groups)
         }
     }
 }
@@ -98,6 +98,7 @@ private object App {
     val smallNotes = phoneSmallNotes()
     val people = phonePeople()
     val week = phoneWeek()
+    val groups = phoneGroups()
     val packs = phonePacks { id -> runCatching { text("assets/${Language.folder()}/times/$id.txt") }.getOrNull() }
     val speaker = Speaker(languages = { content.language.voices }, pakistan = { store.settings.pakistani }) { store.settings.voice }
     val listener = Listener(pakistan = { store.settings.pakistani }, hindiFirst = { store.settings.hindiFirst })

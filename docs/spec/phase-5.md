@@ -107,7 +107,9 @@ Twenty to thirty minutes in every session: argue for a view, explain one's work,
 
 ### P5-11 · Joining a group
 - Must: help in finding a group that does something the learner likes, and in taking part: first listening, then small jobs, then talking.
-- Status: missing
+- Must: what they note about their groups stays on the device, out of every backup.
+- Status: built
 - Owner: code
 - Needs: P3-12
+- Have: core/src/commonMain/kotlin/app/guftagu/Groups.kt#enum class Joining, core/src/texts/groups.txt#find sport, core/src/commonTest/kotlin/app/guftagu/GroupsTest.kt#listeningComesFirstThenSmallJobsThenTalking, ui/src/commonMain/kotlin/app/guftagu/GroupsScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/GroupsScreensTest.kt#theyFindAGroupAndBecomePartOfIt, web/src/groups.js, web/test/groups.test.mjs
 - Source: Phase 4 and 5 guides, groups that do things together

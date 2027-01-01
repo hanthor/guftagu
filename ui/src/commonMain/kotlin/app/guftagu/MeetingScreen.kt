@@ -72,6 +72,7 @@ import androidx.compose.ui.unit.dp
     } } }
     OutlinedButton({ open("${Meeting.ONE}:0") }, Modifier.fillMaxWidth()) { Text(tr("Add someone")) }
     Quiet("These notes stay on this device only, and out of every backup.")
+    GroupsEntry(env, open)
     WeekEntry(env, open)
     Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false) { open("asking") }
 }
