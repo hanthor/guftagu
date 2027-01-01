@@ -20,7 +20,7 @@ test('a word is looked up with a tap and kept, in either script, and is there at
   await p.tap1("I've read it"); await p.getByRole('heading', { name: 'Words you kept from it' }).waitFor(); assert.equal(await p.locator('main .pick').count(), 2); await p.shot('reads-over')
   assert.ok((await p.evaluate(() => localStorage.getItem('guftagu-progress'))).includes('"reads:ladder"'))
   await p.getByRole('link', { name: /Something harder/ }).click(); await p.getByText('Tap any word to see what it means, and to keep it.').waitFor()
-  await p.goto(U + '/reads?n=nothing'); await p.locator('main').waitFor(); assert.equal(await p.getByText('Tap any word').count(), 0)
+  await p.goto(U + '/reads?n=missing'); await p.getByRole('heading', { name: "This page isn't here" }).waitFor()
 })
 
 test('every text opens whole, and every word of it answers a tap', async t => {

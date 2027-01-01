@@ -403,16 +403,18 @@ async function recording(id) {
   function listen() {
     const next = button(c.questions.length ? tr('Answer the questions') : tr('How was it?'), () => to(c.questions.length ? () => question(0) : felt), 'main'), skip = button(tr('Skip ahead'), () => done()), player = bar(id, 0, secs, { whole: true, onEnd: () => { plays++; done() } })
     // One thing to do at a time: play it, and then go on.
-    const done = () => { heard = true; player.classList.remove('lead'); skip.replaceWith(next) }, wait = !heard && sound.playable; if (wait) player.classList.add('lead')
+    const done = () => { heard = true; placed(); player.classList.remove('lead'); skip.replaceWith(next) }, wait = !heard && sound.playable; if (wait) player.classList.add('lead')
     page({ title: r.name, progress: 5, tools, bottom: wait ? skip : next }, cant(), clipFile && h('div', { class: 'front scene-card' }, sceneImg(clipFile), quiet('Illustrative photo — not the speaker')), h('p', {}, h('b', {}, r.place), ' · ', r.who), setting(), c.why ? h('p', { class: 'quiet' }, tr('Why this one?'), ' ', why(c)) : null, c.hardBefore && quiet('This one was hard last time. See how much more you catch now.'),
       c.ask && h('div', { class: 'panel' }, quiet('The question they were asked'), scripts(c.ask)), player,
       h('p', {}, tr('Listen right through before you look at anything. Who is speaking, about what, and how do they feel about it?')), quiet('A real recording, not a script, so expect restarts and slips.'), words(),
       r.done && button(tr('Go to the text'), () => to(read), 'edge'), keeper([r], true))
   }
-  /** Where they are, when the recording itself shows it, and a way to others made in the same place. */
+  /** Where they are, when the recording itself shows it, and a way to others made in the same place. It waits until the recording has been heard: that is when to compare, and a first visit needn't fetch the list. */
+  let placed = () => {}
   function setting() {
     const box = h('div', { class: 'row' });
-    Promise.resolve(loadWays()).then(() => { const s = web.more.settingOf(id); if (s) box.append(h('a', { class: 'quiet', href: `/ways?s=${s.id}` }, tr('Setting: %s', s.label))) }).catch(() => {}); return box
+    placed = () => { placed = () => {}; Promise.resolve(loadWays()).then(() => { const s = web.more.settingOf(id); if (s) box.append(h('a', { class: 'quiet', href: `/ways?s=${s.id}` }, tr('Setting: %s', s.label))) }).catch(() => {}) }
+    if (heard || r.done) placed(); return box
   }
   /** The words on the first listen, for someone who is lost. Their answers then say nothing about their listening. */
   function words() {

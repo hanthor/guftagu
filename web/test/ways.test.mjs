@@ -28,7 +28,7 @@ test('recordings are marked by setting, and the settings are one tap apart', asy
   const p = await start(t, SCREEN); await p.goto(U + '/ways'); await p.getByRole('link', { name: /^At a shop, or asking for a service/ }).click()
   await p.getByRole('heading', { name: 'What to listen for' }).waitFor(); await p.shot('ways-setting', true); const shop = await p.locator('.list a').first().getAttribute('href')
   await p.getByRole('link', { name: "At the doctor's" }).click(); await p.getByRole('heading', { name: "At the doctor's" }).waitFor(); assert.notEqual(await p.locator('.list a').first().getAttribute('href'), shop)
-  await p.goto(U + shop); await p.getByRole('link', { name: 'Setting: At a shop, or asking for a service' }).click(); await p.getByRole('heading', { name: 'What to listen for' }).waitFor()
+  await p.goto(U + shop); await p.tap1('Skip ahead'); await p.getByRole('link', { name: 'Setting: At a shop, or asking for a service' }).click(); await p.getByRole('heading', { name: 'What to listen for' }).waitFor()
 })
 
 test('it fits a laptop, and a small screen with large text and no Latin in No English', async t => {
