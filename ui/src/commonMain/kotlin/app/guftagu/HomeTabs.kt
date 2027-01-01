@@ -445,6 +445,7 @@ private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAK
         }
         MeetingCard(env, open)
         PassOnCard(env, open)
+        NoticingCard(env, open)
         if (set.alone) AloneEntry(env, open)
         // Early on, somebody beside you helps more than anything the app can do alone.
         else if (set.effectivePhase in 1..2 && list.none { it.item.kind == Act.TOGETHER }) Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), s.finished[TOGETHER] == s.day()) { open(TOGETHER) }
@@ -779,7 +780,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                 pending = null
             }) { Text(tr("Merge")) }
             TextButton({
-                message = runCatching { s.restore(json) }.fold({ env.phone.remind(); env.voiceNote.tidy(s.recordings()); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
+                message = runCatching { s.restore(json) }.fold({ env.phone.remind(); env.voiceNote.tidy(s.recordings() + env.sights.sounds()); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
                 pending = null
             }) { Text(tr("Replace")) }
         }, dismissButton = { TextButton({ pending = null }) { Text(tr("Keep current")) } }, title = { Text(tr("Replace progress?")) },

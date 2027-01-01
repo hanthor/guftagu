@@ -740,7 +740,9 @@ class Web(read: (String) -> String, index: String, private val labels: String, s
     val play by lazy { WebPlay(store, content, { library }) { en, args -> tongue.say(en, *args) } }
     val market by lazy { WebMarket(store, content, { aim.words }) { en, args -> tongue.say(en, *args) } }
     /** The learner's own talking and other people's stories. */
-    val mine by lazy { WebOwn(store, content, { photos }, { people }, { passed }) { en, args -> tongue.say(en, *args) } }
+    val mine by lazy { WebOwn(store, content, { photos }, { people }, { passed }, { sights }) { en, args -> tongue.say(en, *args) } }
+    private var sights = Sights()
+    fun sights(saved: String?, persist: (String) -> Unit) { sights = Sights(saved, persist) }
     // The names of the learner's photos have a place of their own in the browser, and the photos another.
     private var photos = DayPhotos()
     fun photos(saved: String?, persist: (String) -> Unit) { photos = DayPhotos(saved, persist) }

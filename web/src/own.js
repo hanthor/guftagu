@@ -22,6 +22,7 @@ import * as photo from './photos.js'
 import passing from './passon.js'
 import penning from './writing.js'
 import belonging from './lifelists.js'
+import looking from './noticing.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js). */
 export default function pages(kit) {
@@ -368,5 +369,5 @@ export default function pages(kit) {
   }
 
   const sitting = helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, talkAbout, pass, FAILED, NOTHING, FULL })
-  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...penning(kit, { at, list, typed, surely, pass }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...following(kit, { at, entry, list, typed, surely, own, PRIVATE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, listHere, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...belonging(kit, { own, at, play, entry, list, surely, hold, says }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...guideStories(kit, { own, at, play, entry, list, surely, says }), ...plotting(kit, { at, entry, list }), ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
+  return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...penning(kit, { at, list, typed, surely, pass }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...following(kit, { at, entry, list, typed, surely, own, PRIVATE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, listHere, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...belonging(kit, { own, at, play, entry, list, surely, hold, says }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...looking(kit, { own, at, play, entry, list, surely, written, hold, talking, ...sitting.bits, FAILED, NOTHING, FULL }), ...guideStories(kit, { own, at, play, entry, list, surely, says }), ...plotting(kit, { at, entry, list }), ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
 }

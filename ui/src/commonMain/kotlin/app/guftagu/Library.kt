@@ -153,6 +153,7 @@ val PRACTISE = listOf(
         add(3 to { MeetingEntry(env, open) })
         add(5 to { GroupsEntry(env, open) })
         add(3 to { TalesEntry(env, open) })
+        add(4 to { NoticingEntry(env, open) })
         add(4 to { PassOnEntry(env, open) })
         add(4 to { WritingEntry(env, open) })
         add(4 to { LifeListsEntry(env, open) })

@@ -151,7 +151,7 @@ object Road {
         RoadItem("P4-03", "Talk about the recording", "Talk about it, and record the talk", "talks", RECORDED, "/recordings", 0, helper = true),
         RoadItem("P4-04", "A day in someone's work", GUIDES, "city", "interviews", "/interviews", 3, helper = true) { of("interview:work_") + of("interview:grand_workday") },
         RoadItem("P4-05", "Lists of life", "What else do people do after supper? And what is all of it called?", "people", LifeLists.PAGE, "/lifelists", 2, helper = true) { store.lifeLists.values.count { it.did(ListStep.OTHERS) } + of("interview:lists_") },
-        RoadItem("P4-06", "Observation & gaps", GUIDES, "bazaar", "interviews", "/interviews", 1, helper = true) { of("interview", listOf("observe_market", "triangulate_topic")) },
+        RoadItem("P4-06", Noticing.TITLE, Noticing.SUB, "bazaar", Noticing.PAGE, "/noticing", 3, helper = true, speaks = true) { days(Noticing.PAGE) + of("interview", listOf("observe_market", "triangulate_topic")) },
         RoadItem("P4-08", "Tell me about your day", "Talk for a minute or two, listen back, and get help from any AI assistant if you like.", "speaking", "tell", "/tell", 4, speaks = true) { store.told.values.count { it.first == 0 } },
         RoadItem("P4-08", "Sentence by sentence", "Hear yourself with a guide, and how they'd say it", "voices", Sentences.PAGE, "/sentences", 1, helper = true, speaks = true) { store.told.values.count { it.said.isNotEmpty() } },
         RoadItem("P4-09", "Tell it to many people", "The same story gets better with every person you tell", "friends", PassOn.PAGE, "/passon", 3, helper = true, speaks = true) { days(PassOn.PAGE) },

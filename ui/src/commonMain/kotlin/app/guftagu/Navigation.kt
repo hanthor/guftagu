@@ -209,6 +209,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     Shared.PAGE -> RememberScreen(env, go)
                     Shared.ALBUM -> Lists.guide(arg, env.store, env.content)?.takeIf(Shared::day)?.let { PhotosScreen(env, it) } ?: RememberScreen(env, go)
                     Shared.HEAR -> Lists.guide(arg, env.store, env.content)?.takeIf(Shared::day)?.let { RememberedScreen(env, it, go) } ?: RememberScreen(env, go)
+                    Noticing.PAGE -> arg.toIntOrNull()?.let(env.sights::of)?.let { SightScreen(env, it.id, go) } ?: NoticingScreen(env, go)
+                    Noticing.ASK -> arg.toIntOrNull()?.let(env.sights::of)?.let { SightAskScreen(env, it.id) } ?: NoticingScreen(env, go)
                     Familiar.PAGE -> FamiliarScreen(env, go)
                     Tales.STRETCH_PAGE -> StretchScreen(env, go)
                     Ways.PAGE -> WaysScreen(env, go)
