@@ -33,8 +33,10 @@ export default function pages(kit) {
         h('div', { class: 'panel' }, s.showing ? quiet('Drive there yourself, and say this.') : quiet('Say this. They drive the car.'), h('p', { class: 't big', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, s.say[script]), !s.showing && s.goals.length > 1 && quiet('Further along the same road is right too.')),
         map([s.goals[0]], s.goals[0], () => {}), s.showing ? button(tr('Next'), () => answer('+'), 'main') : h('div', { class: 'row' }, button(tr('They got it right'), () => answer('+'), 'main'), button(tr('Not yet'), () => answer('-'))))
       page({ ...top, progress: 100 * run.progress() }, who, h('h2', {}, s.showing ? tr('Listen, then tap the car') : tr('Listen, and tap where the car goes')),
-        mute ? scripts(s.say, { en: !web.settings().only }) : button(tr('Listen'), () => speak(s.say), 'tonal', 'play'),
+        !mute && button(tr('Listen'), () => speak(s.say), 'tonal', 'play'),
         map(s.showing ? [s.goals[0]] : run.halts.map(p => p.id).filter(p => p !== s.from), s.showing ? s.goals[0] : null, answer),
+        // Words in several scripts would push the map off a small screen, so they come after it.
+        mute && scripts(s.say, { en: !web.settings().only }),
         quiet("The yellow lights are the front of the car. Right and left are the driver's."))
       if (!mute) speak(s.say)
     }
