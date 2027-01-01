@@ -41,3 +41,21 @@ test('the changes are fetched only when the page is opened, and again if that fa
   await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: 'Your week in the language' }).waitFor(); assert.equal(asked, 0)
   await p.getByRole('link', { name: 'Your week in the language' }).click(); await p.tap1('Try again'); await p.getByRole('link', { name: 'At home' }).waitFor(); assert.equal(asked, 2)
 })
+
+test('a family makes room in its week, one idea at a time', async t => {
+  const p = await person(t, SCREEN); await begin(p, /^Just starting/, [/Hindi letters/]); const idea = p.locator('main section.panel > b')
+  await p.goto(U + '/week'); await p.getByRole('link', { name: 'Making room in the week' }).click(); await p.getByRole('heading', { name: 'Whose week is it?' }).waitFor(); assert.equal(await idea.count(), 0)
+  await p.tap1('My family'); await p.tap1('Where I know nobody who speaks it'); await p.getByRole('heading', { name: 'The first step' }).waitFor(); assert.equal(await idea.count(), 1); assert.equal(await p.getByRole('button', { name: 'Send feedback' }).count(), 0, 'a private page'); await p.shot('room', true)
+  const first = await idea.innerText(); await p.tap1('Another idea'); const second = await idea.innerText(); assert.notEqual(second, first)
+  await p.getByRole('button', { name: 'Study', exact: true }).click(); await p.getByText('Learn together, grown-ups and children', { exact: false }).waitFor(); await p.tap1("I'll try this"); await p.getByText("You've chosen this").waitFor(); await p.shot('room-chosen', true)
+  await p.tap1('Another idea'); await p.getByText('find a teacher who speaks the language', { exact: false }).waitFor()
+  const s = await saved(p); assert.equal(s.whose, 'family'); assert.deepEqual(s.changes.map(c => [c.idea, c.part]), [['family-learn', 'work']]); assert.ok(!/family-/.test(await p.evaluate(() => localStorage.getItem('guftagu-progress'))), 'not in what a backup takes')
+  await p.reload(); await p.getByRole('link', { name: 'Learn together', exact: false }).click(); await p.getByRole('heading', { name: 'The first step' }).waitFor(); await p.tap1("It's part of my week now"); await p.getByRole('heading', { name: 'Part of your week now' }).waitFor()
+})
+
+test('making room fits a laptop, and a small screen with large text and no Latin in No English', async t => {
+  const l = await person(t, LAPTOP); await begin(l, /^Just starting/, [/Hindi letters/]); await l.goto(U + '/room'); await l.tap1('My team'); await l.tap1('Where most people speak the language'); await l.getByRole('heading', { name: 'The first step' }).waitFor(); await l.shot('room-laptop')
+  const p = await person(t, SMALL); await p.goto(U)
+  await p.getByRole('button', { name: 'हिन्दी', exact: true }).click(); await p.locator('.pick').nth(2).click(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*')
+  await p.goto(U + '/room'); await p.locator('main .chip').nth(2).click(); await p.locator('main .chip').nth(4).click(); await p.locator('section.panel').first().waitFor(); await large(p); await fits(p, 'room'); assert.deepEqual(await latin(p), [])
+})
