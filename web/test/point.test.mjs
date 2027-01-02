@@ -27,7 +27,7 @@ const NAMES = { cat: 'बिल्ली', cow: 'गाय', bird: 'चिड़
 
 test('first words begin with two pictures, add one at a time, and join the picture words', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/ear')
+  await p.practise('ear')
   await p.getByRole('link', { name: /First words, one at a time/ }).click(); await p.waitForURL('**/point')
   await p.getByRole('link', { name: /Animals and the sky/ }).click(); await p.waitForURL('**/point/sky')
   await board(p).first().waitFor()
@@ -62,7 +62,7 @@ test('a pack left halfway and a helper session broken off both join the picture 
   await p.goto(U + '/do/body'); await p.getByRole('button', { name: 'Start', exact: true }).click(); await p.waitForFunction(() => (JSON.parse(localStorage.getItem('guftagu-progress')).pictures || []).includes('do_stand'))
   await p.goto(U + '/put/room'); await p.locator('.spot').first().waitFor()
   const now = await met(p); assert.equal(now.length, all.length + 2, `${now}`)
-  await p.goto(U + '/practise/ear'); await p.getByRole('link', { name: /Your picture words/ }).click(); await board(p).first().waitFor()
+  await p.practise('ear'); await p.getByRole('link', { name: /Your picture words/ }).click(); await board(p).first().waitFor()
   assert.equal(await board(p).count(), now.length); assert.equal(await p.locator('.which .number').last().innerText(), `${now.length}`)
 })
 

@@ -58,6 +58,6 @@ test('it fits a small screen with large text, with no Latin in No English', asyn
 test('the questions are fetched only when they are wanted, and again if that failed', async t => {
   const p = await person(t, { ...IPHONE, serviceWorkers: 'block' }); await begin(p, /^Just starting/, [/Hindi letters/]); let asked = 0
   await p.route('**/a/behind-*.txt', r => ++asked === 1 ? r.abort() : r.continue())
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: 'What was really going on?' }).waitFor(); assert.equal(asked, 0)
+  await p.practise('speaking'); await p.getByRole('link', { name: 'What was really going on?' }).waitFor(); assert.equal(asked, 0)
   await p.getByRole('link', { name: 'What was really going on?' }).click(); await p.tap1('Try again'); await p.getByRole('heading', { name: 'Something you heard elsewhere' }).waitFor(); assert.equal(asked, 2)
 })

@@ -9,7 +9,7 @@ const TEXT = "What you'd like to tell them", heading = (p, name) => p.getByRole(
 
 test('a page is written to somebody, shown to them and answered', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: 'Write to someone' }).click(); await p.getByText('Nobody sees a page unless', { exact: false }).waitFor(); await p.shot('writing-empty', true); await p.getByRole('link', { name: 'Write a page' }).click()
+  await p.practise('speaking'); await p.getByRole('link', { name: 'Write to someone' }).click(); await p.getByText('Nobody sees a page unless', { exact: false }).waitFor(); await p.shot('writing-empty', true); await p.getByRole('link', { name: 'Write a page' }).click()
   const done = p.getByRole('button', { name: 'Keep this page' }), text = p.getByLabel(TEXT); await p.getByText('Tell them one small thing', { exact: false }).waitFor(); assert.ok(await done.isDisabled()); await p.shot('writing-new', true)
   await p.getByLabel('Who is it for?').fill('Nida <b>'); await p.tap1('Begin with this'); assert.equal(await text.inputValue(), 'आज एक छोटी-सी बात हुई। '); assert.equal(await p.getByText('Tell them one small thing', { exact: false }).count(), 0)
   await text.pressSequentially('मैंने gaya'); await p.getByRole('button', { name: 'गया', exact: true }).click(); assert.equal(await text.inputValue(), 'आज एक छोटी-सी बात हुई। मैंने गया '); await p.tap1('Add this question'); assert.ok((await text.inputValue()).endsWith('आपका दिन कैसा रहा? ')); await p.shot('writing-written', true)
@@ -38,6 +38,6 @@ test('it fits a laptop, and a small screen with large text and no Latin in No En
 test('the ideas are fetched only when the page is opened, and again if that failed', async t => {
   const p = await person(t, { ...SCREEN, serviceWorkers: 'block' }); await begin(p, /^Just starting/, [/Hindi letters/]); let asked = 0
   await p.route('**/a/writing-*.txt', r => ++asked === 1 ? r.abort() : r.continue())
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: 'Write to someone' }).waitFor(); assert.equal(asked, 0)
+  await p.practise('speaking'); await p.getByRole('link', { name: 'Write to someone' }).waitFor(); assert.equal(asked, 0)
   await p.getByRole('link', { name: 'Write to someone' }).click(); await p.tap1('Try again'); await p.getByRole('link', { name: 'Write a page' }).waitFor(); assert.equal(asked, 2)
 })

@@ -17,7 +17,7 @@ async function draws(p) {
 }
 
 test('noted by writing, voice, drawing and photo, and none of it leaves or is in a backup', async t => {
-  const p = await talker(t); await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: /^Look closely/ }).click(); await heading(p, 'Look closely'); await p.shot('noticing-start', true); await p.tap1('A tea stall'); await heading(p, 'A tea stall'); assert.equal(await p.getByRole('link', { name: 'Tell someone what you saw' }).count(), 0)
+  const p = await talker(t); await p.practise('speaking'); await p.getByRole('link', { name: /^Look closely/ }).click(); await heading(p, 'Look closely'); await p.shot('noticing-start', true); await p.tap1('A tea stall'); await heading(p, 'A tea stall'); assert.equal(await p.getByRole('link', { name: 'Tell someone what you saw' }).count(), 0)
   await adds(p, 'What do you see or hear?', 'A man poured tea from high up <b>'); await p.locator('[data-note=seen]').waitFor(); await p.getByRole('link', { name: 'Tell someone what you saw' }).waitFor()
   await p.tap1('Say it'); await p.locator('.clock', { hasText: '0:01' }).waitFor(); await p.tap1('Stop recording'); await p.locator('[data-note=voice]').getByRole('button', { name: 'Play', exact: true }).waitFor()
   await draws(p); await p.shot('noticing-drawing', true); await p.tap1('Keep it'); await p.locator('[data-note=drawing] canvas').waitFor()

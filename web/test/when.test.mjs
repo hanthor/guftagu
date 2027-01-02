@@ -13,7 +13,7 @@ const finish = (p, id) => p.evaluate(id => { const s = JSON.parse(localStorage.g
 
 test('the days of the week are found on a calendar by ear, two at first', async t => {
   const p = await person(t, SCREEN); await speaks(p); await at(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/ear'); await p.getByRole('link', { name: /Days, the clock and the weather/ }).click(); await p.waitForURL('**/when'); await p.shot('when-list', true)
+  await p.practise('ear'); await p.getByRole('link', { name: /Days, the clock and the weather/ }).click(); await p.waitForURL('**/when'); await p.shot('when-list', true)
   await p.getByRole('link', { name: /The days of the week/ }).click(); const open = p.locator('.calendar button'), which = p.getByRole('heading', { name: 'Which one is it?' }), end = p.getByRole('heading', { name: 'You found 7 of 7 by ear' })
   await open.first().waitFor(); const first = await open.count(); assert.ok(first <= 2, `${first} at first`)
   for (let n = 0; n < 90 && !await end.count(); n++) {

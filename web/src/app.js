@@ -280,7 +280,7 @@ const PARTS = {
     ['/asking', k('Ask someone about their life'), k('Questions for a call to a friend or a relative')], ['/life', k('Three stories from your life'), k('Tell each one now, and again every three months')], ['/speaking', k('One question, several voices'), k('Hear people answer, then record yourself')],
     ['/calls', k('Keep the talk going'), k("Short phrases from real phone calls, for when you'd otherwise fall silent")], ['/acts', k('Sorry, please, would you mind'), k("Hear how people ask, agree, say no, apologise and promise, and how it changes with who they're talking to")],
     ['/behind', k('What was really going on?'), k("Talk over a recording: who they are, why they say it like that, and what you'd have done")],
-    ['/forms', k('Ten real lines'), k('Hear one form in lines people really said, then tell something with it')], ['/sayings', k('A proverb for the moment'), k('Six moments, and what people say in them')], ['/ways', k('One thing, four ways'), k('Say it to a child, a friend, an elder and an official')], ['/routines', k('Routines'), k('Do it as you hear it, then say it, then teach it.')],
+    ['/forms', k('Ten real lines'), k('Hear one form in lines people really said, then tell something with it')], ['/sayings', k('A proverb for the moment'), k('A hundred moments, and what people say in them')], ['/ways', k('One thing, four ways'), k('Say it to a child, a friend, an elder and an official')], ['/routines', k('Routines'), k('Do it as you hear it, then say it, then teach it.')],
     ['/sketches', k('Sketch a life story'), k('Draw scenes, boxes, or a quick map while recording a personal story')],
     ['/interviews', k('Interviews & walk-of-life tours'), k('Guided routines, memories, tours, and field listening')],
     ['/meeting', k('Meet new people'), k('A few ideas at a time, for where you live')],
@@ -310,11 +310,26 @@ const PARTS = {
     ['/market', k('At the market'), k('Ask the price, bargain, pay, and count your change')],
     ['/bingo', k('Number bingo'), k('Two or more people, a card each, and numbers to listen for')], ['/acting', k('Act it out'), k("One of you acts without a word, and the other says what's happening.")], ['/race', k('Who finds it first?'), k('Two players, the same pictures, and one voice')], ['/alone', k('Learning on your own'), k('What takes the place of a guide at your level')]]],
 }
+/** The level where each way starts, as in the Compose Practise pages. */
+const STARTS = {
+  '/say': 1, '/routines': 2, '/meeting': 3, '/tell': 3, '/topics': 3, '/speaking': 3, '/calls': 3, '/forms': 3, '/news': 3, '/studio': 3, '/asking': 4, '/life': 4, '/acts': 4, '/sayings': 4, '/sketches': 4, '/interviews': 3, '/passon': 4, '/writing': 4, '/lifelists': 4, '/noticing': 4, '/week': 4,
+  '/behind': 5, '/ways': 5, '/groups': 5, '/steps': 5, '/growing': 6, '/sprints': 6, '/weeks': 6, '/newer': 6,
+  '/point': 1, '/pointed': 1, '/refresh': 1, '/yesno': 1, '/questions': 1, '/youask': 1, '/do': 1, '/phonemes': 1, '/si': 1, '/snags': 1, '/unseen': 2, '/put': 2, '/way': 2, '/when': 2, '/market': 2,
+  '/together': 1, '/sessions': 1, '/lookback': 1, '/acting': 1, '/race': 1, '/alone': 1, '/pictures': 2, '/pictures?kind=strip': 2, '/partner': 2, '/roles': 2, '/swaps': 2, '/cinema': 2, '/bingo': 2,
+  '/tales': 3, '/lists': 3, '/events': 3, '/remember': 3, '/known': 3, '/friend': 3, '/sentences': 4, '/theirs': 4, '/stretch': 5,
+}
+/** Listening goes by the learner's listening level. Speaking and Together go by what they can say, as in the Compose pages. */
 function part(id) {
   const [title, ways] = PARTS[id] || []
   if (!title) return lost()
+  const set = web.settings(), level = id === 'ear' ? set.phase : set.speakPhase
   const mine = id === 'ear' && web.hasPictures() && ['/pointed', k('Your picture words'), k('Listen, and point at each picture as you hear it.')]
-  page({ title: tr(title), back: '/practise' }, (mine ? [ways[0], mine, ...ways.slice(1)] : ways).map(w => card(...w)))
+  // Telling about the day heads the page for anyone who can hold a conversation, and sits at level 3 for the rest.
+  const tell = id === 'speaking' && level >= 3 && ways.find(w => w[0] === '/tell')
+  const all = (mine ? [ways[0], mine, ...ways.slice(1)] : ways).filter(w => w !== tell).map(w => [STARTS[w[0]] ?? 1, w]), levels = [...new Set(all.map(w => w[0]))].sort((a, b) => a - b)
+  const now = levels.filter(n => n <= level).pop() ?? levels[0], at = n => all.filter(w => w[0] === n).map(w => card(...w[1]))
+  page({ title: tr(title), back: '/practise' }, tell && card(...tell), h('h2', {}, tr('For your level')), at(now),
+    levels.length > 1 && h('details', { class: 'levels' }, h('summary', {}, tr('Other levels')), h('div', { class: 'part' }, levels.filter(n => n !== now).map(n => [h('h2', {}, tr('Level %d: %s', n, web.play.level(n).title)), h('div', { class: 'list' }, at(n))]))))
 }
 /** The one place for what people say to each other: recording, bringing in, and finding again. All of it stays in this browser. */
 async function recordings() {
@@ -702,7 +717,7 @@ const plotsCard = () => card('/plots', k('Know the plot first'), k("A few lines 
 async function stories() {
   const part = () => h('div', { class: 'part' }, quiet('One moment…')), shortBox = part(), bridgeBox = part(), box = part(), old = part(), missing = () => h('p', {}, tr('Check the connection and try again.'))
   const draw = () => { shortBox.replaceChildren(web.hasStories() ? tiles(web.stories()) : missing()); bridgeBox.replaceChildren(web.hasBridge() ? tiles(web.bridge()) : missing()); box.replaceChildren(web.hasTales() ? tiles(web.longer()) : missing()); old.replaceChildren(web.hasTales() ? tiles(web.fables()) : missing()) }
-  page({ title: tr('Stories') }, !web.settings().only && plotsCard(), h('h2', {}, tr('Short stories')), shortBox, h('h2', {}, tr('Familiar stories (Phase 3A)')), quiet('Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening.'), bridgeBox, h('h2', {}, tr('Longer stories, the easiest first')), quiet('Written for children, and good reading for learners. They come from Pratham Books.'), box, h('h2', {}, tr('Old tales, the easiest first')), quiet('From the Panchatantra and later tellings of it, known from India to Persia and beyond. We tell them in our own words.'), old)
+  page({ title: tr('Stories') }, !web.settings().only && plotsCard(), card('/lists?kind=plot', k('Your guide tells one of the twenty familiar stories'), k('A guide tells it in their own words, and you clear it up together'), 'tale'), h('h2', {}, tr('Short stories')), shortBox, h('h2', {}, tr('Familiar stories (Phase 3A)')), quiet('Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening.'), bridgeBox, h('h2', {}, tr('Longer stories, the easiest first')), quiet('Written for children, and good reading for learners. They come from Pratham Books.'), box, h('h2', {}, tr('Old tales, the easiest first')), quiet('From the Panchatantra and later tellings of it, known from India to Persia and beyond. We tell them in our own words.'), old)
   await Promise.allSettled([loadStories(), loadBridge(), tales()]); draw()
 }
 /** A page of tiles that are fetched first. */

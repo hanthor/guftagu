@@ -26,7 +26,7 @@ test('a session ends with a look back, and what they wanted to do opens the next
 
 test('what was noted stays without finishing, and the five minutes come to an end', async t => {
   const p = await person(t); await begin(p); await p.clock.install(); await p.goto(U + '/lookback'); await p.locator('[name=next]').fill('Tea'); await p.clock.runFor(301000); await p.getByText("That's five minutes.", { exact: false }).waitFor()
-  await p.goto(U + '/practise/together'); await p.getByRole('link', { name: /A short look back/ }).waitFor(); const s = await kept(p); assert.equal(s.looks[0].next, 'Tea'); assert.ok(!s.finished.lookback)
+  await p.practise('together'); await p.getByRole('link', { name: /A short look back/ }).waitFor(); const s = await kept(p); assert.equal(s.looks[0].next, 'Tea'); assert.ok(!s.finished.lookback)
 })
 
 test('a minute is recorded every few sessions, and heard beside the first', async t => {
