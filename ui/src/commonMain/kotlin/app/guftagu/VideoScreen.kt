@@ -95,7 +95,7 @@ class Watching(val video: String, val from: Float = 0f, val to: Float? = null) {
 }
 
 /** From when to when, always read from left to right. */
-private fun span(from: Float, to: Float) = "\u2066${clock(from)} – ${clock(to)}\u2069"
+internal fun span(from: Float, to: Float) = "\u2066${clock(from)} – ${clock(to)}\u2069"
 /** Marking a clip while watching, playing just that, and keeping it. [title] is null for the learner's own video, which they may name. */
 @Composable fun Marking(env: Env, w: Watching, title: String?) {
     val s = env.store

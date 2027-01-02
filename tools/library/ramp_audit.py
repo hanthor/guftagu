@@ -335,7 +335,7 @@ P1_CONCRETE_DOMAINS = {
     'weather_nature_health': {'rain', 'poetry', 'health', 'other', 'sun', 'moon', 'bird', 'fish', 'cat', 'cow'},
 }
 
-INTENTIONAL_EMPTY_FILES = {'video-questions.txt'}
+INTENTIONAL_EMPTY_FILES = {'video-questions.txt', 'listener_cues.txt'}
 
 AGENT_CANONICAL_PHASE = {
     'sla_you_play_me': ('3A', 'role_plays_3a'),
