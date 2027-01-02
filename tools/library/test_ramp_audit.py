@@ -82,7 +82,7 @@ def test_all_28_archetypes_accounted_for():
     assert by_id['photos_pronouns_si']['item_count'] == 27
     assert by_id['barrier_info_gap']['status'] == 'built'
     assert by_id['bridge_stories_3a']['status'] == 'built'
-    assert by_id['bridge_stories_3a']['item_count'] == 8
+    assert by_id['bridge_stories_3a']['item_count'] == 20
     assert by_id['silent_cartoon_3a']['status'] == 'built'
     assert by_id['silent_cartoon_3a']['item_count'] == 7
     assert by_id['personal_sketches_2c']['status'] == 'built'
@@ -177,9 +177,9 @@ def test_cli_modes_run_cleanly():
 def test_metadata_manifest_single_source_of_truth():
     data = ramp_audit.audit()
     md = data['metadata']
-    assert md['entries'] == 596
-    assert md['stories_total'] == 47
-    assert md['stories_with_preview'] == 47
+    assert md['entries'] == 608
+    assert md['stories_total'] == 59
+    assert md['stories_with_preview'] == 59
     assert 'Pakistan' in md['by_variety']
     assert 'Lucknow' in md['by_variety']
 

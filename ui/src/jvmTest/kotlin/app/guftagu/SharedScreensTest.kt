@@ -116,7 +116,7 @@ class SharedScreensTest {
         val c = content
         for ((part, title, to) in listOf(
             Triple("talks", c.dialogues[0].title, "talk:${c.dialogues[0].id}"), Triple("stories", c.stories[0].title, "story:${c.stories[0].id}"),
-            Triple("stories", "Know the plot first", Plots.PAGE), Triple("phrases", c.decks[0].title, "deck:${c.decks[0].id}"), Triple("books", c.books[0].title, "book:${c.books[0].id}"),
+            Triple("stories", "Know the plot first", Plots.PAGE), Triple("stories", "Your guide tells one of the twenty familiar stories", "${Lists.PAGE}:${ListKind.PLOTS.wire}"), Triple("phrases", c.decks[0].title, "deck:${c.decks[0].id}"), Triple("books", c.books[0].title, "book:${c.books[0].id}"),
             Triple("films", "Videos for beginners", "watching"), Triple("films", "Wordless shorts to narrate", "silents"), Triple("films", "Clips from YouTube", "videos"),
             Triple("world", c.shows[0].title, "show:${c.shows[0].id}"), Triple("reading", "Something to read", Reads.PAGE), Triple("ear", "First words, one at a time", "point"), Triple("ear", "Yes or no?", YesNo.KEY), Triple("ear", "Who, where, when, why?", Questions.KEY), Triple("ear", "Now you ask", Questions.GAME), Triple("ear", "Heard first, seen later", Unseen.KIND), Triple("ear", "Hear it and do it", "do"), Triple("ear", "Put it there", "put"), Triple("ear", "Find the way", "way"), Triple("ear", "Days, the clock and the weather", When.KIND), Triple("ear", "Train your ear", "phonemes"), Triple("ear", "Listen and point", "si"), Triple("ear", "At the market", Market.KEY),
             Triple("together", "Practise with someone", TOGETHER), Triple("together", "Half the facts each", "partner"), Triple("together", "Role-plays for two", "roles"), Triple("together", "Be me for a while", Swaps.PAGE), Triple("together", "Watch a film together", Films.PAGE), Triple("together", "Number bingo", "bingo"), Triple("together", "Act it out", Acting.KEY), Triple("together", "At the market", Market.KEY), Triple("together", "Who finds it first?", "refresh:two"), Triple("together", "I'm helping someone learn", "nurturer"),
@@ -534,6 +534,27 @@ class SharedScreensTest {
         assertTrue(onAllNodesWithText("Level 4", substring = true).fetchSemanticsNodes().isEmpty(), "other levels stay shut until asked for")
         onNodeWithText("Other levels").run { performScrollTo(); performClick() }; waitForIdle()
         onNodeWithText("Level 4: ${Phase.of(4).title}").assertExists()
+    }
+
+    @Test fun `by ear shows the learner's level and tucks the other levels behind one fold`() = runComposeUiTest {
+        store.update { Settings().withPhase(1).copy(welcomed = true) }
+        show(openFold = false) { PartScreen(env, "ear", {}, {}) }
+        onNodeWithText("For your level").assertExists()
+        onNodeWithText("First words, one at a time").assertExists()
+        onNodeWithText("Other levels").assertExists()
+        onNodeWithText("Find the way").assertDoesNotExist()
+        assertTrue(onAllNodesWithText("Level 2", substring = true).fetchSemanticsNodes().isEmpty(), "other levels stay shut until asked for")
+        onNodeWithText("Other levels").run { performScrollTo(); performClick() }; waitForIdle()
+        onNodeWithText("Level 2: ${Phase.of(2).title}").assertExists()
+        onNodeWithText("Find the way").assertExists()
+    }
+
+    @Test fun `together keeps the page for the helper outside the fold`() = runComposeUiTest {
+        store.update { Settings().withPhase(3).copy(welcomed = true) }
+        show(openFold = false) { PartScreen(env, "together", {}, {}) }
+        onNodeWithText("Other levels").assertExists()
+        onNodeWithText("Practise with someone").assertDoesNotExist()
+        onNodeWithText("I'm helping someone learn").performScrollTo().assertExists()
     }
 
     @Test fun `what has been opened is marked, and can be left out`() = runComposeUiTest {

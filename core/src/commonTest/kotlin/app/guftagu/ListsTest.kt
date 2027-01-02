@@ -63,6 +63,16 @@ class ListsTest {
         s.list(Lists.plot("gone", 4L)); assertEquals(1, s.rows().size, "a title that isn't in the app any more")
     }
 
+    @Test fun aGuideCanPickAnyOfTheTwentyFamiliarStoriesToTell() {
+        val tales = KnownPlots.of("tale"); assertEquals(20, tales.size)
+        assertEquals(content.bridge.map { it.id }, tales.map { it.first }, "the same stories, in the same order as the familiar stories")
+        assertEquals("Stories known the world over", KnownPlots.GROUPS.first().second)
+        val offered = Lists.offers(ListKind.PLOTS, content, emptyList()).first().second.map { it.first.play }
+        assertEquals(tales.map { it.first }, offered)
+        val s = Store(null, { 1L }) {}; tales.forEach { (id, _) -> s.list(Lists.plot(id, 1L)) }
+        assertEquals(tales.map { it.second }.toSet(), s.rows().map { it.guide.line }.toSet()); assertTrue(s.rows().all { it.kind == ListKind.PLOTS && it.next == EventStep.LIST })
+    }
+
     @Test fun theTitlesAreWhole() {
         val all = KnownPlots.GROUPS.flatMap { KnownPlots.of(it.first) }; assertEquals(all.size, all.map { it.first }.toSet().size); assertEquals(all.size, all.map { it.second.en }.toSet().size)
         for ((id, l) in all) { listOf(l.ur, l.hi, l.ro, l.en).forEach { assertTrue(it.isNotBlank(), id) }; assertFalse(Regex("[A-Za-z]").containsMatchIn(l.ur + l.hi), id); assertEquals(l, KnownPlots.find(id)) }
