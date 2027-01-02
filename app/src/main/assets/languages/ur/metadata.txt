@@ -288,7 +288,7 @@ real:say:drops | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_inpu
 real:say:tea-water | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
 real:say:jugaad | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
 
-# ---- Speaking topics (12)
+# ---- Speaking topics (15)
 topic:0 | 3 | 3C | 0..4 | Lucknow,Shared | expository_and_speed_3c | solo_active | reviewed |
 topic:1 | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active | reviewed |
 topic:2 | 3 | 3C | 0..4 | Shared | expository_and_speed_3c | solo_active | reviewed |
@@ -301,6 +301,9 @@ topic:8 | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active | review
 topic:9 | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active | reviewed |
 topic:10 | 3 | 3C | 0..4 | Shared | expository_and_speed_3c | solo_active | reviewed |
 topic:11 | 3 | 3C | 0..4 | Shared | expository_and_speed_3c | solo_active | reviewed |
+topic:12 | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active | reviewed |
+topic:13 | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active | reviewed |
+topic:14 | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active | reviewed |
 
 # ---- External shows and podcasts (24)
 show:storyjam | 5 | 5 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
