@@ -10,7 +10,7 @@ const drawn = p => p.waitForFunction(() => [...document.querySelectorAll('main i
 
 test('one acts from a secret card, the other says what is happening, and they take turns', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/together'); await p.getByRole('link', { name: /Act it out/ }).click(); await p.waitForURL('**/acting')
+  await p.practise('together'); await p.getByRole('link', { name: /Act it out/ }).click(); await p.waitForURL('**/acting')
   await p.getByRole('link', { name: /How does it feel/ }).waitFor(); await tap(p, 'A woman'); await drawn(p); await p.shot('acting-start'); await tap(p, 'Start')
   for (let n = 0; n < 10; n++) {
     const learner = n % 2 === 1

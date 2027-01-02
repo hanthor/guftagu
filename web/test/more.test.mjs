@@ -20,7 +20,7 @@ test('a set of phrases, and a word looked up in three ways', async t => {
 })
 
 test('a proverb, and a story of one\'s own to go with it', async t => {
-  const p = await talker(t); await p.goto(U + '/practise/speaking'); await card(p, 'A proverb for the moment').click(); const said = await p.locator('.look').textContent(); await p.tap1('What do people say?'); await p.locator('.panel.soft').waitFor(); await answers(p); await p.shot('saying', true)
+  const p = await talker(t); await p.practise('speaking'); await card(p, 'A proverb for the moment').click(); const said = await p.locator('.look').textContent(); await p.tap1('What do people say?'); await p.locator('.panel.soft').waitFor(); await answers(p); await p.shot('saying', true)
   await p.tap1('Another moment'); assert.notEqual(await p.locator('.look').textContent(), said); assert.equal(await p.locator('.panel.soft').count(), 0)
 })
 
@@ -35,7 +35,7 @@ test('tea is made by ear, said, and then taught', async t => {
 })
 
 for (const [path, name] of [['/calls', 'Keep the talk going'], ['/acts', 'Sorry, please, would you mind']]) test(`${name}: real lines, then one's own`, async t => {
-  const p = await talker(t); await everyone(p); await p.goto(U + '/practise/speaking'); await card(p, name).click(); await heading(p, name); const set = await p.locator('.list a b').first().textContent(); await p.locator('.list a').first().click()
+  const p = await talker(t); await everyone(p); await p.practise('speaking'); await card(p, name).click(); await heading(p, name); const set = await p.locator('.list a b').first().textContent(); await p.locator('.list a').first().click()
   await p.locator('.page .play').first().waitFor(); assert.equal(await p.locator('.panel.soft').count(), 0, 'heard before it is read'); await p.locator('.page .play button', { hasText: 'Play' }).click(); await p.locator('.panel.soft').waitFor({ timeout: 20000 }); await p.shot(path.slice(1) + '-line', true); await p.tap1('Next')
   for (let i = 0; i < 12 && await p.getByRole('button', { name: 'Skip ahead' }).count(); i++) { await p.tap1('Skip ahead'); await p.tap1('Next') }
   await p.getByText('What they said').waitFor(); await answers(p); await p.shot(path.slice(1) + '-turn', true); await p.tap1('Done'); await p.locator('.list a', { hasText: set }).getByText('Finished').waitFor()

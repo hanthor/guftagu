@@ -37,7 +37,7 @@ test('the helper tells the story in the past three times, and then it is the lea
 })
 
 test('an everyday situation ends in a recap among the stories', async t => {
-  const p = await talker(t); await p.goto(U + '/practise/together'); await p.locator('a.card', { hasText: 'Everyday situations' }).click(); await heading(p, 'Everyday situations'); const was = await p.locator('.page h2').first().textContent(); await p.tap1('Another one'); await p.waitForFunction(w => document.querySelector('.page h2').textContent !== w, was)
+  const p = await talker(t); await p.practise('together'); await p.locator('a.card', { hasText: 'Everyday situations' }).click(); await heading(p, 'Everyday situations'); const was = await p.locator('.page h2').first().textContent(); await p.tap1('Another one'); await p.waitForFunction(w => document.querySelector('.page h2').textContent !== w, was)
   await p.tap1('Start'); for (let i = 0; i < 6; i++) await p.tap1('Next'); await p.locator('.pick', { hasText: 'Record session recap' }).click(); await p.tap1('Start recording'); await p.waitForTimeout(700); await p.tap1('Stop recording'); await p.tap1('Keep this recording'); await heading(p, 'Recordings and stories'); await p.getByText('Session recap').waitFor()
 })
 

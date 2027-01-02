@@ -6,7 +6,7 @@ const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
 
 test('structured input toggles Solo/Helper, plays audio, hides text until tap, and saves completion', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/]); await p.goto(U)
-  await p.goto(U + '/practise/ear')
+  await p.practise('ear')
   await p.getByRole('link', { name: /Listen and point/ }).click()
   await p.waitForURL('**/si')
   await p.locator('a.card[href^="/si/"]').first().waitFor()

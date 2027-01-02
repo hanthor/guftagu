@@ -73,7 +73,7 @@ test('speaking lazy-loads rounds.txt and builds zero-network feedback prompt wit
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Getting by/, [/Hindi letters/]); await p.goto(U)
   const fetchedRounds = []
   p.on('response', r => { if (/\/a\/rounds-.*\.txt/.test(r.url())) fetchedRounds.push(r.url()) })
-  await p.goto(U + '/practise/speaking')
+  await p.practise('speaking')
   await p.getByRole('link', { name: /One question, several voices/ }).click()
   await p.waitForURL('**/speaking')
   await p.getByRole('heading', { name: 'One question, several voices' }).waitFor()

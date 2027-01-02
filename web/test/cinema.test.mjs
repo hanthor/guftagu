@@ -7,7 +7,7 @@ const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
 
 test('a film is seen scene by scene, and later scenes stay hidden', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/together'); await p.getByRole('link', { name: 'Watch a film together' }).click(); await p.getByRole('heading', { name: 'In Hindi' }).waitFor()
+  await p.practise('together'); await p.getByRole('link', { name: 'Watch a film together' }).click(); await p.getByRole('heading', { name: 'In Hindi' }).waitFor()
   assert.ok(await p.locator('main .list a').count() >= 10); await p.shot('cinema-list')
   await p.getByRole('link', { name: 'Juice' }).click(); const out = p.getByRole('link', { name: 'YouTube' }); await out.waitFor()
   assert.match(await out.getAttribute('href'), /^https:\/\/www\.youtube\.com\//); assert.equal(await out.getAttribute('rel'), 'noopener noreferrer'); assert.equal(await out.getAttribute('target'), '_blank')
@@ -31,6 +31,6 @@ test('it fits a laptop, and a small screen with large text and no Latin in No En
 test('the films are fetched only when the page is opened, and again if that failed', async t => {
   const p = await person(t, { ...SCREEN, serviceWorkers: 'block' }); await begin(p, /^Just starting/, [/Hindi letters/]); let asked = 0
   await p.route('**/a/films-*.txt', r => ++asked === 1 ? r.abort() : r.continue())
-  await p.goto(U + '/practise/together'); await p.getByRole('link', { name: 'Watch a film together' }).waitFor(); assert.equal(asked, 0)
+  await p.practise('together'); await p.getByRole('link', { name: 'Watch a film together' }).waitFor(); assert.equal(asked, 0)
   await p.getByRole('link', { name: 'Watch a film together' }).click(); await p.tap1('Try again'); await p.getByRole('heading', { name: 'In Hindi' }).waitFor(); assert.equal(asked, 2)
 })

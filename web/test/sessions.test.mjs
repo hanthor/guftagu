@@ -20,7 +20,7 @@ const met = (p, more = {}) => p.evaluate(more => { const s = JSON.parse(localSto
 
 test('the first session is laid out, gone through and over', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/together'); await p.getByRole('link', { name: /Forty sessions with a guide/ }).click(); await heading(p, 'Session 1 of 40')
+  await p.practise('together'); await p.getByRole('link', { name: /Forty sessions with a guide/ }).click(); await heading(p, 'Session 1 of 40')
   assert.deepEqual(await p.locator('ol small').allTextContents(), ['Say hello', 'New today', 'New today', 'New today', 'Sounds to tell apart', 'An everyday situation', 'From last time']); await drawn(p); await p.shot('session-first', true)
   await on(p); await p.shot('session-hello'); await through(p); await heading(p, 'Session 1 of 40'); assert.equal(await ticks(p).count(), 1)
   await on(p); await p.shot('session-meet'); await through(p); await on(p); await p.shot('session-do'); await through(p); await on(p); await p.shot('session-which'); await through(p); await heading(p, 'Session 1 of 40'); assert.equal(await ticks(p).count(), 4); await p.shot('session-going', true)
