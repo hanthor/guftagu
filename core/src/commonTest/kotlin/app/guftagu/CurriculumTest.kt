@@ -195,4 +195,15 @@ class CurriculumTest {
         assertEquals(5, Curriculum.showPhase("storyjam"))
         assertEquals(listOf("Likely hard: formal or bookish words", "Both Hindi and Urdu"), storyjam.notes)
     }
+
+    @Test fun everyDialogueReplyFollowsItsTalkMetadata() {
+        content.dialogues.forEach { d ->
+            val key = "talk:${d.id}"
+            val base = content.metadata[key] ?: return@forEach
+            val moved = ContentMetadata(mapOf(key to base.copy(phase = if (base.phase == 5) 4 else 5, register = 1..1)))
+            content.talkPhrases.getValue(d.id).forEach { p ->
+                assertEquals(moved.of("talk", d.id)!!.phase, Curriculum.phrasePhase(p, content.common, moved), "phase of ${p.id}")
+            }
+        }
+    }
 }

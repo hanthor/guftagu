@@ -61,7 +61,7 @@ private const val SAYING = "A proverb for the moment"
     }
 }
 
-@Composable private fun Sets(env: Env, title: String, intro: String, sets: List<RealSet>, least: Int, route: String, open: (String) -> Unit) = Page(title, env) {
+@Composable private fun Sets(env: Env, title: String, intro: String, sets: List<RealSet>, least: Int, route: String, open: (String) -> Unit, more: @Composable () -> Unit = {}) = Page(title, env) {
     val here = env.heard()
     Text(tr(intro), style = MaterialTheme.typography.bodyLarge)
     if (!env.packs.loaded) { Quiet("One moment…"); return@Page }
@@ -69,8 +69,15 @@ private const val SAYING = "A proverb for the moment"
     sets.forEach { s -> val n = Real.here(s, here).size
         if (n >= least) Entry(env.gist(s.title), null, tr("%d lines", n), "$route:${s.id}" in env.store.finished) { open("$route:${s.id}") }
     }
+    more()
 }
-@Composable fun KeepScreen(env: Env, open: (String) -> Unit) = Sets(env, KEEP, "What people really say on the phone to answer a greeting, get someone to go on, or put them off kindly. Hear them, then use your own.", env.content.real.talk, Real.TALK, "keep", open)
+@Composable fun KeepScreen(env: Env, open: (String) -> Unit) = Sets(env, KEEP, "What people really say on the phone to answer a greeting, get someone to go on, or put them off kindly. Hear them, then use your own.", env.content.real.talk, Real.TALK, "keep", open) {
+    val seen = env.content.listening
+    if (seen.isNotEmpty()) {
+        Text(tr("Watch how they listen"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+        seen.forEach { m -> Entry(tr(m.title), null, tr("Two people talk. Watch how the listener nods, looks and says small words."), "listen:${m.id}" in env.store.finished) { open("listen:${m.id}") } }
+    }
+}
 @Composable fun ActsScreen(env: Env, open: (String) -> Unit) = Sets(env, ACTS, "The same thing is said one way to a boss and another way to a friend. Hear real people do it, and notice who they're talking to. Then say it yourself to two different people.", env.content.real.acts, Real.ACT, "act", open)
 /** The forms this learner has tried for and missed come first, with what they wanted to say. The rest stay open to them below. */
 @Composable fun FormsScreen(env: Env, open: (String) -> Unit) = Page(TEN, env) {
@@ -224,5 +231,30 @@ private const val SAYING = "A proverb for the moment"
             SayIt(env, x.line, false)
         }
         Quiet("Six of the proverbs come from Gregory M. Bruce's list at the University of Texas (CC BY 4.0). The rest are traditional sayings and couplets by poets long out of copyright. The moments and explanations are ours.")
+    }
+}
+
+/** A two-person video moment: watch it, see what the listener does, then give the same small words back. YouTube is asked for nothing until the learner taps. */
+@Composable fun ListeningScreen(env: Env, id: String) {
+    val m = env.content.listening.find { it.id == id }
+    var w by remember { mutableStateOf<Watching?>(null) }
+    LaunchedEffect(Unit) { env.told = null }
+    if (m == null) { Gone(env, KEEP); return }
+    CountTime(env.store, w?.told?.playing, 600)
+    Page(m.title, env, top = w?.let { { Player(env, it) } }, bottom = { Primary("Done") { env.store.finish("listen:$id"); env.back() } }) {
+        Offer(env, m.video, m.from, w, clip = true) { w = Watching(m.video, m.from, m.to) }
+        Text(tr("What the listener does"), style = MaterialTheme.typography.titleLarge)
+        m.cues.forEach { c ->
+            Panel {
+                Text(tr(c.kind.label) + " · " + span(c.from, c.to), style = MaterialTheme.typography.labelLarge)
+                if (w?.problem == null) w?.let { OutlinedButton({ it.play(c.from, c.to) }) { Icon(Icons.Filled.PlayArrow, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)); Text(tr("Play this moment")) } }
+                Scripts(c.line, env.settings, big = false)
+                Listen(env, c.line)
+            }
+        }
+        Text(tr("Now you listen"), style = MaterialTheme.typography.titleLarge)
+        Quiet("Say it back at the same moment they did, in the same small voice.")
+        Panel(color = MaterialTheme.colorScheme.primaryContainer) { Scripts(m.giveBack, env.settings); Listen(env, m.giveBack) }
+        SayIt(env, m.giveBack, false)
     }
 }

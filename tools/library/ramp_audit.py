@@ -27,7 +27,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
 ASSETS = os.path.join(ROOT, 'app/src/main/assets/languages/ur')
 
 SHARED_VOICES = {'order', 'khana', 'machhli', 'chulha', 'pani', 'pahaad', 'sehat'}
-DIALOGUE_IDS = {'makaan', 'bazaar', 'train', 'doctor', 'mehmaan', 'dost', 'rukhsat', 'chai_shop', 'parichay', 'tyohar', 'upi_shop', 'cab_delivery', 'office_flat', 'karachi_chai', 'lahore_riksha'}
+DIALOGUE_IDS = {'makaan', 'bazaar', 'train', 'doctor', 'mehmaan', 'dost', 'rukhsat', 'chai_shop', 'parichay', 'tyohar', 'upi_shop', 'cab_delivery', 'office_flat', 'karachi_chai', 'lahore_riksha', 'mausam'}
 PUNCT_DROP = set('۔،؟')
 
 SUBPHASES = ['1A', '1B', '2A', '2B', '2C', '3A', '3B', '3C', '4', '5', '6']
@@ -69,7 +69,7 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input'],
         'status': 'partial',
-        'built_in': 'watch.txt P1–2: 195 videos (95 P1 + 100 P2; plus 112 P3), books.txt (11 books)',
+        'built_in': 'watch.txt P1–2: 295 videos (147 P1 + 148 P2; plus 142 P3), books.txt (11 books)',
         'gap_note': '0 Hindi-voiced Phase 1 book audio tracks (R0-R1); add South-Asia-native mini-books.',
     },
     {
@@ -239,7 +239,7 @@ ARCHETYPES = [
         'subphase': '3B',
         'target_modes': ['solo_input'],
         'status': 'built',
-        'built_in': 'stories.txt (9), tales.txt (30), watch.txt P3 (112 videos), core/src/texts/plots.txt (39 plots)',
+        'built_in': 'stories.txt (9), tales.txt (30), watch.txt P3 (142 videos), core/src/texts/plots.txt (39 plots)',
         'gap_note': '',
     },
     {
@@ -335,7 +335,7 @@ P1_CONCRETE_DOMAINS = {
     'weather_nature_health': {'rain', 'poetry', 'health', 'other', 'sun', 'moon', 'bird', 'fish', 'cat', 'cow'},
 }
 
-INTENTIONAL_EMPTY_FILES = {'video-questions.txt'}
+INTENTIONAL_EMPTY_FILES = {'video-questions.txt', 'listener_cues.txt'}
 
 AGENT_CANONICAL_PHASE = {
     'sla_you_play_me': ('3A', 'role_plays_3a'),

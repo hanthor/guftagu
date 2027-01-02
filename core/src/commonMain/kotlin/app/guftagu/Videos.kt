@@ -212,7 +212,70 @@ data class Quiz(
             }
             return out
         }
-        private fun cells(l: String) = l.drop(1).split("|").map { it.trim() }
-        private fun seconds(t: String): Float? = Regex("(\\d+):([0-5]\\d(?:\\.\\d)?)").matchEntire(t)?.let { it.groupValues[1].toInt() * 60 + it.groupValues[2].toFloat() }
+        internal fun cells(l: String) = l.drop(1).split("|").map { it.trim() }
+        internal fun seconds(t: String): Float? = Regex("(\\d+):([0-5]\\d(?:\\.\\d)?)").matchEntire(t)?.let { it.groupValues[1].toInt() * 60 + it.groupValues[2].toFloat() }
+    }
+}
+
+/** What a listener does while the other person talks. */
+enum class CueKind(val tag: String, val label: String) {
+    NOD("nod", "A nod"),
+    GAZE("gaze", "Eyes and posture"),
+    WORD("word", "A small word");
+
+    companion object {
+        fun of(tag: String): CueKind? = entries.find { it.tag == tag.lowercase() }
+    }
+}
+
+/** One thing the listener does between [from] and [to] seconds of the video, described in [line]. */
+data class ListenerCue(val from: Float, val to: Float, val kind: CueKind, val line: Line)
+
+/** A stretch of a video of two people talking, watched by [watched], with the [cues] of the listening in it and a [giveBack] to practise. */
+data class ListenerClip(val id: String, val video: String, val from: Float, val to: Float, val title: String, val watched: String, val cues: List<ListenerCue>, val giveBack: Line)
+
+/**
+ * Two-person video moments where one person listens, signed by someone who watched them with the sound on. In listener_cues.txt, empty until somebody has:
+ *
+ *     # id | link | start | end | title | name, YYYY-MM-DD
+ *     @ from | to | kind | Urdu | Devanagari | roman | English
+ *     ? Urdu | Devanagari | roman | English
+ *
+ * The kind is nod, gaze or word. Start and end are minutes and seconds, such as 1:05 or 1:05.5. The ? line is the one give-back to practise.
+ */
+object ListenerCues {
+    private val SIGNED = Regex(".+, \\d{4}-\\d{2}-\\d{2}")
+
+    fun read(text: String): List<ListenerClip> {
+        val out = mutableListOf<ListenerClip>()
+        text.split(Regex("\n(?=#)")).filter { it.isNotBlank() }.forEach { block ->
+            val rows = block.lines().filter { it.isNotBlank() }
+            val h = Quiz.cells(rows[0]); val id = h[0]
+            require(rows[0][0] == '#' && h.size == 6 && h.all { it.isNotEmpty() }) { "$id: id | link | start | end | title | who watched it, and when" }
+            require(SIGNED.matches(h[5])) { "$id: signed with a name and a date, as name, YYYY-MM-DD" }
+            val video = requireNotNull(YouTube.read(h[1])) { "$id: not a link to a video on YouTube" }.video
+            val from = Quiz.seconds(h[2]); val to = Quiz.seconds(h[3])
+            require(from != null && to != null && to - from >= Scene.SHORTEST) { "$id: the times" }
+            val cues = mutableListOf<ListenerCue>(); val back = mutableListOf<Line>()
+            rows.drop(1).forEach { r ->
+                val c = Quiz.cells(r)
+                when (r[0]) {
+                    '@' -> {
+                        require(c.size == 7 && c.all { it.isNotEmpty() }) { "$id: seven cells in \"$r\"" }
+                        val s = Quiz.seconds(c[0]); val e = Quiz.seconds(c[1])
+                        require(s != null && e != null && e > s && s >= from && e <= to) { "$id: cue times inside the clip in \"$r\"" }
+                        cues += ListenerCue(s, e, requireNotNull(CueKind.of(c[2])) { "$id: unknown cue kind \"${c[2]}\"" }, Line(c[3], c[4], c[5], c[6]))
+                    }
+                    '?' -> {
+                        require(c.size == 4 && c.all { it.isNotEmpty() }) { "$id: four texts in \"$r\"" }
+                        back += Line(c[0], c[1], c[2], c[3])
+                    }
+                    else -> throw IllegalArgumentException("$id: \"$r\"")
+                }
+            }
+            require(cues.isNotEmpty() && back.size == 1 && out.none { it.id == id }) { "$id: at least one cue, one give-back, and no other block with this id" }
+            out += ListenerClip(id, video, from, to, h[4], h[5], cues.sortedBy { it.from }, back.single())
+        }
+        return out
     }
 }

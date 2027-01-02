@@ -31,10 +31,11 @@ UR_TEXTS = tuple(f'{UR_DIR}/{n}.txt' for n in (
 UR_LETTERS = tuple(f'{UR_DIR}/{n}.txt' for n in ('devanagari', 'script'))
 HINDI = f'{UR_DIR}/hindi.txt'
 # Left out on purpose: word lists made from the corpus or the dictionary (common, readings), and files of ids, times, numbers,
-# drawings and settings, none of which has text written for a learner. test_review_sheet.py checks that every file is here or read.
+# drawings and settings, none of which has text written for a learner, and the clip lists that ship empty until a reviewer has
+# watched and signed off the clips (listener_cues.txt, video-questions.txt). test_review_sheet.py checks that every file is here or read.
 NOT_READ_UR = tuple(f'{UR_DIR}/{n}.txt' for n in (
     'art', 'book-times', 'common', 'course', 'doubts', 'drawings', 'language', 'metadata', 'pace', 'readings', 'scenes', 'times',
-    'video-questions', 'watch'))
+    'listener_cues', 'video-questions', 'watch'))
 # Marks of lines that are left out: a tale's credit, the raw questions that rounds.txt is keyed by, and the corpus clips of
 # voices.txt ("="). real.txt has its own reader, real(), and section above.
 SKIP = {'books.txt': '@', 'rounds.txt': '@'}

@@ -43,9 +43,9 @@ def test_subphase_and_mode_matrices():
     for sp, row in data['by_subphase_mode'].items():
         assert set(row.keys()) == set(data['modes']), f'Missing mode columns in {sp}'
     assert data['by_subphase']['1A'].get('voices', 0) == 0, 'No native clips in 1A'
-    assert data['by_subphase']['1A']['watch'] == 95
-    assert data['by_subphase']['2B']['watch'] == 100
-    assert data['by_subphase']['3B']['watch'] == 112
+    assert data['by_subphase']['1A']['watch'] == 147
+    assert data['by_subphase']['2B']['watch'] == 148
+    assert data['by_subphase']['3B']['watch'] == 142
     assert data['by_subphase']['1A']['books'] == 5
     assert data['by_subphase']['1B']['phonemes'] == 6
     assert data['by_subphase']['1A']['structured_input'] == 5
@@ -177,7 +177,7 @@ def test_cli_modes_run_cleanly():
 def test_metadata_manifest_single_source_of_truth():
     data = ramp_audit.audit()
     md = data['metadata']
-    assert md['entries'] == 608
+    assert md['entries'] == 609
     assert md['stories_total'] == 59
     assert md['stories_with_preview'] == 59
     assert 'Pakistan' in md['by_variety']
