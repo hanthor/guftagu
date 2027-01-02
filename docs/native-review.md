@@ -10,7 +10,7 @@ python3 tools/library/review_sheet.py guftagu-review.html
 
 Send `guftagu-review.html` to the reader. It is one file and needs no internet. Don't commit it.
 
-It holds every text on screen, the conversations and stories, and 200 titles of recordings spread over `library/titles.txt`. It does not hold the app's other texts, such as the phrase decks or the teacher's lines.
+It holds every text on screen, the conversations and stories, the bridge stories (`bridge.txt`), the 54 graded readings for adults (`reads.txt`), and 200 titles of recordings spread over `library/titles.txt`. It does not yet hold the app's other texts, such as the phrase decks or the teacher's lines. The **Show** menu at the top of the page limits the sheet to one section and gives each section's row count.
 
 ## For the reader
 

@@ -10,6 +10,7 @@ import dictionary
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 URDU, DIALOGUES, STORIES, TALES = (f'app/src/main/assets/languages/ur/{n}.txt' for n in ('urdu', 'dialogues', 'stories', 'tales'))
+BRIDGE, READS = 'app/src/main/assets/languages/ur/bridge.txt', 'core/src/texts/reads.txt'
 TITLES = 'library/titles.txt'
 OWN, WORDS = 'tools/library/dictionary.txt', 'app/src/main/assets/languages/ur/dictionary/words.tsv'
 SAMPLE = 200
@@ -50,6 +51,34 @@ def blocks(name):
             if mark in '+~-': en = f'Reply to "{goal}" marked {mark}: {en}'
             yield Row(name, n, block, p[0], p[1], en)
 
+def bridge():
+    # As Content.kt reads it: "# id | English title | Urdu title | English subtitle", then "=" story lines, "?" questions and "*" words.
+    block = ''
+    for n, l in lines(BRIDGE):
+        mark, p = l[0], cells(l[1:])
+        if mark == '#':
+            block = p[0]
+            yield Row(BRIDGE, n, block, p[2], '', f'Title: {p[1]}. {p[3]}')
+        else:
+            en = p[3]
+            if mark == '?': en += ' Answers: ' + ' / '.join(p[4:])
+            elif mark == '*': en = 'Word: ' + en
+            yield Row(BRIDGE, n, block, p[0], p[1], en)
+
+def reads():
+    # As Reads.kt reads it: "# piece <id>", an "about" line of settings (not text), then "title" and "from" lines and
+    # paragraphs, each Urdu | Devanagari | roman | English. The roman is not read here.
+    piece = ''
+    for n, l in lines(READS):
+        if l.startswith('//'): continue
+        if l.startswith('# piece '):
+            piece = l[8:].strip()
+        elif not l.startswith('about |'):
+            p = cells(l)
+            label = p.pop(0) if p[0] in ('title', 'from') else ''
+            en = f'{label.capitalize()}: {p[3]}' if label else p[3]
+            yield Row(READS, n, piece, p[0], p[1], en)
+
 def titles():
     # As Labels.kt reads it: id | tags | English | Urdu | Devanagari. The sample is spread evenly over the file.
     good = [(n, p) for n, l in lines(TITLES) if not l.startswith('#') for p in [cells(l)] if len(p) == 5 and all(p)]
@@ -58,10 +87,12 @@ def titles():
         yield Row(TITLES, n, p[0], p[3], p[4], p[2])
 
 SECTIONS = (('Texts on screen', (URDU,)), ('Conversations and stories', (DIALOGUES, STORIES, TALES)),
+            ('Bridge stories', (BRIDGE,)), ('Readings for adults', (READS,)),
             ('A sample of titles of recordings', (TITLES,)))
 
 def rows():
-    return [*on_screen(), *(r for name in (DIALOGUES, STORIES, TALES) for r in blocks(name)), *titles()]
+    return [*on_screen(), *(r for name in (DIALOGUES, STORIES, TALES) for r in blocks(name)),
+            *bridge(), *reads(), *titles()]
 
 def own_entries():
     # The loan and gap lines of dictionary.txt that nobody has marked "checked", read as dictionary.py reads them.
@@ -95,6 +126,7 @@ PAGE = """<!doctype html>
 <style>
 body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 50rem; padding: 0 1rem 4rem }
 header { position: sticky; top: 0; background: #fff; padding: .5rem 0; border-bottom: 1px solid #999 }
+select { font: inherit; max-width: 100% }
 table, tbody, tr, td { display: block }
 tr { border-bottom: 1px solid #ccc; padding: .75rem 0; content-visibility: auto; contain-intrinsic-size: auto 18rem }
 [lang=ur] { font: 1.4rem/2.4 "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif; text-align: right }
@@ -102,7 +134,8 @@ tr { border-bottom: 1px solid #ccc; padding: .75rem 0; content-visibility: auto;
 small { color: #555 }
 textarea { box-sizing: border-box; width: 100%; font: inherit }
 </style></head><body>
-<header><button id="save">Download my marks</button> <span id="count"></span> <strong id="warn"></strong></header>
+<header><button id="save">Download my marks</button> <span id="count"></span> <strong id="warn"></strong>
+%FILTER%</header>
 <h1>%TITLE%</h1>
 <p>%ASK%
 Your marks are kept in this browser. Press <b>Download my marks</b> and send the file back.</p>
@@ -137,6 +170,9 @@ document.getElementById('save').onclick = () => {
   a.href = URL.createObjectURL(new Blob(['\\ufeff' + out.map(r => r.map(quote).join(',')).join('\\r\\n')], { type: 'text/csv' }));
   a.download = '%CSV%';
   a.click();
+};
+document.getElementById('section').onchange = e => {
+  for (const s of document.querySelectorAll('section[data-section]')) s.hidden = e.target.value !== '' && s.dataset.section !== e.target.value;
 };
 count();
 </script></body></html>
@@ -174,16 +210,19 @@ def page(all_rows, sheet=TEXTS):
                 '<textarea name="fix" dir="auto" rows="1" placeholder="Correction"></textarea>'
                 '<textarea name="note" dir="auto" rows="1" placeholder="Note"></textarea></td></tr>')
 
-    body = []
-    for heading, files in sheet.sections:
-        body.append(f'<h2>{heading}</h2>\n<table>\n' + '\n'.join(tr(r) for r in all_rows if r.file in files) + '\n</table>')
+    groups = [(heading, [r for r in all_rows if r.file in files]) for heading, files in sheet.sections]
     # Rows from anywhere else would be left out of every section.
     rest = [r for r in all_rows if not any(r.file in files for _, files in sheet.sections)]
-    if rest: body.append('<table>\n' + '\n'.join(map(tr, rest)) + '\n</table>')
+    if rest: groups.append(('Other', rest))
+    body = [f'<section data-section="{i}"><h2>{e(h)}</h2>\n<table>\n' + '\n'.join(map(tr, rs)) + '\n</table></section>'
+            for i, (h, rs) in enumerate(groups)]
+    filt = ('<label>Show <select id="section"><option value="">All sections (%d)</option>' % len(all_rows)
+            + ''.join(f'<option value="{i}">{e(h)} ({len(rs)})</option>' for i, (h, rs) in enumerate(groups))
+            + '</select></label>')
     out = PAGE
     for mark, value in (('%TITLE%', sheet.title), ('%ASK%', sheet.ask), ('%STORE%', sheet.store), ('%CSV%', sheet.csv),
                         ('%HEADING%', "'meaning', " if sheet.meaning else ''), ('%CELL%', "text('en'), " if sheet.meaning else ''),
-                        ('%BODY%', '\n'.join(body))):
+                        ('%FILTER%', filt), ('%BODY%', '\n'.join(body))):
         out = out.replace(mark, value)
     return out
 
