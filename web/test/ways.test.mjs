@@ -47,6 +47,6 @@ test('the texts are fetched only when the page is opened, and again if that fail
   const p = await person(t, { ...SCREEN, serviceWorkers: 'block' }); await begin(p, /^Just starting/, [/Hindi letters/]); let asked = 0
   await p.practise('speaking'); await p.getByRole('link', { name: 'One thing, four ways' }).waitFor()
   await p.route('**/a/ways-*.txt', r => ++asked === 1 ? r.abort() : r.continue())
-  await p.reload(); await p.getByRole('link', { name: 'One thing, four ways' }).waitFor(); assert.equal(asked, 0)
+  await p.reload(); await p.unfold(); await p.getByRole('link', { name: 'One thing, four ways' }).waitFor(); assert.equal(asked, 0)
   await p.getByRole('link', { name: 'One thing, four ways' }).click(); await p.tap1('Try again'); await p.getByRole('heading', { name: 'Recordings by setting' }).waitFor(); assert.equal(asked, 2)
 })
