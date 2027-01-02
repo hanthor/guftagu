@@ -588,10 +588,14 @@ object Guide {
         val flow = listOf(Item(Act.LISTEN, Flow.ITEM))
         if (enough(queue.filter { "clip:${it.id}" !in past && Flow.key(it) !in past })) return flow
         val left = Flow.GOAL - have.filter { it.kind == Act.WATCH }.sumOf { minutes(content, library, store, it) }
-        // Only videos on the learner's side of the spectrum, as long as there are any: an Urdu-first learner who has seen them all sees them again, not a Hindi-only one.
-        val side = content.watch.filter { spec in Curriculum.watchRegister(it, content.metadata) }.ifEmpty { content.watch }
+        // Videos on the learner's side of the spectrum come first, and the only ones while they can carry the phase's gate alone: an Urdu-first learner who has seen them all sees them again, not a Hindi-only one.
+        // When there are too few of them for the gate to be reached on videos, the other side fills in after them, so leaving the phase stays possible without downloads.
+        val mine = content.watch.filter { spec in Curriculum.watchRegister(it, content.metadata) }
+        val need = when (phase) { 1 -> PhaseEngine.FIRST_VIDEOS; 2 -> PhaseEngine.SECOND_VIDEOS; else -> 0 }
+        val carries = mine.count { Curriculum.watchPhase(it, content.metadata) == phase } >= need
+        val side = if (mine.isNotEmpty() && carries) mine else content.watch
         val all = side.filter { Curriculum.watchPhase(it, content.metadata) <= phase + 1 && !cool("watch:${it.video}") && have.none { h -> h.key == "watch:${it.video}" } }
-            .sortedWith(compareBy({ Curriculum.watchPhase(it, content.metadata) > phase }, { store.settings.earFirst && it.showsText }, { phase - Curriculum.watchPhase(it, content.metadata) }))
+            .sortedWith(compareBy({ spec !in Curriculum.watchRegister(it, content.metadata) }, { Curriculum.watchPhase(it, content.metadata) > phase }, { store.settings.earFirst && it.showsText }, { phase - Curriculum.watchPhase(it, content.metadata) }))
         fun upTo(videos: List<Watch>): List<Item> {
             val out = mutableListOf<Item>(); var minutes = left
             for (v in videos) { if (minutes <= 0 || out.size >= most) break; out += Item(Act.WATCH, "watch:${v.video}"); minutes -= v.minutes }

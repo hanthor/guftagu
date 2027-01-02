@@ -27,8 +27,6 @@ class AloneTest {
 
     @Test fun theFirstTwoLevelsCanBeLeftWithoutAHelperOrDownloads() {
         for ((level, days) in listOf(1 to 220, 2 to 150)) for ((spectrum, only) in listOf(0 to true, 2 to false, 4 to false)) {
-            // Urdu-first videos stay on Urdu (#376), and the second level has only 11 of them against the 20 its gate asks for, until more are curated in watch.txt.
-            if (level == 2 && spectrum == 4) continue
             val (day, seen) = follow(level, days, spectrum, only)
             println("level $level, spectrum $spectrum: day $day")
             assertNotNull(day, "level $level, spectrum $spectrum"); assertTrue(seen.none { it.kind == Act.TOGETHER })

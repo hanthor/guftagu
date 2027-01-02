@@ -29,6 +29,9 @@ object PhaseEngine {
     /** Seconds of listening before the second level is offered. Not shown to the learner (Rule P1). */
     const val FIRST_LISTENING = 20 * 3600
 
+    /** Videos of the first level that, with four books, leave it. */
+    const val FIRST_VIDEOS = 12
+
     /** Videos of the second level that show as much as easy recordings do before the third is offered. */
     const val SECOND_VIDEOS = 20
 
@@ -137,7 +140,7 @@ object PhaseEngine {
         val showsDone = content.shows.count { "show:${it.id}" in store.finished }
 
         return when (current) {
-            1 -> store.days.values.count { it.active } >= FIRST_DAYS && listening(content, store) >= FIRST_LISTENING && ((ph1Books >= 4 && (watchL1 >= 12 || togetherCount >= 3)) || comfClips(2) >= 5)
+            1 -> store.days.values.count { it.active } >= FIRST_DAYS && listening(content, store) >= FIRST_LISTENING && ((ph1Books >= 4 && (watchL1 >= FIRST_VIDEOS || togetherCount >= 3)) || comfClips(2) >= 5)
             // Only one easy recording comes with the app, so without downloads the videos of this level say as much. The check before moving up has the last word.
             2 -> (ph2Books >= 3 || fablesDone >= 3) && (comfClips(2) >= 5 && able.words >= 1100f || watchL2 >= SECOND_VIDEOS)
             3 -> comfClips(3, 20f) >= 10 && ph3Stories >= 3 && able.words >= 2100f &&
