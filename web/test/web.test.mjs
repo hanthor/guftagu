@@ -346,8 +346,8 @@ test('By ear puts what starts at another level behind one Other levels fold', as
 })
 
 /** Someone at [level], who may be listening only, and where each named link on a Practise sub-page is found: 'open' under For your level, or in the 'fold'. */
-async function learner(t, level, listenOnly = false) {
-  const p = await person(t); await begin(p)
+async function learner(t, level, listenOnly = false, how) {
+  const p = await person(t, how); await begin(p)
   if (level > 1 || listenOnly) { await p.you(); if (level > 1) await p.locator('button.chip', { hasText: new RegExp('^Level ' + level + ':') }).click(); if (listenOnly) await p.getByLabel('Listening-only start').check() }
   return p
 }
@@ -369,8 +369,8 @@ test('By ear and Together open at the learner\'s own level, and the levels below
 })
 
 test('The opened Other levels fold spaces its cards and lays them in two columns on a broad screen', async t => {
-  const p = await learner(t, 4); await p.practise('together'); const cards = p.locator('details.levels a.card'); await cards.first().waitFor()
-  const boxes = await cards.evaluateAll(all => all.map(e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height } })), page = await p.locator('main > .page').boundingBox()
+  const p = await learner(t, 4, false, LAPTOP); await p.practise('together'); const cards = p.locator('details.levels a.card'); await cards.first().waitFor()
+  const boxes = await cards.evaluateAll(all => all.map(e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height } })), page = await p.locator('main.page').boundingBox()
   assert.ok(boxes.length >= 4, 'cards in the fold'); assert.ok(boxes.every(b => b.w < page.width * .6), 'no card runs the whole width')
   assert.equal(new Set(boxes.map(b => Math.round(b.x))).size, 2, 'two columns'); assert.equal(Math.round(boxes[0].y), Math.round(boxes[1].y), 'the first two share a row')
   for (let i = 0; i < boxes.length; i++) { const above = boxes.slice(0, i).filter(b => b.y + b.h <= boxes[i].y + 1); if (above.length) assert.ok(boxes[i].y - Math.max(...above.map(b => b.y + b.h)) > 4, 'a gap between rows of cards') }
