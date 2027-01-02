@@ -73,6 +73,55 @@ class ListsTest {
         assertEquals(tales.map { it.second }.toSet(), s.rows().map { it.guide.line }.toSet()); assertTrue(s.rows().all { it.kind == ListKind.PLOTS && it.next == EventStep.LIST })
     }
 
+    @Test fun aFamiliarStoryIsOfferedWhenItFitsUnderHalfAnHour() {
+        val tales = KnownPlots.of("tale").map { it.first }.toSet()
+        assertEquals(tales, KnownPlots.TALE_BAND.keys)
+        assertTrue(KnownPlots.TALE_BAND.values.all { it in 1..3 })
+
+        val s = Store(null, { 10L }) {}.apply { update { it.copy(phase = 3) } }
+        val first = assertNotNull(KnownPlots.suggested(s))
+        assertEquals("br_hare", first.id); assertEquals(1, first.band); assertFalse(first.steppedDown)
+
+        // Two band-1 tales cleared in under 30 minutes advance the suggestion to band 2.
+        for ((i, id) in listOf("br_hare", "br_wolf").withIndex()) {
+            val plot = Lists.plot(id, (i + 1).toLong())
+            s.list(plot)
+            s.event(plot.id) { it.copy(done = EventStep.WORDS.ordinal, clearPace = Events.CLEAR_UNDER_30) }
+        }
+        val mid = assertNotNull(KnownPlots.suggested(s))
+        assertEquals(2, mid.band); assertFalse(mid.steppedDown)
+
+        // Taking more than 30 minutes on a band-2 tale steps back down to band 1.
+        val slow = Lists.plot("br_bears", 3L)
+        s.list(slow)
+        s.event(slow.id) { it.copy(done = EventStep.WORDS.ordinal, clearPace = Events.CLEAR_OVER_30) }
+        val down = assertNotNull(KnownPlots.suggested(s))
+        assertEquals(1, down.band); assertTrue(down.steppedDown)
+        assertTrue(down.reason.contains("thirty minutes"))
+
+        // Two band-2 tales cleared in under 30 minutes advance the suggestion to band 3.
+        for ((i, id) in listOf("br_ant", "br_sticks").withIndex()) {
+            val plot = Lists.plot(id, (i + 4).toLong())
+            s.list(plot)
+            s.event(plot.id) { it.copy(done = EventStep.WORDS.ordinal, clearPace = Events.CLEAR_UNDER_30) }
+        }
+        val long = assertNotNull(KnownPlots.suggested(s))
+        assertEquals(3, long.band); assertFalse(long.steppedDown)
+
+        // clearPace persists through export/import/merge and omits the field when 0.
+        var saved = ""
+        val a = Store(null, { 5L }) { saved = it }
+        a.event("plot-br_hare") { it.copy(done = 1) }
+        assertFalse("clearPace" in saved)
+        a.event("plot-br_hare") { it.copy(clearPace = Events.CLEAR_OVER_30) }
+        assertTrue("clearPace" in saved)
+        assertEquals(Events.CLEAR_OVER_30, Store(saved, { 5L }) {}.event("plot-br_hare").clearPace)
+        val merged = Store(null, { 5L }) {}
+        merged.event("plot-br_hare") { it.copy(done = 2) }
+        merged.merge(saved)
+        assertEquals(Events.CLEAR_OVER_30, merged.event("plot-br_hare").clearPace)
+    }
+
     @Test fun theTitlesAreWhole() {
         val all = KnownPlots.GROUPS.flatMap { KnownPlots.of(it.first) }; assertEquals(all.size, all.map { it.first }.toSet().size); assertEquals(all.size, all.map { it.second.en }.toSet().size)
         for ((id, l) in all) { listOf(l.ur, l.hi, l.ro, l.en).forEach { assertTrue(it.isNotBlank(), id) }; assertFalse(Regex("[A-Za-z]").containsMatchIn(l.ur + l.hi), id); assertEquals(l, KnownPlots.find(id)) }

@@ -274,12 +274,17 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
 }
 
 /** Listening to [story] a piece at a time and putting down new words. [how] and [ask] say what to listen for. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable internal fun ClearUp(env: Env, g: InterviewGuide, story: PrivateStory, how: String = "Listen right through first. Then go piece by piece with your guide, and stop wherever something isn't clear.", ask: List<Line> = Events.UNCLEAR, over: () -> Unit) {
     val s = env.store
     val run = s.event(g.id)
+    var pace by rememberSaveable(g.id) { mutableIntStateOf(run.clearPace) }
     val clip = remember(story) { story.toClip() }
     DisposableEffect(Unit) { onDispose { env.clips.stop() } }
-    Page(EventStep.CLEAR.label, env, bottom = { Primary("It's all clear now") { s.finish(Shelf.key(clip)); over() } }) {
+    Page(EventStep.CLEAR.label, env, bottom = { Primary("It's all clear now") {
+        if (g.list == ListKind.PLOTS && pace != run.clearPace) s.event(g.id) { it.copy(clearPace = pace) }
+        s.finish(Shelf.key(clip)); over()
+    } }) {
         Quiet(how)
         Panel { Text(tr("The whole recording"), style = MaterialTheme.typography.titleMedium); PlayBar(env, clip, alone = false) }
         OneOf(env, ask)
@@ -291,6 +296,13 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
             if (named) Cue(i + 1, run.cues[i]) else Text(tr("Part %d of %d", i + 1, clip.segments.size), style = MaterialTheme.typography.titleMedium)
             PlayBar(env, clip, seg.start, seg.end, alone = false)
         } }
+        if (g.list == ListKind.PLOTS) Panel {
+            Text(tr("How long did clearing up take?"), style = MaterialTheme.typography.titleMedium)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(pace == Events.CLEAR_UNDER_30, { pace = if (pace == Events.CLEAR_UNDER_30) 0 else Events.CLEAR_UNDER_30 }, { Text(tr("Under thirty minutes")) })
+                FilterChip(pace == Events.CLEAR_OVER_30, { pace = if (pace == Events.CLEAR_OVER_30) 0 else Events.CLEAR_OVER_30 }, { Text(tr("More than thirty minutes")) })
+            }
+        }
         Text(tr("New words"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
         Quiet("Put down the ones you want to keep. Your guide explains them in the next step.")
         run.words.forEachIndexed { i, w -> Cue(i + 1, w) { s.event(g.id) { it.copy(words = it.words - w) } } }

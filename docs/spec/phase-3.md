@@ -13,8 +13,8 @@ The central activity. Pick a tale the learner knows from childhood, hear it told
 - Must: a story is offered when it fits: under half an hour to clear up.
 - Status: partial
 - Owner: people
-- Have: app/src/main/assets/languages/ur/bridge.txt, core/src/texts/known_plots.txt, core/src/commonMain/kotlin/app/guftagu/Lists.kt#object KnownPlots, core/src/commonTest/kotlin/app/guftagu/Wave6ATest.kt#twentyBridgeStoriesAreValidWithPreviewsAndZeroLatinErrors, core/src/commonTest/kotlin/app/guftagu/ListsTest.kt#aGuideCanPickAnyOfTheTwentyFamiliarStoriesToTell, ui/src/commonMain/kotlin/app/guftagu/Library.kt#Your guide tells one of the twenty familiar stories, web/src/app.js#Your guide tells one of the twenty familiar stories
-- Gap: Twenty stories, written by us and read by the phone, and a guide can pick any of them from the Stories screen to tell and record; the pair isn't yet steered to one that fits in under half an hour.
+- Have: app/src/main/assets/languages/ur/bridge.txt, core/src/texts/known_plots.txt, core/src/commonMain/kotlin/app/guftagu/Lists.kt#object KnownPlots, core/src/commonMain/kotlin/app/guftagu/Lists.kt#fun suggested, core/src/commonTest/kotlin/app/guftagu/Wave6ATest.kt#twentyBridgeStoriesAreValidWithPreviewsAndZeroLatinErrors, core/src/commonTest/kotlin/app/guftagu/ListsTest.kt#aGuideCanPickAnyOfTheTwentyFamiliarStoriesToTell, core/src/commonTest/kotlin/app/guftagu/ListsTest.kt#aFamiliarStoryIsOfferedWhenItFitsUnderHalfAnHour, ui/src/commonMain/kotlin/app/guftagu/Library.kt#Your guide tells one of the twenty familiar stories, ui/src/commonMain/kotlin/app/guftagu/ListsScreen.kt#Good fit for now, web/src/app.js#Your guide tells one of the twenty familiar stories, web/src/helper.js#Good fit for now
+- Gap: Twenty stories are in, and the pair is steered to one that fits in under half an hour to clear up; the stories are still read by the phone until speakers record them.
 - Check: bridge_stories >= 20
 - Source: Phase 3 guide, bridge stories
 

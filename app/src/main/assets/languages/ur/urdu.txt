@@ -5968,3 +5968,13 @@ Tap again to remove them. The recording stays. | ہٹانے کے لیے پھر �
 Play it to them first, and tell them what you understood. Then record what they say. | پہلے انہیں یہ سنائیے، اور بتائیے کہ آپ کو کیا سمجھ آیا۔ پھر جو وہ کہیں، اسے ریکارڈ کیجیے۔ | पहले उन्हें यह सुनाइए, और बताइए कि आपको क्या समझ आया। फिर जो वे कहें, उसे रिकॉर्ड कीजिए।
 The recording stays. | ریکارڈنگ رہے گی۔ | रिकॉर्डिंग रहेगी।
 Who they are, why they say it like that, and what you'd have done | وہ کون ہیں، ایسے کیوں کہتے ہیں، اور آپ کیا کرتے | वे कौन हैं, ऐसे क्यों कहते हैं, और आप क्या करते
+Good fit for now | ابھی کے لیے مناسب | अभी के लिए उपयुक्त
+A shorter tale that fits in under thirty minutes to clear up. | ایک مختصر کہانی جو تیس منٹ سے کم میں سمجھ لی جائے گی۔ | एक छोटी कहानी जो तीस मिनट से कम में समझ ली जाएगी।
+A medium tale that fits in under thirty minutes to clear up. | ایک درمیانی کہانی جو تیس منٹ سے کم میں سمجھ لی جائے گی۔ | एक मध्यम कहानी जो तीस मिनट से कम में समझ ली जाएगी।
+A longer tale, now that shorter ones are clearing up easily. | ایک لمبی کہانی، اب جبکہ چھوٹی کہانیاں آسانی سے سمجھ آ رہی ہیں۔ | एक लंबी कहानी, अब जबकि छोटी कहानियाँ आसानी से समझ आ रही हैं।
+The last story took more than thirty minutes to clear up — try a shorter one next. | پچھلی کہانی سمجھنے میں تیس منٹ سے زیادہ لگے — اگلی بار ذرا چھوٹی کہانی لیں۔ | पिछली कहानी समझने में तीस मिनट से ज़्यादा लगे — अगली बार थोड़ी छोटी कहानी लें।
+Put on the list | فہرست میں شامل کریں | सूची में जोड़ें
+How long did clearing up take? | اسے سمجھنے میں کتنا وقت لگا؟ | इसे समझने में कितना समय लगा?
+Under thirty minutes | تیس منٹ سے کم | तीस मिनट से कम
+More than thirty minutes | تیس منٹ سے زیادہ | तीस मिनट से ज़्यादा
+Good fit next: %s | اگلی مناسب کہانی: %s | अगली उपयुक्त कहानी: %s

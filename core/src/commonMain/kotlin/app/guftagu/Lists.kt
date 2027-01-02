@@ -1,5 +1,7 @@
 package app.guftagu
 
+import kotlin.math.abs
+
 /** What a pair keeps a list of, to have something to do next. [first] is the step of [EventStep] that each thing on it begins with. */
 enum class ListKind(val wire: String, val label: String, val sub: String, val hint: String, val picture: String, val first: EventStep = EventStep.LIST) {
     EVENTS("event", "Everyday events", "Things you've both done many times.", "Something you do often", "chai"),
@@ -19,15 +21,70 @@ data class CueWords(val put: String, val next: String, val fewest: String, val g
 /** Something the pair put on a list: in their own [text], or something from the app, whose id is in [play]: a role-play, a [KnownPlots] title, or for a day on which they did what an everyday event is about, that event. [at] is when, and tells two of them apart. */
 data class Idea(val id: String, val kind: ListKind, val text: String, val play: String, val at: Long)
 
+/** A familiar story suggested to clear up in under half an hour. [band] runs from 1 (shortest) to 3 (longest). */
+data class PlotSuggestion(val id: String, val title: Line, val band: Int, val steppedDown: Boolean) {
+    val reason: String get() = when {
+        steppedDown -> "The last story took more than thirty minutes to clear up — try a shorter one next."
+        band == 1 -> "A shorter tale that fits in under thirty minutes to clear up."
+        band == 2 -> "A medium tale that fits in under thirty minutes to clear up."
+        else -> "A longer tale, now that shorter ones are clearing up easily."
+    }
+}
+
 /** Titles of the familiar stories (the same as in bridge.txt), films and books whose plot a guide can tell, from core/src/texts/known_plots.txt. Only the titles are ours: what happens is for the guide to say. */
 object KnownPlots {
     const val TEXTS = "known_plots.txt"
     /** What the parts of the file are called on the page. */
     val GROUPS = listOf("tale" to "Stories known the world over", "here" to "Films in Hindi and Urdu", "world" to "Films from elsewhere", "book" to "Books and stories")
+    /** Relative clearing-up length for the twenty familiar tales: 1 = short plain fable, 2 = medium tale, 3 = longer multi-scene tale. */
+    val TALE_BAND: Map<String, Int> = mapOf(
+        "br_hare" to 1, "br_wolf" to 1, "br_lion" to 1, "br_fox" to 1, "br_crow" to 1, "br_goose" to 1, "br_dogbone" to 1,
+        "br_bears" to 2, "br_ant" to 2, "br_sticks" to 2, "br_mice" to 2, "br_windsun" to 2, "br_pigs" to 2, "br_hood" to 2,
+        "br_cinder" to 3, "br_duckling" to 3, "br_emperor" to 3, "br_jack" to 3, "br_snow" to 3, "br_sleeping" to 3,
+    )
     private val file by lazy { HeldTexts(TEXTS) }
     fun of(group: String): List<Pair<String, Line>> = file.of(group).map { it[0] to it.line(1) }
     /** The title with [id], or null if it's gone, or if the web version hasn't fetched the file yet. */
     fun find(id: String): Line? = if (holdsText(TEXTS)) GROUPS.firstNotNullOfOrNull { (g, _) -> of(g).find { it.first == id } }?.second else null
+    fun band(id: String): Int = TALE_BAND[id] ?: 2
+
+    /** Which length band fits the pair now, and whether the last recorded timing stepped them down. */
+    fun targetBand(store: Store): Pair<Int, Boolean> {
+        val paced = TALE_BAND.keys.mapNotNull { id ->
+            val key = Lists.plot(id, 0).id
+            val run = store.events[key]
+            if (run != null && run.clearPace != 0) Triple(id, store.ideas[key]?.at ?: 0L, run.clearPace) else null
+        }.sortedWith(compareBy({ it.second }, { band(it.first) }, { it.first }))
+        fun doneCount(b: Int) = TALE_BAND.entries.count { (id, tb) ->
+            val key = Lists.plot(id, 0).id
+            tb == b && ("story:$id" in store.finished || Events.key(key) in store.finished || (store.events[key]?.done ?: 0) > EventStep.CLEAR.ordinal)
+        }
+        var base = 1
+        val noOver = paced.none { it.third == Events.CLEAR_OVER_30 }
+        if (doneCount(1) >= 2 || (store.settings.effectivePhase >= 4 && noOver)) base = 2
+        if (doneCount(2) >= 2 || (store.settings.effectivePhase >= 5 && noOver)) base = 3
+        val last = paced.lastOrNull() ?: return base to false
+        return when (last.third) {
+            Events.CLEAR_OVER_30 -> maxOf(1, band(last.first) - 1) to true
+            Events.CLEAR_UNDER_30 -> {
+                val b = band(last.first)
+                (if (doneCount(b) >= 2) maxOf(base, minOf(3, b + 1)) else maxOf(base, b)) to false
+            }
+            else -> base to false
+        }
+    }
+
+    /** The next unlisted familiar tale that fits in under half an hour to clear up, or null if all twenty are listed or texts aren't loaded. */
+    fun suggested(store: Store, all: Collection<Idea> = store.ideas.values): PlotSuggestion? {
+        if (!holdsText(TEXTS)) return null
+        val listed = all.mapTo(HashSet()) { it.id }
+        val remaining = of("tale").filter { (id, _) -> Lists.plot(id, 0).id !in listed }
+        if (remaining.isEmpty()) return null
+        val (target, steppedDown) = targetBand(store)
+        val (id, title) = remaining.firstOrNull { (id, _) -> band(id) == target }
+            ?: remaining.minWith(compareBy({ abs(band(it.first) - target) }, { band(it.first) }))
+        return PlotSuggestion(id, title, band(id), steppedDown)
+    }
 }
 
 /** One line of a list: how far the pair has got with it. [next] is the step to do now, or null when there is none left. */

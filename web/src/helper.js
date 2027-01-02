@@ -57,12 +57,24 @@ export default function pages(kit, bits) {
   }
 
   /** Goes through a recording with the helper and puts down its new words. [id] is what they are kept under, [row] is the recording, [photos] those it was made with and when each was come to, and [ask] what to ask about it. */
-  function clearing({ back, id, row, cues = [], photos = [], how, ask, over }) {
+  function clearing({ back, id, row, cues = [], photos = [], how, ask, plot = false, pace = 0, over }) {
     const signal = kit.signal(), whole = play(row.blob, signal, { seconds: row.seconds }), named = !photos.length && row.pieces?.length === cues.length, about = x => photos[own().photoAt(photos.map(p => p.at), x.from, true)]?.photo, words = h('div', { class: 'part' })
     const draw = () => { const n = own().newWords(id); words.replaceChildren(...n.all.map((w, i) => cue(i + 1, w, () => { own().unword(id, w); draw() })), n.room ? adding(tr('A new word'), n.most, t => { own().newWord(id, t); draw(); words.querySelector('input')?.focus() }) : '') }; draw()
+    let nowPace = pace
+    const paceBox = plot && h('div', { class: 'panel' })
+    const drawPace = () => {
+      if (!paceBox) return
+      const pick = (val, label) => {
+        const b = button(tr(label), () => { nowPace = nowPace === val ? 0 : val; own().clearPace(id, nowPace); drawPace() }, 'chip')
+        b.setAttribute('aria-pressed', nowPace === val ? 'true' : 'false')
+        return b
+      }
+      paceBox.replaceChildren(h('h3', {}, tr('How long did clearing up take?')), h('div', { class: 'row' }, pick(1, 'Under thirty minutes'), pick(2, 'More than thirty minutes')))
+    }
+    drawPace()
     page({ title: tr('Clear it up'), back, bottom: button(tr("It's all clear now"), over, 'main') }, quiet(how),
       h('div', { class: 'look part' }, h('div', { class: 'panel' }, h('h3', {}, tr('The whole recording')), whole), row.pieces?.length > 1 && h('div', { class: 'pieces' }, row.pieces.map((x, i) => h('button', { type: 'button', class: 'pick', onclick: () => whole.play(x.from, x.to) }, photos.length > 0 && shared.img(about(x), ''), h('span', { class: 'row' }, icon('play'), h('b', { dir: 'auto' }, named ? `${i + 1}. ${cues[i]}` : tr('Part %d of %d', i + 1, row.pieces.length))))))),
-      oneOf(ask), h('h2', {}, tr('New words')), quiet('Put down the ones you want to keep. Your guide explains them in the next step.'), words)
+      oneOf(ask), paceBox, h('h2', {}, tr('New words')), quiet('Put down the ones you want to keep. Your guide explains them in the next step.'), words)
   }
   /** The helper explains each new word, and that is kept with the recording [story]. */
   function wording({ back, id, story, rows, over }) {
@@ -195,7 +207,7 @@ export default function pages(kit, bits) {
         recording({ title: tr('Record it'), back, called: e.called, ask: e.whole, cues, apart: 'event', how: e.says.record, more: doing(), photos: [...e.photos],
           keep: s => { if (s) { own().eventKept(id, s); to(() => event(id)) } else go(`/tell?q=${encodeURIComponent(e.round)}`) } })
       },
-      CLEAR() { clearing({ back, id, row: rows.get(e.story.id), cues: e.cues, photos: shared.still(rows.get(e.story.id), e), how: "Listen right through first. Then go piece by piece with your guide, and stop wherever something isn't clear.", ask: own().unclear(), over: () => over('CLEAR') }) },
+      CLEAR() { clearing({ back, id, row: rows.get(e.story.id), cues: e.cues, photos: shared.still(rows.get(e.story.id), e), how: "Listen right through first. Then go piece by piece with your guide, and stop wherever something isn't clear.", ask: own().unclear(), plot: e.plot, pace: e.clearPace, over: () => over('CLEAR') }) },
       WORDS() { wording({ back, id, story: e.story.id, rows, over: () => over('WORDS') }) },
     }
     page({ title: e.name, back, bottom: e.before ? button(tr("We've done it"), () => { own().lived(id, true); to(() => event(id)) }, 'main') : e.next && button(e.nextLabel, () => open(e.next), 'main') }, !e.own && h('div', { class: 'panel soft' }, scripts(e.line), speak(e.line)), e.play && link(tr('Act it out with the cards first'), `/role/${e.play}`, 'edge'),
@@ -219,6 +231,7 @@ export default function pages(kit, bits) {
       list(a.all.map(l => h('li', {}, h('div', { class: 'panel grow', 'data-idea': l.id }, h('a', { href: `/events?n=${l.id}`, dir: 'auto' }, h('b', {}, l.name)), marks(l),
         h('div', { class: 'row' }, l.id === a.next ? h('b', { class: 'grow' }, tr('This is next')) : h('span', { class: 'grow' }, !l.told && button(tr('Do this next'), () => { own().choose(l.id); draw() })), l.begun || l.told || own().photosOf(l.id).length ? surely(tr('Remove'), tr('What you put down about it goes too. A recording of it stays.') + (own().photosOf(l.id).length ? ' ' + tr('Its photos go from Guftagu. Your own copies stay where they are.') : ''), tr('Remove'), () => { shared.drop(own().unlist(l.id)); draw() }) : button(tr('Remove'), () => { own().unlist(l.id); draw() })))))),
       a.plots && quiet("Tap one that you've both seen or read, in any language. Your guide can watch it again beforehand."),
+      a.fit && h('div', { class: 'panel soft' }, h('h3', {}, tr('Good fit for now')), h('b', { dir: 'auto' }, a.fit.name), quiet_(a.fit.reason), button(tr('Put on the list'), () => { own().listOffer(kind, a.fit.id, Date.now()); draw() }, 'edge')),
       a.offers.map(o => [h('h3', {}, o.label), h('div', { class: 'row' }, o.all.map(p => button(p.name, () => { own().listOffer(kind, p.id, Date.now()); draw() }, 'chip')))]), a.plots && link(tr('Watch a film together'), '/cinema', 'edge'), PRIVATE())
   }
   return { bits: { recording, oneOf, adding }, ...days, ...toFriend(kit, { ...bits, say, trouble, warn, recording, oneOf }), ...tenSteps(kit, { ...bits, say, recording, oneOf }), tales, stretch, events, known, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }), ...swaps(kit, { ...bits, say, recording, clearing, wording }), ...chatted(kit, { own, at, hold, loadGuides }) }

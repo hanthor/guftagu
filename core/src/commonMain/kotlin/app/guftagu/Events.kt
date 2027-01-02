@@ -19,8 +19,9 @@ enum class EventStep(val label: String, val sub: String) {
 /**
  * How far a learner and a helper have got with one everyday event. [lived] is whether the learner has been through it themselves.
  * [cues] are a word or two for each step, in any script, [words] the new words, and [story] the id of the helper's recording. [done] is how many steps are finished, telling it back aside.
+ * [clearPace] is how long clearing up took for a familiar story: 0 = not recorded, 1 = under thirty minutes, 2 = more than thirty minutes.
  */
-data class EventRun(val lived: Boolean = false, val cues: List<String> = emptyList(), val words: List<String> = emptyList(), val story: String = "", val done: Int = 0)
+data class EventRun(val lived: Boolean = false, val cues: List<String> = emptyList(), val words: List<String> = emptyList(), val story: String = "", val done: Int = 0, val clearPace: Int = 0)
 
 /** Everyday events, told step by step by someone who does them, about something the learner has done too. */
 object Events {
@@ -34,6 +35,8 @@ object Events {
     const val WORDS = 12
     /** The longest a cue or a word may be. */
     const val LETTERS = 40
+    const val CLEAR_UNDER_30 = 1
+    const val CLEAR_OVER_30 = 2
     private const val ROUND = "event-"
 
     fun all(content: Content) = content.interviews.filter { it.kind == InterviewKind.ROUTINE }

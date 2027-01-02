@@ -92,4 +92,25 @@ class ListsScreensTest {
         store.event("city_bus") { it.copy(lived = true) }; open(Tape(true)); ui.onNodeWithText("Taking a city bus").assertExists()
         tap("Everyday events"); tap("Choose from everyday events"); ui.onNodeWithText("Mark what you've done yourself").assertExists()
     }
+
+    @Test fun aFamiliarStoryStepsDownWhenClearingTakesLong() {
+        store.update { it.copy(phase = 3) }
+        open(Tape(true)); tap("Plots of films and books")
+        ui.onNodeWithText("Good fit for now").assertExists()
+        tap("Put on the list")
+        assertEquals("br_hare", store.ideas.values.single().play)
+        val bears = KnownPlots.find("br_bears")!!.en
+        tap(bears)
+        tap(bears)
+        tap("What happens, in short"); listOf("ladki", "ghar", "bhalu").forEach { write("cue", it) }; tap("That's the short version")
+        tap("Fill in the gaps"); tap("Nothing is missing now")
+        tap("Record it"); tap("Start recording"); tap("Stop recording"); tap("Keep this recording")
+        tap("Clear it up")
+        ui.onNodeWithText("How long did clearing up take?").assertExists()
+        tap("More than thirty minutes")
+        tap("It's all clear now")
+        assertEquals(Events.CLEAR_OVER_30, store.event("plot-br_bears").clearPace)
+        asked = "${Lists.PAGE}:plot"; ui.waitForIdle()
+        ui.onNodeWithText("The last story took more than thirty minutes to clear up — try a shorter one next.").assertExists()
+    }
 }
