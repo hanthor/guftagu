@@ -12,6 +12,15 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 URDU, DIALOGUES, STORIES, TALES = (f'app/src/main/assets/languages/ur/{n}.txt' for n in ('urdu', 'dialogues', 'stories', 'tales'))
 BRIDGE, READS = 'app/src/main/assets/languages/ur/bridge.txt', 'core/src/texts/reads.txt'
 TITLES = 'library/titles.txt'
+# The texts of the activities of phases 1 to 6. reads.txt has a section of its own above. plots.txt and comeback.txt hold
+# English notes and wiring only, so they are left out; test_review_sheet.py fails if a file is added here or there unsorted.
+ACTIVITIES_DIR = 'core/src/texts'
+ACTIVITIES = tuple(f'{ACTIVITIES_DIR}/{n}.txt' for n in (
+    'acting', 'alone', 'behind', 'films', 'frames', 'groups', 'known_plots', 'lifelists', 'market', 'meeting', 'newer',
+    'news', 'noticing', 'questions', 'sessions', 'shared', 'sittings', 'steps', 'stretch', 'turns', 'unseen', 'ways',
+    'weeks', 'when', 'writing'))
+NOT_READ = tuple(f'{ACTIVITIES_DIR}/{n}.txt' for n in ('reads', 'plots', 'comeback'))
+ARABIC, DEVANAGARI = re.compile('[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff]'), re.compile('[\u0900-\u097f]')
 OWN, WORDS = 'tools/library/dictionary.txt', 'app/src/main/assets/languages/ur/dictionary/words.tsv'
 SAMPLE = 200
 COMMON = 1000       # words.tsv is in order of how much each word is heard
@@ -79,6 +88,29 @@ def reads():
             en = f'{label.capitalize()}: {p[3]}' if label else p[3]
             yield Row(READS, n, piece, p[0], p[1], en)
 
+def activities():
+    # As the readers of core/src/texts/*.txt read them: "# part" lines, then lines of some fields that are not text (an id, a
+    # picture, a number, a link) and then one or more Urdu | Devanagari | roman | English, the English sometimes left off.
+    # A line with no Urdu (a picture, a clip, a session's numbers) is wiring and is left out, and so is a "//" comment.
+    for name in ACTIVITIES:
+        part = ''
+        for n, l in lines(name):
+            if l.startswith('//'): continue
+            if l.startswith('#'):
+                part = l[1:].strip()
+                continue
+            c, i, found = cells(l), 0, 0
+            key = c[0] if c and not ARABIC.search(c[0]) else ''
+            while i + 1 < len(c):
+                if not (ARABIC.search(c[i]) and DEVANAGARI.search(c[i + 1])):
+                    i += 1
+                    continue
+                en = c[i + 3] if i + 3 < len(c) and not ARABIC.search(c[i + 3]) and not c[i + 3].startswith('http') else ''
+                found += 1
+                yield Row(name, n, ' / '.join(x for x in (part, key) if x) + (f' #{found}' if found > 1 else ''),
+                          c[i], c[i + 1], en)
+                i += 4 if en else 3
+
 def titles():
     # As Labels.kt reads it: id | tags | English | Urdu | Devanagari. The sample is spread evenly over the file.
     good = [(n, p) for n, l in lines(TITLES) if not l.startswith('#') for p in [cells(l)] if len(p) == 5 and all(p)]
@@ -88,11 +120,12 @@ def titles():
 
 SECTIONS = (('Texts on screen', (URDU,)), ('Conversations and stories', (DIALOGUES, STORIES, TALES)),
             ('Bridge stories', (BRIDGE,)), ('Readings for adults', (READS,)),
+            *((f'Activity texts: {os.path.basename(name)}', (name,)) for name in ACTIVITIES),
             ('A sample of titles of recordings', (TITLES,)))
 
 def rows():
     return [*on_screen(), *(r for name in (DIALOGUES, STORIES, TALES) for r in blocks(name)),
-            *bridge(), *reads(), *titles()]
+            *bridge(), *reads(), *activities(), *titles()]
 
 def own_entries():
     # The loan and gap lines of dictionary.txt that nobody has marked "checked", read as dictionary.py reads them.
