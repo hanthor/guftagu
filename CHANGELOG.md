@@ -1,5 +1,13 @@
 # Changes
 
+## 1.39
+
+- Expand ur/real.txt sayings, couplets and cultural references from 6 to 100 (#390)
+- Tuck other levels behind one fold on the Speaking practise page (#387)
+- Keep Urdu-first learners on Urdu videos and clips without blocking Phase 2 (#403)
+- Tuck other levels behind one fold on the By ear and Together p… (#405)
+- Expand familiar world stories to 20 and let a guide tell any of them (#391)
+
 ## 1.38
 
 - A day in someone's work: fourteen walks of life to ask about (#316)
