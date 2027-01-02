@@ -130,7 +130,7 @@ class VideosTest {
     @Test fun listenerCuesAreReadOnlyWhenSigned() {
         val m = ListenerCues.read(cued).single()
         assertEquals(listOf("cue1", v, 5f, 72.5f), listOf(m.id, m.video, m.from, m.to)); assertEquals(listOf(CueKind.NOD, CueKind.WORD), m.cues.map { it.kind })
-        assertEquals(20.5f, m.cues[1].from); assertEquals("haan", m.cues[1].line.roman); assertEquals("Yes, I see", m.giveBack.en)
+        assertEquals(20.5f, m.cues[1].from); assertEquals("haan", m.cues[1].line.ro); assertEquals("Yes, I see", m.giveBack.en)
         for ((a, b) in listOf("Nobody, 2027-01-02" to "Nobody", "Nobody, 2027-01-02" to "2027-01-02", "youtu.be/" to "vimeo.com/", "| nod |" to "| wink |", "0:10 | 0:12" to "0:02 | 0:12", "0:20.5 | 0:22" to "0:20.5 | 1:13",
             "? ہاں" to "! ہاں", "@ 0:10 | 0:12 | nod |" to "@ 0:10 | 0:12 |")) {
             assertTrue(a in cued, a); assertFails("$a -> $b") { ListenerCues.read(cued.replace(a, b)) } }
