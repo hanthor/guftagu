@@ -29,7 +29,7 @@ private const val SAYING = "A proverb for the moment"
 
 /** Kept apart, since it comes a level after the other two from real calls. */
 @Composable fun SayingsEntry(env: Env, open: (String) -> Unit) {
-    Entry(SAYING, null, tr("Six moments, and what people say in them"), false, Pic(env, "poetry")) { open("sayings") }
+    Entry(SAYING, null, tr("A hundred moments, and what people say in them"), false, Pic(env, "poetry")) { open("sayings") }
 }
 
 @Composable private fun Env.heard() = library.let { l -> remember(l) { l.associateBy { it.id } } }
