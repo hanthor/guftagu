@@ -272,7 +272,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
             Act.SNAGS -> task("What you missed comes back", null, "The sounds and sentences you miss most, until you have them", "A few at a time, mixed together. Three good days, and each one is settled.")
             Act.SI -> c.structuredInput.find { it.id == id }?.let { task("Listen and point", it.title, it.sub, "Hear a short sentence and tap one of four scenes.") }
             Act.REAL -> when {
-                i.key == "sayings" -> task("A proverb for the moment", null, "Six moments, and what people say in them", "Hear what people say in everyday moments.")
+                i.key == "sayings" -> task("A proverb for the moment", null, "A hundred moments, and what people say in them", "Hear what people say in everyday moments.")
                 i.key.startsWith("form:") -> c.real.forms.find { it.id == id }?.let { task("Ten real lines", env.gist(it.title), "One form in real speech",
                     if (Reaches.of(env.store, listOf(id)).isEmpty()) "Hear one form in lines people really said, then tell something with it" else "You've been reaching for this one. Hear how people say it, then tell something with it.") }
                 i.key.startsWith("act:") -> c.real.acts.find { it.id == id }?.let { task("Sorry, please, would you mind", env.gist(it.title), "One thing to say, to different people", "Hear how people ask, agree, say no, apologise and promise, and how it changes with who they're talking to") }
