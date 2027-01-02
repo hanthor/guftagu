@@ -160,6 +160,13 @@ def test_the_sample_is_spread_over_places_and_levels():
     assert len(got) == 30 and {(g['title'], g['level']) for g in got} == {(t, p) for t in 'AB' for p in (2, 3, 4)}
 
 
+def test_the_sample_and_the_hours_put_urdu_first():
+    many = [{'id': f'x{i}', 'title': 'A', 'level': 2, 'start': 0, 'end': 3600, 'into': 'a-hindi-cut-9' if i % 2 else 'a-cut-9'} for i in range(60)]
+    got = cuts.sample(many)
+    assert [cuts.language(g) for g in got[:2]] == ['urdu', 'hindi'] and sum(cuts.language(g) == 'urdu' for g in got) == 15
+    assert cuts.hours(many) == {'urdu': 30.0, 'hindi': 30.0}
+
+
 @needs_ffmpeg
 def test_packs_sound_and_lists_are_written(tmp_path):
     published(tmp_path, 'delhi-6', ('x1', (), spoken(8, 14, 1)), sound=True)
