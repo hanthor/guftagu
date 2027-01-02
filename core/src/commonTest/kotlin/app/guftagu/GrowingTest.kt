@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class GrowingTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private var day = 200L
     private fun store(phase: Int = 6) = Store(null, { day }) {}.apply { update { it.copy(phase = phase) } }
     private fun tally(s: Store) = Tally(content, emptyList(), s)

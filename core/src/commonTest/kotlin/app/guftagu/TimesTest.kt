@@ -31,7 +31,7 @@ class TimesTest {
     }
 
     @Test fun builtInRecordingsAreTimed() {
-        val content = Content { testFiles.getValue(it) }
+        val content = testContent
         val all = content.clips.flatMap { it.segments }; val timed = all.filter { it.beats.isNotEmpty() }
         assertTrue(timed.size > all.size * 2 / 3, "${timed.size} of ${all.size}")
         timed.forEach { s ->

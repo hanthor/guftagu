@@ -45,10 +45,14 @@ private class Mute : Gear, Session {
     override fun ears(language: String) = Ears().also { ears = it }
 }
 
-/** Starts a line at once, without a sound, and goes on until it is stopped. */
+/** Starts the first line at once, without a sound, and queues later ones as AVSpeechSynthesizer does until stopped. */
 private class MuteVoice : AVSpeechSynthesizer() {
     var loud = false
-    override fun speakUtterance(utterance: AVSpeechUtterance) { loud = true; delegate?.speechSynthesizer(this, didStartSpeechUtterance = utterance) }
+    override fun speakUtterance(utterance: AVSpeechUtterance) {
+        val first = !loud
+        loud = true
+        if (first) delegate?.speechSynthesizer(this, didStartSpeechUtterance = utterance)
+    }
     override fun stopSpeakingAtBoundary(boundary: AVSpeechBoundary): Boolean { loud = false; return true }
 }
 

@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** The web's index has its own writer and reader, so what a stretch was cut from is checked through both. */
 class WebCutFromTest {
-    private val own = Content { testFiles.getValue(it) }.clips
+    private val own = testContent.clips
     private fun block(id: String, from: String? = null) = "# $id | 1 | Food | Delhi | Woman | 30.0\n" + from?.let { "< $it\n" }.orEmpty() + "= 0 | 30 | کیا | क्या | | \n"
     private val text = listOf(block("long"), block("one", "long"), block("other")).joinToString("\n")
     private val index = (listOf("%test|Test|urdu") + lines(text, testFiles.getValue("common.txt"), "", { 1 })).joinToString("\n")

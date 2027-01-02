@@ -32,7 +32,7 @@ class ShelfTest {
         assertEquals(1, Shelf.mix(listOf(clip("a", 900f)).on(), store, 10).size); assertTrue(Shelf.mix(emptyList(), store, 10).isEmpty())
     }
 
-    private val content by lazy { Content { testFiles.getValue(it) } }
+    private val content by lazy { testContent }
 
     @Test fun whateverWasFinishedInAnyPhaseIsOnIt() {
         val c = content; val ids = { heard: Boolean -> Shelf.all(emptyList(), store, c, heard = heard).map { it.id } }
@@ -131,7 +131,7 @@ class ShelfTest {
     }
 
     @Test fun keepListeningPlaysWhatIsNewAtTheLevelFirst() {
-        val content = Content { testFiles.getValue(it) }
+        val content = testContent
         val l = listOf(clip("short", 10f), clip("mid", 30f), clip("long", 60f), clip("held", 30f, held = true), clip("hard", 30f), clip("old", 30f))
         store.rate("hard", Felt.HARD, 1, 3); store.finish("clip:old"); day += 1
         fun ids(level: Int) = Flow.queue(l + l, content, store, level).map { it.id }

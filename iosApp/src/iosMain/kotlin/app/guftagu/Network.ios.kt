@@ -9,7 +9,7 @@ import platform.darwin.dispatch_get_main_queue
 /** Follows the phone's connection for as long as the app runs. */
 class Network {
     /** Written on the main thread; read by the screens, and by the download queue on its own thread. */
-    private val followed = Followed()
+    private val followed = LatestConnection()
     val now get() = followed.now
     private val monitor = nw_path_monitor_create()
 

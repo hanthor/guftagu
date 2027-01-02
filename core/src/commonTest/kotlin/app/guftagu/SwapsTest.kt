@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** The Musts of P3-05 in docs/spec/phase-3.md. */
 class SwapsTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val play = content.rolePlays[0]
     private val store = Store(null, { 5L }) {}
     private fun story(id: String) = PrivateStory(id, "t", "", StorySource.NURTURER, "/x", "m4a", 9f, segments = emptyList())

@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class StructuredInputTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     @Test fun setsHaveEightValidItemsAndDistinctArtKeys() {
         assertEquals(27, content.structuredInput.size)

@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class CommandsTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val all = content.routines
     private fun routine(id: String) = all.first { it.id == id }
 

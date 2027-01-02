@@ -8,7 +8,7 @@ import kotlin.test.*
  * iOS alone can make the response [PhraseNotice.answered] takes, so [CardAnswersTest] tries the form of it that takes the request and the button.
  */
 class PhraseIosTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val words = Words(testFiles.getValue("urdu.txt"))
     private val urduOnly = listOf(Settings(urduOnly = true), Settings(urduOnly = true, showHi = false, readsUr = true))
     private val latin = Regex("[A-Za-z]")

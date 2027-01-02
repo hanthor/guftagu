@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** What a phrase card says in a notification, on either phone. */
 class PhraseNoteTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val words = Words(testFiles.getValue("urdu.txt"))
     private val phrases = content.phrases.values
     private fun tongue(s: Settings) = Tongue(words, s.urduOnly, s.appInHi)

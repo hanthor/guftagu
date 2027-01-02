@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class PlotsTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private var day = 200L
     private val store = Store(null, { day }) {}.also { s -> s.update { it.withPhase(3) } }
     private val plot = Plots.find("kuan")!!

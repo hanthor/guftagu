@@ -70,7 +70,7 @@ class ScenesTest {
     }
 
     @Test fun bundledScenesManifestReferencesAllPilotItemsAndSpeakerPhotos() {
-        val content = Content { testFiles.getValue(it) }
+        val content = testContent
         for (id in listOf("nawab", "barish", "chaay")) {
             val beats = content.sceneArt.forItem("story", id)
             assertEquals(3, beats.size, "story:$id should have 3 beats")

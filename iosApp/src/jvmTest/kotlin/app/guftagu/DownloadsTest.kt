@@ -28,7 +28,7 @@ class DownloadsTest {
 
     /** Or the warning about mobile data stays as it was when the page was drawn. */
     @Test fun `screens hear of a change of connection`() {
-        val followed = Followed()
+        val followed = LatestConnection()
         var read: Any? = null
         Snapshot.observe(readObserver = { read = it }) { followed.now }
         var changed = emptySet<Any>()

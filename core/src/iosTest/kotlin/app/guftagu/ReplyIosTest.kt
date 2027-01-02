@@ -8,7 +8,7 @@ import kotlin.test.*
  * That leaves [LineNotice.answered] untested: iOS alone can make the response it takes.
  */
 class ReplyIosTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val words = Words(testFiles.getValue("urdu.txt"))
     private val asked = content.dialogues.flatMap { d -> d.turns.indices.map { AskedLine(d, it) } }
     private val a = asked[0]

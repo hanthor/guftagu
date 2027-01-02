@@ -21,6 +21,6 @@ class Connection(connected: Boolean, expensive: Boolean, constrained: Boolean) {
 }
 
 /** The connection as last heard of. A screen that has read it is drawn again when it changes. */
-class Followed {
+internal class LatestConnection {
     var now by mutableStateOf(Connection.NONE)
 }

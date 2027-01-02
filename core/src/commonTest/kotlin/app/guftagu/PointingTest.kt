@@ -4,7 +4,7 @@ import kotlin.random.Random
 import kotlin.test.*
 
 class PointingTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val packs = content.pointing
     private val table = packs.first { it.id == "table" }
 

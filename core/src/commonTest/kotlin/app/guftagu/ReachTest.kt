@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** The forms offered are the ones this learner tries for and misses. */
 class ReachTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val forms = content.real.forms.map { it.id }
     private var day = 100L
     private fun learner() = Store(null, { day }) {}.also { s -> s.update { it.withPhase(4, pinned = true).copy(welcomed = true) } }

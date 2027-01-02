@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class TodayDecksTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     @Test fun todayHasNoDefaultUnitCauseAndRecallInterleavesDecksByPhase() {
         val s = Store(null, { 100L }) {}
