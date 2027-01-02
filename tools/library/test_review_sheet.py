@@ -55,6 +55,77 @@ class ReviewSheet(unittest.TestCase):
             self.assertFalse(r.ur.startswith(('about', 'title', 'from')))
         self.assertEqual(54, len({r.id for r in got.values()}))
 
+    def test_every_urdu_and_devanagari_text_of_the_activities_is_in_the_sheet_without_its_wiring(self):
+        rows = review_sheet.rows()
+        for name in review_sheet.ACTIVITIES:
+            got = [r for r in rows if r.file == name]
+            text = read(name)
+            urdu = [c.strip() for l in text if not l.startswith(('//', '#')) for c in l.split('|') if review_sheet.ARABIC.search(c)]
+            hindi = [c.strip() for l in text if not l.startswith(('//', '#')) for c in l.split('|') if review_sheet.DEVANAGARI.search(c)]
+            self.assertTrue(urdu, name)
+            self.assertEqual(urdu, [r.ur for r in got], name)
+            self.assertEqual(hindi, [r.hi for r in got], name)
+            # A line with no Urdu (a clip, a picture, a session's numbers, a "situations" line) never gets a row.
+            self.assertEqual({n for n, l in enumerate(text, 1) if review_sheet.ARABIC.search(l) and not l.startswith(('//', '#'))},
+                             {r.line for r in got}, name)
+            for r in got:
+                self.assertTrue(r.id, (name, r.line))
+                for field in (r.ur, r.hi, r.en):
+                    self.assertNotIn('|', field)
+                    self.assertFalse(field.startswith(('//', 'http')), (name, r.line))
+                self.assertFalse(review_sheet.ARABIC.search(r.en) or review_sheet.DEVANAGARI.search(r.en), (name, r.line))
+
+    def test_every_text_file_is_read_or_left_out_on_purpose(self):
+        names = {f'{review_sheet.ACTIVITIES_DIR}/{n}' for n in os.listdir(os.path.join(review_sheet.ROOT, review_sheet.ACTIVITIES_DIR))}
+        self.assertEqual(names, {*review_sheet.ACTIVITIES, *review_sheet.NOT_READ})
+        self.assertIn(review_sheet.READS, review_sheet.NOT_READ)
+        files = {r.file for r in review_sheet.rows()}
+        self.assertFalse(files & {*review_sheet.NOT_READ} - {review_sheet.READS})
+        # plots.txt and comeback.txt have no Urdu at all, so leaving them out loses nothing.
+        for name in review_sheet.NOT_READ[1:]:
+            self.assertFalse(any(review_sheet.ARABIC.search(l) for l in read(name)), name)
+
+    def test_lines_of_several_texts_and_texts_without_english_are_read_whole(self):
+        rows = [r for r in review_sheet.rows() if r.file.endswith('/when.txt')]
+        day = lambda n: [r for r in rows if r.line == n]
+        self.assertEqual(['پیر', 'سوموار'], [r.ur for r in day(79)])
+        self.assertEqual(['days', 'days #2'], [r.id for r in day(79)])
+        self.assertEqual(['Monday', 'Monday'], [r.en for r in day(79)])
+        self.assertEqual(['Thursday', 'Thursday'], [r.en for r in day(82)])
+        # "کتنے | कितने | kitne | کے | के | ke": the second text has no English, and the first must not take it for its own.
+        kitne = [r for r in review_sheet.rows() if r.file.endswith('/questions.txt') and r.hi in ('कितने', 'के')]
+        self.assertEqual([('कितने', ''), ('के', '')], [(r.hi, r.en) for r in kitne])
+
+    def test_a_made_up_text_file_is_read_as_the_readers_read_it(self):
+        text = ('// a comment | ignored\n\n# one part\nkey | \u0627\u0631\u062f\u0648 | \u0939\u093f\u0902\u0926\u0940 | roman | English\n'
+                'where | \u06cc\u0648\u0679\u06cc\u0648\u0628 | \u092f\u0942\u091f\u094d\u092f\u0942\u092c | YouTube | https://x.y/z | free\n'
+                'clip | 12 | 34\n'
+                '\u0627\u0631\u062f\u0648 | \u0939\u093f\u0902\u0926\u0940 | roman | English | \u0627\u0631\u062f\u0648 | \u0939\u093f\u0902\u0926\u0940 | roman | Again\n'
+                '\u0627\u0631\u062f\u0648 | \u0939\u093f\u0902\u0926\u0940 | roman | English | \u0627\u0631\u062f\u0648 | \u0939\u093f\u0902\u0926\u0940 | roman | Again\n')
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'made.txt')
+            with open(path, 'w', encoding='utf8') as f:
+                f.write(text)
+            with mock.patch.object(review_sheet, 'ROOT', '/'), mock.patch.object(review_sheet, 'ACTIVITIES', (path,)):
+                rows = list(review_sheet.activities())
+                page = review_sheet.page(rows, review_sheet.Sheet('t', 'a', 's', 'c', (('all', (path,)),), False))
+        self.assertEqual([4, 5, 7, 7, 8, 8], [r.line for r in rows])
+        self.assertEqual(['one part / key', 'one part / where', 'one part', 'one part #2', 'one part', 'one part #2'], [r.id for r in rows])
+        self.assertEqual(['English', '', 'English', 'Again', 'English', 'Again'], [r.en for r in rows])
+        self.assertNotIn('https://x.y/z', page)
+        keys = [p.split('"')[0] for p in page.split('<tr data-key="')[1:]]
+        self.assertEqual(6, len(set(keys)))
+
+    def test_every_activity_section_is_in_the_filter_with_its_count(self):
+        rows = review_sheet.rows()
+        page = review_sheet.page(rows)
+        for name in review_sheet.ACTIVITIES:
+            count = sum(r.file == name for r in rows)
+            self.assertGreater(count, 0, name)
+            self.assertIn(f'Activity texts: {os.path.basename(name)} ({count})</option>', page)
+        self.assertNotIn('<h2>Other</h2>', page)
+        self.assertIn(f'All sections ({len(rows)})', page)
+
     def test_the_sheet_has_a_filter_with_a_count_per_section(self):
         rows = review_sheet.rows()
         page = review_sheet.page(rows)
