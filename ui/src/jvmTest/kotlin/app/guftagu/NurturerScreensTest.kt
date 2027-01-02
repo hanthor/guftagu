@@ -225,6 +225,8 @@ class NurturerScreensTest {
 
         ui.onNodeWithText("Practise").performClick()
         ui.onNodeWithText("Together").performScrollTo().performClick()
+        // At this learner's level it sits behind "Other levels".
+        ui.onNodeWithText("Other levels").performScrollTo().performClick()
         ui.onNodeWithText("Practise with someone").performScrollTo().performClick()
         ui.onNodeWithText("Pair with a guide").performScrollTo().performClick()
         ui.waitForIdle()
@@ -249,6 +251,8 @@ class NurturerScreensTest {
         mount(store = store, lib = lib, transport = transport)
         ui.onNodeWithText("Practise").performClick()
         ui.onNodeWithText("Together").performScrollTo().performClick()
+        // At this learner's level it sits behind "Other levels".
+        ui.onNodeWithText("Other levels").performScrollTo().performClick()
         ui.onNodeWithText("Practise with someone").performScrollTo().performClick()
         ui.onNodeWithText("Pair with a guide").performScrollTo().performClick()
         ui.waitForIdle()
