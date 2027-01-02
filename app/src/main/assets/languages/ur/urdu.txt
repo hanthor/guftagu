@@ -5836,3 +5836,61 @@ Tap again to remove them. The recording stays. | ہٹانے کے لیے پھر �
 Play it to them first, and tell them what you understood. Then record what they say. | پہلے انہیں یہ سنائیے، اور بتائیے کہ آپ کو کیا سمجھ آیا۔ پھر جو وہ کہیں، اسے ریکارڈ کیجیے۔ | पहले उन्हें यह सुनाइए, और बताइए कि आपको क्या समझ आया। फिर जो वे कहें, उसे रिकॉर्ड कीजिए।
 The recording stays. | ریکارڈنگ رہے گی۔ | रिकॉर्डिंग रहेगी।
 Who they are, why they say it like that, and what you'd have done | وہ کون ہیں، ایسے کیوں کہتے ہیں، اور آپ کیا کرتے | वे कौन हैं, ऐसे क्यों कहते हैं, और आप क्या करते
+Greed is a curse | لالچ بری بلا ہے | लालच बुरी बला है
+Greedy Bansi | لالچی بنسی | लालची बंसी
+Here comes the lion! | شیر آیا، شیر آیا! | शेर आया, शेर आया!
+Jamalu the washerman and his donkey | جمالو دھوبی اور اس کا گدھا | जमालू धोबी और उसका गधा
+Kindness, a poem | ہمدردی، ایک نظم | हमदर्दी, एक नज़्म
+Learn Urdu while you listen: an easy story | سنتے سنتے اردو سیکھیں: ایک آسان کہانی | सुनते-सुनते उर्दू सीखें: एक आसान कहानी
+Little Red Riding Hood | چھوٹی سی سرخ ٹوپی والی لڑکی | छोटी सी लाल टोपी वाली लड़की
+Loyal Shera | وفادار شیرا | वफ़ादार शेरा
+Magic gifts | جادوئی تحفے | जादुई तोहफ़े
+Pumpo and Tumpo | پمپو اور ٹمپو | पम्पो और टम्पो
+Repaying kindness | نیکی کا بدلہ | नेकी का बदला
+The Almighty's condition | قدرت کی شرط | क़ुदरत की शर्त
+The animals, the birds and the bat | جانور، پرندے اور چمگادڑ | जानवर, परिंदे और चमगादड़
+The ants and the grasshopper | چیونٹیاں اور ٹڈا | चींटियाँ और टिड्डा
+The best friend | سب سے اچھا دوست | सबसे अच्छा दोस्त
+The brave tailor | بہادر درزی | बहादुर दर्ज़ी
+The bulbul's chick, a poem | بلبل کا بچہ، ایک نظم | बुलबुल का बच्चा, एक नज़्म
+The clever fox and the crow | چالاک لومڑی اور کوا | चालाक लोमड़ी और कौआ
+The clever fox and the goat | چالاک لومڑی اور بکری | चालाक लोमड़ी और बकरी
+The clever fox and the red hen | چالاک لومڑی اور لال مرغی | चालाक लोमड़ी और लाल मुर्गी
+The clever tailor | ہوشیار درزی | होशियार दर्ज़ी
+The dwarfs and the forest | بونے اور جنگل | बौने और जंगल
+The fox and the crow | لومڑی اور کوا | लोमड़ी और कौआ
+The fox and the stork | لومڑی اور سارس | लोमड़ी और सारस
+The frog and the grasshopper | مینڈک اور ٹڈا | मेंढक और टिड्डा
+The good ghost | اچھا بھوت | अच्छा भूत
+The goose that laid golden eggs | سونے کے انڈے دینے والی مرغابی | सोने के अंडे देने वाली मुर्ग़ाबी
+The greedy farmer | لالچی کسان | लालची किसान
+The greedy rabbit | لالچی خرگوش | लालची ख़रगोश
+The greedy sweet seller | لالچی مٹھائی والا | लालची मिठाई वाला
+The honest woodcutter | ایماندار لکڑہارا | ईमानदार लकड़हारा
+The lazy donkey | سست گدھا | सुस्त गधा
+The lion and the mouse | شیر اور چوہا | शेर और चूहा
+The lion and the rabbit | شیر اور خرگوش | शेर और ख़रगोश
+The lion and the thief | شیر اور چور | शेर और चोर
+The little fish who was proud | چھوٹی مچھلی جسے غرور تھا | छोटी मछली जिसे ग़ुरूर था
+The lucky coconut | خوش قسمت ناریل | ख़ुश क़िस्मत नारियल
+The magic hat | جادوئی ٹوپی | जादुई टोपी
+The magic herb and the foolish pandit | جادوئی بوٹی اور بے وقوف پنڈت | जादुई बूटी और बेवक़ूफ़ पंडित
+The magic puppet | جادوئی کٹھ پتلی | जादुई कठपुतली
+The magic ring | جادو کی انگوٹھی | जादू की अंगूठी
+The magic wishing pond | خواہش پوری کرنے والا جادوئی تالاب | ख़्वाहिश पूरी करने वाला जादुई तालाब
+The man and the cat | آدمی اور بلی | आदमी और बिल्ली
+The mirror laughed, the mirror cried | آئینہ ہنسا، آئینہ رویا | आईना हँसा, आईना रोया
+The owner and the camel | مالک اور اونٹ | मालिक और ऊँट
+The princess and the pea | شہزادی اور مٹر | शहज़ादी और मटर
+The rabbit and the tortoise | خرگوش اور کچھوا | ख़रगोश और कछुआ
+The thirsty crow | پیاسا کوا | प्यासा कौआ
+The toothless beast | بغیر دانتوں والا درندہ | बिना दाँतों वाला दरिंदा
+The tortoise and the hare | کچھوا اور خرگوش | कछुआ और ख़रगोश
+The turtle and the rabbit | کچھوا اور خرگوش | कछुआ और ख़रगोश
+Treasure in the garden | باغ میں خزانہ | बाग़ में ख़ज़ाना
+Two friends and a bear | دو دوست اور ریچھ | दो दोस्त और रीछ
+Why is the crow black? | کوا کالا کیوں ہے؟ | कौआ काला क्यों है?
+Aao Urdu Seekhain | آؤ اردو سیکھیں | आओ उर्दू सीखें
+Alfaz Kids TV | الفاظ کڈز ٹی وی | अल्फ़ाज़ किड्स टीवी
+Kids Planet Urdu | کڈز پلینٹ اردو | किड्स प्लैनेट उर्दू
+UrduCraft | اردو کرافٹ | उर्दू क्राफ़्ट

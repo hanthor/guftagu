@@ -10,9 +10,9 @@ Real people only, each recording or video counted once, at the level the app giv
 
 | Level | Goal, hours | Have | Short | Days at 10 min | Videos | Books | In the app | Packs | Urdu | Hindi | Either | Met |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 100 | 8.4 | 91.6 | 50 | 8.4 | 0.0 | 0.0 | 0.0 | 1.3 | 7.1 | 0.0 | ❌ |
-| 2 | 150 | 13.2 | 136.8 | 79 | 11.3 | 0.1 | 0.0 | 1.8 | 1.1 | 11.1 | 1.0 | ❌ |
-| 3 | 250 | 20.9 | 229.1 | 125 | 19.3 | 0.0 | 0.0 | 1.6 | 2.1 | 17.8 | 1.0 | ❌ |
+| 1 | 100 | 9.8 | 90.2 | 58 | 9.8 | 0.0 | 0.0 | 0.0 | 2.7 | 7.1 | 0.0 | ❌ |
+| 2 | 150 | 14.7 | 135.3 | 87 | 12.7 | 0.1 | 0.0 | 1.8 | 2.5 | 11.1 | 1.0 | ❌ |
+| 3 | 250 | 22.6 | 227.4 | 135 | 21.1 | 0.0 | 0.0 | 1.6 | 3.8 | 17.8 | 1.0 | ❌ |
 | 4 | 500 | 7.1 | 492.9 | 42 | 0.0 | 0.0 | 0.1 | 7.0 | 2.1 | 0.5 | 4.5 | ❌ |
 | 5 | 500 | 29.2 | 470.8 | 175 | 0.0 | 0.0 | 0.1 | 29.1 | 3.7 | 11.6 | 13.8 | ❌ |
 
@@ -20,7 +20,7 @@ Real people only, each recording or video counted once, at the level the app giv
 
 | Goal | Target | Have | Met |
 |---|---|---|---|
-| Enough to hear before level 2 (levels 1 and 2 together) | 20 h | 21.6 h | ✅ |
+| Enough to hear before level 2 (levels 1 and 2 together) | 20 h | 24.4 h | ✅ |
 | Picture book reading that works offline (levels 1 and 2) | 15 min | 9.5 min | ❌ |
 
 ## Each unit of the course
