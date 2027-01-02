@@ -4344,6 +4344,12 @@ Routines | روز کے کام | रोज़ के काम
 Do it, say it, then teach it | کیجیے، کہیے، پھر سکھائیے | कीजिए, कहिए, फिर सिखाइए
 A question, and your own answer | ایک سوال، اور آپ کا اپنا جواب | एक सवाल, और आपका अपना जवाब
 A minute about something | کسی بات پر ایک منٹ | किसी बात पर एक मिनट
+Subjects you know well | وہ موضوع جو آپ اچھی طرح جانتے ہیں | वो विषय जो आप अच्छी तरह जानते हैं
+Hear people explain each one, then talk about it yourself. | ہر ایک پر لوگوں کو بولتے سنیے، پھر خود بھی اس پر بات کیجیے۔ | हर एक पर लोगों को बोलते सुनिए, फिर ख़ुद भी उस पर बात कीजिए।
+Hear people explain it | لوگوں سے سنیے کہ وہ اسے کیسے سمجھاتے ہیں | लोगों से सुनिए कि वो इसे कैसे समझाते हैं
+Questions for a guide | رہنما کے لیے سوال | रहनुमा के लिए सवाल
+A guide can ask you these, or you can answer them alone. | رہنما آپ سے یہ پوچھ سکتا ہے، یا آپ اکیلے بھی ان کے جواب دے سکتے ہیں۔ | रहनुमा आपसे ये पूछ सकता है, या आप अकेले भी इनके जवाब दे सकते हैं।
+Speak about it at length | اس پر تفصیل سے بولیے | इस पर तफ़सील से बोलिए
 For the person who already speaks the language | اس کے لیے جسے زبان پہلے سے آتی ہے | उसके लिए जिसे ज़बान पहले से आती है
 Come back tomorrow, or carry on in the Library or Practise. | کل پھر آئیے، یا کتب خانے یا مشق میں جاری رکھیے۔ | कल फिर आइए, या कुतुबख़ाने या मश्क़ में जारी रखिए।
 Want more? Take something in from the Library, or try it in Practise. | اور چاہیے؟ کتب خانے سے کچھ سنیے، یا مشق میں آزمائیے۔ | और चाहिए? कुतुबख़ाने से कुछ सुनिए, या मश्क़ में आज़माइए।
