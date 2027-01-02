@@ -335,3 +335,12 @@ test('four tabs, and everything has its home in one of them', async t => {
   // A page opened by its address leads back to the part it belongs to.
   for (const [at, home] of [['/talks', '/practise'], ['/phonemes', '/practise/ear'], ['/books', '/library'], ['/watching', '/library/videos'], ['/studio', '/recordings'], ['/sketches', '/recordings'], ['/recordings', '/']]) { await p.goto(U + at); assert.equal(await p.getByRole('link', { name: 'Back', exact: true }).getAttribute('href'), home, at) }
 })
+
+test('By ear puts what starts at another level behind one Other levels fold', async t => {
+  const p = await person(t); await begin(p); p.folded = true; await p.goto(U + '/practise/ear')
+  await p.getByRole('heading', { name: 'For your level' }).waitFor(); const fold = p.locator('details', { has: p.getByText('Other levels', { exact: true }) })
+  assert.equal(await fold.count(), 1); assert.equal(await p.getByRole('link', { name: /^First words, one at a time/ }).count(), 1)
+  assert.equal(await fold.getByRole('link', { name: /Days, the clock and the weather/ }).count(), 1); assert.equal(await fold.getByRole('link', { name: /^First words/ }).count(), 0)
+  assert.equal(await p.getByRole('link', { name: /Days, the clock and the weather/ }).isVisible(), false)
+  await fold.getByText('Other levels', { exact: true }).click(); await fold.getByRole('heading', { name: /^Level 2:/ }).waitFor(); await fold.getByRole('link', { name: /Days, the clock and the weather/ }).click(); await p.waitForURL('**/when')
+})
