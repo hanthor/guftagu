@@ -38,8 +38,8 @@ As set out in [content-plan.md](content-plan.md#what-each-unit-should-have).
 | How are you feeling? | 1 | 161 | 1 | 0 | 0 | 41 | ❌ |
 | House and home | 0 | 285 | 1 | 1 | 1 | 88 | ❌ |
 | Hearts and quarrels | 0 | 0 | 2 | 0 | 2 | 47 | ❌ |
-| With respect, I disagree | 1 | 188 | 0 | 0 | 2 | 48 | ❌ |
-| Polished Hindi and Urdu | 0 | 397 | 0 | 1 | 2 | 58 | ❌ |
+| With respect, I disagree | 1 | 188 | 1 | 0 | 2 | 48 | ❌ |
+| Polished Hindi and Urdu | 0 | 397 | 1 | 1 | 2 | 58 | ❌ |
 | Leaving, slowly | 0 | 105 | 2 | 1 | 1 | 49 | ❌ |
 | Whole conversations | 1 | 184 | 0 | 0 | 0 | 0 | ❌ |
 
