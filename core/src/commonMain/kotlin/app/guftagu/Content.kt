@@ -184,6 +184,8 @@ class Content(read: (String) -> String) {
         val p = cells(l)
         Topic(line(p.take(4)), p[4].split("·").map { it.trim() })
     }
+    /** Subjects a learner may know well, each with recordings of people explaining it and questions for a guide. */
+    val subjects = Subjects.read(tryTaught("topics_clips.txt"))
     /** Lessons in reading each script. */
     var lessons: Map<Script, List<ScriptLesson>> = parseLessons(
         language,

@@ -273,6 +273,11 @@ private const val TELL = "tell"
 @Composable fun ThingsScreen(env: Env, open: (String) -> Unit) = Page("Things to talk about", env) {
     Quiet("Tell the same story three times, each time with less time. Fluency comes from the repetition.")
     env.content.topics.forEachIndexed { i, t -> Entry(env.gist(env.you(t.line)), null, if (env.settings.urduOnly) "" else t.line.ro, "topic:$i" in env.store.finished, Pic(env, Art.of("topic:$i"))) { open("topic:$i") } }
+    if (env.content.subjects.isNotEmpty()) {
+        Text(tr("Subjects you know well"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+        Quiet("Hear people explain each one, then talk about it yourself.")
+        env.content.subjects.forEach { s -> Entry(env.gist(env.you(s.title)), null, if (env.settings.urduOnly) "" else s.title.ro, false, Pic(env, "voices")) { open("subject:${s.id}") } }
+    }
     Text(tr("A minute about something"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     Telling.PROMPTS.forEach { p -> Entry(env.gist(env.you(p.line)), null, "", "tell-prompt:${p.id}" in env.store.finished, Pic(env, "speaking")) { open("tell-prompt:${p.id}") } }
 }
