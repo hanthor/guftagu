@@ -1853,7 +1853,7 @@ Ten real lines | دس اصلی جملے | दस असली जुमले
 A proverb for the moment | موقعے کی کہاوت | मौक़े की कहावत
 Short phrases from real phone calls, for when you'd otherwise fall silent | اصلی فون کالوں کے چھوٹے جملے، ان موقعوں کے لیے جب بات رک جاتی ہے | असली फ़ोन कॉलों के छोटे जुमले, उन मौक़ों के लिए जब बात रुक जाती है
 Hear one form in lines people really said, then tell something with it | لوگوں کے کہے ہوئے جملوں میں ایک ہی بات سنیے، پھر اسی سے اپنا قصہ سنائیے | लोगों के कहे हुए जुमलों में एक ही बात सुनिए, फिर उसी से अपना क़िस्सा सुनाइए
-Six moments, and what people say in them | چھ موقعے، اور ان پر لوگ کیا کہتے ہیں | छह मौक़े, और उन पर लोग क्या कहते हैं
+A hundred moments, and what people say in them | سو موقعے، اور ان پر لوگ کیا کہتے ہیں | सौ मौक़े, और उन पर लोग क्या कहते हैं
 These lines come from recordings that aren't all on your phone yet. | یہ جملے جن ریکارڈنگ کے ہیں، وہ سب ابھی آپ کے فون میں نہیں ہیں۔ | ये जुमले जिन रिकॉर्डिंग के हैं, वे सब अभी आपके फ़ोन में नहीं हैं।
 %d lines | %d جملے | %d जुमले
 What people really say on the phone to answer a greeting, get someone to go on, or put them off kindly. Hear them, then use your own. | سلام کا جواب دینا ہو، بات آگے بڑھانی ہو یا نرمی سے ٹالنا ہو: لوگ فون پر سچ مچ یہ کہتے ہیں۔ پہلے سنیے، پھر اپنے لفظوں میں کہیے۔ | सलाम का जवाब देना हो, बात आगे बढ़ानी हो या नरमी से टालना हो: लोग फ़ोन पर सचमुच यह कहते हैं। पहले सुनिए, फिर अपने लफ़्ज़ों में कहिए।
@@ -1883,7 +1883,7 @@ What do people say? | لوگ کیا کہتے ہیں؟ | लोग क्या �
 Another moment | کوئی اور موقع | कोई और मौक़ा
 Do you know a proverb that fits? Say it, or say what you'd say. | اس موقعے کی کوئی کہاوت یاد ہے؟ کہیے، یا جو آپ کہتے وہی کہیے۔ | इस मौक़े की कोई कहावत याद है? कहिए, या जो आप कहते वही कहिए।
 When did this happen to you? Tell it in two or three sentences, and end with the proverb. | آپ کے ساتھ ایسا کب ہوا؟ دو تین جملوں میں سنائیے، اور آخر میں یہی کہاوت کہیے۔ | आपके साथ ऐसा कब हुआ? दो-तीन जुमलों में सुनाइए, और आख़िर में यही कहावत कहिए।
-The proverbs come from Gregory M. Bruce's list at the University of Texas (CC BY 4.0). The moments and explanations are ours. | کہاوتیں ٹیکساس یونیورسٹی کے گریگری ایم بروس کی فہرست سے لی گئی ہیں (سی سی بائی 4.0)۔ موقعے اور مطلب ہمارے لکھے ہوئے ہیں۔ | कहावतें टेक्सास यूनिवर्सिटी के ग्रेगरी एम ब्रूस की फ़ेहरिस्त से ली गई हैं (सी सी बाई 4.0)। मौक़े और मतलब हमारे लिखे हुए हैं।
+Six of the proverbs come from Gregory M. Bruce's list at the University of Texas (CC BY 4.0). The rest are traditional sayings and couplets by poets long out of copyright. The moments and explanations are ours. | چھ کہاوتیں ٹیکساس یونیورسٹی کے گریگری ایم بروس کی فہرست سے لی گئی ہیں (سی سی بائی 4.0)۔ باقی روایتی کہاوتیں اور ایسے شاعروں کے شعر ہیں جن کا حق اشاعت ختم ہو چکا ہے۔ موقعے اور مطلب ہمارے لکھے ہوئے ہیں۔ | छह कहावतें टेक्सास यूनिवर्सिटी के ग्रेगरी एम ब्रूस की फ़ेहरिस्त से ली गई हैं (सी सी बाई 4.0)। बाक़ी रिवायती कहावतें और ऐसे शायरों के शेर हैं जिनका कॉपीराइट ख़त्म हो चुका है। मौक़े और मतलब हमारे लिखे हुए हैं।
 Annual haircut day | سالانہ بال کٹائی | सालाना बाल-कटाई
 Nobody has time to cut his long hair | اس کے لمبے بال کاٹنے کا وقت کسی کے پاس نہیں | उसके लंबे बाल काटने का वक़्त किसी के पास नहीं
 He had no time | اس کے پاس وقت نہیں تھا | उसके पास वक़्त नहीं था

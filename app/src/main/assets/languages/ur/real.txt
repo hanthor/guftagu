@@ -324,6 +324,382 @@
 > میں اچھا گا لیتا، مگر یہ مائک ہی خراب ہے۔ | मैं अच्छा गा लेता, मगर यह माइक ही ख़राब है। | main achha ga leta, magar yeh mic hi kharaab hai. | I'd have sung well, but this microphone is no good.
 = ناچ نہ جانے، آنگن ٹیڑھا۔ | नाच न जाने, आँगन टेढ़ा। | naach na jaane, aangan tedha. | Can't dance, so the courtyard is crooked.
 * کام خود نہ آئے اور قصور کسی اور چیز کا بتائیں۔ | काम ख़ुद न आए और क़ुसूर किसी और चीज़ का बताएँ। | kaam khud na aaye aur qusoor kisi aur cheez ka bataayen. | Someone can't do a thing, and blames something else for it.
+# say | acacia
+> امتحان کی تیاری نہیں کی تھی، اور اب نتیجے پر رو رہا ہے۔ | इम्तिहान की तैयारी नहीं की थी, और अब नतीजे पर रो रहा है। | imtihaan ki taiyaari nahin ki thi, aur ab nateeje par ro raha hai. | He didn't prepare for the exam, and now he's crying over the result.
+= بوئے پیڑ ببول کا تو آم کہاں سے کھائے۔ | बोए पेड़ बबूल का तो आम कहाँ से खाए। | boye ped babool ka to aam kahaan se khaaye. | Plant an acacia and where will you get mangoes from?
+* جیسا کام کریں گے، ویسا ہی پھل ملے گا۔ | जैसा काम करेंगे, वैसा ही फल मिलेगा। | jaisa kaam karenge, waisa hi phal milega. | You get the fruit of what you did.
+# say | rope
+> دکان بک گئی، پھر بھی وہ سب کو اپنی پرانی امیری کے قصے سناتا ہے۔ | दुकान बिक गई, फिर भी वह सबको अपनी पुरानी अमीरी के क़िस्से सुनाता है। | dukaan bik gayi, phir bhi woh sabko apni purani ameeri ke qisse sunaata hai. | His shop is sold, yet he still tells everyone tales of his old wealth.
+= رسی جل گئی پر بل نہ گیا۔ | रस्सी जल गई पर बल न गया। | rassi jal gayi par bal na gaya. | The rope burned, but the twist stayed.
+* سب کچھ چھن گیا، مگر اکڑ نہیں گئی۔ | सब कुछ छिन गया, मगर अकड़ नहीं गई। | sab kuchh chhin gaya, magar akad nahin gayi. | Everything is lost, but the pride is not.
+# say | crow
+> وہ شہر جا کر ایسی اردو بولنے لگا کہ نہ گاؤں والی رہی نہ شہر والی۔ | वह शहर जाकर ऐसी उर्दू बोलने लगा कि न गाँव वाली रही न शहर वाली। | woh shehar jaakar aisi urdu bolne laga ki na gaanv waali rahi na shehar waali. | In the city he began to speak in a way that is neither the village's nor the city's.
+= کوا چلا ہنس کی چال، اپنی بھی بھول گیا۔ | कौआ चला हंस की चाल, अपनी भी भूल गया। | kauwa chala hans ki chaal, apni bhi bhool gaya. | The crow tried the swan's walk and forgot his own.
+* دوسروں کی نقل کرتے کرتے اپنا انداز بھی کھو دیا۔ | दूसरों की नक़ल करते-करते अपना अंदाज़ भी खो दिया। | doosron ki naqal karte karte apna andaaz bhi kho diya. | Copying others, you lose your own way too.
+# say | lamp
+> ڈاکٹر صاحب سب کا علاج کرتے ہیں، اور ان کے اپنے گھر میں کوئی دوا نہیں دیتا۔ | डॉक्टर साहब सबका इलाज करते हैं, और उनके अपने घर में कोई दवा नहीं देता। | doctor saahab sabka ilaaj karte hain, aur unke apne ghar mein koi dawa nahin deta. | The doctor treats everybody, and at his own home no one gives anyone medicine.
+= چراغ تلے اندھیرا۔ | चिराग़ तले अँधेरा। | chiraagh tale andhera. | Darkness under the lamp.
+* جو سب کو روشنی دیتا ہے، اس کے اپنے پاس ہی کمی رہ جاتی ہے۔ | जो सबको रोशनी देता है, उसके अपने पास ही कमी रह जाती है। | jo sabko roshni deta hai, uske apne paas hi kami reh jaati hai. | The one who helps all is often lacking right at home.
+# say | fingers
+> ایک دکاندار نے دھوکا دیا، تو وہ کہتی ہے کہ سب دکاندار چور ہیں۔ | एक दुकानदार ने धोखा दिया, तो वह कहती है कि सब दुकानदार चोर हैं। | ek dukaandaar ne dhokha diya, to woh kehti hai ki sab dukaandaar chor hain. | One shopkeeper cheated her, and now she says all shopkeepers are thieves.
+= سب انگلیاں برابر نہیں ہوتیں۔ | सब उँगलियाँ बराबर नहीं होतीं। | sab ungliyaan barabar nahin hotin. | Not all fingers are the same size.
+* سب لوگ ایک جیسے نہیں ہوتے۔ | सब लोग एक जैसे नहीं होते। | sab log ek jaise nahin hote. | Not everyone is alike.
+# say | bell
+> سب کہتے ہیں کہ باس کا رویہ برا ہے، مگر اس سے کہنے کی ہمت کسی میں نہیں۔ | सब कहते हैं कि बॉस का रवैया बुरा है, मगर उससे कहने की हिम्मत किसी में नहीं। | sab kehte hain ki boss ka rawaiya bura hai, magar usse kehne ki himmat kisi mein nahin. | Everyone says the boss behaves badly, but no one dares tell him.
+= بلی کے گلے میں گھنٹی کون باندھے۔ | बिल्ली के गले में घंटी कौन बाँधे। | billi ke gale mein ghanti kaun baandhe. | Who will tie the bell on the cat?
+* مشکل کام کا خطرہ کوئی اٹھانے کو تیار نہیں۔ | मुश्किल काम का ख़तरा कोई उठाने को तैयार नहीं। | mushkil kaam ka khatra koi uthaane ko taiyaar nahin. | Nobody wants to take the risk of the hard part.
+# say | sparrows
+> ٹرین نکل گئی، اب اسٹیشن پر کھڑے ہو کر افسوس کرنے کا کیا فائدہ۔ | ट्रेन निकल गई, अब स्टेशन पर खड़े होकर अफ़सोस करने का क्या फ़ायदा। | train nikal gayi, ab station par khade hokar afsos karne ka kya faayda. | The train has left. What's the use of standing at the station in regret?
+= اب پچھتائے کیا ہوت، جب چڑیاں چگ گئیں کھیت۔ | अब पछताए क्या होत, जब चिड़ियाँ चुग गईं खेत। | ab pachhtaaye kya hot, jab chidiyaan chug gayin khet. | What good is regret now, when the sparrows have eaten the field?
+* موقع نکل جانے کے بعد افسوس بے کار ہے۔ | मौक़ा निकल जाने के बाद अफ़सोस बेकार है। | mauqa nikal jaane ke baad afsos bekaar hai. | Regret after the chance has gone is no use.
+# say | blanket
+> دوست نے شادی کے لیے قرض لے کر بہت بڑا ہال لے لیا۔ | दोस्त ने शादी के लिए क़र्ज़ लेकर बहुत बड़ा हॉल ले लिया। | dost ne shaadi ke liye qarz lekar bahut bada hall le liya. | My friend took a loan and booked a huge hall for the wedding.
+= اتنے پاؤں پھیلائیے جتنی چادر ہو۔ | उतने पाँव फैलाइए जितनी चादर हो। | utne paaon phailaaiye jitni chaadar ho. | Stretch your feet only as far as the sheet goes.
+* خرچ اپنی آمدنی کے مطابق کرنا چاہیے۔ | ख़र्च अपनी आमदनी के मुताबिक़ करना चाहिए। | kharch apni aamdani ke mutaabiq karna chaahiye. | Spend within your means.
+# say | clap
+> دونوں پڑوسی لڑ رہے ہیں، اور ہر ایک کہتا ہے کہ غلطی دوسرے کی ہے۔ | दोनों पड़ोसी लड़ रहे हैं, और हर एक कहता है कि ग़लती दूसरे की है। | donon padosi lad rahe hain, aur har ek kehta hai ki ghalti doosre ki hai. | Both neighbours are fighting, and each says the other is at fault.
+= تالی دونوں ہاتھ سے بجتی ہے۔ | ताली दोनों हाथ से बजती है। | taali donon haath se bajti hai. | A clap takes two hands.
+* جھگڑے میں عموماً دونوں کا قصور ہوتا ہے۔ | झगड़े में आम तौर पर दोनों का क़ुसूर होता है। | jhagde mein aam taur par donon ka qusoor hota hai. | In a quarrel, both sides are usually at fault.
+# say | mountain
+> پورے محلے میں اعلان ہوا کہ بڑا تحفہ آ رہا ہے، اور نکلا ایک چھوٹا سا پین۔ | पूरे मोहल्ले में ऐलान हुआ कि बड़ा तोहफ़ा आ रहा है, और निकला एक छोटा सा पेन। | poore mohalle mein elaan hua ki bada tohfa aa raha hai, aur nikla ek chhota sa pen. | It was announced all over the neighbourhood that a big gift was coming, and out came a small pen.
+= کھودا پہاڑ، نکلا چوہا۔ | खोदा पहाड़, निकला चूहा। | khoda pahaad, nikla chooha. | Dug up a mountain and found a mouse.
+* بہت محنت اور شور کے بعد نتیجہ بہت چھوٹا نکلے۔ | बहुत मेहनत और शोर के बाद नतीजा बहुत छोटा निकले। | bahut mehnat aur shor ke baad nateeja bahut chhota nikle. | After great effort and noise, the result is tiny.
+# say | elephant
+> لیڈر تقریر میں وعدے کرتا ہے، اور کرتا کچھ اور ہے۔ | लीडर तक़रीर में वादे करता है, और करता कुछ और है। | leader taqreer mein waade karta hai, aur karta kuchh aur hai. | The leader makes promises in speeches, and does something else.
+= ہاتھی کے دانت کھانے کے اور، دکھانے کے اور۔ | हाथी के दाँत खाने के और, दिखाने के और। | haathi ke daant khaane ke aur, dikhaane ke aur. | An elephant's teeth for eating are one set, and for showing another.
+* کہنا کچھ اور، اور کرنا کچھ اور۔ | कहना कुछ और, और करना कुछ और। | kehna kuchh aur, aur karna kuchh aur. | Saying one thing and doing another.
+# say | cash
+> دکاندار کہتا ہے کہ بھائی، ادھار نہیں دیتا، پیسے ابھی دو۔ | दुकानदार कहता है कि भाई, उधार नहीं देता, पैसे अभी दो। | dukaandaar kehta hai ki bhai, udhaar nahin deta, paise abhi do. | The shopkeeper says he doesn't give credit: pay now.
+= نو نقد، نہ تیرہ ادھار۔ | नौ नक़द, न तेरह उधार। | nau naqad, na terah udhaar. | Nine in cash, not thirteen on credit.
+* تھوڑا ابھی ملے تو وہ زیادہ ادھار سے بہتر ہے۔ | थोड़ा अभी मिले तो वह ज़्यादा उधार से बेहतर है। | thoda abhi mile to woh zyaada udhaar se behtar hai. | A little now beats more later on credit.
+# say | hen
+> بیوی روز کھانا بناتی ہے، مگر کوئی شکریہ نہیں کہتا۔ | बीवी रोज़ खाना बनाती है, मगर कोई शुक्रिया नहीं कहता। | biwi roz khaana banaati hai, magar koi shukriya nahin kehta. | The wife cooks every day, but no one says thank you.
+= گھر کی مرغی دال برابر۔ | घर की मुर्ग़ी दाल बराबर। | ghar ki murghi daal barabar. | The hen at home is worth a lentil.
+* گھر کی چیز اور گھر کے لوگوں کی قدر نہیں ہوتی۔ | घर की चीज़ और घर के लोगों की क़दर नहीं होती। | ghar ki cheez aur ghar ke logon ki qadr nahin hoti. | What's at home, and those at home, aren't valued.
+# say | eleven
+> دو دوستوں نے مل کر دکان کھولی، اور ایک مہینے میں چل پڑی۔ | दो दोस्तों ने मिलकर दुकान खोली, और एक महीने में चल पड़ी। | do doston ne mil kar dukaan kholi, aur ek mahine mein chal padi. | Two friends opened a shop together, and within a month it was running.
+= ایک اور ایک گیارہ۔ | एक और एक ग्यारह। | ek aur ek gyaarah. | One and one make eleven.
+* مل کر کام کرنے سے طاقت بہت بڑھ جاتی ہے۔ | मिलकर काम करने से ताक़त बहुत बढ़ जाती है। | mil kar kaam karne se taaqat bahut badh jaati hai. | Working together multiplies strength.
+# say | camel
+> اس کو کھانا گرم لگتا ہے، ٹھنڈا لگتا ہے، اور خاموشی بھی اچھی نہیں لگتی۔ | उसको खाना गरम लगता है, ठंडा लगता है, और ख़ामोशी भी अच्छी नहीं लगती। | usko khaana garam lagta hai, thanda lagta hai, aur khaamoshi bhi achhi nahin lagti. | The food is too hot, or too cold, and even silence doesn't suit him.
+= اونٹ رے اونٹ تیری کون سی کل سیدھی۔ | ऊँट रे ऊँट तेरी कौन सी कल सीधी। | oont re oont teri kaun si kal seedhi. | Oh camel, which part of you is straight?
+* جس کو ہر بات میں شکایت ہو، اسے کچھ بھی ٹھیک نہیں لگتا۔ | जिसको हर बात में शिकायत हो, उसे कुछ भी ठीक नहीं लगता। | jisko har baat mein shikaayat ho, use kuchh bhi theek nahin lagta. | To a born complainer, nothing is ever right.
+# say | dogs
+> اخبار والے اس کی کامیابی پر جو چاہیں لکھیں، وہ اپنا کام کرتا رہتا ہے۔ | अख़बार वाले उसकी कामयाबी पर जो चाहें लिखें, वह अपना काम करता रहता है। | akhbaar waale uski kaamyaabi par jo chaahen likhen, woh apna kaam karta rehta hai. | Let the papers write what they like about his success. He keeps working.
+= ہاتھی چلے بازار، کتے بھونکیں ہزار۔ | हाथी चले बाज़ार, कुत्ते भौंकें हज़ार। | haathi chale baazaar, kutte bhaunken hazaar. | The elephant walks through the market while a thousand dogs bark.
+* بڑے لوگ نکتہ چینی سے رکتے نہیں۔ | बड़े लोग नुक्ताचीनी से रुकते नहीं। | bade log nuktacheeni se rukte nahin. | Great people aren't stopped by critics.
+# say | blind
+> اس کا نام دولت چند ہے، اور جیب میں ایک روپیہ نہیں۔ | उसका नाम दौलतचंद है, और जेब में एक रुपया नहीं। | uska naam daulatchand hai, aur jeb mein ek rupaya nahin. | His name is Daulatchand, Lord of Wealth, and there isn't a rupee in his pocket.
+= آنکھ کا اندھا، نام نین سکھ۔ | आँख का अंधा, नाम नैन सुख। | aankh ka andha, naam nain sukh. | Blind in the eyes, and his name is Nain Sukh, Joy of the Eyes.
+* نام اچھا ہو، اور حقیقت اس کے الٹ۔ | नाम अच्छा हो, और हक़ीक़त उसके उलट। | naam achha ho, aur haqeeqat uske ulat. | A fine name, and the reality the opposite.
+# say | crocodile
+> مالک مکان سے جھگڑا کر لیا، اب اسی گھر میں رہنا بھی ہے۔ | मालिक मकान से झगड़ा कर लिया, अब उसी घर में रहना भी है। | maalik makaan se jhagda kar liya, ab usi ghar mein rehna bhi hai. | He quarrelled with the landlord, and still has to live in that same house.
+= پانی میں رہ کر مگرمچھ سے بیر۔ | पानी में रहकर मगरमच्छ से बैर। | paani mein reh kar magarmachh se bair. | Living in the water and quarrelling with the crocodile.
+* جس کے بس میں آپ رہتے ہیں، اس سے دشمنی مت لیجیے۔ | जिसके बस में आप रहते हैं, उससे दुश्मनी मत लीजिए। | jiske bas mein aap rehte hain, usse dushmani mat leejiye. | Don't make an enemy of the one whose power you live under.
+# say | pilgrimage
+> جس افسر نے خود رشوت لی، وہ اب ایمانداری پر لیکچر دے رہا ہے۔ | जिस अफ़सर ने ख़ुद रिश्वत ली, वह अब ईमानदारी पर लेक्चर दे रहा है। | jis afsar ne khud rishwat li, woh ab eemaandaari par lecture de raha hai. | The officer who took bribes is now lecturing on honesty.
+= نو سو چوہے کھا کے بلی حج کو چلی۔ | नौ सौ चूहे खाके बिल्ली हज को चली। | nau sau choohe kha ke billi haj ko chali. | After eating nine hundred mice, the cat sets off on the pilgrimage.
+* بہت برے کام کر کے نیک بننے کا دکھاوا۔ | बहुत बुरे काम करके नेक बनने का दिखावा। | bahut bure kaam karke nek banne ka dikhaawa. | Putting on goodness after a lot of wrongdoing.
+# say | idle
+> چھٹی کے دن وہ بور ہو کر الٹی سیدھی باتیں سوچتا رہا۔ | छुट्टी के दिन वह बोर होकर उल्टी-सीधी बातें सोचता रहा। | chhutti ke din woh bore hokar ulti seedhi baaten sochta raha. | On his day off, bored, he kept thinking up all sorts of nonsense.
+= خالی دماغ شیطان کا گھر۔ | ख़ाली दिमाग़ शैतान का घर। | khaali dimaagh shaitaan ka ghar. | An empty mind is the devil's house.
+* جب کام نہ ہو تو برے خیال آتے ہیں۔ | जब काम न हो तो बुरे ख़याल आते हैं। | jab kaam na ho to bure khayaal aate hain. | With nothing to do, bad ideas come.
+# say | boats
+> وہ نوکری بھی کر رہا ہے اور کاروبار بھی، اور دونوں میں پیچھے ہے۔ | वह नौकरी भी कर रहा है और कारोबार भी, और दोनों में पीछे है। | woh naukri bhi kar raha hai aur kaarobaar bhi, aur donon mein peechhe hai. | He's doing a job and a business too, and is behind in both.
+= دو کشتیوں میں پاؤں رکھنا۔ | दो कश्तियों में पाँव रखना। | do kashtiyon mein paaon rakhna. | Keeping a foot in two boats.
+* ایک ساتھ دو راستوں پر چلو تو گر جاؤ گے۔ | एक साथ दो रास्तों पर चलो तो गिर जाओगे। | ek saath do raaston par chalo to gir jaaoge. | Take two paths at once and you fall.
+# say | knife
+> وہ میٹھی باتیں کرتا ہے، اور پیٹھ پیچھے نقصان پہنچاتا ہے۔ | वह मीठी बातें करता है, और पीठ पीछे नुक़सान पहुँचाता है। | woh meethi baaten karta hai, aur peeth peechhe nuqsaan pahunchaata hai. | He talks sweetly, and harms you behind your back.
+= منہ میں رام رام، بغل میں چھری۔ | मुँह में राम राम, बग़ल में छुरी। | munh mein raam raam, baghal mein chhuri. | Ram Ram on the lips, a knife under the arm.
+* بظاہر دوست، اصل میں دغا باز۔ | बज़ाहिर दोस्त, असल में दग़ाबाज़। | bazaahir dost, asl mein daghaabaaz. | A friend to your face, a cheat in truth.
+# say | walls
+> دفتر میں باس کے بارے میں باتیں مت کرو، کوئی سن لے گا۔ | दफ़्तर में बॉस के बारे में बातें मत करो, कोई सुन लेगा। | daftar mein boss ke baare mein baaten mat karo, koi sun lega. | Don't talk about the boss in the office. Someone will hear.
+= دیواروں کے بھی کان ہوتے ہیں۔ | दीवारों के भी कान होते हैं। | deewaron ke bhi kaan hote hain. | Even walls have ears.
+* راز کی بات ہر جگہ مت کہیے۔ | राज़ की बात हर जगह मत कहिए। | raaz ki baat har jagah mat kahiye. | Don't speak of secrets just anywhere.
+# say | pouch
+> دونوں بھائی ہمیشہ ایک ہی طرح سے چالاکی کرتے ہیں۔ | दोनों भाई हमेशा एक ही तरह से चालाकी करते हैं। | donon bhai hamesha ek hi tarah se chaalaaki karte hain. | Both brothers always play the same tricks.
+= ایک ہی تھیلی کے چٹے بٹے۔ | एक ही थैली के चट्टे-बट्टे। | ek hi thaili ke chatte batte. | Bits from one and the same bag.
+* ایک جیسی عادتوں والے لوگ، اکثر برے معنوں میں۔ | एक जैसी आदतों वाले लोग, अक्सर बुरे मानों में। | ek jaisi aadaton waale log, aksar bure maano mein. | People of one kind, often in a bad sense.
+# say | moonlight
+> نیا نیا پیسہ آیا ہے، تو وہ ہر روز پارٹی کر رہا ہے۔ | नया-नया पैसा आया है, तो वह हर रोज़ पार्टी कर रहा है। | naya naya paisa aaya hai, to woh har roz party kar raha hai. | He's newly rich, and throwing a party every day.
+= چار دن کی چاندنی، پھر اندھیری رات۔ | चार दिन की चाँदनी, फिर अँधेरी रात। | chaar din ki chaandni, phir andheri raat. | Four days of moonlight, then a dark night.
+* خوشی یا دولت تھوڑے دن کی ہوتی ہے۔ | ख़ुशी या दौलत थोड़े दिन की होती है। | khushi ya daulat thode din ki hoti hai. | Happiness or wealth lasts only a few days.
+# say | quack
+> پڑوسی نے بخار کے لیے اپنی دوا بتا دی، اور ہم نے نہیں لی۔ | पड़ोसी ने बुख़ार के लिए अपनी दवा बता दी, और हमने नहीं ली। | padosi ne bukhaar ke liye apni dawa bata di, aur hamne nahin li. | The neighbour told us his own cure for the fever, and we didn't take it.
+= نیم حکیم خطرۂ جان۔ | नीम हकीम ख़तरा-ए-जान। | neem hakeem khatra-e-jaan. | A half-trained healer is a danger to life.
+* آدھا علم رکھنے والا پورے علم والے سے زیادہ خطرناک ہے۔ | आधा इल्म रखने वाला पूरे इल्म वाले से ज़्यादा ख़तरनाक है। | aadha ilm rakhne waala poore ilm waale se zyaada khatarnaak hai. | Half-knowledge is more dangerous than none.
+# say | one-eyed
+> اس کلاس میں سب کمزور ہیں، اس لیے وہ اوسط طالب علم ہی سب سے اچھا مانا گیا۔ | इस क्लास में सब कमज़ोर हैं, इसलिए वह औसत तालिब-इल्म ही सबसे अच्छा माना गया। | is class mein sab kamzor hain, isliye woh ausat taalib-e-ilm hi sabse achha maana gaya. | Everyone in this class is weak, so the average student counted as the best.
+= اندھوں میں کانا راجہ۔ | अंधों में काना राजा। | andhon mein kaana raja. | Among the blind, the one-eyed man is king.
+* جہاں سب کمزور ہوں، تھوڑا بہتر بھی بڑا بن جاتا ہے۔ | जहाँ सब कमज़ोर हों, थोड़ा बेहतर भी बड़ा बन जाता है। | jahaan sab kamzor hon, thoda behtar bhi bada ban jaata hai. | Where all are weak, a little better seems great.
+# say | patience
+> پھل کا درخت لگایا ہے، اور تین سال بعد ہی پھل آئے گا۔ | फल का पेड़ लगाया है, और तीन साल बाद ही फल आएगा। | phal ka ped lagaya hai, aur teen saal baad hi phal aayega. | I planted a fruit tree, and the fruit will come only after three years.
+= صبر کا پھل میٹھا ہوتا ہے۔ | सब्र का फल मीठा होता है। | sabr ka phal meetha hota hai. | The fruit of patience is sweet.
+* انتظار اور ہمت سے آخر میں اچھا نتیجہ ملتا ہے۔ | इंतज़ार और हिम्मत से आख़िर में अच्छा नतीजा मिलता है। | intezaar aur himmat se aakhir mein achha nateeja milta hai. | Waiting and steadiness bring a good result in the end.
+# say | buttermilk
+> ایک بار ایک کمپنی نے اسے ٹھگا، اب وہ ہر کاغذ دو بار پڑھتا ہے۔ | एक बार एक कंपनी ने उसे ठगा, अब वह हर काग़ज़ दो बार पढ़ता है। | ek baar ek company ne use thagaa, ab woh har kaaghaz do baar padhta hai. | A company cheated him once, and now he reads every paper twice.
+= دودھ کا جلا چھاچھ بھی پھونک پھونک کر پیتا ہے۔ | दूध का जला छाछ भी फूँक-फूँक कर पीता है। | doodh ka jala chhaachh bhi phoonk phoonk kar peeta hai. | Burnt by milk, he blows on even the buttermilk.
+* ایک برا تجربہ ہو تو آدمی ہر چیز میں احتیاط کرتا ہے۔ | एक बुरा तजुर्बा हो तो आदमी हर चीज़ में एहतियात करता है। | ek bura tajurba ho to aadmi har cheez mein ehtiyaat karta hai. | After one bad experience, a person is careful about everything.
+# say | eid
+> مہینوں بعد دوست گھر آیا تو امی نے کہا، آج کیسے راستہ بھول گئے۔ | महीनों बाद दोस्त घर आया तो अम्मी ने कहा, आज कैसे रास्ता भूल गए। | mahinon baad dost ghar aaya to ammi ne kaha, aaj kaise raasta bhool gaye. | When a friend came home after months, Ammi said, how did you find your way today?
+= عید کا چاند ہو گئے ہو۔ | ईद का चाँद हो गए हो। | eid ka chaand ho gaye ho. | You've become the Eid moon.
+* بہت دن بعد نظر آنے والے کو پیار سے کہتے ہیں۔ | बहुत दिन बाद नज़र आने वाले को प्यार से कहते हैं। | bahut din baad nazar aane waale ko pyaar se kehte hain. | Said fondly to someone seen after a long time.
+# say | salt
+> ملازم تیس سال سے اسی گھر میں ہے، اور آج بھی ایمانداری سے کام کرتا ہے۔ | मुलाज़िम तीस साल से उसी घर में है, और आज भी ईमानदारी से काम करता है। | mulaazim tees saal se usi ghar mein hai, aur aaj bhi eemaandaari se kaam karta hai. | The servant has been in the same house thirty years, and still works honestly.
+= نمک حلال۔ | नमक हलाल। | namak halaal. | True to the salt.
+* جس کا نمک کھایا، اس کا وفادار۔ | जिसका नमक खाया, उसका वफ़ादार। | jiska namak khaaya, uska wafaadaar. | Loyal to the one whose salt you ate.
+# say | date-palm
+> پرانی نوکری بری تھی، نئی اس سے بھی بری نکلی۔ | पुरानी नौकरी बुरी थी, नई उससे भी बुरी निकली। | purani naukri buri thi, nai usse bhi buri nikli. | The old job was bad, and the new one turned out worse.
+= آسمان سے گرا، کھجور میں اٹکا۔ | आसमान से गिरा, खजूर में अटका। | aasmaan se gira, khajoor mein atka. | Fell from the sky and got stuck in a date palm.
+* ایک مصیبت سے نکل کر دوسری میں پھنس جانا۔ | एक मुसीबत से निकलकर दूसरी में फँस जाना। | ek museebat se nikal kar doosri mein phans jaana. | Escaping one trouble and landing in another.
+# say | mountain-camel
+> وہ بڑی ڈینگیں مار رہا تھا، پھر اس سے بھی ماہر آدمی مل گیا۔ | वह बड़ी डींगें मार रहा था, फिर उससे भी माहिर आदमी मिल गया। | woh badi dingen maar raha tha, phir usse bhi maahir aadmi mil gaya. | He was boasting big, and then he met someone even more skilled.
+= اونٹ پہاڑ کے نیچے آیا۔ | ऊँट पहाड़ के नीचे आया। | oont pahaad ke neeche aaya. | The camel has come under the mountain.
+* جو خود کو بہت بڑا سمجھتا تھا، اسے اپنے سے بڑا مل گیا۔ | जो ख़ुद को बहुत बड़ा समझता था, उसे अपने से बड़ा मिल गया। | jo khud ko bahut bada samajhta tha, use apne se bada mil gaya. | One who thought himself big has met someone bigger.
+# say | mango-stones
+> پرانے اخبار اور بوتلیں بیچ کر اس نے چائے کا خرچ بھی نکال لیا۔ | पुराने अख़बार और बोतलें बेचकर उसने चाय का ख़र्च भी निकाल लिया। | purane akhbaar aur botalen bechkar usne chaai ka kharch bhi nikaal liya. | Selling old papers and bottles, he even covered the tea money.
+= آم کے آم، گٹھلیوں کے دام۔ | आम के आम, गुठलियों के दाम। | aam ke aam, guthliyon ke daam. | Money for the mangoes and money for the stones.
+* ایک ہی چیز سے دوہرا فائدہ۔ | एक ही चीज़ से दोहरा फ़ायदा। | ek hi cheez se dohra faayda. | Double profit from one thing.
+# say | ear
+> میں نے بیٹے کو سو بار سمجھایا، مگر اس پر کوئی اثر نہیں ہوتا۔ | मैंने बेटे को सौ बार समझाया, मगर उस पर कोई असर नहीं होता। | maine bete ko sau baar samjhaaya, magar us par koi asar nahin hota. | I've explained a hundred times to my son, and it has no effect on him.
+= ایک کان سے سنا، دوسرے سے نکال دیا۔ | एक कान से सुना, दूसरे से निकाल दिया। | ek kaan se suna, doosre se nikaal diya. | Heard it in one ear and sent it out the other.
+* کسی کی نصیحت پر دھیان نہ دینا۔ | किसी की नसीहत पर ध्यान न देना। | kisi ki naseehat par dhyaan na dena. | Paying no heed to advice.
+# say | exaggerate
+> ذرا سی بات تھی، اور اس نے محلے بھر میں ایک قصہ بنا دیا۔ | ज़रा सी बात थी, और उसने मोहल्ले भर में एक क़िस्सा बना दिया। | zara si baat thi, aur usne mohalle bhar mein ek qissa bana diya. | It was a small matter, and he made a whole story of it across the neighbourhood.
+= بات کا بتنگڑ بنانا۔ | बात का बतंगड़ बनाना। | baat ka batangad banaana. | Making a big thing out of a word.
+* معمولی بات کو بہت بڑھا چڑھا کر پیش کرنا۔ | मामूली बात को बहुत बढ़ा-चढ़ाकर पेश करना। | maamooli baat ko bahut badha chadhaakar pesh karna. | Blowing a small matter far out of proportion.
+# say | buffalo
+> دادا کبھی اسکول نہیں گئے، اور آج بھی انگوٹھا لگا کر دستخط کرتے ہیں۔ | दादा कभी स्कूल नहीं गए, और आज भी अँगूठा लगाकर दस्तख़त करते हैं। | daada kabhi school nahin gaye, aur aaj bhi angootha lagaakar dastkhat karte hain. | Grandfather never went to school, and still signs with his thumb.
+= کالا اکشر بھینس برابر۔ | काला अक्षर भैंस बराबर। | kaala akshar bhains barabar. | Black letters are buffalo to him.
+* جسے پڑھنا نہیں آتا، اس کے لیے لکھا ہوا بے معنی ہے۔ | जिसे पढ़ना नहीं आता, उसके लिए लिखा हुआ बेमानी है। | jise padhna nahin aata, uske liye likha hua bemaani hai. | To one who can't read, writing means nothing.
+# say | daal-roti
+> اور سنائیے، کاروبار کیسا چل رہا ہے؟ بس دال روٹی چل رہی ہے۔ | और सुनाइए, कारोबार कैसा चल रहा है? बस दाल-रोटी चल रही है। | aur sunaaiye, kaarobaar kaisa chal raha hai? bas daal roti chal rahi hai. | So how's business? Just daal and roti, getting by.
+= دال روٹی چل رہی ہے۔ | दाल-रोटी चल रही है। | daal roti chal rahi hai. | Daal and roti are running along.
+* گزارا ہو رہا ہے، نہ زیادہ نہ کم۔ | गुज़ारा हो रहा है, न ज़्यादा न कम। | guzaara ho raha hai, na zyaada na kam. | We're getting by, no more, no less.
+# say | life
+> گاڑی کا ایکسیڈنٹ ہو گیا، گاڑی ٹوٹ گئی، مگر سب بچ گئے۔ | गाड़ी का एक्सीडेंट हो गया, गाड़ी टूट गई, मगर सब बच गए। | gaadi ka accident ho gaya, gaadi toot gayi, magar sab bach gaye. | The car crashed and is wrecked, but everyone survived.
+= جان ہے تو جہان ہے۔ | जान है तो जहान है। | jaan hai to jahaan hai. | If there's life, there's a world.
+* زندگی سب سے بڑی چیز ہے، باقی سب ٹھیک ہو جائے گا۔ | ज़िंदगी सबसे बड़ी चीज़ है, बाक़ी सब ठीक हो जाएगा। | zindagi sabse badi cheez hai, baaqi sab theek ho jaayega. | Life is what matters, the rest can be fixed.
+# say | time
+> گاڑی چھوٹنے والی ہے، اور وہ ابھی جوتے ڈھونڈ رہا ہے۔ | गाड़ी छूटने वाली है, और वह अभी जूते ढूँढ रहा है। | gaadi chhootne waali hai, aur woh abhi joote dhoondh raha hai. | The train is about to go, and he is still looking for his shoes.
+= وقت کسی کا انتظار نہیں کرتا۔ | वक़्त किसी का इंतज़ार नहीं करता। | waqt kisi ka intezaar nahin karta. | Time waits for no one.
+* جو وقت نکل گیا وہ واپس نہیں آتا۔ | जो वक़्त निकल गया वह वापस नहीं आता। | jo waqt nikal gaya woh waapas nahin aata. | Time that has gone does not come back.
+# say | haste
+> اس نے جلدی میں بجلی کا کام خود کر لیا اور تار جل گیا۔ | उसने जल्दी में बिजली का काम ख़ुद कर लिया और तार जल गया। | usne jaldi mein bijli ka kaam khud kar liya aur taar jal gaya. | In a rush he did the wiring himself, and the wire burned.
+= جلدی کا کام شیطان کا۔ | जल्दी का काम शैतान का। | jaldi ka kaam shaitaan ka. | Hasty work is the devil's.
+* جلد بازی میں کام بگڑ جاتا ہے۔ | जल्दबाज़ी में काम बिगड़ जाता है। | jaldbaazi mein kaam bigad jaata hai. | Haste spoils the work.
+# say | parrot-mouth
+> وہ ہر محفل میں اپنی ہی تعریف کرتا رہتا ہے۔ | वह हर महफ़िल में अपनी ही तारीफ़ करता रहता है। | woh har mehfil mein apni hi taareef karta rehta hai. | In every gathering he keeps praising himself.
+= اپنے منہ میاں مٹھو۔ | अपने मुँह मियाँ मिट्ठू। | apne munh miyaan mitthu. | Mr Parrot praises himself.
+* جو خود اپنی تعریف کرے۔ | जो ख़ुद अपनी तारीफ़ करे। | jo khud apni taareef kare. | One who sings his own praises.
+# say | sleeper
+> بارہ بجے اٹھا، اور امتحان کا وقت نکل چکا تھا۔ | बारह बजे उठा, और इम्तिहान का वक़्त निकल चुका था। | baarah baje utha, aur imtihaan ka waqt nikal chuka tha. | He woke at twelve, and exam time had passed.
+= جو سوتا ہے وہ کھوتا ہے۔ | जो सोता है वह खोता है। | jo sota hai woh khota hai. | One who sleeps, loses.
+* سستی کرنے والا موقع کھو دیتا ہے۔ | सुस्ती करने वाला मौक़ा खो देता है। | susti karne waala mauqa kho deta hai. | The lazy lose their chance.
+# say | feet
+> اس کا جھوٹ ایک ہفتے میں کھل گیا۔ | उसका झूठ एक हफ़्ते में खुल गया। | uska jhoot ek hafte mein khul gaya. | His lie was exposed within a week.
+= جھوٹ کے پاؤں نہیں ہوتے۔ | झूठ के पाँव नहीं होते। | jhoot ke paaon nahin hote. | A lie has no feet.
+* جھوٹ زیادہ دیر تک نہیں ٹکتا۔ | झूठ ज़्यादा देर तक नहीं टिकता। | jhoot zyaada der tak nahin tikta. | A lie doesn't stand for long.
+# say | sweets
+> منیجر نے اپنے ہی رشتے داروں کو سارے اچھے عہدے دے دیے۔ | मैनेजर ने अपने ही रिश्तेदारों को सारे अच्छे ओहदे दे दिए। | manager ne apne hi rishtedaaron ko saare achhe ohde de diye. | The manager gave all the good posts to his own relatives.
+= اندھا بانٹے ریوڑیاں، مڑ مڑ اپنوں کو دے۔ | अंधा बाँटे रेवड़ियाँ, मुड़-मुड़ अपनों को दे। | andha baante rewdiyaan, mud mud apnon ko de. | The blind man hands out sweets and keeps giving them to his own.
+* اختیار ملے تو اپنے لوگوں کو نوازنا۔ | इख़्तियार मिले तो अपने लोगों को नवाज़ना। | ikhtiyaar mile to apne logon ko nawaazna. | Using power to favour your own.
+# say | costume
+> گاؤں کا لڑکا شہر آیا تو جینز پہننے لگا، اور انگریزی بولنے لگا۔ | गाँव का लड़का शहर आया तो जींस पहनने लगा, और अंग्रेज़ी बोलने लगा। | gaanv ka ladka shehar aaya to jeans pehanne laga, aur angrezi bolne laga. | The village boy came to the city, started wearing jeans, and speaking English.
+= جیسا دیس ویسا بھیس۔ | जैसा देस वैसा भेस। | jaisa des waisa bhes. | As the country, so the dress.
+* جہاں رہیں، وہاں کے طور طریقے اپنا لیں۔ | जहाँ रहें, वहाँ के तौर-तरीक़े अपना लें। | jahaan rahen, wahaan ke taur tareeqe apna len. | Adopt the ways of the place where you live.
+# say | goldsmith
+> وہ مہینوں طعنے دیتا رہا، پھر ایک جواب نے اس کی بولتی بند کر دی۔ | वह महीनों ताने देता रहा, फिर एक जवाब ने उसकी बोलती बंद कर दी। | woh mahinon taane deta raha, phir ek jawaab ne uski bolti band kar di. | He kept taunting for months, and then one reply shut his mouth.
+= سو سنار کی، ایک لوہار کی۔ | सौ सुनार की, एक लोहार की। | sau sunaar ki, ek lohaar ki. | A hundred taps of the goldsmith, one blow of the blacksmith.
+* بہت سی چھوٹی چوٹوں کے مقابلے میں ایک زور کی چوٹ۔ | बहुत सी छोटी चोटों के मुक़ाबले में एक ज़ोर की चोट। | bahut si chhoti choton ke muqaabile mein ek zor ki chot. | One hard blow outweighs a hundred small ones.
+# say | stick-of-god
+> جس نے غریبوں کا حق مارا، آج خود جیل میں ہے۔ | जिसने ग़रीबों का हक़ मारा, आज ख़ुद जेल में है। | jisne ghareebon ka haq maara, aaj khud jail mein hai. | The man who took what was due to the poor is in jail now himself.
+= خدا کی لاٹھی بے آواز ہے۔ | ख़ुदा की लाठी बेआवाज़ है। | khuda ki laathi be-aawaaz hai. | God's stick makes no sound.
+* ظلم کی سزا دیر سے، مگر ضرور ملتی ہے۔ | ज़ुल्म की सज़ा देर से, मगर ज़रूर मिलती है। | zulm ki sazaa der se, magar zaroor milti hai. | Wrong is punished, late but surely.
+# say | cheap
+> سستے جوتے تین مہینے میں ٹوٹ گئے، اب دوبارہ خریدنے پڑیں گے۔ | सस्ते जूते तीन महीने में टूट गए, अब दोबारा ख़रीदने पड़ेंगे। | saste joote teen mahine mein toot gaye, ab dobaara khareedne padenge. | The cheap shoes broke in three months, and I'll have to buy again.
+= سستا روئے بار بار، مہنگا روئے ایک بار۔ | सस्ता रोए बार-बार, महँगा रोए एक बार। | sasta roye baar baar, mehnga roye ek baar. | The cheap one weeps again and again, the dear one just once.
+* اچھی چیز مہنگی ہو تو بھی آخر میں سستی پڑتی ہے۔ | अच्छी चीज़ महँगी हो तो भी आख़िर में सस्ती पड़ती है। | achhi cheez mehngi ho to bhi aakhir mein sasti padti hai. | A good thing costs more but is cheaper in the end.
+# say | friend
+> رات کو گاڑی خراب ہوئی تو سب نے فون بند کر لیا، بس ایک دوست آیا۔ | रात को गाड़ी ख़राब हुई तो सबने फ़ोन बंद कर लिया, बस एक दोस्त आया। | raat ko gaadi kharaab hui to sabne phone band kar liya, bas ek dost aaya. | The car broke down at night, everyone switched off their phones, and only one friend came.
+= دوست وہ جو مصیبت میں کام آئے۔ | दोस्त वह जो मुसीबत में काम आए। | dost woh jo museebat mein kaam aaye. | A friend is one who helps in trouble.
+* اصل دوست برے وقت میں پہچانا جاتا ہے۔ | असल दोस्त बुरे वक़्त में पहचाना जाता है। | asl dost bure waqt mein pehchaana jaata hai. | A true friend shows in bad times.
+# say | hint
+> امی نے صرف ایک نظر ڈالی، اور بچے فوراً چپ ہو گئے۔ | अम्मी ने सिर्फ़ एक नज़र डाली, और बच्चे फ़ौरन चुप हो गए। | ammi ne sirf ek nazar daali, aur bachche fauran chup ho gaye. | Ammi gave just one look, and the children fell silent at once.
+= عقلمند کو اشارہ کافی۔ | अक़्लमंद को इशारा काफ़ी। | aqlmand ko ishaara kaafi. | A hint is enough for the wise.
+* سمجھدار کو زیادہ کہنے کی ضرورت نہیں ہوتی۔ | समझदार को ज़्यादा कहने की ज़रूरत नहीं होती। | samajhdaar ko zyaada kehne ki zaroorat nahin hoti. | The sensible need little said.
+# say | mice
+> شام سے کچھ نہیں کھایا، اور اب کھانا کب لگے گا؟ | शाम से कुछ नहीं खाया, और अब खाना कब लगेगा? | shaam se kuchh nahin khaaya, aur ab khaana kab lagega? | I haven't eaten since the afternoon. When will dinner be served?
+= پیٹ میں چوہے کود رہے ہیں۔ | पेट में चूहे कूद रहे हैं। | pet mein choohe kood rahe hain. | Mice are jumping in my stomach.
+* مجھے بہت بھوک لگی ہے۔ | मुझे बहुत भूख लगी है। | mujhe bahut bhook lagi hai. | I'm very hungry.
+# say | ground
+> اسے بتایا گیا کہ نوکری ختم ہو گئی ہے، اور وہ سن رہ گیا۔ | उसे बताया गया कि नौकरी ख़त्म हो गई है, और वह सन्न रह गया। | use bataya gaya ki naukri khatm ho gayi hai, aur woh sann reh gaya. | He was told the job had ended, and he stood stunned.
+= پاؤں تلے سے زمین کھسک گئی۔ | पाँव तले से ज़मीन खिसक गई। | paaon tale se zameen khisak gayi. | The ground slipped from under his feet.
+* اچانک ایسی خبر ملی کہ آدمی ہل گیا۔ | अचानक ऐसी ख़बर मिली कि आदमी हिल गया। | achaanak aisi khabar mili ki aadmi hil gaya. | Such sudden news that one is shaken.
+# say | bull
+> پولیس والے سے بحث کی، اور اب چالان بھی ہو گیا۔ | पुलिस वाले से बहस की, और अब चालान भी हो गया। | police waale se behes ki, aur ab chaalaan bhi ho gaya. | He argued with the policeman, and got fined too.
+= آ بیل مجھے مار۔ | आ बैल मुझे मार। | aa bail mujhe maar. | Come, bull, gore me.
+* خود مصیبت کو بلانا۔ | ख़ुद मुसीबत को बुलाना। | khud museebat ko bulaana. | Inviting trouble yourself.
+# say | sand
+> اس کے پاس کچھ نہیں، اور سب اسی سے پیسے مانگ رہے ہیں۔ | उसके पास कुछ नहीं, और सब उसी से पैसे माँग रहे हैं। | uske paas kuchh nahin, aur sab usi se paise maang rahe hain. | He has nothing, and everyone is asking him for money.
+= ریت سے تیل نکالنا۔ | रेत से तेल निकालना। | ret se tel nikaalna. | Squeezing oil from sand.
+* ناممکن کام کی امید کرنا۔ | नामुमकिन काम की उम्मीद करना। | naamumkin kaam ki ummeed karna. | Expecting the impossible.
+# say | chickpea
+> ایک آدمی پورے نظام کو نہیں بدل سکتا۔ | एक आदमी पूरे निज़ाम को नहीं बदल सकता। | ek aadmi poore nizaam ko nahin badal sakta. | One man cannot change the whole system.
+= اکیلا چنا بھاڑ نہیں پھوڑ سکتا۔ | अकेला चना भाड़ नहीं फोड़ सकता। | akela chana bhaad nahin phod sakta. | A lone chickpea can't break the oven.
+* اکیلا آدمی بڑا کام نہیں کر سکتا۔ | अकेला आदमी बड़ा काम नहीं कर सकता। | akela aadmi bada kaam nahin kar sakta. | One person alone can't do big things.
+# say | ginger
+> میں نے اسے کتاب دی، مگر اسے پڑھنے سے کوئی مطلب نہیں۔ | मैंने उसे किताब दी, मगर उसे पढ़ने से कोई मतलब नहीं। | maine use kitaab di, magar use padhne se koi matlab nahin. | I gave him a book, but he has no interest in reading.
+= بندر کیا جانے ادرک کا سواد۔ | बंदर क्या जाने अदरक का स्वाद। | bandar kya jaane adrak ka swaad. | What would a monkey know of the taste of ginger?
+* جو قدر نہیں جانتا، اسے اچھی چیز بے کار ہے۔ | जो क़दर नहीं जानता, उसे अच्छी चीज़ बेकार है। | jo qadr nahin jaanta, use achhi cheez bekaar hai. | A good thing is wasted on one who can't value it.
+# say | idle-hands
+> سب کام میں لگے ہیں، اور وہ ہاتھ پر ہاتھ دھرے بیٹھا ہے۔ | सब काम में लगे हैं, और वह हाथ पर हाथ धरे बैठा है। | sab kaam mein lage hain, aur woh haath par haath dhare baitha hai. | Everyone is busy, and he sits with hand upon hand.
+= ہاتھ پر ہاتھ دھرے بیٹھنا۔ | हाथ पर हाथ धरे बैठना। | haath par haath dhare baithna. | Sitting with hand upon hand.
+* کچھ نہ کرنا اور بس انتظار کرنا۔ | कुछ न करना और बस इंतज़ार करना। | kuchh na karna aur bas intezaar karna. | Doing nothing, just waiting.
+# say | nine-two-eleven
+> گارڈ نے آواز دی، تو چور فوراً بھاگ گئے۔ | गार्ड ने आवाज़ दी, तो चोर फ़ौरन भाग गए। | guard ne aawaaz di, to chor fauran bhaag gaye. | The guard shouted, and the thieves ran off at once.
+= نو دو گیارہ ہو جانا۔ | नौ दो ग्यारह हो जाना। | nau do gyaarah ho jaana. | To become nine-two-eleven.
+* چپکے سے بھاگ جانا یا غائب ہو جانا۔ | चुपके से भाग जाना या ग़ायब हो जाना। | chupke se bhaag jaana ya ghaayab ho jaana. | To slip away or vanish.
+# say | one-road
+> بینک جا رہا تھا تو سوچا کہ پارسل بھی اٹھا لوں۔ | बैंक जा रहा था तो सोचा कि पार्सल भी उठा लूँ। | bank ja raha tha to socha ki parcel bhi utha loon. | I was going to the bank, and thought I'd collect the parcel too.
+= ایک پنتھ دو کاج۔ | एक पंथ दो काज। | ek panth do kaaj. | One path, two tasks.
+* ایک ہی کوشش سے دو کام ہو جائیں۔ | एक ही कोशिश से दो काम हो जाएँ। | ek hi koshish se do kaam ho jaayen. | Two jobs done with one effort.
+# say | ghee
+> آپ ضرور پاس ہوں گے! جی، آپ کے منہ میں گھی شکر۔ | आप ज़रूर पास होंगे! जी, आपके मुँह में घी-शक्कर। | aap zaroor paas honge! ji, aapke munh mein ghee shakkar. | You'll surely pass! Yes, ghee and sugar in your mouth.
+= منہ میں گھی شکر۔ | मुँह में घी-शक्कर। | munh mein ghee shakkar. | Ghee and sugar in your mouth.
+* آپ کی بات سچ ہو جائے، خدا کرے۔ | आपकी बात सच हो जाए, ख़ुदा करे। | aapki baat sach ho jaaye, khuda kare. | May your words come true.
+# say | dust
+> اس نے جھوٹی رسید دکھا کر سب کو بے وقوف بنا دیا۔ | उसने झूठी रसीद दिखाकर सबको बेवक़ूफ़ बना दिया। | usne jhoothi raseed dikhaakar sabko bewaqoof bana diya. | He fooled everyone by showing a false receipt.
+= آنکھوں میں دھول جھونکنا۔ | आँखों में धूल झोंकना। | aankhon mein dhool jhonkna. | Throwing dust in the eyes.
+* کسی کو دھوکا دینا۔ | किसी को धोखा देना। | kisi ko dhokha dena. | To deceive someone.
+# say | camel-sit
+> الیکشن کے نتیجے کا انتظار ہے، دیکھیں کیا ہوتا ہے۔ | इलेक्शन के नतीजे का इंतज़ार है, देखें क्या होता है। | election ke nateeje ka intezaar hai, dekhen kya hota hai. | We're waiting for the election result, let's see what happens.
+= دیکھیں اونٹ کس کروٹ بیٹھتا ہے۔ | देखें ऊँट किस करवट बैठता है। | dekhen oont kis karwat baithta hai. | Let's see which side the camel sits down on.
+* ابھی نتیجہ معلوم نہیں، انتظار کرتے ہیں۔ | अभी नतीजा मालूम नहीं, इंतज़ार करते हैं। | abhi nateeja maaloom nahin, intezaar karte hain. | The outcome is unknown, we wait.
+# say | moon-spit
+> اس نے ایک نیک آدمی پر الزام لگایا، اور خود ہی رسوا ہو گیا۔ | उसने एक नेक आदमी पर इल्ज़ाम लगाया, और ख़ुद ही रुसवा हो गया। | usne ek nek aadmi par ilzaam lagaaya, aur khud hi ruswa ho gaya. | He accused a good man, and was disgraced himself.
+= چاند پر تھوکنا۔ | चाँद पर थूकना। | chaand par thookna. | Spitting at the moon.
+* جو کسی نیک کی برائی کرے، اس کی اپنی بے عزتی ہوتی ہے۔ | जो किसी नेक की बुराई करे, उसकी अपनी बेइज़्ज़ती होती है। | jo kisi nek ki buraai kare, uski apni beizzati hoti hai. | Whoever slanders a good person shames himself.
+# say | straw
+> نوکری چھوٹ گئی تھی، اور دوست کے ایک چھوٹے سے قرض نے بڑا سہارا دیا۔ | नौकरी छूट गई थी, और दोस्त के एक छोटे से क़र्ज़ ने बड़ा सहारा दिया। | naukri chhoot gayi thi, aur dost ke ek chhote se qarz ne bada sahaara diya. | I had lost my job, and a friend's small loan was a great support.
+= ڈوبتے کو تنکے کا سہارا۔ | डूबते को तिनके का सहारा। | doobte ko tinke ka sahaara. | A straw is support for the drowning.
+* مصیبت میں تھوڑی سی مدد بھی بہت لگتی ہے۔ | मुसीबत में थोड़ी सी मदद भी बहुत लगती है। | museebat mein thodi si madad bhi bahut lagti hai. | In trouble, even a little help is a lot.
+# say | mortar
+> شادی کی تیاری شروع ہو چکی ہے، اب خرچے سے کیا گھبرانا۔ | शादी की तैयारी शुरू हो चुकी है, अब ख़र्चे से क्या घबराना। | shaadi ki taiyaari shuru ho chuki hai, ab kharche se kya ghabraana. | The wedding preparations have begun, so what's the use of fearing the cost now?
+= اوکھلی میں سر دیا تو موسلوں سے کیا ڈر۔ | ओखली में सिर दिया तो मूसलों से क्या डर। | okhli mein sar diya to musalon se kya dar. | Having put your head in the mortar, why fear the pestles?
+* جب کام شروع کر دیا تو مشکلوں سے کیا ڈرنا۔ | जब काम शुरू कर दिया तो मुश्किलों से क्या डरना। | jab kaam shuru kar diya to mushkilon se kya darna. | Once begun, don't fear the difficulties.
+# say | two-mullahs
+> باورچی خانے میں دو لوگ اپنا اپنا مصالحہ ڈالتے رہے، اور سالن خراب ہو گیا۔ | बावर्ची-ख़ाने में दो लोग अपना-अपना मसाला डालते रहे, और सालन ख़राब हो गया। | baawarchi khaane mein do log apna apna masaala daalte rahe, aur saalan kharaab ho gaya. | Two people kept adding their own spice in the kitchen, and the curry was spoiled.
+= دو ملاؤں میں مرغی حرام۔ | दो मुल्लाओं में मुर्ग़ी हराम। | do mullaaon mein murghi haraam. | With two mullahs, the chicken is unfit to eat.
+* جہاں بہت لوگ اختیار رکھیں، کام بگڑ جاتا ہے۔ | जहाँ बहुत लोग इख़्तियार रखें, काम बिगड़ जाता है। | jahaan bahut log ikhtiyaar rakhen, kaam bigad jaata hai. | Too many in charge spoil the work.
+# say | desperate
+> بے روزگار آدمی کو جو کام ملا، اس نے کر لیا۔ | बेरोज़गार आदमी को जो काम मिला, उसने कर लिया। | berozgaar aadmi ko jo kaam mila, usne kar liya. | The jobless man took whatever work he got.
+= مرتا کیا نہ کرتا۔ | मरता क्या न करता। | marta kya na karta. | What would a dying man not do?
+* مجبوری میں آدمی کچھ بھی کر لیتا ہے۔ | मजबूरी में आदमी कुछ भी कर लेता है। | majboori mein aadmi kuchh bhi kar leta hai. | Desperate people do anything.
+# say | nose-breath
+> بچے نے صبح سے ضد کر کے ناک میں دم کر رکھا ہے۔ | बच्चे ने सुबह से ज़िद करके नाक में दम कर रखा है। | bachche ne subah se zid karke naak mein dam kar rakha hai. | The child has been pestering since morning, driving me mad.
+= ناک میں دم کرنا۔ | नाक में दम करना। | naak mein dam karna. | Putting breath in the nose.
+* کسی کو بہت تنگ کرنا۔ | किसी को बहुत तंग करना। | kisi ko bahut tang karna. | Troubling someone a lot.
+# say | nose-cut
+> شادی میں کھانا کم پڑ گیا، اور میزبان کی ناک کٹ گئی۔ | शादी में खाना कम पड़ गया, और मेज़बान की नाक कट गई। | shaadi mein khaana kam pad gaya, aur mezbaan ki naak kat gayi. | The food ran short at the wedding, and the host lost face.
+= ناک کٹ جانا۔ | नाक कट जाना। | naak kat jaana. | The nose is cut off.
+* سب کے سامنے بے عزتی ہو جانا۔ | सबके सामने बेइज़्ज़ती हो जाना। | sabke saamne beizzati ho jaana. | Being humiliated before everyone.
+# say | dawn
+> بیٹا کئی سال بھٹکا، اب دوبارہ پڑھائی شروع کر دی ہے۔ | बेटा कई साल भटका, अब दोबारा पढ़ाई शुरू कर दी है। | beta kai saal bhatka, ab dobaara padhaai shuru kar di hai. | The son drifted for years, and has now started studying again.
+= صبح کا بھولا شام کو گھر آئے تو اسے بھولا نہیں کہتے۔ | सुबह का भूला शाम को घर आए तो उसे भूला नहीं कहते। | subah ka bhoola shaam ko ghar aaye to use bhoola nahin kehte. | One who strays at dawn and comes home by evening isn't called lost.
+* دیر سے سہی، جو سدھر جائے اسے برا نہ کہو۔ | देर से सही, जो सुधर जाए उसे बुरा न कहो। | der se sahi, jo sudhar jaaye use bura na kaho. | Don't blame the one who reforms, late as it is.
+# say | melon
+> اس کے دوستوں کی عادتیں ایسی تھیں کہ وہ بھی ویسا ہی ہو گیا۔ | उसके दोस्तों की आदतें ऐसी थीं कि वह भी वैसा ही हो गया। | uske doston ki aadaten aisi thin ki woh bhi waisa hi ho gaya. | His friends had such habits that he became the same.
+= خربوزے کو دیکھ کر خربوزہ رنگ پکڑتا ہے۔ | ख़रबूज़े को देखकर ख़रबूज़ा रंग पकड़ता है। | kharbooze ko dekh kar kharbooza rang pakadta hai. | A melon takes its colour from seeing another melon.
+* صحبت کا اثر ضرور ہوتا ہے۔ | सोहबत का असर ज़रूर होता है। | sohbat ka asar zaroor hota hai. | Company always has its effect.
+# say | pond
+> ایک ملازم کی رشوت نے پورے دفتر کو بدنام کر دیا۔ | एक मुलाज़िम की रिश्वत ने पूरे दफ़्तर को बदनाम कर दिया। | ek mulaazim ki rishwat ne poore daftar ko badnaam kar diya. | One employee's bribe gave the whole office a bad name.
+= ایک مچھلی سارے تالاب کو گندا کرتی ہے۔ | एक मछली सारे तालाब को गंदा करती है। | ek machhli saare taalaab ko ganda karti hai. | One fish fouls the whole pond.
+* ایک برا آدمی پورے گروہ کو بدنام کرتا ہے۔ | एक बुरा आदमी पूरे गिरोह को बदनाम करता है। | ek bura aadmi poore giroh ko badnaam karta hai. | One bad person shames the whole group.
+# say | two-meals
+> نوکری سے آپ کو کیا چاہیے؟ بس دو وقت کی روٹی عزت سے مل جائے۔ | नौकरी से आपको क्या चाहिए? बस दो वक़्त की रोटी इज़्ज़त से मिल जाए। | naukri se aapko kya chaahiye? bas do waqt ki roti izzat se mil jaaye. | What do you want from a job? Just two meals a day with dignity.
+= دو وقت کی روٹی۔ | दो वक़्त की रोटी। | do waqt ki roti. | Two times' bread.
+* روزی روٹی، یعنی گزارے بھر کی کمائی۔ | रोज़ी-रोटी, यानी गुज़ारे भर की कमाई। | rozi roti, yaani guzaare bhar ki kamaai. | A living: enough earnings to get by.
+# say | parrot-drum
+> میٹنگ میں بیس لوگ چیخ رہے تھے، اور اس کی ایک رائے کسی نے نہیں سنی۔ | मीटिंग में बीस लोग चीख़ रहे थे, और उसकी एक राय किसी ने नहीं सुनी। | meeting mein bees log cheekh rahe the, aur uski ek raay kisi ne nahin suni. | Twenty people were shouting in the meeting, and nobody heard his one opinion.
+= نقار خانے میں طوطی کی آواز۔ | नक़्क़ार-ख़ाने में तूती की आवाज़। | naqqaar khaane mein tooti ki aawaaz. | A parrot's voice in the drum house.
+* شور میں ایک چھوٹی آواز دب جاتی ہے۔ | शोर में एक छोटी आवाज़ दब जाती है। | shor mein ek chhoti aawaaz dab jaati hai. | A small voice is lost in the noise.
+# say | hunger
+> سفر کے بعد سادہ دال روٹی بھی بہت مزیدار لگی۔ | सफ़र के बाद सादा दाल-रोटी भी बहुत मज़ेदार लगी। | safar ke baad saada daal roti bhi bahut mazedaar lagi. | After the journey, even plain daal-roti tasted wonderful.
+= بھوک میں چنے بھی بادام۔ | भूख में चने भी बादाम। | bhook mein chane bhi baadaam. | When hungry, even chickpeas are almonds.
+* بھوک ہو تو سادہ کھانا بھی بہترین لگتا ہے۔ | भूख हो तो सादा खाना भी बेहतरीन लगता है। | bhook ho to saada khaana bhi behtareen lagta hai. | When hungry, simple food is the best.
+# say | dry-paddy
+> فیس جمع کرنے کا آخری دن تھا، اور عین وقت پر رقم آ گئی۔ | फ़ीस जमा करने का आख़िरी दिन था, और ऐन वक़्त पर रक़म आ गई। | fees jama karne ka aakhri din tha, aur ain waqt par raqam aa gayi. | It was the last day to pay the fees, and the money came just in time.
+= سوکھے دھانوں پانی پڑنا۔ | सूखे धानों पानी पड़ना। | sookhe dhaanon paani padna. | Rain falling on dry paddy.
+* عین ضرورت کے وقت مدد مل جانا۔ | ऐन ज़रूरत के वक़्त मदद मिल जाना। | ain zaroorat ke waqt madad mil jaana. | Help arriving exactly when it's needed.
+# say | neighbour
+> رات کو بیمار ہوا تو پڑوسی سب سے پہلے دوڑ کر آیا۔ | रात को बीमार हुआ तो पड़ोसी सबसे पहले दौड़कर आया। | raat ko beemaar hua to padosi sabse pehle daudkar aaya. | I fell ill at night, and the neighbour was the first to run over.
+= ہمسایہ ماں جایا۔ | हमसाया माँ-जाया। | hamsaaya maan jaaya. | The neighbour is like a brother.
+* پڑوسی بھائی کی طرح ہوتا ہے، اس سے اچھے رہیے۔ | पड़ोसी भाई की तरह होता है, उससे अच्छे रहिए। | padosi bhai ki tarah hota hai, usse achhe rahiye. | A neighbour is like family. Be good to him.
+# say | guest
+> بغیر بتائے رشتے دار آ گئے، مگر امی نے خوش ہو کر چائے رکھ دی۔ | बिना बताए रिश्तेदार आ गए, मगर अम्मी ने ख़ुश होकर चाय रख दी। | bina bataaye rishtedaar aa gaye, magar ammi ne khush hokar chaai rakh di. | Relatives came unannounced, and Ammi happily put the tea on.
+= مہمان اللہ کی رحمت ہے۔ | मेहमान अल्लाह की रहमत है। | mehmaan allah ki rehmat hai. | A guest is a blessing from God.
+* مہمان کا آنا خوشی اور برکت کی بات ہے۔ | मेहमान का आना ख़ुशी और बरकत की बात है। | mehmaan ka aana khushi aur barkat ki baat hai. | A guest's visit is a joy and a blessing.
+# say | wishes
+> عید پر کتنی چیزیں لینی ہیں، اور جیب میں بس تھوڑے پیسے ہیں۔ | ईद पर कितनी चीज़ें लेनी हैं, और जेब में बस थोड़े पैसे हैं। | eid par kitni cheezen leni hain, aur jeb mein bas thode paise hain. | So many things to buy for Eid, and only a little money in my pocket.
+= ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے۔ | हज़ारों ख़्वाहिशें ऐसी कि हर ख़्वाहिश पे दम निकले। | hazaaron khwaahishen aisi ki har khwaahish pe dam nikle. | A thousand wishes, each one worth dying for.
+* غالب کا شعر ہے: خواہشیں بہت ہیں، اور سب پوری نہیں ہوتیں۔ | ग़ालिब का शेर है: ख़्वाहिशें बहुत हैं, और सब पूरी नहीं होतीं। | ghalib ka sher hai: khwaahishen bahut hain, aur sab poori nahin hotin. | A couplet of Ghalib: wishes are many, and not all are fulfilled.
+# say | love-idle
+> دوست کی منگنی ہوئی تو اس نے دفتر جانا ہی چھوڑ دیا۔ | दोस्त की मँगनी हुई तो उसने दफ़्तर जाना ही छोड़ दिया। | dost ki mangni hui to usne daftar jaana hi chhod diya. | Once my friend got engaged, he stopped going to the office altogether.
+= عشق نے غالب نکما کر دیا، ورنہ ہم بھی آدمی تھے کام کے۔ | इश्क़ ने ग़ालिब निकम्मा कर दिया, वर्ना हम भी आदमी थे काम के। | ishq ne ghalib nikamma kar diya, warna hum bhi aadmi the kaam ke. | Love has made Ghalib useless; otherwise I too was a man of some use.
+* غالب کا شعر، جو دوستوں کو چھیڑنے کے لیے بھی بولا جاتا ہے۔ | ग़ालिब का शेर, जो दोस्तों को छेड़ने के लिए भी बोला जाता है। | ghalib ka sher, jo doston ko chhedne ke liye bhi bola jaata hai. | Ghalib's couplet, often said to tease friends.
+# say | beyond-stars
+> ایک داخلہ نہیں ملا، مگر ابھی کئی اور راستے کھلے ہیں۔ | एक दाख़िला नहीं मिला, मगर अभी कई और रास्ते खुले हैं। | ek daakhila nahin mila, magar abhi kai aur raaste khule hain. | One admission fell through, but many other doors are open.
+= ستاروں سے آگے جہاں اور بھی ہیں۔ | सितारों से आगे जहाँ और भी हैं। | sitaaron se aage jahaan aur bhi hain. | There are worlds beyond the stars.
+* اقبال کا مصرع: ایک ناکامی کے بعد بھی بہت مواقع ہیں۔ | इक़बाल का मिसरा: एक नाकामी के बाद भी बहुत मौक़े हैं। | iqbaal ka misra: ek naakaami ke baad bhi bahut mauqe hain. | A line of Iqbal: after one failure there are many more chances.
+# say | heaven
+> اس نے کہا کہ اگلے مہینے ہماری تنخواہ بڑھ جائے گی، اور ہم جانتے ہیں کہ نہیں بڑھے گی۔ | उसने कहा कि अगले महीने हमारी तनख़्वाह बढ़ जाएगी, और हम जानते हैं कि नहीं बढ़ेगी। | usne kaha ki agle mahine hamari tankhwaah badh jaayegi, aur hum jaante hain ki nahin badhegi. | He said our pay rises next month, and we know it won't.
+= دل کے خوش رکھنے کو غالب یہ خیال اچھا ہے۔ | दिल के ख़ुश रखने को ग़ालिब ये ख़याल अच्छा है। | dil ke khush rakhne ko ghalib ye khayaal achha hai. | To keep the heart happy, Ghalib, this thought is a good one.
+* غالب کا مصرع: جانتے ہیں کہ بات جھوٹی ہے، پھر بھی دل بہلانے کو اچھی ہے۔ | ग़ालिब का मिसरा: जानते हैं कि बात झूठी है, फिर भी दिल बहलाने को अच्छी है। | ghalib ka misra: jaante hain ki baat jhoothi hai, phir bhi dil behlaane ko achhi hai. | A line of Ghalib: we know it's false, but it's a good comfort.
+# say | khudi
+> انٹرویو سے پہلے اس کا اعتماد ڈگمگا رہا تھا، تو بڑے بھائی نے یہ شعر سنایا۔ | इंटरव्यू से पहले उसका एतमाद डगमगा रहा था, तो बड़े भाई ने यह शेर सुनाया। | interview se pehle uska etmaad dagmaga raha tha, to bade bhai ne yeh sher sunaaya. | Before the interview his confidence wavered, so his elder brother recited this couplet.
+= خودی کو کر بلند اتنا کہ ہر تقدیر سے پہلے، خدا بندے سے خود پوچھے بتا تیری رضا کیا ہے۔ | ख़ुदी को कर बुलंद इतना कि हर तक़दीर से पहले, ख़ुदा बंदे से ख़ुद पूछे बता तेरी रज़ा क्या है। | khudi ko kar buland itna ki har taqdeer se pehle, khuda bande se khud poochhe bata teri raza kya hai. | Raise your self so high that before every fate, God himself asks you, tell me, what is your wish?
+* اقبال کا شعر: اپنی ہمت پر بھروسہ رکھو۔ | इक़बाल का शेर: अपनी हिम्मत पर भरोसा रखो। | iqbaal ka sher: apni himmat par bharosa rakho. | Iqbal's couplet: believe in your own courage.
+# say | who-is-ghalib
+> جب پوچھا گیا کہ تم کون ہو، تو میں سوچ میں پڑ گیا۔ | जब पूछा गया कि तुम कौन हो, तो मैं सोच में पड़ गया। | jab poochha gaya ki tum kaun ho, to main soch mein pad gaya. | When asked who I am, I was lost in thought.
+= پوچھتے ہیں وہ کہ غالب کون ہے، کوئی بتلاؤ کہ ہم بتلائیں کیا۔ | पूछते हैं वो कि ग़ालिब कौन है, कोई बतलाओ कि हम बतलाएँ क्या। | poochhte hain wo ki ghalib kaun hai, koi batlaao ki hum batlaayen kya. | They ask who Ghalib is. Someone tell me what I should say.
+* غالب کا شعر: اپنے بارے میں ایک لفظ میں جواب دینا مشکل ہے۔ | ग़ालिब का शेर: अपने बारे में एक लफ़्ज़ में जवाब देना मुश्किल है। | ghalib ka sher: apne baare mein ek lafz mein jawaab dena mushkil hai. | Ghalib's couplet: it's hard to answer about oneself in a word.
+# say | heart-stone
+> الوداع کے وقت پاپا بھی رو پڑے، اور کسی نے انہیں کچھ نہیں کہا۔ | अलविदा के वक़्त पापा भी रो पड़े, और किसी ने उन्हें कुछ नहीं कहा। | alvida ke waqt papa bhi ro pade, aur kisi ne unhen kuchh nahin kaha. | At the farewell even Papa wept, and no one said a word to him.
+= دل ہی تو ہے نہ سنگ و خشت، درد سے بھر نہ آئے کیوں۔ | दिल ही तो है न संग-ओ-ख़िश्त, दर्द से भर न आए क्यों। | dil hi to hai na sang o khisht, dard se bhar na aaye kyon. | It is a heart, not stone or brick. Why should it not fill with pain?
+* غالب کا شعر: دل پتھر نہیں، اس لیے رونا فطری ہے۔ | ग़ालिब का शेर: दिल पत्थर नहीं, इसलिए रोना फ़ितरी है। | ghalib ka sher: dil patthar nahin, isliye rona fitri hai. | Ghalib's couplet: the heart isn't stone, so tears are natural.
+# say | might-is-right
+> محلے کے بڑے لڑکے نے کرکٹ کا بلا چھین لیا، اور کسی نے کچھ نہ کہا۔ | मोहल्ले के बड़े लड़के ने क्रिकेट का बल्ला छीन लिया, और किसी ने कुछ न कहा। | mohalle ke bade ladke ne cricket ka balla chheen liya, aur kisi ne kuchh na kaha. | The big boy of the neighbourhood snatched the cricket bat, and nobody said a word.
+= جس کی لاٹھی اس کی بھینس۔ | जिसकी लाठी उसकी भैंस। | jiski laathi uski bhains. | Whoever has the stick owns the buffalo.
+* جو طاقتور ہوتا ہے، وہی اپنی بات منوا لیتا ہے۔ | जो ताक़तवर होता है, वही अपनी बात मनवा लेता है। | jo taaqatwar hota hai, wahi apni baat manwa leta hai. | The powerful one gets his way.
+# say | as-you-sow
+> اس نے سب کو دھوکا دیا تھا، اور آج اسی کے ساتھ دھوکا ہو گیا۔ | उसने सबको धोखा दिया था, और आज उसी के साथ धोखा हो गया। | usne sab ko dhokha diya tha, aur aaj usi ke saath dhokha ho gaya. | He had cheated everyone, and today he was cheated himself.
+= جیسی کرنی ویسی بھرنی۔ | जैसी करनी वैसी भरनी। | jaisi karni waisi bharni. | As you do, so you pay.
+* جو جیسا کرتا ہے، اسے ویسا ہی پھل ملتا ہے۔ | जो जैसा करता है, उसे वैसा ही फल मिलता है। | jo jaisa karta hai, use waisa hi phal milta hai. | As you sow, so you reap.
+# say | regret-if
+> اگر میں اس دن اسٹیشن جلدی پہنچ جاتا تو کیا ہوتا، میں ہر وقت یہی سوچتا ہوں۔ | अगर मैं उस दिन स्टेशन जल्दी पहुँच जाता तो क्या होता, मैं हर वक़्त यही सोचता हूँ। | agar main us din station jaldi pahunch jaata to kya hota, main har waqt yahi sochta hoon. | I keep wondering what would have happened had I reached the station early that day.
+= ہوئی مدت کہ غالب مر گیا پر یاد آتا ہے، وہ ہر اک بات پر کہنا کہ یوں ہوتا تو کیا ہوتا۔ | हुई मुद्दत कि ग़ालिब मर गया पर याद आता है, वो हर इक बात पर कहना कि यूँ होता तो क्या होता। | hui muddat ki ghalib mar gaya par yaad aata hai, wo har ik baat par kehna ki yoon hota to kya hota. | It's long since Ghalib died, yet one remembers how he'd say of everything, what if it had been so.
+* غالب کا شعر: ہر بات پر سوچنا کہ کاش ایسا ہوتا۔ | ग़ालिब का शेर: हर बात पर सोचना कि काश ऐसा होता। | ghalib ka sher: har baat par sochna ki kaash aisa hota. | Ghalib's couplet: wondering, about everything, if only it had been so.
+# say | two-yards
+> وہ بیس سال سے دوسرے ملک میں ہے، اور اب اس کی واپسی کی کوئی صورت نہیں۔ | वह बीस साल से दूसरे मुल्क में है, और अब उसकी वापसी की कोई सूरत नहीं। | woh bees saal se doosre mulk mein hai, aur ab uski waapsi ki koi soorat nahin. | He has lived abroad for twenty years, and there's no way back for him now.
+= کتنا ہے بدنصیب ظفر دفن کے لیے، دو گز زمین بھی نہ ملی کوئے یار میں۔ | कितना है बदनसीब ज़फ़र दफ़्न के लिए, दो गज़ ज़मीन भी न मिली कू-ए-यार में। | kitna hai badnaseeb zafar dafn ke liye, do gaz zameen bhi na mili koo e yaar mein. | How unlucky is Zafar, that for burial he found not even two yards of land in the beloved's street.
+* بہادر شاہ ظفر کا شعر: اپنے وطن سے دور رہنے کا درد۔ | बहादुर शाह ज़फ़र का शेर: अपने वतन से दूर रहने का दर्द। | bahaadur shaah zafar ka sher: apne watan se door rehne ka dard. | Bahadur Shah Zafar's couplet: the pain of living far from one's homeland.
+# say | today
+> کل پر سب چھوڑا ہے، اور اب ہوم ورک کا ڈھیر لگ گیا۔ | कल पर सब छोड़ा है, और अब होमवर्क का ढेर लग गया। | kal par sab chhoda hai, aur ab homework ka dher lag gaya. | Everything was left for tomorrow, and now homework has piled up.
+= کل کرے سو آج کر، آج کرے سو اب۔ | कल करे सो आज कर, आज करे सो अब। | kal kare so aaj kar, aaj kare so ab. | What you'd do tomorrow, do today. What you'd do today, do now.
+* کبیر کا دوہا: کام کو ٹالنا نہیں چاہیے۔ | कबीर का दोहा: काम को टालना नहीं चाहिए। | kabeer ka doha: kaam ko taalna nahin chaahiye. | A couplet of Kabir: don't put off work.
+# say | drops
+> ہر مہینے تھوڑی رقم بچاتے ہیں، اور سال بھر میں کافی ہو گئی۔ | हर महीने थोड़ी रक़म बचाते हैं, और साल भर में काफ़ी हो गई। | har mahine thodi raqam bachaate hain, aur saal bhar mein kaafi ho gayi. | We save a little every month, and in a year it has become a good sum.
+= بوند بوند سے تالاب بھرتا ہے۔ | बूँद-बूँद से तालाब भरता है। | boond boond se taalaab bharta hai. | Drop by drop, a pond fills.
+* چھوٹی چھوٹی بچتوں سے بڑی رقم بن جاتی ہے۔ | छोटी-छोटी बचतों से बड़ी रक़म बन जाती है। | chhoti chhoti bachton se badi raqam ban jaati hai. | Small savings make a large sum.
+# say | tea-water
+> دفتر میں فائل آگے بڑھانے کے لیے کلرک نے چائے پانی مانگا۔ | दफ़्तर में फ़ाइल आगे बढ़ाने के लिए क्लर्क ने चाय-पानी माँगा। | daftar mein file aage badhaane ke liye clerk ne chaai paani maanga. | At the office the clerk asked for chai-paani to move the file along.
+= کچھ چائے پانی کا انتظام ہو جائے۔ | कुछ चाय-पानी का इंतज़ाम हो जाए। | kuchh chaai paani ka intezaam ho jaaye. | Let something for tea and water be arranged.
+* چائے پانی کا مطلب ہے چھوٹی رشوت، جو ہر جگہ سب کو معلوم ہے۔ | चाय-पानी का मतलब है छोटी रिश्वत, जो हर जगह सबको मालूम है। | chaai paani ka matlab hai chhoti rishwat, jo har jagah sabko maaloom hai. | Chai-paani means a small bribe, which everyone knows about.
+# say | jugaad
+> موبائل کا ٹوٹا ہوا کور ربڑ بینڈ سے جوڑ کر کام چلا لیا۔ | मोबाइल का टूटा हुआ कवर रबर बैंड से जोड़कर काम चला लिया। | mobile ka toota hua cover rubber band se jodkar kaam chala liya. | He held the broken phone cover together with a rubber band and got by.
+= جگاڑ لگا لو۔ | जुगाड़ लगा लो। | jugaad laga lo. | Make a jugaad.
+* جگاڑ سے مراد ہے کم سامان میں کوئی انوکھا اور سستا حل نکالنا۔ | जुगाड़ से मुराद है कम सामान में कोई अनोखा और सस्ता हल निकालना। | jugaad se muraad hai kam saamaan mein koi anokha aur sasta hal nikaalna. | Jugaad means finding an unusual cheap fix with whatever is at hand.
 # talk | you
 > آپ، تم، تو | आप, तुम, तू | aap, tum, tu | Three ways to say you
 * آپ کے ساتھ بتائیے، تم کے ساتھ بتاؤ، تو کے ساتھ صرف بتا۔ تو قریبی دوستوں میں، دعا اور گانوں میں پیار ہے، مگر اجنبی یا بڑے کو کہیں تو بدتمیزی ہے۔ | आप के साथ बताइए, तुम के साथ बताओ, तू के साथ सिर्फ़ बता। तू क़रीबी दोस्तों में, दुआ और गानों में प्यार है, मगर अजनबी या बड़े को कहें तो बदतमीज़ी है। | aap ke saath bataaiye, tum ke saath bataao, tu ke saath sirf bata. tu qareebi doston mein, dua aur gaanon mein pyaar hai, magar ajnabi ya bade ko kahen to badtameezi hai. | With "aap" it's "bataaiye", with "tum" "bataao", with "tu" just the bare "bata". "tu" is warmth between close friends, in prayer and in songs, but blunt or rude to a stranger or an elder. When unsure, say "aap".
