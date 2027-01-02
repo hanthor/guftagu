@@ -232,7 +232,7 @@ enum class CueKind(val tag: String, val label: String) {
 data class ListenerCue(val from: Float, val to: Float, val kind: CueKind, val line: Line)
 
 /** A stretch of a video of two people talking, watched by [watched], with the [cues] of the listening in it and a [giveBack] to practise. */
-data class Listening(val id: String, val video: String, val from: Float, val to: Float, val title: String, val watched: String, val cues: List<ListenerCue>, val giveBack: Line)
+data class ListenerClip(val id: String, val video: String, val from: Float, val to: Float, val title: String, val watched: String, val cues: List<ListenerCue>, val giveBack: Line)
 
 /**
  * Two-person video moments where one person listens, signed by someone who watched them with the sound on. In listener_cues.txt, empty until somebody has:
@@ -246,8 +246,8 @@ data class Listening(val id: String, val video: String, val from: Float, val to:
 object ListenerCues {
     private val SIGNED = Regex(".+, \\d{4}-\\d{2}-\\d{2}")
 
-    fun read(text: String): List<Listening> {
-        val out = mutableListOf<Listening>()
+    fun read(text: String): List<ListenerClip> {
+        val out = mutableListOf<ListenerClip>()
         text.split(Regex("\n(?=#)")).filter { it.isNotBlank() }.forEach { block ->
             val rows = block.lines().filter { it.isNotBlank() }
             val h = Quiz.cells(rows[0]); val id = h[0]
@@ -274,7 +274,7 @@ object ListenerCues {
                 }
             }
             require(cues.isNotEmpty() && back.size == 1 && out.none { it.id == id }) { "$id: at least one cue, one give-back, and no other block with this id" }
-            out += Listening(id, video, from, to, h[4], h[5], cues.sortedBy { it.from }, back.single())
+            out += ListenerClip(id, video, from, to, h[4], h[5], cues.sortedBy { it.from }, back.single())
         }
         return out
     }
