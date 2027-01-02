@@ -44,7 +44,7 @@ class MakeTest {
     @After fun close() = scenario.close()
     private fun open() { scenario = ActivityScenario.launch(MainActivity::class.java); ui.waitForIdle() }
     /** The four at the bottom are matched in full: "Practise with someone" and "You take one side" are not them. */
-    private fun tap(k: String) { val tab = k in listOf("Today", "Library", "Practise", "You"); val all = ui.onAllNodes(hasText(t(k), substring = !tab) and hasClickAction()); val n = if (tab) all.onLast() else all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
+    private fun tap(k: String) { val tab = k in listOf("Today", "Library", "Practise", "You"); val all = ui.onAllNodes(hasText(t(k), substring = !tab) and hasClickAction()); if (!tab && all.fetchSemanticsNodes().isEmpty()) ui.openOtherLevels(); val n = if (tab) all.onLast() else all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
     private fun has(k: String) = ui.onAllNodesWithText(t(k), substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun back() { scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
     private fun shot(name: String) {

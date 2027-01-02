@@ -180,9 +180,11 @@ val PRACTISE = listOf(
     val mine = levels.lastOrNull { it <= level } ?: levels.first()
     heading(tr("For your level"))
     ways.filter { it.first == mine }.forEach { it.second() }
-    (levels - mine).forEach { n ->
-        heading(tr("Level %d: %s", n, tr(Phase.of(n).title)))
-        ways.filter { it.first == n }.forEach { it.second() }
+    if (levels.size > 1) Fold("Other levels") {
+        (levels - mine).forEach { n ->
+            heading(tr("Level %d: %s", n, tr(Phase.of(n).title)))
+            ways.filter { it.first == n }.forEach { it.second() }
+        }
     }
 }
 
