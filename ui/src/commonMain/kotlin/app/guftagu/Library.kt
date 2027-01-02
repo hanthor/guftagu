@@ -218,14 +218,13 @@ val PRACTISE = listOf(
         "stories" -> {
             val c = env.content
             PlotsEntry(env, open)
+            Entry("Your guide tells one of the twenty familiar stories", null, tr("A guide tells it in their own words, and you clear it up together"), false, Pic(env, "tale")) { open("${Lists.PAGE}:${ListKind.PLOTS.wire}") }
             @Composable fun shelf(list: List<Story>, kind: String) = list.map { d -> "story:${d.id}".let { Listed(it, it, d.title, d.ur, if (kind == "Short stories") tr(d.sub) else tr(d.sub) + " · " + tr("Sentences: %d", d.lines.size), Curriculum.storyPhase(d, c.common, c.metadata), kind) } }
             Listing(env, shelf(c.stories, "Short stories") + shelf(c.bridge, "Familiar stories") + shelf(c.longer, "Longer stories") + shelf(c.fables, "Old tales"), open, mapOf(
                 "Familiar stories" to "Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening.",
                 "Longer stories" to "Written for children, and good reading for learners. They come from Pratham Books.",
                 "Old tales" to "From the Panchatantra and later tellings of it, known from India to Persia and beyond. We tell them in our own words.",
             ))
-            // Below the filters, so the chips stay where they were on a small screen with large text.
-            Entry("Your guide tells one of the twenty familiar stories", null, tr("A guide tells it in their own words, and you clear it up together"), false, Pic(env, "tale")) { open("${Lists.PAGE}:${ListKind.PLOTS.wire}") }
         }
         "phrases" -> Listing(env, env.content.decks.map { d ->
             val met = d.phrases.count { "${it.id}:L" in s.memory }

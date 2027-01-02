@@ -2,6 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { IPHONE, SMALL, packs, person, speaks, dumb, inSight, latin, begin, U, large, early, announced, share } from './people.mjs'
+import { talker } from './talkers.mjs'
 
 async function knows(p, level, tick) { await begin(p, level, tick); await p.goto(U) }
 const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
@@ -165,4 +166,9 @@ test('a Play button that failed without the internet says, once back online, tha
   await p.context().setOffline(true); await dumb(p); await p.tap1('Play the story'); await p.getByText("The voice didn't play. You can read it instead.").waitFor()
   await p.context().setOffline(false); await p.tap1('Play the story'); await note.waitFor(); assert.equal(await far(), 0, 'nothing is sent before that is said')
   await p.tap1('Play the story'); await p.waitForFunction(() => window.said.some(s => s[0] === 'Far'))
+})
+
+test('the stories page leads straight to the familiar stories a guide can tell', async t => {
+  const p = await talker(t); await p.goto(U + '/stories'); const card = p.getByRole('link', { name: /^Your guide tells one of the twenty familiar stories/ }); await card.waitFor()
+  await card.click(); await p.waitForURL('**/lists?kind=plot'); await p.getByText('Stories known the world over', { exact: true }).waitFor(); await p.locator('.chip', { hasText: 'The Tortoise and the Hare' }).waitFor()
 })
