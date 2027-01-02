@@ -29,13 +29,9 @@ export async function person(t, how = IPHONE) {
   p.on('pageerror', e => wrong.push(e.stack)); p.on('console', m => { if (m.type() === 'error' && !/ERR_INTERNET_DISCONNECTED|ERR_FAILED|status of 404/.test(m.text())) wrong.push(m.text()) })
   t.after(async () => { const cookies = await c.cookies(); await c.close(); assert.deepEqual(wrong, []); assert.deepEqual(cookies, []) })
   p.shot = async (name, full = false) => { await fits(p, name); if (SHOTS) await p.screenshot({ path: join(SHOTS, name + '.png'), fullPage: full }) }
-  // The Practise sub-pages fold every level but the learner's; other tests open the fold to reach any entry, and p.folded keeps it shut.
-  const go = p.goto.bind(p), again = p.reload.bind(p); p.folded = false
-  const unfold = async r => {
-    if (!p.folded && /\/practise\/(speaking|ear|together)$/.test(p.url())) { await p.getByRole('heading', { name: 'For your level' }).waitFor(); await p.evaluate(() => document.querySelectorAll('details.levels').forEach(d => { d.open = true })) }
-    return r
-  }
-  p.goto = async (...a) => unfold(await go(...a)); p.reload = async (...a) => unfold(await again(...a))
+  // The Practise sub-pages fold every level but the learner's. p.unfold() opens the fold wherever the test is, and p.practise() goes to a sub-page and does that.
+  p.unfold = async () => { await p.getByRole('heading', { name: 'For your level' }).waitFor(); await p.evaluate(() => document.querySelectorAll('details.levels').forEach(d => { d.open = true })) }
+  p.practise = async sub => { await p.goto(U + '/practise/' + sub); await p.unfold() }
   p.tap1 = name => p.getByRole('button', { name, exact: true }).click()
   // Settings on You are shut until asked for.
   p.you = async () => { await p.goto(U + '/you'); await p.locator('#settings > summary').click() }

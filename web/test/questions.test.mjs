@@ -10,7 +10,7 @@ const asks = s => WORDS.find(([w]) => s.includes(w))[1]
 
 test('question words are heard, shown and asked, and a miss is put right', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/ear'); await p.getByRole('link', { name: /Who, where, when, why/ }).click(); await p.waitForURL('**/questions')
+  await p.practise('ear'); await p.getByRole('link', { name: /Who, where, when, why/ }).click(); await p.waitForURL('**/questions')
   const next = p.getByRole('button', { name: 'Next', exact: true }), end = p.getByRole('heading', { name: 'You understood 13 of 14' }); await next.waitFor(); await p.shot('questions-shown')
   let missed = false
   for (let n = 0; !await end.count(); n++) {

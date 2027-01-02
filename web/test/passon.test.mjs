@@ -8,7 +8,7 @@ const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-pas
 const adds = async (p, text) => { await p.getByLabel("A story you'd like to tell", { exact: true }).fill(text); await p.tap1('Add') }
 
 test('a story is told to one person after another, and Today suggests it again', async t => {
-  const p = await talker(t); await day(p, 1); await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: /^Tell it to many people/ }).click(); await heading(p, 'Tell it to many people'); await adds(p, 'The night bus <b>'); await heading(p, 'The night bus <b>')
+  const p = await talker(t); await day(p, 1); await p.practise('speaking'); await p.getByRole('link', { name: /^Tell it to many people/ }).click(); await heading(p, 'Tell it to many people'); await adds(p, 'The night bus <b>'); await heading(p, 'The night bus <b>')
   const done = p.locator('.bottom .main'); assert.ok(await done.isDisabled()); await p.getByLabel('Who did you tell?').fill('Nida'); await p.shot('passon-tell', true); await done.click(); await p.locator('[data-heard]').waitFor(); assert.ok(await done.isDisabled())
   await p.getByLabel('Who did you tell?').fill('the tailor'); await p.tap1('Yesterday'); await done.click(); await p.locator('[data-heard="1"]').waitFor(); await p.shot('passon-told', true)
   const [[key, s]] = Object.entries(await saved(p)); assert.match(key, /^tale:/); assert.deepEqual(s.told.map(x => x.who), ['Nida', 'the tailor']); assert.equal(s.told[0].day - s.told[1].day, 1)

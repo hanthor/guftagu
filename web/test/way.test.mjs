@@ -8,7 +8,7 @@ const halt = (p, n) => p.getByRole('button', { name: `Place ${n}`, exact: true }
 
 test('the car goes where the voice says, and a miss is shown before it goes on', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/ear')
+  await p.practise('ear')
   await p.getByRole('link', { name: /Find the way/ }).click(); await p.waitForURL('**/way')
   await p.getByRole('link', { name: /In the neighbourhood/ }).click(); await p.waitForURL('**/way/near')
   await halt(p, 1).or(p.locator('.spot.marked')).first().waitFor()

@@ -9,7 +9,7 @@ const start = async (t, screen) => { const p = await person(t, screen); await sp
 
 test('one thing is heard four times, compared, and said', async t => {
   const p = await start(t, SCREEN)
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: 'One thing, four ways' }).click(); await p.getByRole('heading', { name: 'Recordings by setting' }).waitFor(); await p.shot('ways-list', true)
+  await p.practise('speaking'); await p.getByRole('link', { name: 'One thing, four ways' }).click(); await p.getByRole('heading', { name: 'Recordings by setting' }).waitFor(); await p.shot('ways-list', true)
   await p.getByRole('link', { name: 'You need their pen.', exact: true }).click(); await p.getByRole('heading', { name: 'Who are they talking to?' }).waitFor()
   for (let n = 1; n <= 4; n++) {
     await p.getByText(`${n} of 4`, { exact: true }).waitFor(); await p.waitForFunction(n => window.said.length >= n, n)
@@ -45,7 +45,7 @@ test('it fits a laptop, and a small screen with large text and no Latin in No En
 
 test('the texts are fetched only when the page is opened, and again if that failed', async t => {
   const p = await person(t, { ...SCREEN, serviceWorkers: 'block' }); await begin(p, /^Just starting/, [/Hindi letters/]); let asked = 0
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: 'One thing, four ways' }).waitFor()
+  await p.practise('speaking'); await p.getByRole('link', { name: 'One thing, four ways' }).waitFor()
   await p.route('**/a/ways-*.txt', r => ++asked === 1 ? r.abort() : r.continue())
   await p.reload(); await p.getByRole('link', { name: 'One thing, four ways' }).waitFor(); assert.equal(asked, 0)
   await p.getByRole('link', { name: 'One thing, four ways' }).click(); await p.tap1('Try again'); await p.getByRole('heading', { name: 'Recordings by setting' }).waitFor(); assert.equal(asked, 2)

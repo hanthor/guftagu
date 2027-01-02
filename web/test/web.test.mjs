@@ -299,7 +299,7 @@ test('a learner hears several people answer a question, records an answer and he
   await edit('**/t/round*.txt', (x, id) => x.replaceAll(real, id).replace('Woman, 18-30', new Map(more).get(id)).replace(/^#.*$/m, `$&\n@ ${ask} | ${ask}`))
   await edit('**/audio/round*.ogg')
   await begin(p, /^Very comfortable/)
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: /^One question, several voices/ }).click(); await p.shot('90-speaking')
+  await p.practise('speaking'); await p.getByRole('link', { name: /^One question, several voices/ }).click(); await p.shot('90-speaking')
   await p.locator('main a.card').first().click(); await p.shot('91-question'); await p.tap1('Listen to the first')
   let voices = 1
   for (; ; voices++) {
@@ -337,10 +337,48 @@ test('four tabs, and everything has its home in one of them', async t => {
 })
 
 test('By ear puts what starts at another level behind one Other levels fold', async t => {
-  const p = await person(t); await begin(p); p.folded = true; await p.goto(U + '/practise/ear')
+  const p = await person(t); await begin(p); await p.goto(U + '/practise/ear')
   await p.getByRole('heading', { name: 'For your level' }).waitFor(); const fold = p.locator('details', { has: p.getByText('Other levels', { exact: true }) })
   assert.equal(await fold.count(), 1); assert.equal(await p.getByRole('link', { name: /^First words, one at a time/ }).count(), 1)
   assert.equal(await fold.getByRole('link', { name: /Days, the clock and the weather/, includeHidden: true }).count(), 1); assert.equal(await fold.getByRole('link', { name: /^First words/, includeHidden: true }).count(), 0)
   assert.equal(await p.getByRole('link', { name: /Days, the clock and the weather/ }).isVisible(), false)
   await fold.getByText('Other levels', { exact: true }).click(); await fold.getByRole('heading', { name: /^Level 2:/ }).waitFor(); await fold.getByRole('link', { name: /Days, the clock and the weather/ }).click(); await p.waitForURL('**/when')
+})
+
+/** Someone at [level], who may be listening only, and where each named link on a Practise sub-page is found: 'open' under For your level, or in the 'fold'. */
+async function learner(t, level, listenOnly = false) {
+  const p = await person(t); await begin(p)
+  if (level > 1 || listenOnly) { await p.you(); if (level > 1) await p.locator('button.chip', { hasText: new RegExp('^Level ' + level + ':') }).click(); if (listenOnly) await p.getByLabel('Listening-only start').check() }
+  return p
+}
+async function where(p, sub, links) {
+  await p.goto(U + '/practise/' + sub); await p.getByRole('heading', { name: 'For your level' }).waitFor(); const found = {}
+  for (const name of links) {
+    const all = await p.getByRole('link', { name, includeHidden: true }).count(), inside = await p.locator('details.levels').getByRole('link', { name, includeHidden: true }).count()
+    assert.equal(all, 1, String(name)); found[name] = inside ? 'fold' : 'open'
+  }
+  return found
+}
+/** What the page shows, in order: each heading as 'H:' and then each card. */
+const laid = p => p.locator('main h2, main a.card').evaluateAll(all => all.map(e => (e.tagName === 'H2' ? 'H:' : '') + e.textContent.trim()))
+
+test('By ear and Together open at the learner\'s own level, and the levels below it go in the fold', async t => {
+  const p = await learner(t, 4)
+  assert.deepEqual(await where(p, 'ear', [/^Days, the clock and the weather/, /^First words, one at a time/]), { '/^Days, the clock and the weather/': 'open', '/^First words, one at a time/': 'fold' })
+  assert.deepEqual(await where(p, 'together', [/^Sentence by sentence/, /^Practise with someone/, /^Talks that stretch you/]), { '/^Sentence by sentence/': 'open', '/^Practise with someone/': 'fold', '/^Talks that stretch you/': 'fold' })
+})
+
+test('Speaking puts Tell me about your day above the levels from level 3, and Interviews start at level 3', async t => {
+  const p = await learner(t, 3)
+  assert.deepEqual(await where(p, 'speaking', [/^Tell me about your day/, /^Interviews & walk-of-life tours/, /^Ask someone about their life/]), { '/^Tell me about your day/': 'open', '/^Interviews & walk-of-life tours/': 'open', '/^Ask someone about their life/': 'fold' })
+  const page = await laid(p), tell = page.findIndex(x => /^Tell me about your day/.test(x)); assert.ok(tell >= 0 && tell < page.indexOf('H:For your level'), 'before the level heading')
+  await p.locator('details.levels > summary').click(); await p.getByRole('link', { name: /^Ask someone about their life/ }).click(); await p.waitForURL('**/asking')
+})
+
+test('Speaking and Together go by what the learner can say, not what they can follow', async t => {
+  const p = await learner(t, 3, true)
+  assert.deepEqual(await where(p, 'speaking', [/^Say what you know by ear/, /^Tell me about your day/, /^Interviews & walk-of-life tours/]), { '/^Say what you know by ear/': 'open', '/^Tell me about your day/': 'fold', '/^Interviews & walk-of-life tours/': 'fold' })
+  const page = await laid(p); assert.ok(page.findIndex(x => /^Tell me about your day/.test(x)) > page.indexOf('H:For your level'), 'Tell me about your day waits at level 3')
+  assert.deepEqual(await where(p, 'together', [/^Practise with someone/, /^Sentence by sentence/]), { '/^Practise with someone/': 'open', '/^Sentence by sentence/': 'fold' })
+  assert.deepEqual(await where(p, 'ear', [/^Days, the clock and the weather/, /^First words, one at a time/]), { '/^Days, the clock and the weather/': 'open', '/^First words, one at a time/': 'fold' })
 })

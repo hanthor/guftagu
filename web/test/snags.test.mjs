@@ -59,7 +59,7 @@ test('what was missed comes back in a game of its own, in the next set and on th
 
 test('with nothing missed there is a way to the games', async t => {
   const p = await person(t); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/ear'); await p.getByRole('link', { name: /What you missed comes back/ }).click(); await p.waitForURL('**/snags')
+  await p.practise('ear'); await p.getByRole('link', { name: /What you missed comes back/ }).click(); await p.waitForURL('**/snags')
   await p.getByText('Nothing has to come back yet.').waitFor(); await p.shot('snags-none'); await p.getByRole('link', { name: 'Train your ear' }).click(); await p.waitForURL('**/phonemes')
 })
 

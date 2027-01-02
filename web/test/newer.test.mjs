@@ -8,7 +8,7 @@ const begun = p => p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem(
 
 test('someone helps a newer learner with what helped them', async t => {
   const p = await person(t, SCREEN); await speaks(p); await shares(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: "Be someone's guide" }).click(); await p.getByRole('heading', { name: 'Where are they now?' }).waitFor(); await p.shot('newer-start', true)
+  await p.practise('speaking'); await p.getByRole('link', { name: "Be someone's guide" }).click(); await p.getByRole('heading', { name: 'Where are they now?' }).waitFor(); await p.shot('newer-start', true)
   await p.getByRole('link', { name: 'Level 1:' }).click(); await p.getByText('Put five things on the table', { exact: false }).waitFor(); assert.equal(await p.getByText('You could say').count(), 3); await p.shot('newer-level', true)
   await p.getByRole('button', { name: 'Listen' }).nth(1).click(); await p.waitForFunction(() => window.said.some(s => s[1].includes('चम्मच')))
   await p.getByRole('button', { name: 'I tried this' }).first().click(); await p.getByText("You've tried this").waitFor(); assert.deepEqual(await begun(p), ['newer:speaker'])

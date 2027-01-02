@@ -312,19 +312,23 @@ const PARTS = {
 }
 /** The level where each way starts, as in the Compose Practise pages. */
 const STARTS = {
-  '/say': 1, '/routines': 2, '/meeting': 3, '/tell': 3, '/topics': 3, '/speaking': 3, '/calls': 3, '/forms': 3, '/news': 3, '/studio': 3, '/asking': 4, '/life': 4, '/acts': 4, '/sayings': 4, '/sketches': 4, '/interviews': 4, '/passon': 4, '/writing': 4, '/lifelists': 4, '/noticing': 4, '/week': 4,
+  '/say': 1, '/routines': 2, '/meeting': 3, '/tell': 3, '/topics': 3, '/speaking': 3, '/calls': 3, '/forms': 3, '/news': 3, '/studio': 3, '/asking': 4, '/life': 4, '/acts': 4, '/sayings': 4, '/sketches': 4, '/interviews': 3, '/passon': 4, '/writing': 4, '/lifelists': 4, '/noticing': 4, '/week': 4,
   '/behind': 5, '/ways': 5, '/groups': 5, '/steps': 5, '/growing': 6, '/sprints': 6, '/weeks': 6, '/newer': 6,
   '/point': 1, '/pointed': 1, '/refresh': 1, '/yesno': 1, '/questions': 1, '/youask': 1, '/do': 1, '/phonemes': 1, '/si': 1, '/snags': 1, '/unseen': 2, '/put': 2, '/way': 2, '/when': 2, '/market': 2,
   '/together': 1, '/sessions': 1, '/lookback': 1, '/acting': 1, '/race': 1, '/alone': 1, '/pictures': 2, '/pictures?kind=strip': 2, '/partner': 2, '/roles': 2, '/swaps': 2, '/cinema': 2, '/bingo': 2,
   '/tales': 3, '/lists': 3, '/events': 3, '/remember': 3, '/known': 3, '/friend': 3, '/sentences': 4, '/theirs': 4, '/stretch': 5,
 }
+/** Listening goes by the learner's listening level. Speaking and Together go by what they can say, as in the Compose pages. */
 function part(id) {
   const [title, ways] = PARTS[id] || []
   if (!title) return lost()
+  const set = web.settings(), level = id === 'ear' ? set.phase : set.speakPhase
   const mine = id === 'ear' && web.hasPictures() && ['/pointed', k('Your picture words'), k('Listen, and point at each picture as you hear it.')]
-  const all = (mine ? [ways[0], mine, ...ways.slice(1)] : ways).map(w => [STARTS[w[0]] ?? 1, w]), levels = [...new Set(all.map(w => w[0]))].sort((a, b) => a - b)
-  const now = levels.findLast(n => n <= web.settings().phase) ?? levels[0], at = n => all.filter(w => w[0] === n).map(w => card(...w[1]))
-  page({ title: tr(title), back: '/practise' }, h('h2', {}, tr('For your level')), at(now),
+  // Telling about the day heads the page for anyone who can hold a conversation, and sits at level 3 for the rest.
+  const tell = id === 'speaking' && level >= 3 && ways.find(w => w[0] === '/tell')
+  const all = (mine ? [ways[0], mine, ...ways.slice(1)] : ways).filter(w => w !== tell).map(w => [STARTS[w[0]] ?? 1, w]), levels = [...new Set(all.map(w => w[0]))].sort((a, b) => a - b)
+  const now = levels.filter(n => n <= level).pop() ?? levels[0], at = n => all.filter(w => w[0] === n).map(w => card(...w[1]))
+  page({ title: tr(title), back: '/practise' }, tell && card(...tell), h('h2', {}, tr('For your level')), at(now),
     levels.length > 1 && h('details', { class: 'levels' }, h('summary', {}, tr('Other levels')), levels.filter(n => n !== now).map(n => [h('h2', {}, tr('Level %d: %s', n, web.play.level(n).title)), at(n)])))
 }
 /** The one place for what people say to each other: recording, bringing in, and finding again. All of it stays in this browser. */
