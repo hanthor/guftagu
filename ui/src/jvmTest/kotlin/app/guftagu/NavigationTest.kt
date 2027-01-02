@@ -44,7 +44,7 @@ class NavigationTest {
         } }
     }
     private fun ComposeUiTest.has(text: String) = onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
-    private fun ComposeUiTest.tap(text: String) { onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
+    private fun ComposeUiTest.tap(text: String) { val match = hasText(text, substring = true) and hasClickAction(); if (onAllNodes(match).fetchSemanticsNodes().isEmpty()) openSettings(); onAllNodes(match).onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
     private fun ComposeUiTest.back() { onNodeWithContentDescription("Back").performClick(); waitForIdle() }
     /** One of the four at the bottom, which are the last on the page with their names. */
     private fun ComposeUiTest.tab(name: String) { onAllNodes(hasText(name) and hasClickAction()).onLast().performClick(); waitForIdle(); if (name == "You") openSettings() }

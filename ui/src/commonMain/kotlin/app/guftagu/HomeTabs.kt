@@ -796,7 +796,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
 }
 
 /** Shut until asked for, so that You opens on how the learner is getting on. */
-@Composable private fun Fold(title: String, content: @Composable ColumnScope.() -> Unit) {
+@Composable internal fun Fold(title: String, content: @Composable ColumnScope.() -> Unit) {
     var open by rememberSaveable(title) { mutableStateOf(false) }
     OutlinedCard({ open = !open }, Modifier.fillMaxWidth().testTag(if (open) "fold_open" else "fold_shut")) {
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {

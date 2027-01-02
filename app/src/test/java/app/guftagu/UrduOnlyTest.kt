@@ -56,6 +56,7 @@ class UrduOnlyTest {
     /** The four at the bottom are matched in full: "Practise with someone" and "You take one side" are not them. */
     private fun tapText(text: String, tab: Boolean = false) {
         val all = ui.onAllNodes(hasText(text, substring = !tab) and hasClickAction())
+        if (!tab && all.fetchSemanticsNodes().isEmpty()) ui.openOtherLevels()
         val node = if (tab) all.onLast() else all.onFirst()
         runCatching { node.performScrollTo() }
         node.performClick(); ui.waitForIdle(); if (tab) openSettings()
