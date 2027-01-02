@@ -38,12 +38,46 @@ class ReviewSheet(unittest.TestCase):
         self.assertLess(first[0], total // 100)
         self.assertGreater(first[-1], total - total // 100)
 
+    def test_every_line_of_the_bridge_stories_is_in_the_sheet(self):
+        got = {r.line for r in review_sheet.rows() if r.file == review_sheet.BRIDGE}
+        wanted = {n for n, l in enumerate(read(review_sheet.BRIDGE), 1) if l.strip()}
+        self.assertTrue(wanted)
+        self.assertEqual(wanted, got)
+
+    def test_every_reading_is_in_the_sheet_without_its_wiring(self):
+        got = {r.line: r for r in review_sheet.rows() if r.file == review_sheet.READS}
+        wanted = {n: l for n, l in enumerate(read(review_sheet.READS), 1)
+                  if l.strip() and not l.startswith(('//', '# piece', 'about |'))}
+        self.assertEqual(sorted(wanted), sorted(got))
+        for n, r in got.items():
+            self.assertTrue(r.ur and r.hi and r.en, n)
+            self.assertNotIn('|', r.ur + r.hi + r.en)
+            self.assertFalse(r.ur.startswith(('about', 'title', 'from')))
+        self.assertEqual(54, len({r.id for r in got.values()}))
+
+    def test_the_sheet_has_a_filter_with_a_count_per_section(self):
+        rows = review_sheet.rows()
+        page = review_sheet.page(rows)
+        self.assertIn('<select id="section">', page)
+        for heading, files in review_sheet.SECTIONS:
+            self.assertIn(f'{heading} ({sum(r.file in files for r in rows)})</option>', page)
+        self.assertEqual(len(review_sheet.SECTIONS), page.count('<section data-section='))
+
+    def test_keys_are_unique_across_the_whole_sheet(self):
+        rows = review_sheet.rows()
+        page = review_sheet.page(rows)
+        keys = [p.split('"')[0] for p in page.split('<tr data-key="')[1:]]
+        self.assertEqual(len(rows), len(set(keys)))
+
     def test_text_is_escaped(self):
         row = review_sheet.Row('a"<.txt', 1, '<id>', '<b>&', '"x"', '</textarea><script>')
         page = review_sheet.page([row])
         for raw in ('a"<.txt', '<id>', '<b>&', '</textarea><script>'):
             self.assertNotIn(raw, page)
         self.assertIn('&lt;b&gt;&amp;', page)
+        odd = review_sheet.page([row], review_sheet.Sheet('t', 'a', 's', 'c', (('<h&>', ('a"<.txt',)),), False))
+        self.assertNotIn('<h&>', odd)
+        self.assertIn('&lt;h&amp;&gt; (1)</option>', odd)
 
     def test_the_command_writes_the_sheet(self):
         with tempfile.TemporaryDirectory() as d:
