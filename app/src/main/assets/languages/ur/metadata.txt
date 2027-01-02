@@ -137,6 +137,7 @@ talk:doctor | 3 | 3A | 0..4 | Shared | role_plays_3a | solo_active | reviewed |
 talk:cab_delivery | 3 | 3A | 0..4 | Shared,Delhi,Mumbai | role_plays_3a | solo_active | reviewed |
 talk:office_flat | 3 | 3A | 0..4 | Shared,Delhi,Mumbai | role_plays_3a | solo_active | reviewed |
 talk:lahore_riksha | 3 | 3A | 2..4 | Pakistan | role_plays_3a | solo_active | reviewed |
+talk:mausam | 3 | 3A | 0..4 | Shared | role_plays_3a | solo_active | draft |
 talk:mehmaan | 4 | 4 | 2..4 | Lucknow | role_plays_3a | solo_active | reviewed |
 talk:dost | 4 | 4 | 0..4 | Shared | role_plays_3a | solo_active | reviewed |
 talk:rukhsat | 4 | 4 | 2..4 | Lucknow | role_plays_3a | solo_active | reviewed |

@@ -2922,18 +2922,26 @@ Chai at a Karachi hotel | کراچی کے چائے ہوٹل میں | करा�
 Ordering dusk-time chai and paratha at a neighbourhood chai dhaaba in Karachi. | کراچی کے محلے کے چائے ہوٹل میں شام کی چائے اور پراٹھا منگوانا۔ | कराची के मोहल्ले के चाय होटल में शाम की चाय और पराठा मँगवाना।
 Taking a rickshaw in Lahore | لاہور میں رکشہ لینا | लाहौर में रिक्शा लेना
 Agreeing a fare and guiding a rickshaw driver toward the main bazaar. | کرایہ طے کر کے رکشہ والے کو بڑے بازار کا راستہ بتانا۔ | किराया तय करके रिक्शा वाले को बड़े बाज़ार का रास्ता बताना।
+Rain and the river | بارش اور دریا | बारिश और दरिया
+On the ghat at dusk, an older boatman remarks that the river is rising. | شام کے وقت گھاٹ پر ایک بوڑھا ملاح کہتا ہے کہ دریا چڑھ رہا ہے۔ | शाम के वक़्त घाट पर एक बूढ़ा मल्लाह कहता है कि दरिया चढ़ रहा है।
 karachi_chai0 | ایک دودھ پتی چائے دے دیں، میٹھا کم۔ | एक दूध पट्टी चाय दे दें, मीठा कम।
 karachi_chai1 | ایک سادہ پراٹھا بھی دے دیں، کتنے ہوئے؟ | एक सादा पराठा भी दे दें, कितने हुए?
 karachi_chai2 | شکریہ بھائی، اللہ حافظ! | शुक्रिया भाई, अल्लाह हाफ़िज़!
 lahore_riksha0 | بڑے بازار جانا ہے، کتنے لیں گے؟ | बड़े बाज़ार जाना है, कितने लेंगे?
 lahore_riksha1 | یہ زیادہ ہے، ساڑھے تین سو میں چلیں گے؟ | ये ज़्यादा है, साढ़े तीन सौ में चलेंगे?
 lahore_riksha2 | شکریہ، چوک پر روک دینا۔ | शुक्रिया, चौक पर रोक देना।
+mausam0 | جی ہاں، سچ ہے۔ مجھے ڈر ہے کہ کہیں سیلاب نہ آ جائے۔ | जी हाँ, सच है। मुझे डर है कि कहीं सैलाब न आ जाए।
+mausam1 | تو کیا تب تک اسی طرح بارش ہوتی رہے گی؟ | तो क्या तब तक इसी तरह बारिश होती रहेगी?
+mausam2 | جی، بہت شکریہ چچا۔ آپ بھی خیال رکھیے گا، اللہ حافظ۔ | जी, बहुत शुक्रिया चचा। आप भी ख़याल रखिएगा, अल्लाह हाफ़िज़।
 Return the greeting and order one doodh-patti chai. | سلام کا جواب دیجیے اور ایک دودھ پتی چائے منگوائیے۔ | सलाम का जवाब दीजिए और एक दूध पट्टी चाय मँगवाइए।
 Accept one paratha politely and ask how much the bill will be. | نرمی سے ایک پراٹھا منگوائیے اور کل پیسے پوچھیے۔ | नरमी से एक पराठा मँगवाइए और कुल पैसे पूछिए।
 Hand over the money, thank him, and say Allah Hafiz. | پیسے دیجیے، شکریہ کہیے اور اللہ حافظ کہیے۔ | पैसे दीजिए, शुक्रिया कहिए और अल्लाह हाफ़िज़ कहिए।
 Return the greeting and ask how much he charges to the bazaar. | سلام کا جواب دیجیے اور بازار کا کرایہ پوچھیے۔ | सलाम का जवाब दीजिए और बाज़ार का किराया पूछिए।
 Bargain gently and ask him to take three hundred fifty instead. | نرمی سے مول بھاؤ کیجیے اور ساڑھے تین سو کا پوچھیے۔ | नरमी से मोलभाव कीजिए और साढ़े तीन सौ का पूछिए।
 Thank him and confirm you'll show the turn near the main roundabout. | شکریہ کہیے اور بتائیے کہ چوک کے پاس رکنے کو کہیں گے۔ | शुक्रिया कहिए और बताइए कि चौक के पास रुकने को कहेंगे।
+Agree, and voice your worry politely. | اتفاق کیجیے اور نرمی سے اپنی فکر بتائیے۔ | सहमत होइए और नरमी से अपनी फ़िक्र बताइए।
+Ask whether the rain will keep on till then. | پوچھیے کہ کیا تب تک بارش جاری رہے گی۔ | पूछिए कि क्या तब तक बारिश जारी रहेगी।
+Thank him and take your leave respectfully. | شکریہ کہیے اور ادب سے رخصت لیجیے۔ | शुक्रिया कहिए और अदब से रुख़सत लीजिए।
 Share one screen with a guide | رہنما کے ساتھ ایک ہی اسکرین پر مشق | रहनुमा के साथ एक ही स्क्रीन पर अभ्यास
 Share one screen with a guide who speaks the language. | زبان جاننے والے رہنما کے ساتھ ایک ہی اسکرین پر مشق کیجیے۔ | भाषा जानने वाले रहनुमा के साथ एक ही स्क्रीन पर अभ्यास कीजिए।
 Speak every prompt for the guide aloud and hide the text. | رہنما کے لیے لکھی ہر بات بول کر سنائیں اور لکھا ہوا چھپائیں۔ | रहनुमा के लिए लिखी हर बात बोलकर सुनाएँ और लिखा हुआ छुपाएँ।
