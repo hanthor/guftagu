@@ -329,7 +329,7 @@ function part(id) {
   const all = (mine ? [ways[0], mine, ...ways.slice(1)] : ways).filter(w => w !== tell).map(w => [STARTS[w[0]] ?? 1, w]), levels = [...new Set(all.map(w => w[0]))].sort((a, b) => a - b)
   const now = levels.filter(n => n <= level).pop() ?? levels[0], at = n => all.filter(w => w[0] === n).map(w => card(...w[1]))
   page({ title: tr(title), back: '/practise' }, tell && card(...tell), h('h2', {}, tr('For your level')), at(now),
-    levels.length > 1 && h('details', { class: 'levels' }, h('summary', {}, tr('Other levels')), levels.filter(n => n !== now).map(n => [h('h2', {}, tr('Level %d: %s', n, web.play.level(n).title)), at(n)])))
+    levels.length > 1 && h('details', { class: 'levels' }, h('summary', {}, tr('Other levels')), h('div', { class: 'part' }, levels.filter(n => n !== now).map(n => [h('h2', {}, tr('Level %d: %s', n, web.play.level(n).title)), h('div', { class: 'list' }, at(n))]))))
 }
 /** The one place for what people say to each other: recording, bringing in, and finding again. All of it stays in this browser. */
 async function recordings() {

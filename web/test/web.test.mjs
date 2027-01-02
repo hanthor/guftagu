@@ -368,6 +368,15 @@ test('By ear and Together open at the learner\'s own level, and the levels below
   assert.deepEqual(await where(p, 'together', [/^Sentence by sentence/, /^Practise with someone/, /^Talks that stretch you/]), { '/^Sentence by sentence/': 'open', '/^Practise with someone/': 'fold', '/^Talks that stretch you/': 'fold' })
 })
 
+test('The opened Other levels fold spaces its cards and lays them in two columns on a broad screen', async t => {
+  const p = await learner(t, 4); await p.practise('together'); const cards = p.locator('details.levels a.card'); await cards.first().waitFor()
+  const boxes = await cards.evaluateAll(all => all.map(e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height } })), page = await p.locator('main > .page').boundingBox()
+  assert.ok(boxes.length >= 4, 'cards in the fold'); assert.ok(boxes.every(b => b.w < page.width * .6), 'no card runs the whole width')
+  assert.equal(new Set(boxes.map(b => Math.round(b.x))).size, 2, 'two columns'); assert.equal(Math.round(boxes[0].y), Math.round(boxes[1].y), 'the first two share a row')
+  for (let i = 0; i < boxes.length; i++) { const above = boxes.slice(0, i).filter(b => b.y + b.h <= boxes[i].y + 1); if (above.length) assert.ok(boxes[i].y - Math.max(...above.map(b => b.y + b.h)) > 4, 'a gap between rows of cards') }
+  const head = await p.locator('details.levels h2').first().boundingBox(); assert.ok(boxes[0].y - (head.y + head.height) > 4, 'a gap under the level heading')
+})
+
 test('Speaking puts Tell me about your day above the levels from level 3, and Interviews start at level 3', async t => {
   const p = await learner(t, 3)
   assert.deepEqual(await where(p, 'speaking', [/^Tell me about your day/, /^Interviews & walk-of-life tours/, /^Ask someone about their life/]), { '/^Tell me about your day/': 'open', '/^Interviews & walk-of-life tours/': 'open', '/^Ask someone about their life/': 'fold' })
