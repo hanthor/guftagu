@@ -388,6 +388,18 @@ story:br_crow | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer
 story:br_bears | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A wandering girl tastes three bowls of porridge, finishes the just-right one, and falls asleep in the little bed.
 story:br_ant | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | An ant stores grain all summer while a grasshopper sings, then shares food when winter arrives.
 story:br_cinder | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A kind girl attends a palace party with a fairy's help, rushes home at midnight, and leaves a glass slipper behind.
+story:br_goose | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A farmer's hen lays a golden egg each day until greed makes him cut her open and lose everything.
+story:br_sticks | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | An old father shows his quarrelling sons that a bundle of sticks cannot be broken but single sticks snap easily.
+story:br_mice | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A country mouse visits a town mouse for a grand dinner, runs from a cat, and goes home to his plain bread.
+story:br_dogbone | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A dog crossing a bridge sees his reflection, snaps at the bigger bone he imagines, and drops his own.
+story:br_windsun | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | The wind and the sun bet on who can make a traveller take off his shawl; warmth wins where force fails.
+story:br_pigs | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | Three pigs build houses of straw, sticks and bricks, and only the brick house stands up to the wolf.
+story:br_hood | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A girl takes bread to her grandmother through the forest, meets a wolf, and is saved by a woodcutter.
+story:br_duckling | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A teased duckling runs away, survives the winter, and finds at the lake that he has grown into a swan.
+story:br_emperor | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | Two swindlers sell a king invisible clothes until a child says out loud that he has nothing on.
+story:br_jack | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A boy trades a cow for magic beans, climbs the vine to a giant's castle, and cuts the vine down to escape.
+story:br_snow | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A princess hides with seven dwarfs from her jealous stepmother, eats a poisoned apple, and wakes again.
+story:br_sleeping | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A princess pricks her finger on a spinning wheel, sleeps for a hundred years behind thorns, and is woken by a prince.
 
 # ---- Phase 3A wordless CC-BY animated shorts (7)
 silent:caminandes1 | 3 | 3A | 0..4 | Shared | silent_cartoon_3a | solo_input,nurturer_1phone,nurturer_2phone | reviewed |

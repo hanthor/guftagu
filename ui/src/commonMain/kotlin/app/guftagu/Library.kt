@@ -216,6 +216,7 @@ val PRACTISE = listOf(
         "stories" -> {
             val c = env.content
             PlotsEntry(env, open)
+            Entry("Your guide tells one of the twenty familiar stories", null, tr("A guide tells it in their own words, and you clear it up together"), false, Pic(env, "tale")) { open("${Lists.PAGE}:${ListKind.PLOTS.wire}") }
             @Composable fun shelf(list: List<Story>, kind: String) = list.map { d -> "story:${d.id}".let { Listed(it, it, d.title, d.ur, if (kind == "Short stories") tr(d.sub) else tr(d.sub) + " · " + tr("Sentences: %d", d.lines.size), Curriculum.storyPhase(d, c.common, c.metadata), kind) } }
             Listing(env, shelf(c.stories, "Short stories") + shelf(c.bridge, "Familiar stories") + shelf(c.longer, "Longer stories") + shelf(c.fables, "Old tales"), open, mapOf(
                 "Familiar stories" to "Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening.",

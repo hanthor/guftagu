@@ -5,8 +5,8 @@ import kotlin.test.*
 class Wave6ATest {
     private val content = Content { testFiles.getValue(it) }
 
-    @Test fun eightBridgeStoriesAreValidWithPreviewsAndZeroLatinErrors() {
-        assertEquals(8, content.bridge.size)
+    @Test fun twentyBridgeStoriesAreValidWithPreviewsAndZeroLatinErrors() {
+        assertEquals(20, content.bridge.size)
         assertTrue(content.bridge.all { it.id.startsWith("br_") && it.credit == null })
         assertTrue(content.allStories.containsAll(content.bridge))
         content.bridge.forEach { st ->
