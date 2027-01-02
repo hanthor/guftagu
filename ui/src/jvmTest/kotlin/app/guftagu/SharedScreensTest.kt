@@ -41,11 +41,11 @@ class SharedScreensTest {
     private val env = Env(content, store, Mute, Deaf, NoTape, NoClips, NoDownloads, packs, NoPost, phone,
         lazy { Dictionary(app.resolve("assets/languages/ur/dictionary/words.tsv").readText(), app.resolve("assets/languages/ur/dictionary/twins.tsv").readText()) }, { it() }, { left++ })
 
-    private fun ComposeUiTest.show(dark: Boolean = false, scale: Float = 1f, tongue: Tongue = Tongue(words, false, false), screen: @Composable () -> Unit) = setContent {
+    private fun ComposeUiTest.show(dark: Boolean = false, scale: Float = 1f, tongue: Tongue = Tongue(words, false, false), openFold: Boolean = true, screen: @Composable () -> Unit) = setContent {
         CompositionLocalProvider(LocalDensity provides Density(1f, scale), LocalTongue provides tongue) {
             GuftaguTheme(fonts, dark) { Box(Modifier.requiredSize(360.dp, 640.dp).testTag("screen")) { Surface(color = MaterialTheme.colorScheme.background) { screen() } } }
         }
-    }.also { waitForIdle(); openSettings() }
+    }.also { waitForIdle(); if (openFold) openSettings() }
     /** Settings on You are shut until asked for. */
     private fun ComposeUiTest.openSettings() { val shut = onAllNodesWithTag("fold_shut"); if (shut.fetchSemanticsNodes().isNotEmpty()) { shut.onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() } }
     private fun ComposeUiTest.tap(text: String) { onAllNodes(hasText(text) and hasClickAction()).onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
@@ -528,10 +528,9 @@ class SharedScreensTest {
 
     @Test fun `speaking shows the learner's level and tucks the other levels behind one fold`() = runComposeUiTest {
         store.update { Settings().withPhase(3).copy(welcomed = true) }
-        show { PartScreen(env, "speaking", {}, {}) }
+        show(openFold = false) { PartScreen(env, "speaking", {}, {}) }
         onNodeWithText("For your level").assertExists()
-        // show() opens the first shut fold, so shut it again
-        onNodeWithText("Other levels").performClick(); waitForIdle()
+        onNodeWithText("Other levels").assertExists()
         assertTrue(onAllNodesWithText("Level 4", substring = true).fetchSemanticsNodes().isEmpty(), "other levels stay shut until asked for")
         onNodeWithText("Other levels").performClick(); waitForIdle()
         onNodeWithText("Level 4: ${Phase.of(4).title}").assertExists()
