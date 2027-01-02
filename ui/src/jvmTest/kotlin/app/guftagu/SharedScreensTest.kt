@@ -71,6 +71,26 @@ class SharedScreensTest {
     @Test fun `stories hold up small, with large text, light and dark`() = holdsUp("stories", content.tales.last().title) { PartScreen(env, "stories", {}) {} }
     @Test fun `Recall holds up small, with large text, light and dark`() = holdsUp("recall", "Show meaning") { ReviewScreen(env) }
 
+    @Test fun `a subject shows each recording with who speaks, its guide questions and the prompt to speak`() = listOf(Tongue(words, false, false), Tongue(words, true, false)).forEach { tongue -> runComposeUiTest {
+        val s = content.subjects.first { it.topic != null }; val clips = s.clips.mapNotNull(env::clip)
+        assertEquals(s.clips.size, clips.size, "every recording is there")
+        opened.clear(); show(tongue = tongue, openFold = false) { SubjectScreen(env, s, { opened += it }) }
+        fun ComposeUiTest.shows(text: String) = onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
+        clips.forEach { c ->
+            val who = c.who.split(", ").joinToString(" · ") { if (it[0].isDigit()) "\u2066$it\u2069" else tongue.say(it) }
+            assertTrue(shows(tongue.name(c)), "${c.id} is named"); assertTrue(shows("$who · "), "${c.id} says who speaks: $who")
+        }
+        assertTrue(shows(tongue.say("Questions for a guide"))); assertTrue(shows(tongue.say("Speak about it at length")))
+        tap(tongue.name(clips[0])); assertEquals("clip:${clips[0].id}", opened.last())
+        tap(tongue.say("Speak about it at length")); assertEquals("topic:${s.topic}", opened.last())
+    } }
+
+    @Test fun `a subject without a speaking prompt does not offer one`() = runComposeUiTest {
+        val s = content.subjects.first { it.topic != null }.copy(topic = null)
+        show(openFold = false) { SubjectScreen(env, s, {}) }
+        onAllNodesWithText("Speak about it at length").assertCountEquals(0)
+    }
+
     @Test fun `large text on Progress never breaks inside a word`() = runComposeUiTest {
         show(scale = 1.5f) { ProgressTab(env, Modifier) {} }
         listOf("Practised in the last 30 days", "Longest real recording finished", "Remembered at review").forEach { label ->
