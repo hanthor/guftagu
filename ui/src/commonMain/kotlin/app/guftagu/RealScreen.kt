@@ -29,7 +29,7 @@ private const val SAYING = "A proverb for the moment"
 
 /** Kept apart, since it comes a level after the other two from real calls. */
 @Composable fun SayingsEntry(env: Env, open: (String) -> Unit) {
-    Entry(SAYING, null, tr("Six moments, and what people say in them"), false, Pic(env, "poetry")) { open("sayings") }
+    Entry(SAYING, null, tr("A hundred moments, and what people say in them"), false, Pic(env, "poetry")) { open("sayings") }
 }
 
 @Composable private fun Env.heard() = library.let { l -> remember(l) { l.associateBy { it.id } } }
@@ -230,7 +230,7 @@ private const val SAYING = "A proverb for the moment"
             Text(tr("When did this happen to you? Tell it in two or three sentences, and end with the proverb."), style = MaterialTheme.typography.titleMedium)
             SayIt(env, x.line, false)
         }
-        Quiet("The proverbs come from Gregory M. Bruce's list at the University of Texas (CC BY 4.0). The moments and explanations are ours.")
+        Quiet("Six of the proverbs come from Gregory M. Bruce's list at the University of Texas (CC BY 4.0). The rest are traditional sayings and couplets by poets long out of copyright. The moments and explanations are ours.")
     }
 }
 

@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class RoundsTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val chai = content.prompts.first { it.id == "chai" }
     private fun clip(id: String, place: String, who: String, seconds: Float = 20f, ask: String = chai.asked.first(), roles: List<String> = emptyList(), held: Boolean = false, said: String = "چائے میں ادرک ڈالتے ہیں") =
         Clip(id, 1, "Cooking", place, who, seconds, roles, listOf(Segment(0f, seconds, -1, Line(said, "चाय में अदरक डालते हैं", "", ""))), emptyList(), emptyList(), ask = Line(ask, "", "", ""), held = held)

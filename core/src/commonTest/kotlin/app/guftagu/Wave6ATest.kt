@@ -3,10 +3,10 @@ package app.guftagu
 import kotlin.test.*
 
 class Wave6ATest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
-    @Test fun eightBridgeStoriesAreValidWithPreviewsAndZeroLatinErrors() {
-        assertEquals(8, content.bridge.size)
+    @Test fun twentyBridgeStoriesAreValidWithPreviewsAndZeroLatinErrors() {
+        assertEquals(20, content.bridge.size)
         assertTrue(content.bridge.all { it.id.startsWith("br_") && it.credit == null })
         assertTrue(content.allStories.containsAll(content.bridge))
         content.bridge.forEach { st ->
@@ -17,6 +17,16 @@ class Wave6ATest {
             assertTrue(content.previewOf(st).isNotBlank(), "preview missing for ${st.id}")
             assertEquals(3, Curriculum.storyPhase(st, content.common, content.metadata), st.id)
             assertEquals(0..4, Curriculum.storyRegister(st, content.metadata), st.id)
+        }
+    }
+
+    /** With No English on, every text around a story is read from urdu.txt; one that is missing shows as English. */
+    @Test fun everyBridgeStoryHasItsTitleSubAnswersAndWordsInUrduAndHindi() {
+        val words = Words(testFiles.getValue("urdu.txt"))
+        content.bridge.forEach { st ->
+            (listOf(st.title, st.sub) + st.questions.flatMap { it.options } + st.vocab.map { it.en }).forEach { en ->
+                listOf(true, false).forEach { hi -> assertNotNull(words.find(en, hi), "${st.id}: $en") }
+            }
         }
     }
 

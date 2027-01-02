@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class PictureBookTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val packs = content.pointing
     private fun store(from: String? = null, day: Long = 25) = Store(from, { day }) {}
     private fun pictures(s: Store) = PictureBook.items(content, s).map { it.picture }

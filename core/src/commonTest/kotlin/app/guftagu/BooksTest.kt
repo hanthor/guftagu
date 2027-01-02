@@ -4,7 +4,7 @@ import kotlin.random.Random
 import kotlin.test.*
 
 class BooksTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val words = Words(testFiles.getValue("urdu.txt"))
 
     @Test fun everyBookIsWhole() {

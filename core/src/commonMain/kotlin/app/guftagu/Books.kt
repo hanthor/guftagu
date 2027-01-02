@@ -79,11 +79,13 @@ data class Watch(val level: Int, val video: String, val length: String, val titl
             val byPhase = all.filter { Curriculum.watchPhase(it, meta) == target }
             val byBoth = byPhase.filter { spectrum in Curriculum.watchRegister(it, meta) }
             val byReg = all.filter { spectrum in Curriculum.watchRegister(it, meta) }
-            return byBoth.firstOrNull { "watch:${it.video}" !in finished }
-                ?: byPhase.firstOrNull { "watch:${it.video}" !in finished }
+            // On the learner's side of the spectrum, it stays there: the ones seen longest ago come round again before any from the other side.
+            if (byReg.isNotEmpty()) return byBoth.firstOrNull { "watch:${it.video}" !in finished }
                 ?: byReg.firstOrNull { "watch:${it.video}" !in finished }
+                ?: byReg.minBy { finished.getValue("watch:${it.video}") }
+            return byPhase.firstOrNull { "watch:${it.video}" !in finished }
                 ?: all.firstOrNull { "watch:${it.video}" !in finished }
-                ?: (byReg.ifEmpty { all }).minBy { finished.getValue("watch:${it.video}") }
+                ?: all.minBy { finished.getValue("watch:${it.video}") }
         }
     }
 }

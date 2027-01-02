@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class ListsTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val stories = mutableListOf<PrivateStory>()
     private fun story(id: String) = PrivateStory(id, "Bus", "Dadi", StorySource.NURTURER, "/tmp/a.m4a", seconds = 30f, segments = emptyList())
     private fun Store.add(kind: ListKind, text: String, at: Long = 1L) = Lists.idea(kind, text, at, ideas.values)!!.also(::list)
@@ -61,6 +61,16 @@ class ListsTest {
         stories += story("private_1"); s.event(idea.id) { it.copy(story = "private_1", done = EventStep.WORDS.ordinal) }; s.rows().single().run { assertTrue(recorded && cleared); assertFalse(told) }
         s.tell(Telling(1, 1L, 60f, round = Events.round(idea.id))); assertTrue(s.rows().single().told); assertTrue(Events.key(idea.id) in s.finished)
         s.list(Lists.plot("gone", 4L)); assertEquals(1, s.rows().size, "a title that isn't in the app any more")
+    }
+
+    @Test fun aGuideCanPickAnyOfTheTwentyFamiliarStoriesToTell() {
+        val tales = KnownPlots.of("tale"); assertEquals(20, tales.size)
+        assertEquals(content.bridge.map { it.id }, tales.map { it.first }, "the same stories, in the same order as the familiar stories")
+        assertEquals("Stories known the world over", KnownPlots.GROUPS.first().second)
+        val offered = Lists.offers(ListKind.PLOTS, content, emptyList()).first().second.map { it.first.play }
+        assertEquals(tales.map { it.first }, offered)
+        val s = Store(null, { 1L }) {}; tales.forEach { (id, _) -> s.list(Lists.plot(id, 1L)) }
+        assertEquals(tales.map { it.second }.toSet(), s.rows().map { it.guide.line }.toSet()); assertTrue(s.rows().all { it.kind == ListKind.PLOTS && it.next == EventStep.LIST })
     }
 
     @Test fun theTitlesAreWhole() {

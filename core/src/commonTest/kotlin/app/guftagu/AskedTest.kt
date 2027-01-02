@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** A line to answer in a notification, on either phone. */
 class AskedTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val asked = content.dialogues.flatMap { d -> d.turns.indices.map { AskedLine(d, it) } }
     private val quality = mapOf('+' to "Lucknow style", '~' to "Natural", '-' to "Misses the mark")
     private val english = Tongue(Words(testFiles.getValue("urdu.txt")), urduOnly = false, devanagari = false)

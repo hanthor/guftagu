@@ -4,7 +4,7 @@ import kotlin.random.Random
 import kotlin.test.*
 
 class TogetherTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val drawings = content.art.pictures.keys
     /** As if these were known from an earlier session. */
     private val SAY = listOf("chai", "friends", "rice")

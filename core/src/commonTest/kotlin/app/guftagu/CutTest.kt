@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** The word cutters read letter by letter to be quick. These are the rules they keep, spelled out. */
 class CutTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private fun words(s: String) = Regex("[\u0600-\u06ff]+").findAll(s.replace(Regex("[\u064b-\u0655\u0670\u0640]"), "").replace(Regex("[۔،؟]"), " ").replace('ي', 'ی').replace('ك', 'ک').replace('ۂ', 'ہ').replace('ۓ', 'ے')).map { it.value }.toList()
     private val same = "يىكهةۂۀۓئؤأإ".toList().zip("ییکہہہہےیواا".toList()).toMap()
     private fun key(s: String) = s.replace("ا\u0653", "آ").map { same[it] ?: it }.joinToString("").replace(Regex("[\u064b-\u0670]"), "").replace(Regex("[^\u0621-\u06d3 ]"), "").trim()

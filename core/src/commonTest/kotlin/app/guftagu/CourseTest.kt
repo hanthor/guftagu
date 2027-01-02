@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class CourseTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val units = content.course
     private fun store(day: Long, done: Map<String, Long> = emptyMap(), memory: List<String> = emptyList()) = Store(null, { day }) {}.also { s ->
         done.forEach { (k, v) -> s.finished[k] = v }; memory.forEach { s.memory["$it:L"] = Memory(3.0, 5.0, day - 1, day + 5, 1, 0) }

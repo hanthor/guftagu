@@ -4,7 +4,7 @@ import { IPHONE, SMALL, person, speaks, latin, begin, large, fits, U } from './p
 
 test('two people play both parts, and neither sees the other card', async t => {
   const p = await person(t, IPHONE); await speaks(p); await begin(p, /^Getting by/, [/Hindi letters/])
-  await p.goto(U + '/practise/together'); await p.getByText('Role-plays for two').click()
+  await p.practise('together'); await p.getByText('Role-plays for two').click()
   await p.locator('a[data-role]').first().waitFor()
   assert.ok(await p.locator('a[data-role]').count() >= 10)
   await p.shot('roles')

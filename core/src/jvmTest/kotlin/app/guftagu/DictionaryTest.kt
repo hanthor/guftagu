@@ -8,7 +8,7 @@ class DictionaryTest {
     private val text = root("app/src/main/assets/languages/ur/dictionary/words.tsv").readText()
     private val twinsText = root("app/src/main/assets/languages/ur/dictionary/twins.tsv").readText()
     private val book = Dictionary(text, twinsText)
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private fun line(ur: String, hi: String) = Line(ur, hi, "", "")
     private fun find(ur: String, hi: String) = book.find(line(ur, hi))
     private fun top(q: String) = book.search(q).map { it.found.head.line.hi }

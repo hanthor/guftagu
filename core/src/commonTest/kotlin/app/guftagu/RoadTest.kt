@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class RoadTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private var day = 200L
     private fun store(level: Int, listenOnly: Boolean = false) = Store(null, { day }) {}.also { s -> s.update { it.withPhase(level).copy(listenOnly = listenOnly) } }
     private fun Store.road(level: Int, library: List<Clip> = others) = Road.of(level, Tally(content, library, this))

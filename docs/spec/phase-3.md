@@ -13,8 +13,8 @@ The central activity. Pick a tale the learner knows from childhood, hear it told
 - Must: a story is offered when it fits: under half an hour to clear up.
 - Status: partial
 - Owner: people
-- Have: app/src/main/assets/languages/ur/bridge.txt
-- Gap: Eight stories, written by us and read by the phone; a guide isn't yet asked to tell one.
+- Have: app/src/main/assets/languages/ur/bridge.txt, core/src/texts/known_plots.txt, core/src/commonMain/kotlin/app/guftagu/Lists.kt#object KnownPlots, core/src/commonTest/kotlin/app/guftagu/Wave6ATest.kt#twentyBridgeStoriesAreValidWithPreviewsAndZeroLatinErrors, core/src/commonTest/kotlin/app/guftagu/ListsTest.kt#aGuideCanPickAnyOfTheTwentyFamiliarStoriesToTell, ui/src/commonMain/kotlin/app/guftagu/Library.kt#Your guide tells one of the twenty familiar stories, web/src/app.js#Your guide tells one of the twenty familiar stories
+- Gap: Twenty stories, written by us and read by the phone, and a guide can pick any of them from the Stories screen to tell and record; the pair isn't yet steered to one that fits in under half an hour.
 - Check: bridge_stories >= 20
 - Source: Phase 3 guide, bridge stories
 

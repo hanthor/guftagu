@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** Becoming someone's guide: lending a hand to a newer learner, and asking speakers to record. */
 class NewerTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val store = Store(null, { 50 }) {}
     private val words = Words(testFiles.getValue("urdu.txt"))
 

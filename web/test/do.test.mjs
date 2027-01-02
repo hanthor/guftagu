@@ -22,7 +22,7 @@ async function through(p, title) {
 
 test('commands are done alone: the voice, time to move, and then the picture', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/ear')
+  await p.practise('ear')
   await p.getByRole('link', { name: /Hear it and do it/ }).click(); await p.waitForURL('**/do')
   await p.clock.install()
   await p.getByRole('link', { name: /Up, down and around/ }).click(); await p.waitForURL('**/do/body')

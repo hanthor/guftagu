@@ -1,5 +1,6 @@
-// Films and books whose plot a guide can tell, because both of them know it (Lists.kt, ListKind.PLOTS; docs/spec/phase-3.md, P3-14). Only the titles are here: the guide tells the plot from memory.
+// World-known stories, films and books whose plot a guide can tell, because both of them know it (Lists.kt, ListKind.PLOTS; docs/spec/phase-3.md, P3-14). Only the titles are here: the guide tells the plot from memory.
 // Each line has an id and the title, as Urdu | Devanagari | roman | English. The id is kept with what the pair did, so never change one or use it again for something else.
+// The "tale" group has the same stories, with the same ids, as the familiar stories in bridge.txt.
 // The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
 
 # here
@@ -39,3 +40,25 @@ heer | ہیر رانجھا | हीर राँझा | heer raanjha | Heer Ran
 umrao | امراؤ جان ادا | उमराव जान अदा | umrao jaan ada | Umrao Jaan Ada
 godan | گئودان | गोदान | godaan | Godaan
 eidgah | عیدگاہ | ईदगाह | eidgaah | Idgah
+
+# tale
+br_hare | کچھوا اور خرگوش | कछुआ और ख़रगोश | kachhua aur khargosh | The Tortoise and the Hare
+br_wolf | بھیڑیا آیا | भेड़िया आया | bhediya aaya | The Boy Who Cried Wolf
+br_lion | شیر اور چوہا | शेर और चूहा | sher aur chooha | The Lion and the Mouse
+br_fox | لومڑی اور انگور | लोमड़ी और अंगूर | lomdi aur angoor | The Fox and the Grapes
+br_crow | پیاسا کوا | प्यासा कौआ | pyaasa kauwa | The Crow and the Pitcher
+br_bears | سنہری بال اور تین بھالو | सुनहरे बालों वाली लड़की और तीन भालू | sunahre baalon waali ladki aur teen bhaalu | Goldilocks and the Three Bears
+br_ant | چیونٹی اور ٹڈا | चींटी और टिड्डा | cheenti aur tidda | The Ant and the Grasshopper
+br_cinder | سنڈریلا اور شیشے کی چپل | सिंड्रेला और शीशे की चप्पल | sindrela aur sheeshe ki chappal | Cinderella
+br_goose | سونے کے انڈے والی مرغی | सोने के अंडे वाली मुर्ग़ी | sone ke ande waali murghi | The Goose with the Golden Eggs
+br_sticks | لکڑیوں کا گٹھا | लकड़ियों का गट्ठा | lakdiyon ka gattha | The Bundle of Sticks
+br_mice | شہر اور گاؤں کا چوہا | शहर और गाँव का चूहा | shehar aur gaanv ka chooha | The Town Mouse and the Country Mouse
+br_dogbone | کتا اور اس کا عکس | कुत्ता और उसका अक्स | kutta aur uska aks | The Dog and His Reflection
+br_windsun | ہوا اور سورج | हवा और सूरज | hawa aur sooraj | The Wind and the Sun
+br_pigs | تین ننھے سور | तीन नन्हे सूअर | teen nanhe sooar | The Three Little Pigs
+br_hood | لال ٹوپی والی لڑکی | लाल टोपी वाली लड़की | laal topi waali ladki | Little Red Riding Hood
+br_duckling | بدصورت بطخ کا بچہ | बदसूरत बत्तख़ का बच्चा | badsoorat battakh ka bachcha | The Ugly Duckling
+br_emperor | بادشاہ کے نئے کپڑے | बादशाह के नए कपड़े | baadshaah ke naye kapde | The Emperor's New Clothes
+br_jack | جیک اور لوبیے کی بیل | जैक और लोबिये की बेल | jack aur lobiye ki bel | Jack and the Beanstalk
+br_snow | سنو وہائٹ اور سات بونے | स्नो व्हाइट और सात बौने | snow white aur saat baune | Snow White and the Seven Dwarfs
+br_sleeping | سوئی ہوئی شہزادی | सोई हुई शहज़ादी | soi hui shehzaadi | Sleeping Beauty

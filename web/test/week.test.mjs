@@ -7,7 +7,7 @@ const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-wee
 
 test('someone looks at their week and chooses what to try', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: 'Your week in the language' }).click()
+  await p.practise('speaking'); await p.getByRole('link', { name: 'Your week in the language' }).click()
   await p.getByRole('heading', { name: 'Not looked at yet' }).waitFor(); assert.equal(await p.getByRole('heading', { name: 'Could be in the language' }).count(), 0); await p.shot('week-start', true)
   await p.getByRole('link', { name: 'At home' }).click(); await p.tap1('Where I know nobody who speaks it')
   await p.getByRole('heading', { name: 'Small changes to try' }).waitFor(); assert.equal(await p.getByText('You could say').count(), 3); assert.equal(await p.getByText('the guard or the vegetable seller', { exact: false }).count(), 0)
@@ -38,7 +38,7 @@ test('it fits a laptop, and a small screen with large text and no Latin in No En
 test('the changes are fetched only when the page is opened, and again if that failed', async t => {
   const p = await person(t, { ...SCREEN, serviceWorkers: 'block' }); await begin(p, /^Just starting/, [/Hindi letters/]); let asked = 0
   await p.route('**/a/week-*.txt', r => ++asked === 1 ? r.abort() : r.continue())
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: 'Your week in the language' }).waitFor(); assert.equal(asked, 0)
+  await p.practise('speaking'); await p.getByRole('link', { name: 'Your week in the language' }).waitFor(); assert.equal(asked, 0)
   await p.getByRole('link', { name: 'Your week in the language' }).click(); await p.tap1('Try again'); await p.getByRole('link', { name: 'At home' }).waitFor(); assert.equal(asked, 2)
 })
 

@@ -6,7 +6,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class Wave7BTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     @Test fun interviewsAssetHasGuidesOfAllKinds() {
         assertEquals(94, content.interviews.size)

@@ -11,7 +11,7 @@ const place = (p, n) => p.getByRole('button', { name: `Place ${n}`, exact: true 
 
 test('things are put where the voice says, and stay there until they are moved', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/ear')
+  await p.practise('ear')
   await p.getByRole('link', { name: /Put it there/ }).click(); await p.waitForURL('**/put')
   await p.getByRole('link', { name: /In the room/ }).click(); await p.waitForURL('**/put/room')
   await place(p, 1).waitFor()

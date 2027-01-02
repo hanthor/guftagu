@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class MetadataTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val meta = content.metadata
 
     @Test fun everyAuthoredItemExistsInMetadataWithZeroOrphans() {
@@ -38,7 +38,7 @@ class MetadataTest {
         val actual = meta.byKey.keys.filterNot { it.startsWith("watch:") }.toSet()
         assertEquals(emptySet(), expected - actual, "missing metadata entries")
         assertEquals(emptySet(), actual - expected, "orphan metadata entries")
-        assertEquals(502, actual.size)
+        assertEquals(608, actual.size)
 
         meta.byKey.values.forEach { m ->
             assertTrue(m.phase in 0..6, m.key)

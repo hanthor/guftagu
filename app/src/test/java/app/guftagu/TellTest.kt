@@ -47,7 +47,7 @@ class TellTest {
         scenario = ActivityScenario.launch(MainActivity::class.java); ui.waitForIdle()
     }
     @After fun close() = scenario.close()
-    private fun tap(k: String) { val n = ui.onAllNodes(hasText(t(k), substring = true) and hasClickAction()).onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
+    private fun tap(k: String) { val all = ui.onAllNodes(hasText(t(k), substring = true) and hasClickAction()); if (all.fetchSemanticsNodes().isEmpty()) ui.openOtherLevels(); val n = all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
     private fun has(k: String) = ui.onAllNodesWithText(t(k), substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun back() { scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
     private fun shot(name: String) {

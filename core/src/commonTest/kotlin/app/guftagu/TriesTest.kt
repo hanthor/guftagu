@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** Saying a word the learner knows by ear, in up to three tries (P1-16). */
 class TriesTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private var today = 100L
     private fun store() = Store(null, { today }) {}
     private fun Store.hears(vararg ids: String, sure: Float = 1f) = ids.forEach { id -> Lexicon.shown(this, content.common, Together.item(id).line, sure) }

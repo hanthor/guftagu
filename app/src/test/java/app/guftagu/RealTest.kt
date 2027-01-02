@@ -50,7 +50,7 @@ class RealTest {
         app.packs.install(PacksTest.pack(clips = text, all = clips.keys.toList()).inputStream())
     }
     /** The four at the bottom are matched in full: "Practise with someone" and "You take one side" are not them. A short title can stand inside another button's words, so it's matched [whole] too. */
-    private fun tap(k: String, whole: Boolean = false) { val tab = k in listOf("Today", "Library", "Practise", "You"); val all = ui.onAllNodes(hasText(t(k), substring = !tab && !whole) and hasClickAction()); val n = if (tab) all.onLast() else all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
+    private fun tap(k: String, whole: Boolean = false) { val tab = k in listOf("Today", "Library", "Practise", "You"); val all = ui.onAllNodes(hasText(t(k), substring = !tab && !whole) and hasClickAction()); if (!tab && all.fetchSemanticsNodes().isEmpty()) ui.openOtherLevels(); val n = if (tab) all.onLast() else all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
     private fun has(k: String) = ui.onAllNodesWithText(t(k), substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun back() { scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
     private fun shot(name: String) {
