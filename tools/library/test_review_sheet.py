@@ -1,5 +1,5 @@
 """python3 -m unittest tools/library/test_review_sheet.py"""
-import os, sys, tempfile, unittest
+import os, re, sys, tempfile, unittest
 from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import review_sheet
@@ -145,6 +145,14 @@ class ReviewSheet(unittest.TestCase):
                     self.assertNotIn('|', field)
                     self.assertFalse(field.startswith(('//', 'http')), (name, r.line))
                 self.assertFalse(review_sheet.ARABIC.search(r.en) or review_sheet.DEVANAGARI.search(r.en), (name, r.line))
+        # The mark that starts a line is stripped from its first text, and "@" and "*" stay only where a text has them as its own slot.
+        for r in rows:
+            if r.file in review_sheet.UR_TEXTS:
+                for field in (r.ur, r.hi, r.en):
+                    self.assertIsNone(re.match(r'[#=~+?!<>^.-] ', field), (r.file, r.line, field[:20]))
+        make = review_sheet.UR_DIR + '/make.txt'
+        closing = {n for n, l in enumerate(read(make), 1) if l.startswith('. ')}
+        self.assertTrue(closing and closing <= {r.line for r in rows if r.file == make})
         lines = lambda name: [(n, l) for n, l in enumerate(read(name), 1) if l.strip() and not l.startswith('//')]
         for name, skipped in ((review_sheet.UR_DIR + '/books.txt', '@'), (review_sheet.UR_DIR + '/rounds.txt', '@'),
                               (review_sheet.UR_DIR + '/voices.txt', '=#'), (review_sheet.UR_DIR + '/shows.txt', '#')):

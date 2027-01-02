@@ -149,10 +149,10 @@ def activities():
             for found, (ur, hi, en) in enumerate(texts(c), 1):
                 yield Row(name, n, ' / '.join(x for x in (part, key) if x) + (f' #{found}' if found > 1 else ''), ur, hi, en)
 
-MARK = re.compile(r'^([#@=~+*?!<>^-]|\d) ')
+MARK = re.compile(r'^([#@=~+*?!<>^.-]|\d) ')
 
 def authored(name):
-    # As the readers of languages/ur/*.txt read them: lines are marked by their first character (#, @, =, ~, +, *, ?, !, > and
+    # As the readers of languages/ur/*.txt read them: lines are marked by their first character (#, @, =, ~, +, *, ?, !, >, . and
     # the like, some with none), with the text as Urdu | Devanagari | roman | English, one or more to a line, among fields that
     # are not text (an id, a time, a picture, a number). "//" lines and lines with no Urdu are not read.
     part, base = '', os.path.basename(name)
