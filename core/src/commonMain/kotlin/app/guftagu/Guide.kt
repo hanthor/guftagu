@@ -588,8 +588,10 @@ object Guide {
         val flow = listOf(Item(Act.LISTEN, Flow.ITEM))
         if (enough(queue.filter { "clip:${it.id}" !in past && Flow.key(it) !in past })) return flow
         val left = Flow.GOAL - have.filter { it.kind == Act.WATCH }.sumOf { minutes(content, library, store, it) }
-        val all = content.watch.filter { Curriculum.watchPhase(it, content.metadata) <= phase + 1 && !cool("watch:${it.video}") && have.none { h -> h.key == "watch:${it.video}" } }
-            .sortedWith(compareBy({ Curriculum.watchPhase(it, content.metadata) > phase }, { spec !in Curriculum.watchRegister(it, content.metadata) }, { store.settings.earFirst && it.showsText }, { phase - Curriculum.watchPhase(it, content.metadata) }))
+        // Only videos on the learner's side of the spectrum, as long as there are any: an Urdu-first learner who has seen them all sees them again, not a Hindi-only one.
+        val side = content.watch.filter { spec in Curriculum.watchRegister(it, content.metadata) }.ifEmpty { content.watch }
+        val all = side.filter { Curriculum.watchPhase(it, content.metadata) <= phase + 1 && !cool("watch:${it.video}") && have.none { h -> h.key == "watch:${it.video}" } }
+            .sortedWith(compareBy({ Curriculum.watchPhase(it, content.metadata) > phase }, { store.settings.earFirst && it.showsText }, { phase - Curriculum.watchPhase(it, content.metadata) }))
         fun upTo(videos: List<Watch>): List<Item> {
             val out = mutableListOf<Item>(); var minutes = left
             for (v in videos) { if (minutes <= 0 || out.size >= most) break; out += Item(Act.WATCH, "watch:${v.video}"); minutes -= v.minutes }
