@@ -27,7 +27,7 @@ UR_DIR = 'app/src/main/assets/languages/ur'
 UR_TEXTS = tuple(f'{UR_DIR}/{n}.txt' for n in (
     'books', 'phrases', 'teacher', 'teacher_hi', 'teacher_both', 'topics', 'week', 'make', 'strips', 'structured_input',
     'role_plays', 'interviews', 'life_prompts', 'silent_videos', 'shows', 'numbers', 'commands', 'places', 'maps', 'pointing',
-    'rounds', 'phonemes', 'halves', 'voices'))
+    'rounds', 'phonemes', 'halves', 'voices', 'topics_clips'))
 UR_LETTERS = tuple(f'{UR_DIR}/{n}.txt' for n in ('devanagari', 'script'))
 HINDI = f'{UR_DIR}/hindi.txt'
 # Left out on purpose: word lists made from the corpus or the dictionary (common, readings), and files of ids, times, numbers,
@@ -38,7 +38,7 @@ NOT_READ_UR = tuple(f'{UR_DIR}/{n}.txt' for n in (
 # Marks of lines that are left out: a tale's credit, the raw questions that rounds.txt is keyed by, and the corpus clips of
 # voices.txt ("="). real.txt has its own reader, real(), and section above.
 SKIP = {'books.txt': '@', 'rounds.txt': '@'}
-ONLY = {'shows.txt': '?', 'voices.txt': '?*'}
+ONLY = {'shows.txt': '?', 'topics_clips.txt': '?', 'voices.txt': '?*'}
 ARABIC, DEVANAGARI = re.compile('[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff]'), re.compile('[\u0900-\u097f]')
 OWN, WORDS = 'tools/library/dictionary.txt', 'app/src/main/assets/languages/ur/dictionary/words.tsv'
 SAMPLE = 200
