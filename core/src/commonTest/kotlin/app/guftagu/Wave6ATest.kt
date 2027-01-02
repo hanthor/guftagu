@@ -20,6 +20,16 @@ class Wave6ATest {
         }
     }
 
+    /** With No English on, every text around a story is read from urdu.txt; one that is missing shows as English. */
+    @Test fun everyBridgeStoryHasItsTitleSubAnswersAndWordsInUrduAndHindi() {
+        val words = Words(testFiles.getValue("urdu.txt"))
+        content.bridge.forEach { st ->
+            (listOf(st.title, st.sub) + st.questions.flatMap { it.options } + st.vocab.map { it.en }).forEach { en ->
+                listOf(true, false).forEach { hi -> assertNotNull(words.find(en, hi), "${st.id}: $en") }
+            }
+        }
+    }
+
     @Test fun sevenSilentVideosParseCleanlyWithCuesAndConnectors() {
         assertEquals(7, content.silentVideos.size)
         val ids = content.silentVideos.map { it.video }.toSet()
