@@ -102,3 +102,159 @@
 * جشن | जश्न | jashn | celebration
 * پری | परी | pari | fairy
 * سیڑھی | सीढ़ी | seedhi | stair
+# br_goose | The Goose with the Golden Eggs | سونے کے انڈے والی مرغی | Greed spoils a good thing
+= ایک غریب کسان کے پاس ایک مرغی تھی۔ | एक ग़रीब किसान के पास एक मुर्ग़ी थी। | ek ghareeb kisaan ke paas ek murghi thi. | A poor farmer had a hen.
+= وہ روز ایک سونے کا انڈا دیتی تھی۔ | वह रोज़ एक सोने का अंडा देती थी। | woh roz ek sone ka anda deti thi. | Every day she laid one golden egg.
+= کسان انڈے بیچ کر تھوڑا تھوڑا امیر ہونے لگا۔ | किसान अंडे बेचकर थोड़ा-थोड़ा अमीर होने लगा। | kisaan ande bechkar thoda-thoda ameer hone laga. | Selling the eggs, the farmer slowly grew rich.
+= پھر اسے لالچ آیا اور اس نے سوچا، ”سارے انڈے ایک ساتھ کیوں نہ لے لوں؟“ | फिर उसे लालच आया और उसने सोचा, “सारे अंडे एक साथ क्यों न ले लूँ?” | phir use laalach aaya aur usne socha, “saare ande ek saath kyon na le loon?” | Then greed struck and he thought, “Why not take all the eggs at once?”
+= اس نے چھری سے مرغی کا پیٹ چیر دیا۔ | उसने छुरी से मुर्ग़ी का पेट चीर दिया। | usne chhuri se murghi ka pet cheer diya. | He cut the hen open with a knife.
+= مگر اندر کوئی انڈا نہیں تھا۔ | मगर अंदर कोई अंडा नहीं था। | magar andar koi anda nahin tha. | But there was no egg inside.
+= مرغی مر گئی، اور کسان کو روز کا سونا بھی نہ ملا۔ | मुर्ग़ी मर गई, और किसान को रोज़ का सोना भी न मिला। | murghi mar gayi, aur kisaan ko roz ka sona bhi na mila. | The hen died, and the farmer lost his daily gold too.
+? مرغی روز کیا دیتی تھی؟ | मुर्ग़ी रोज़ क्या देती थी? | murghi roz kya deti thi? | What did the hen lay every day? | A golden egg | A silver coin | A small diamond
+? کسان نے مرغی کا پیٹ کیوں چیرا؟ | किसान ने मुर्ग़ी का पेट क्यों चीरा? | kisaan ne murghi ka pet kyon cheera? | Why did the farmer cut the hen open? | He wanted all the eggs at once | He thought she was ill | He wanted to cook her
+* لالچ | लालच | laalach | greed
+* انڈا | अंडा | anda | egg
+* کسان | किसान | kisaan | farmer
+# br_sticks | The Bundle of Sticks | لکڑیوں کا گٹھا | Together we are strong
+= ایک بوڑھے باپ کے بیٹے آپس میں روز جھگڑتے تھے۔ | एक बूढ़े बाप के बेटे आपस में रोज़ झगड़ते थे। | ek boodhe baap ke bete aapas mein roz jhagadte the. | An old father's sons quarrelled with each other every day.
+= باپ نے انہیں سمجھانے کے لیے لکڑیوں کا ایک گٹھا منگوایا۔ | बाप ने उन्हें समझाने के लिए लकड़ियों का एक गट्ठा मँगवाया। | baap ne unhein samjhaane ke liye lakdiyon ka ek gattha mangwaaya. | To teach them, the father sent for a bundle of sticks.
+= اس نے کہا، ”جو اس گٹھے کو توڑ دے گا، اسے انعام ملے گا۔“ | उसने कहा, “जो इस गट्ठे को तोड़ देगा, उसे इनाम मिलेगा।” | usne kaha, “jo is gatthe ko tod dega, use inaam milega.” | He said, “Whoever breaks this bundle will get a prize.”
+= ہر بیٹے نے پوری طاقت لگائی، مگر گٹھا نہیں ٹوٹا۔ | हर बेटे ने पूरी ताक़त लगाई, मगर गट्ठा नहीं टूटा। | har bete ne poori taaqat lagaayi, magar gattha nahin toota. | Each son used all his strength, but the bundle would not break.
+= پھر باپ نے گٹھا کھولا اور ایک ایک لکڑی انہیں دی۔ | फिर बाप ने गट्ठा खोला और एक-एक लकड़ी उन्हें दी। | phir baap ne gattha khola aur ek-ek lakdi unhein di. | Then the father untied it and gave them one stick each.
+= بیٹوں نے ہر لکڑی آسانی سے توڑ دی۔ | बेटों ने हर लकड़ी आसानी से तोड़ दी। | beton ne har lakdi aasaani se tod di. | The sons broke every stick easily.
+= باپ بولا، ”اگر تم سب ساتھ رہو گے تو کوئی تمہیں نہیں توڑ سکے گا۔“ | बाप बोला, “अगर तुम सब साथ रहोगे तो कोई तुम्हें नहीं तोड़ सकेगा।” | baap bola, “agar tum sab saath rahoge to koi tumhein nahin tod sakega.” | The father said, “If you all stay together, no one will be able to break you.”
+? بیٹے روز کیا کرتے تھے؟ | बेटे रोज़ क्या करते थे? | bete roz kya karte the? | What did the sons do every day? | They quarrelled with each other | They went to the market | They sang together
+? گٹھا کھلنے پر لکڑیاں کیوں ٹوٹ گئیں؟ | गट्ठा खुलने पर लकड़ियाँ क्यों टूट गईं? | gattha khulne par lakdiyaan kyon toot gayiin? | Why did the sticks break once untied? | Each stick alone was weak | They were already cracked | The father helped them
+* گٹھا | गट्ठा | gattha | bundle
+* طاقت | ताक़त | taaqat | strength
+* انعام | इनाम | inaam | prize
+# br_mice | The Town Mouse and the Country Mouse | شہر اور گاؤں کا چوہا | Simple peace beats fancy fear
+= گاؤں کے چوہے نے اپنے شہری دوست کو کھانے پر بلایا۔ | गाँव के चूहे ने अपने शहरी दोस्त को खाने पर बुलाया। | gaanv ke choohe ne apne shehri dost ko khaane par bulaaya. | The country mouse invited his town friend to dinner.
+= اس نے سادہ روٹی اور دانے پیش کیے۔ | उसने सादी रोटी और दाने पेश किए। | usne saadi roti aur daane pesh kiye. | He served plain bread and grains.
+= شہری چوہا بولا، ”چلو میرے ساتھ، شہر میں بڑی دعوتیں ہوتی ہیں۔“ | शहरी चूहा बोला, “चलो मेरे साथ, शहर में बड़ी दावतें होती हैं।” | shehri chooha bola, “chalo mere saath, shehar mein badi daawaten hoti hain.” | The town mouse said, “Come with me; in the city there are grand feasts.”
+= شہر کے گھر میں میز پر مٹھائی اور پھل سجے تھے۔ | शहर के घर में मेज़ पर मिठाई और फल सजे थे। | shehar ke ghar mein mez par mithaayi aur phal saje the. | In the city house, sweets and fruit were laid on the table.
+= جیسے ہی انہوں نے کھانا شروع کیا، ایک بڑی بلی غراتی ہوئی آ گئی۔ | जैसे ही उन्होंने खाना शुरू किया, एक बड़ी बिल्ली ग़ुर्राती हुई आ गई। | jaise hi unhone khaana shuru kiya, ek badi billi ghurraati hui aa gayi. | As soon as they began to eat, a big cat came in growling.
+= دونوں جان بچا کر بھاگے اور ایک سوراخ میں چھپ گئے۔ | दोनों जान बचाकर भागे और एक सुराख़ में छिप गए। | dono jaan bachaakar bhaage aur ek suraakh mein chhip gaye. | Both ran for their lives and hid in a hole.
+= گاؤں کا چوہا بولا، ”مجھے اپنی سادہ روٹی چین سے کھانا ہی پسند ہے۔“ | गाँव का चूहा बोला, “मुझे अपनी सादी रोटी चैन से खाना ही पसंद है।” | gaanv ka chooha bola, “mujhe apni saadi roti chain se khaana hi pasand hai.” | The country mouse said, “I prefer eating my plain bread in peace.”
+? گاؤں کے چوہے نے کیا کھلایا؟ | गाँव के चूहे ने क्या खिलाया? | gaanv ke choohe ne kya khilaaya? | What did the country mouse serve? | Plain bread and grains | Rice and lentils | Cake and cream
+? شہر میں کھانے کے دوران کیا ہوا؟ | शहर में खाने के दौरान क्या हुआ? | shehar mein khaane ke dauraan kya hua? | What happened during the meal in the city? | A big cat came in | The table broke | The lights went out
+* دعوت | दावत | daawat | feast
+* بلی | बिल्ली | billi | cat
+* سوراخ | सुराख़ | suraakh | hole
+# br_dogbone | The Dog and His Reflection | کتا اور اس کا عکس | Wanting more can lose what you have
+= ایک کتا منہ میں ہڈی دبائے پل پر سے گزر رہا تھا۔ | एक कुत्ता मुँह में हड्डी दबाए पुल पर से गुज़र रहा था। | ek kutta munh mein haddi dabaaye pul par se guzar raha tha. | A dog was crossing a bridge with a bone in his mouth.
+= نیچے ندی کے پانی میں اسے اپنا عکس نظر آیا۔ | नीचे नदी के पानी में उसे अपना अक्स नज़र आया। | neeche nadi ke paani mein use apna aks nazar aaya. | Below, in the river water, he saw his own reflection.
+= اسے لگا کہ وہ کوئی دوسرا کتا ہے جس کے منہ میں بڑی ہڈی ہے۔ | उसे लगा कि वह कोई दूसरा कुत्ता है जिसके मुँह में बड़ी हड्डी है। | use laga ki woh koi doosra kutta hai jiske munh mein badi haddi hai. | He thought it was another dog with a bigger bone.
+= لالچ میں آ کر اس نے وہ ہڈی بھی چھیننی چاہی۔ | लालच में आकर उसने वह हड्डी भी छीननी चाही। | laalach mein aakar usne woh haddi bhi chheenni chaahi. | Out of greed, he wanted to snatch that bone too.
+= جیسے ہی اس نے بھونکنے کے لیے منہ کھولا، اس کی اپنی ہڈی پانی میں گر گئی۔ | जैसे ही उसने भौंकने के लिए मुँह खोला, उसकी अपनी हड्डी पानी में गिर गई। | jaise hi usne bhaunkne ke liye munh khola, uski apni haddi paani mein gir gayi. | The moment he opened his mouth to bark, his own bone fell into the water.
+= ہڈی ندی میں ڈوب گئی اور عکس بھی ہلنے لگا۔ | हड्डी नदी में डूब गई और अक्स भी हिलने लगा। | haddi nadi mein doob gayi aur aks bhi hilne laga. | The bone sank in the river and the reflection rippled away.
+= بے چارہ کتا بھوکا اور اداس گھر لوٹ گیا۔ | बेचारा कुत्ता भूखा और उदास घर लौट गया। | bechaara kutta bhookha aur udaas ghar laut gaya. | The poor dog went home hungry and sad.
+? کتے کو پانی میں کیا نظر آیا؟ | कुत्ते को पानी में क्या नज़र आया? | kutte ko paani mein kya nazar aaya? | What did the dog see in the water? | His own reflection | A fish with a bone | A cat on the bridge
+? کتے کی ہڈی کیسے گر گئی؟ | कुत्ते की हड्डी कैसे गिर गई? | kutte ki haddi kaise gir gayi? | How did the dog's bone fall? | He opened his mouth to bark | A boy pushed him | The bridge shook
+* ہڈی | हड्डी | haddi | bone
+* پل | पुल | pul | bridge
+* عکس | अक्स | aks | reflection
+# br_windsun | The Wind and the Sun | ہوا اور سورج | Kindness works better than force
+= ایک دن ہوا اور سورج میں بحث ہوئی کہ کون زیادہ طاقتور ہے۔ | एक दिन हवा और सूरज में बहस हुई कि कौन ज़्यादा ताक़तवर है। | ek din hawa aur sooraj mein behes hui ki kaun zyaada taaqatwar hai. | One day the wind and the sun argued over who was stronger.
+= نیچے سڑک پر ایک مسافر گرم چادر اوڑھے چلا جا رہا تھا۔ | नीचे सड़क पर एक मुसाफ़िर गरम चादर ओढ़े चला जा रहा था। | neeche sadak par ek musaafir garam chaadar odhe chala ja raha tha. | Below on the road, a traveller walked along wrapped in a warm shawl.
+= وہ بولے، ”جو اس کی چادر اتروا دے گا، وہی جیتے گا۔“ | वे बोले, “जो इसकी चादर उतरवा देगा, वही जीतेगा।” | woh bole, “jo iski chaadar utarwa dega, wahi jeetega.” | They said, “Whoever makes him take off his shawl wins.”
+= ہوا نے زور سے چلنا شروع کیا، مگر مسافر نے چادر اور کس کر پکڑ لی۔ | हवा ने ज़ोर से चलना शुरू किया, मगर मुसाफ़िर ने चादर और कसकर पकड़ ली। | hawa ne zor se chalna shuru kiya, magar musaafir ne chaadar aur kaskar pakad li. | The wind began to blow hard, but the traveller held his shawl even tighter.
+= پھر سورج نے نرمی سے اپنی گرم کرنیں پھیلائیں۔ | फिर सूरज ने नरमी से अपनी गरम किरनें फैलाईं। | phir sooraj ne narmi se apni garam kirnen phailaayin. | Then the sun gently spread his warm rays.
+= مسافر کو پسینہ آنے لگا اور اس نے خود ہی چادر اتار دی۔ | मुसाफ़िर को पसीना आने लगा और उसने ख़ुद ही चादर उतार दी। | musaafir ko paseena aane laga aur usne khud hi chaadar utaar di. | The traveller began to sweat and took off the shawl himself.
+= ہوا نے مان لیا کہ نرمی زور سے زیادہ کام کرتی ہے۔ | हवा ने मान लिया कि नरमी ज़ोर से ज़्यादा काम करती है। | hawa ne maan liya ki narmi zor se zyaada kaam karti hai. | The wind admitted that gentleness works better than force.
+? جب ہوا زور سے چلی تو مسافر نے کیا کیا؟ | जब हवा ज़ोर से चली तो मुसाफ़िर ने क्या किया? | jab hawa zor se chali to musaafir ne kya kiya? | What did the traveller do when the wind blew hard? | Held his shawl tighter | Took off his shawl | Ran to a shop
+? مسافر نے چادر کیوں اتاری؟ | मुसाफ़िर ने चादर क्यों उतारी? | musaafir ne chaadar kyon utaari? | Why did the traveller take off his shawl? | The sun's warmth made him hot | A child asked for it | The wind tore it
+* مسافر | मुसाफ़िर | musaafir | traveller
+* چادر | चादर | chaadar | shawl
+* نرمی | नरमी | narmi | gentleness
+# br_pigs | The Three Little Pigs | تین ننھے سور | Build well, and the wolf cannot win
+= تین ننھے سور اپنے اپنے گھر بنانے نکلے۔ | तीन नन्हे सूअर अपने-अपने घर बनाने निकले। | teen nanhe sooar apne-apne ghar banaane nikle. | Three little pigs set out to build their own houses.
+= پہلے نے جلدی میں بھوسے کا گھر بنا لیا۔ | पहले ने जल्दी में भूसे का घर बना लिया। | pehle ne jaldi mein bhoose ka ghar bana liya. | The first quickly built a house of straw.
+= دوسرے نے لکڑیوں کا گھر بنایا اور کھیلنے چلا گیا۔ | दूसरे ने लकड़ियों का घर बनाया और खेलने चला गया। | doosre ne lakdiyon ka ghar banaya aur khelne chala gaya. | The second built a house of sticks and went off to play.
+= تیسرے نے محنت سے اینٹوں کا مضبوط گھر بنایا۔ | तीसरे ने मेहनत से ईंटों का मज़बूत घर बनाया। | teesre ne mehnat se eenton ka mazboot ghar banaya. | The third worked hard and built a strong house of bricks.
+= ایک بھیڑیا آیا اور بولا، ”میں پھونک مار کر تمہارا گھر اڑا دوں گا!“ | एक भेड़िया आया और बोला, “मैं फूँक मारकर तुम्हारा घर उड़ा दूँगा!” | ek bhediya aaya aur bola, “main phoonk maarkar tumhaara ghar uda doonga!” | A wolf came and said, “I'll huff and puff and blow your house down!”
+= اس نے بھوسے اور لکڑی کے گھر اڑا دیے، اور دونوں سور بھاگ کر تیسرے کے پاس پہنچے۔ | उसने भूसे और लकड़ी के घर उड़ा दिए, और दोनों सूअर भागकर तीसरे के पास पहुँचे। | usne bhoose aur lakdi ke ghar uda diye, aur dono sooar bhaagkar teesre ke paas pahunche. | He blew down the straw and stick houses, and both pigs ran to the third.
+= اینٹوں کا گھر نہیں ہلا، اور بھیڑیا تھک ہار کر چلا گیا۔ | ईंटों का घर नहीं हिला, और भेड़िया थक-हारकर चला गया। | eenton ka ghar nahin hila, aur bhediya thak-haarkar chala gaya. | The brick house did not budge, and the wolf gave up and left.
+? کس سور کا گھر سب سے مضبوط تھا؟ | किस सूअर का घर सबसे मज़बूत था? | kis sooar ka ghar sabse mazboot tha? | Which pig's house was the strongest? | The one made of bricks | The one made of straw | The one made of sticks
+? بھیڑیا آخر میں کیوں لوٹ گیا؟ | भेड़िया आख़िर में क्यों लौट गया? | bhediya aakhir mein kyon laut gaya? | Why did the wolf leave in the end? | He could not blow down the bricks | The pigs fed him | It began to rain
+* بھوسا | भूसा | bhoosa | straw
+* اینٹ | ईंट | eent | brick
+* پھونک | फूँक | phoonk | puff of breath
+# br_hood | Little Red Riding Hood | لال ٹوپی والی لڑکی | A walk through the forest with a warning
+= ایک چھوٹی لڑکی لال ٹوپی پہنتی تھی، اس لیے سب اسے لال ٹوپی کہتے تھے۔ | एक छोटी लड़की लाल टोपी पहनती थी, इसलिए सब उसे लाल टोपी कहते थे। | ek chhoti ladki laal topi pehenti thi, isliye sab use laal topi kehte the. | A little girl wore a red hood, so everyone called her Red Hood.
+= ایک دن ماں نے اسے نانی کے لیے روٹی کی ٹوکری دی۔ | एक दिन माँ ने उसे नानी के लिए रोटी की टोकरी दी। | ek din maa ne use naani ke liye roti ki tokri di. | One day her mother gave her a basket of bread for her grandmother.
+= ماں نے کہا، ”سیدھا جانا، جنگل میں کسی اجنبی سے بات مت کرنا۔“ | माँ ने कहा, “सीधा जाना, जंगल में किसी अजनबी से बात मत करना।” | maa ne kaha, “seedha jaana, jungle mein kisi ajnabi se baat mat karna.” | Her mother said, “Go straight, and don't talk to any stranger in the forest.”
+= راستے میں ایک بھیڑیا ملا، اور اس نے نانی کے گھر کا پتہ پوچھ لیا۔ | रास्ते में एक भेड़िया मिला, और उसने नानी के घर का पता पूछ लिया। | raaste mein ek bhediya mila, aur usne naani ke ghar ka pata poochh liya. | On the way she met a wolf, who asked where her grandmother lived.
+= بھیڑیا دوڑ کر پہلے پہنچا اور نانی کے بستر میں لیٹ گیا۔ | भेड़िया दौड़कर पहले पहुँचा और नानी के बिस्तर में लेट गया। | bhediya daudkar pehle pahuncha aur naani ke bistar mein let gaya. | The wolf ran ahead, arrived first and lay down in grandmother's bed.
+= لڑکی نے کہا، ”نانی، آپ کے دانت اتنے بڑے کیوں ہیں؟“ | लड़की ने कहा, “नानी, आपके दाँत इतने बड़े क्यों हैं?” | ladki ne kaha, “naani, aapke daant itne bade kyon hain?” | The girl said, “Grandmother, why are your teeth so big?”
+= وہ چیخی تو ایک لکڑہارا دوڑ کر آیا اور بھیڑیے کو بھگا دیا۔ | वह चीख़ी तो एक लकड़हारा दौड़कर आया और भेड़िये को भगा दिया। | woh cheekhi to ek lakadhaara daudkar aaya aur bhediye ko bhagaa diya. | She screamed, and a woodcutter rushed in and chased the wolf away.
+? لڑکی ٹوکری میں کیا لے جا رہی تھی؟ | लड़की टोकरी में क्या ले जा रही थी? | ladki tokri mein kya le ja rahi thi? | What was the girl carrying in her basket? | Bread for her grandmother | Apples for the wolf | Flowers for her mother
+? بھیڑیے کو کس نے بھگایا؟ | भेड़िये को किसने भगाया? | bhediye ko kisne bhagaaya? | Who chased the wolf away? | A woodcutter | Her mother | The grandmother
+* ٹوکری | टोकरी | tokri | basket
+* اجنبی | अजनबी | ajnabi | stranger
+* لکڑہارا | लकड़हारा | lakadhaara | woodcutter
+# br_duckling | The Ugly Duckling | بدصورت بطخ کا بچہ | Finding out who you really are
+= ایک بطخ کے انڈوں میں سے ایک بچہ باقی سب سے الگ اور بڑا نکلا۔ | एक बत्तख़ के अंडों में से एक बच्चा बाक़ी सब से अलग और बड़ा निकला। | ek battakh ke andon mein se ek bachcha baaqi sab se alag aur bada nikla. | One of a duck's eggs hatched a chick that was bigger and different from the rest.
+= سب اسے بدصورت کہہ کر چھیڑتے اور اس کا مذاق اڑاتے تھے۔ | सब उसे बदसूरत कहकर छेड़ते और उसका मज़ाक़ उड़ाते थे। | sab use badsoorat kehkar chhedte aur uska mazaaq udaate the. | Everyone called him ugly, teased him and laughed at him.
+= دکھی ہو کر وہ گھر چھوڑ کر دور چلا گیا۔ | दुखी होकर वह घर छोड़कर दूर चला गया। | dukhi hokar woh ghar chhodkar door chala gaya. | Feeling sad, he left home and went far away.
+= سردیوں میں اس نے اکیلے بہت تکلیفیں سہیں۔ | सर्दियों में उसने अकेले बहुत तकलीफ़ें सहीं। | sardiyon mein usne akele bahut takleefen saheen. | In winter he suffered a great deal, all alone.
+= بہار آئی تو اس نے جھیل پر کچھ خوبصورت سفید راج ہنس دیکھے۔ | बहार आई तो उसने झील पर कुछ ख़ूबसूरत सफ़ेद राजहंस देखे। | bahaar aayi to usne jheel par kuchh khoobsoorat safed raajhans dekhe. | When spring came, he saw some beautiful white swans on the lake.
+= وہ ڈرتے ڈرتے پاس گیا اور پانی میں اپنا عکس دیکھا۔ | वह डरते-डरते पास गया और पानी में अपना अक्स देखा। | woh darte-darte paas gaya aur paani mein apna aks dekha. | Fearfully he went closer and saw his reflection in the water.
+= وہ تو خود ایک خوبصورت راج ہنس بن چکا تھا! | वह तो ख़ुद एक ख़ूबसूरत राजहंस बन चुका था! | woh to khud ek khoobsoorat raajhans ban chuka tha! | He had himself become a beautiful swan!
+? سب بطخ کے بچے کو کیوں چھیڑتے تھے؟ | सब बत्तख़ के बच्चे को क्यों छेड़ते थे? | sab battakh ke bachche ko kyon chhedte the? | Why did everyone tease the duckling? | He looked different from the rest | He was too noisy | He would not swim
+? جھیل میں اس نے اپنے بارے میں کیا جانا؟ | झील में उसने अपने बारे में क्या जाना? | jheel mein usne apne baare mein kya jaana? | What did he find out about himself at the lake? | He had grown into a swan | He was a little goose | He was a lost duck
+* بطخ | बत्तख़ | battakh | duck
+* جھیل | झील | jheel | lake
+* بدصورت | बदसूरत | badsoorat | ugly
+# br_emperor | The Emperor's New Clothes | بادشاہ کے نئے کپڑے | Nobody dares tell the truth, except a child
+= ایک بادشاہ کو نئے نئے کپڑے پہننے کا بہت شوق تھا۔ | एक बादशाह को नए-नए कपड़े पहनने का बहुत शौक़ था। | ek baadshaah ko naye-naye kapde pehenne ka bahut shauq tha. | A king was very fond of wearing new clothes.
+= دو ٹھگ آئے اور بولے، ”ہم ایسا کپڑا بناتے ہیں جو بے وقوفوں کو دکھائی نہیں دیتا۔“ | दो ठग आए और बोले, “हम ऐसा कपड़ा बनाते हैं जो बेवक़ूफ़ों को दिखाई नहीं देता।” | do thag aaye aur bole, “hum aisa kapda banaate hain jo bewaqoofon ko dikhaayi nahin deta.” | Two swindlers came and said, “We make cloth that fools cannot see.”
+= وہ خالی کرگھے پر بُننے کا ناٹک کرتے رہے اور بادشاہ سے سونا لیتے رہے۔ | वे ख़ाली करघे पर बुनने का नाटक करते रहे और बादशाह से सोना लेते रहे। | woh khaali kargha par bunne ka naatak karte rahe aur baadshaah se sona lete rahe. | They pretended to weave on an empty loom and kept taking gold from the king.
+= بادشاہ اور درباریوں کو کچھ نظر نہ آیا، مگر سب نے ڈر کے مارے تعریف کی۔ | बादशाह और दरबारियों को कुछ नज़र न आया, मगर सबने डर के मारे तारीफ़ की। | baadshaah aur darbaariyon ko kuchh nazar na aaya, magar sabne dar ke maare taareef ki. | The king and courtiers saw nothing, but everyone praised it out of fear.
+= ٹھگوں نے بادشاہ کو ”نئے کپڑے“ پہنائے اور وہ انہیں پہن کر جلوس میں نکلا۔ | ठगों ने बादशाह को “नए कपड़े” पहनाए और वह उन्हें पहनकर जुलूस में निकला। | thagon ne baadshaah ko “naye kapde” pehnaaye aur woh unhein pehenkar juloos mein nikla. | The swindlers dressed the king in the “new clothes,” and he set out in a parade.
+= ایک چھوٹا بچہ چلایا، ”بادشاہ تو ننگا ہے!“ | एक छोटा बच्चा चिल्लाया, “बादशाह तो नंगा है!” | ek chhota bachcha chillaaya, “baadshaah to nanga hai!” | A small child cried out, “The king has nothing on!”
+= پھر سب لوگ ہنس پڑے، اور بادشاہ شرم سے لال ہو گیا۔ | फिर सब लोग हँस पड़े, और बादशाह शर्म से लाल हो गया। | phir sab log hans pade, aur baadshaah sharm se laal ho gaya. | Then everyone burst out laughing, and the king went red with shame.
+? ٹھگ کیا بنانے کا ناٹک کرتے تھے؟ | ठग क्या बनाने का नाटक करते थे? | thag kya banaane ka naatak karte the? | What did the swindlers pretend to make? | Magic cloth for the king | A golden crown | A palace gate
+? سچ کس نے بولا؟ | सच किसने बोला? | sach kisne bola? | Who told the truth? | A small child | The prime minister | The tailor
+* ٹھگ | ठग | thag | swindler
+* درباری | दरबारी | darbaari | courtier
+* جلوس | जुलूस | juloos | parade
+# br_jack | Jack and the Beanstalk | جیک اور لوبیے کی بیل | A magic climb to a giant's castle
+= جیک اور اس کی ماں بہت غریب تھے، اس لیے ماں نے اسے گائے بیچنے بھیجا۔ | जैक और उसकी माँ बहुत ग़रीब थे, इसलिए माँ ने उसे गाय बेचने भेजा। | jack aur uski maa bahut ghareeb the, isliye maa ne use gaay bechne bheja. | Jack and his mother were very poor, so she sent him to sell the cow.
+= راستے میں ایک آدمی نے گائے کے بدلے اسے جادو کے پانچ بیج دیے۔ | रास्ते में एक आदमी ने गाय के बदले उसे जादू के पाँच बीज दिए। | raaste mein ek aadmi ne gaay ke badle use jaadu ke paanch beej diye. | On the way a man gave him five magic beans in exchange for the cow.
+= ماں غصے میں آئی اور بیج کھڑکی سے باہر پھینک دیے۔ | माँ ग़ुस्से में आई और बीज खिड़की से बाहर फेंक दिए। | maa ghusse mein aayi aur beej khidki se baahar phenk diye. | His mother was angry and threw the beans out of the window.
+= صبح ایک بہت اونچی بیل بادلوں تک اُگ آئی تھی۔ | सुबह एक बहुत ऊँची बेल बादलों तक उग आई थी। | subah ek bahut oonchi bel baadlon tak ug aayi thi. | By morning a very tall vine had grown up to the clouds.
+= جیک اس پر چڑھا اور اوپر ایک دیو کے قلعے میں جا پہنچا۔ | जैक उस पर चढ़ा और ऊपर एक दानव के क़िले में जा पहुँचा। | jack us par chadha aur upar ek daanav ke qile mein ja pahuncha. | Jack climbed it and reached a giant's castle high above.
+= وہاں سے جیک نے دیو کی سونے کی تھیلی چرا لی اور بھاگا۔ | वहाँ से जैक ने दानव की सोने की थैली चुरा ली और भागा। | wahaan se jack ne daanav ki sone ki thaili chura li aur bhaaga. | From there Jack stole the giant's bag of gold and ran.
+= دیو پیچھے آیا تو جیک نے کلہاڑی سے بیل کاٹ دی، اور دیو نیچے گر گیا۔ | दानव पीछे आया तो जैक ने कुल्हाड़ी से बेल काट दी, और दानव नीचे गिर गया। | daanav peechhe aaya to jack ne kulhaadi se bel kaat di, aur daanav neeche gir gaya. | When the giant followed, Jack chopped the vine with an axe and the giant fell down.
+? جیک کو گائے کے بدلے کیا ملا؟ | जैक को गाय के बदले क्या मिला? | jack ko gaay ke badle kya mila? | What did Jack get in exchange for the cow? | Magic beans | A bag of gold | A golden harp
+? دیو سے بچنے کے لیے جیک نے کیا کیا؟ | दानव से बचने के लिए जैक ने क्या किया? | daanav se bachne ke liye jack ne kya kiya? | What did Jack do to escape the giant? | Chopped down the vine | Hid in the castle | Fed him the cow
+* بیل | बेल | bel | vine
+* قلعہ | क़िला | qila | castle
+* کلہاڑی | कुल्हाड़ी | kulhaadi | axe
+# br_snow | Snow White and the Seven Dwarfs | سنو وہائٹ اور سات بونے | A jealous queen, a poisoned apple, a long sleep
+= ایک شہزادی کی سوتیلی ماں روز آئینے سے پوچھتی تھی، ”سب سے حسین کون ہے؟“ | एक शहज़ादी की सौतेली माँ रोज़ आईने से पूछती थी, “सबसे हसीन कौन है?” | ek shehzaadi ki sauteli maa roz aaine se poochhti thi, “sabse haseen kaun hai?” | A princess's stepmother asked her mirror each day, “Who is the fairest of all?”
+= ایک دن آئینے نے کہا، ”برف جیسی گوری شہزادی، سنو وہائٹ۔“ | एक दिन आईने ने कहा, “बर्फ़ जैसी गोरी शहज़ादी, स्नो व्हाइट।” | ek din aaine ne kaha, “barf jaisi gori shehzaadi, snow white.” | One day the mirror said, “The princess fair as snow, Snow White.”
+= سوتیلی ماں غصے میں آ گئی تو شہزادی جنگل میں بھاگ گئی۔ | सौतेली माँ ग़ुस्से में आ गई तो शहज़ादी जंगल में भाग गई। | sauteli maa ghusse mein aa gayi to shehzaadi jungle mein bhaag gayi. | The stepmother grew furious, so the princess fled into the forest.
+= وہاں اسے سات بونوں کا چھوٹا سا گھر ملا، اور وہ ان کے ساتھ رہنے لگی۔ | वहाँ उसे सात बौनों का छोटा-सा घर मिला, और वह उनके साथ रहने लगी। | wahaan use saat baunon ka chhota-sa ghar mila, aur woh unke saath rehne lagi. | There she found the little house of seven dwarfs and began to live with them.
+= سوتیلی ماں بھیس بدل کر آئی اور اسے ایک زہریلا سیب کھلا دیا۔ | सौतेली माँ भेस बदलकर आई और उसे एक ज़हरीला सेब खिला दिया। | sauteli maa bhes badalkar aayi aur use ek zehreela seb khila diya. | The stepmother came in disguise and fed her a poisoned apple.
+= شہزادی بے ہوش ہو کر گر پڑی، اور بونے رو پڑے۔ | शहज़ादी बेहोश होकर गिर पड़ी, और बौने रो पड़े। | shehzaadi behosh hokar gir padi, aur baune ro pade. | The princess fell down unconscious, and the dwarfs wept.
+= ایک شہزادہ اسے لے جانے لگا تو سیب کا ٹکڑا اس کے گلے سے نکل گیا اور وہ جاگ اٹھی۔ | एक शहज़ादा उसे ले जाने लगा तो सेब का टुकड़ा उसके गले से निकल गया और वह जाग उठी। | ek shehzaada use le jaane laga to seb ka tukda uske gale se nikal gaya aur woh jaag uthi. | When a prince went to carry her away, the piece of apple slipped from her throat and she woke up.
+? شہزادی جنگل میں کس کے ساتھ رہی؟ | शहज़ादी जंगल में किसके साथ रही? | shehzaadi jungle mein kiske saath rahi? | Who did the princess live with in the forest? | Seven dwarfs | Seven sisters | A woodcutter
+? سوتیلی ماں نے اسے کیا کھلایا؟ | सौतेली माँ ने उसे क्या खिलाया? | sauteli maa ne use kya khilaaya? | What did the stepmother feed her? | A poisoned apple | A stale loaf | Bitter soup
+* آئینہ | आईना | aaina | mirror
+* بونا | बौना | bauna | dwarf
+* سیب | सेब | seb | apple
+# br_sleeping | Sleeping Beauty | سوئی ہوئی شہزادی | A hundred-year sleep and a wall of thorns
+= ایک بادشاہ کے گھر بیٹی پیدا ہوئی تو بڑی دعوت ہوئی۔ | एक बादशाह के घर बेटी पैदा हुई तो बड़ी दावत हुई। | ek baadshaah ke ghar beti paida hui to badi daawat hui. | When a king's daughter was born, there was a grand feast.
+= ایک بُری پری کو بلایا نہیں گیا تھا، اس لیے وہ غصے میں آ گئی۔ | एक बुरी परी को बुलाया नहीं गया था, इसलिए वह ग़ुस्से में आ गई। | ek buri pari ko bulaaya nahin gaya tha, isliye woh ghusse mein aa gayi. | One wicked fairy had not been invited, so she grew angry.
+= اس نے کہا، ”شہزادی سولہویں سال میں چرخے کی سوئی چبھنے سے سو جائے گی۔“ | उसने कहा, “शहज़ादी सोलहवें साल में चरख़े की सुई चुभने से सो जाएगी।” | usne kaha, “shehzaadi solahven saal mein charkhe ki sui chubhne se so jaayegi.” | She said, “In her sixteenth year the princess will prick her finger on a spinning wheel and fall asleep.”
+= سولہویں سال میں شہزادی کو سچ مچ ایک پرانا چرخا مل گیا۔ | सोलहवें साल में शहज़ादी को सच-मुच एक पुराना चरख़ा मिल गया। | solahven saal mein shehzaadi ko sach-much ek puraana charkha mil gaya. | In her sixteenth year the princess really did find an old spinning wheel.
+= سوئی چبھتے ہی وہ گہری نیند سو گئی، اور سارا محل بھی سو گیا۔ | सुई चुभते ही वह गहरी नींद सो गई, और सारा महल भी सो गया। | sui chubhte hi woh gehri neend so gayi, aur saara mahal bhi so gaya. | The moment the needle pricked, she fell into a deep sleep, and the whole palace slept too.
+= سو سال تک محل کے گرد کانٹوں کا جنگل اُگ آیا۔ | सौ साल तक महल के गिर्द काँटों का जंगल उग आया। | sau saal tak mahal ke gird kaanton ka jungle ug aaya. | For a hundred years a thicket of thorns grew around the palace.
+= آخر ایک شہزادہ آیا، کانٹے اپنے آپ ہٹ گئے، اور اس کے چومنے سے شہزادی جاگ اٹھی۔ | आख़िर एक शहज़ादा आया, काँटे अपने आप हट गए, और उसके चूमने से शहज़ादी जाग उठी। | aakhir ek shehzaada aaya, kaante apne aap hat gaye, aur uske choomne se shehzaadi jaag uthi. | At last a prince came, the thorns parted by themselves, and his kiss woke the princess.
+? شہزادی کو کس چیز سے سونا پڑا؟ | शहज़ादी को किस चीज़ से सोना पड़ा? | shehzaadi ko kis cheez se sona pada? | What made the princess fall asleep? | A prick from a spinning wheel's needle | A cup of warm milk | A song from the fairy
+? محل کے گرد سو سال میں کیا اُگ آیا؟ | महल के गिर्द सौ साल में क्या उग आया? | mahal ke gird sau saal mein kya ug aaya? | What grew around the palace in a hundred years? | A thicket of thorns | A wall of ice | A garden of roses
+* چرخا | चरख़ा | charkha | spinning wheel
+* کانٹا | काँटा | kaanta | thorn
+* پری | परी | pari | fairy

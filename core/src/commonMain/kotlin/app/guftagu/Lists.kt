@@ -19,11 +19,11 @@ data class CueWords(val put: String, val next: String, val fewest: String, val g
 /** Something the pair put on a list: in their own [text], or something from the app, whose id is in [play]: a role-play, a [KnownPlots] title, or for a day on which they did what an everyday event is about, that event. [at] is when, and tells two of them apart. */
 data class Idea(val id: String, val kind: ListKind, val text: String, val play: String, val at: Long)
 
-/** Titles of films and books whose plot a guide can tell, from core/src/texts/known_plots.txt. Only the titles are ours: what happens is for the guide to say. */
+/** Titles of the familiar stories (the same as in bridge.txt), films and books whose plot a guide can tell, from core/src/texts/known_plots.txt. Only the titles are ours: what happens is for the guide to say. */
 object KnownPlots {
     const val TEXTS = "known_plots.txt"
     /** What the parts of the file are called on the page. */
-    val GROUPS = listOf("here" to "Films in Hindi and Urdu", "world" to "Films from elsewhere", "book" to "Books and stories")
+    val GROUPS = listOf("tale" to "Stories known the world over", "here" to "Films in Hindi and Urdu", "world" to "Films from elsewhere", "book" to "Books and stories")
     private val file by lazy { HeldTexts(TEXTS) }
     fun of(group: String): List<Pair<String, Line>> = file.of(group).map { it[0] to it.line(1) }
     /** The title with [id], or null if it's gone, or if the web version hasn't fetched the file yet. */

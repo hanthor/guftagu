@@ -264,6 +264,8 @@ val PRACTISE = listOf(
                 "Longer stories" to "Written for children, and good reading for learners. They come from Pratham Books.",
                 "Old tales" to "From the Panchatantra and later tellings of it, known from India to Persia and beyond. We tell them in our own words.",
             ))
+            // Below the filters, so the chips stay where they were on a small screen with large text.
+            Entry("Your guide tells one of the twenty familiar stories", null, tr("A guide tells it in their own words, and you clear it up together"), false, Pic(env, "tale")) { open("${Lists.PAGE}:${ListKind.PLOTS.wire}") }
         }
         "phrases" -> Listing(env, env.content.decks.map { d ->
             val met = d.phrases.count { "${it.id}:L" in s.memory }
