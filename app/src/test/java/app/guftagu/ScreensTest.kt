@@ -37,6 +37,7 @@ class ScreensTest {
     private fun tap(text: String) {
         val tab = text in listOf("Today", "Library", "Practise", "You")
         val all = ui.onAllNodes(hasText(text, substring = !tab) and hasClickAction())
+        if (!tab && all.fetchSemanticsNodes().isEmpty()) ui.openOtherLevels()
         val node = if (tab) all.onLast() else all.onFirst()
         runCatching { node.performScrollTo() }
         node.performClick(); ui.waitForIdle(); if (tab) openSettings()
