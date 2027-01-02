@@ -41,7 +41,7 @@ export default function pages(kit, { at, entry, list }) {
     const show = (skip, shown) => { const x = more().saying(skip)
       page({ title: tr('A proverb for the moment'), back: '/practise/speaking', bottom: shown ? button(tr('Another moment'), () => { more().saidIt(x.id); to(() => show(skip + 1)) }, 'main') : button(tr('What do people say?'), () => { to(() => show(skip, true)); tell(x.line) }, 'main') },
         h('div', { class: 'look' }, panel(...said(x.moment))), !shown ? h('p', {}, tr("Do you know a proverb that fits? Say it, or say what you'd say.")) : [soft(...said(x.line)), h('p', {}, x.meaning), h('h3', {}, tr('When did this happen to you? Tell it in two or three sentences, and end with the proverb.')), recorder(kit.signal())],
-        quiet("The proverbs come from Gregory M. Bruce's list at the University of Texas (CC BY 4.0). The moments and explanations are ours.")) }
+        quiet("Six of the proverbs come from Gregory M. Bruce's list at the University of Texas (CC BY 4.0). The rest are traditional sayings and couplets by poets long out of copyright. The moments and explanations are ours.")) }
     show(0)
   }
 

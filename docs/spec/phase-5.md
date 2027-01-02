@@ -69,7 +69,7 @@ Jokes, sayings, songs, heroes, scandals and old quarrels that people mention wit
 - Status: partial
 - Owner: people
 - Have: app/src/main/assets/languages/ur/real.txt#say, app/src/main/assets/languages/ur/phrases.txt
-- Gap: A few sayings and couplets.
+- Gap: 100 sayings and couplets are in; native speakers from India and Pakistan still have to review them (status: draft in metadata.txt).
 - Audit: cultural_talk_and_reading_5
 - Source: Phase 4 and 5 guides, big conversations and small ones
 

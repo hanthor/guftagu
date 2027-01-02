@@ -79,4 +79,4 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P3-13 Topics I already know well](phase-3.md#p3-13--topics-i-already-know-well) | partial | people | Twelve subjects to speak on, and few recordings that explain. |
 | [P4-12 Recordings of lives, for learners alone](phase-4.md#p4-12--recordings-of-lives-for-learners-alone) | partial | people | About seven hours; four units have no checked recording at all. |
 | [P5-01 Speech that wasn't meant for me](phase-5.md#p5-01--speech-that-wasnt-meant-for-me) | partial | people | About 29 hours, nearly all phone calls or outside programmes. |
-| [P5-07 Things everyone here knows](phase-5.md#p5-07--things-everyone-here-knows) | partial | people | A few sayings and couplets. |
+| [P5-07 Things everyone here knows](phase-5.md#p5-07--things-everyone-here-knows) | partial | people | 100 sayings and couplets in; native review from both sides pending. |
