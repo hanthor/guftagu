@@ -530,7 +530,8 @@ class SharedScreensTest {
         store.update { Settings().withPhase(3).copy(welcomed = true) }
         show { PartScreen(env, "speaking", {}, {}) }
         onNodeWithText("For your level").assertExists()
-        onNodeWithText("Other levels").assertExists()
+        // show() opens the first shut fold, so shut it again
+        onNodeWithText("Other levels").performClick(); waitForIdle()
         assertTrue(onAllNodesWithText("Level 4", substring = true).fetchSemanticsNodes().isEmpty(), "other levels stay shut until asked for")
         onNodeWithText("Other levels").performClick(); waitForIdle()
         onNodeWithText("Level 4: ${Phase.of(4).title}").assertExists()
