@@ -263,4 +263,20 @@
 + بہت شکریہ بھائی۔ چوک کے پاس میں بتا دوں {گا/گی}، وہیں روک دینا۔ | बहुत शुक्रिया भाई। चौक के पास मैं बता दूँ {गा/गी}, वहीं रोक देना। | bahut shukriya bhai. chowk ke paas main bata doon {ga/gi}, wahin rok dena. | Thanks brother. I'll tell you near the roundabout—stop right there. | Everyday Lahore phrasing with "rok dena".
 ~ ٹھیک ہے، شکریہ۔ | ठीक है, शुक्रिया। | theek hai, shukriya. | Okay, thanks. | Clear and polite.
 - چلو ابھی۔ | चलो अभी। | chalo abhi. | Let's go now. | Too curt after reaching a fair deal.
+# mausam | Rain and the river | موسم | On the ghat at dusk, an older boatman remarks that the river is rising. | man
+> بارش کا موسم ہے، بیٹا۔ دیکھو، دریا کتنا چڑھ آیا ہے۔ | बारिश का मौसम है, बेटा। देखो, दरिया कितना चढ़ आया है। | baarish ka mausam hai, beta. dekho, dariya kitna chadh aaya hai. | It's the rainy season, son. Look how high the river has come.
+? Agree, and voice your worry politely.
++ جی ہاں، واقعی۔ مجھے تو فکر ہو رہی ہے کہ کہیں سیلاب نہ آ جائے۔ | जी हाँ, वाक़ई। मुझे तो फ़िक्र हो रही है कि कहीं सैलाब न आ जाए। | jee haan, waaqai. mujhe to fikr ho rahi hai ki kahin sailaab na aa jaaye. | Yes, truly. I'm worried that a flood might come. | jee haan for an elder, then kahin … na + subjunctive voices a fear softly. Ideal.
+~ ہاں، بہت پانی ہے۔ ڈر لگ رہا ہے۔ | हाँ, बहुत पानी है। डर लग रहा है। | haan, bahut paani hai. dar lag raha hai. | Yes, there's a lot of water. I feel afraid. | Natural, but plain haan and a bare dar lag raha hai are blunter than this moment wants.
+- ہاں، پانی بہت ہے، میں بھاگتا ہوں۔ | हाँ, पानी बहुत है, मैं भागता हूँ। | haan, paani bahut hai, main bhaagta hoon. | Yes, lots of water, I run. | Turns a polite remark into panic, and the tense is habitual rather than now.
+> ہر سال یہی حال ہوتا ہے۔ اگلے ہفتے تک اُتر جائے گا، انشاءاللہ۔ | हर साल यही हाल होता है। अगले हफ़्ते तक उतर जाएगा, इंशाअल्लाह। | har saal yahi haal hota hai. agle hafte tak utar jaayega, inshaallah. | It's the same every year. It will go down by next week, God willing.
+? Ask whether the rain will keep on till then.
++ تو کیا تب تک یوں ہی بارش ہوتی رہے گی؟ | तो क्या तब तक यूँ ही बारिश होती रहेगी? | to kya tab tak yoon hi baarish hoti rahegi? | So will it go on raining like this until then? | hoti rahegi (continuous future) asks about a spell of weather. Exactly right.
+~ کیا بارش اگلے ہفتے بند ہو جائے گی؟ | क्या बारिश अगले हफ़्ते बंद हो जाएगी? | kya baarish agle hafte band ho jaayegi? | Will the rain stop next week? | Clear and correct, though it asks about one moment, not how long it lasts.
+- بارش کب رُکتا ہے؟ | बारिश कब रुकता है? | baarish kab rukta hai? | When does the rain stops? | baarish is feminine, so it is rukti hai; the verb must agree.
+> ہاں، پہلے ہلکی ہوا چلے گی، پھر بادل چھٹ جائیں گے۔ اب گھر جاؤ، اندھیرا ہو رہا ہے۔ | हाँ, पहले हल्की हवा चलेगी, फिर बादल छट जाएँगे। अब घर जाओ, अँधेरा हो रहा है। | haan, pehle halki hawa chalegi, phir baadal chhat jaayenge. ab ghar jao, andhera ho raha hai. | Yes, first a light wind will blow, then the clouds will clear. Now go home, it's getting dark.
+? Thank him and take your leave respectfully.
++ جی، بہت شکریہ چچا۔ آپ بھی اپنا خیال رکھیے گا، خدا حافظ۔ | जी, बहुत शुक्रिया चचा। आप भी अपना ख़याल रखिएगा, ख़ुदा हाफ़िज़। | jee, bahut shukriya chacha. aap bhi apna khayaal rakhiyega, khuda haafiz. | Yes, thank you, uncle. Please take care of yourself too, goodbye. | Thanks, a kinship address and a -iyega wish in return. Warm and respectful.
+~ شکریہ، اچھا، میں چلتا ہوں۔ | शुक्रिया, अच्छा, मैं चलता हूँ। | shukriya, achchha, main chalta hoon. | Thanks, okay, I'm off. | Polite enough, but it gives the elder nothing back.
+- ٹھیک ہے، چل بھائی، بائے۔ | ठीक है, चल भाई, बाय। | theek hai, chal bhai, bye. | Fine, off I go, bye. | chal bhai and bye are for a friend, not an elderly boatman.
 

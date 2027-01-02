@@ -31,7 +31,7 @@ As set out in [content-plan.md](content-plan.md#what-each-unit-should-have).
 |---|---|---|---|---|---|---|---|
 | Come in, sit down | 1 | 0 | 2 | 1 | 1 | 55 | ❌ |
 | And then what happened | 3 | 299 | 1 | 1 | 1 | 45 | ✅ |
-| Rivers, weather, seasons | 2 | 150 | 0 | 1 | 0 | 26 | ❌ |
+| Rivers, weather, seasons | 2 | 150 | 1 | 1 | 0 | 26 | ❌ |
 | Out in the city | 1 | 350 | 2 | 1 | 1 | 55 | ❌ |
 | What's cooking | 3 | 321 | 2 | 1 | 1 | 54 | ✅ |
 | In the bazaar | 1 | 395 | 2 | 1 | 0 | 44 | ❌ |

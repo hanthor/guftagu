@@ -15,6 +15,7 @@ shows: storyjam teacher qissa neelesh
 # nature | Rivers, weather, seasons | Talk about nature, and worry about it politely
 phrases: s08 r10 g12 g18 c11 c17 o12 o04 o05 m20 hd01 hd02 hd03 hd04 hd05 hd06 hd07 hd08 hd09 hd10 hd11 hd12 hd13 hd14 hd15 hd16
 clips: machhli pani
+talk: mausam
 story: banaras
 topics: Nature and farming
 shows: veena sitaar sarangi ibtedai
