@@ -109,7 +109,6 @@
 1 | vtwsgAp7hc0 | 2:24 | The rabbit and the tortoise | Kids Planet Urdu | ur
 1 | Eqf9bTxreGI | 2:41 | Here comes the lion! | Alfaz Kids TV | ur
 1 | RQTzQAxDGqQ | 2:45 | The tortoise and the hare | Aao Urdu Seekhain | ur
-1 | v1PmLG87CCM | 2:52 | The turtle and the rabbit | UrduCraft | ur
 1 | 0_Pu9qtJfNI | 3:02 | The dwarfs and the forest | Alfaz Kids TV | ur
 1 | Peiuh7BoLTQ | 3:02 | The ants and the grasshopper | Aao Urdu Seekhain | ur
 1 | VUx7ggTQSlc | 3:04 | The greedy farmer | Kids Planet Urdu | ur
@@ -117,7 +116,6 @@
 1 | FS4N0762M_c | 3:15 | The lion and the mouse | Aao Urdu Seekhain | ur
 1 | W4dGMNMJ0QA | 3:16 | The greedy rabbit | Kids Planet Urdu | ur
 1 | qFPIwSWw1bY | 3:17 | The owner and the camel | Alfaz Kids TV | ur
-1 | kJ0ea76PrCA | 3:23 | Learn Urdu while you listen: an easy story | UrduCraft | ur
 1 | 84d5_ovDokw | 3:26 | The lion and the rabbit | Kids Planet Urdu | ur
 1 | aj-PqozmdgI | 1:39 | Grade 1 reader, lesson 8.1 | Bolti Kitabain | ur
 1 | 9I0PoJxPY6w | 2:48 | Grade 1 reader, lesson 2.1 | Bolti Kitabain | ur
@@ -147,7 +145,6 @@
 1 | ZRtZrnytWqk | 6:04 | Grade 1 reader, lesson 2.2 | Bolti Kitabain | ur
 1 | 1d66V6d2L-w | 6:06 | Grade 1 reader, lesson 4.2 | Bolti Kitabain | ur
 1 | uCbDhvk8940 | 6:13 | Grade 1 reader, lesson 11.2 | Bolti Kitabain | ur
-1 | sjIrr1dGyDA | 3:34 | Pishi caught in a storm | BookBox Urdu | ur
 2 | 0V4-b02b8LI | 2:52 | I'm hungry, and Mum isn't home | Comprehensible Hindi
 2 | KTosuorW8GE | 3:10 | What I don't like about winter | Comprehensible Hindi
 2 | uX51oKYGvIA | 4:50 | Vivek's day | Comprehensible Hindi
@@ -412,15 +409,11 @@
 3 | mInydmnp_G4 | 5:39 | The magic wishing pond | Kids Planet Urdu | ur
 3 | AEvG3ovHbuY | 5:43 | The magic ring | Kids Planet Urdu | ur
 3 | H57wESTZMGc | 5:45 | Loyal Shera | Kids Planet Urdu | ur
-3 | -brRaMIT-qQ | 5:48 | Rosa goes to the city | BookBox Urdu | ur
 3 | J_1qg_-Y95w | 5:54 | The clever fox and the red hen | Kids Planet Urdu | ur
-3 | GesyLUqIM0w | 5:55 | The greatest treasure | BookBox Urdu | ur
-3 | sz3P9Ps9OR8 | 6:08 | The little pianist | BookBox Urdu | ur
 3 | 1ZRy0voPIy0 | 6:14 | The toothless beast | Kids Planet Urdu | ur
 3 | irirM9j1wlc | 6:25 | The best friend | Kids Planet Urdu | ur
 3 | eOrJrcK3A4o | 6:37 | The frog and the grasshopper | Kids Planet Urdu | ur
 3 | u8D5fw7jWiY | 6:38 | The brave tailor | Kids Planet Urdu | ur
-3 | _q100XuCByk | 6:41 | The first well | BookBox Urdu | ur
 3 | ifgB-Bsb0E4 | 6:41 | Little Red Riding Hood | Kids Planet Urdu | ur
 3 | pPNE8u_0g58 | 6:47 | The lion and the thief | Kids Planet Urdu | ur
 3 | EtP2BERpDsI | 6:56 | The Almighty's condition | Kids Planet Urdu | ur
