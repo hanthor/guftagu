@@ -340,7 +340,7 @@ test('By ear puts what starts at another level behind one Other levels fold', as
   const p = await person(t); await begin(p); p.folded = true; await p.goto(U + '/practise/ear')
   await p.getByRole('heading', { name: 'For your level' }).waitFor(); const fold = p.locator('details', { has: p.getByText('Other levels', { exact: true }) })
   assert.equal(await fold.count(), 1); assert.equal(await p.getByRole('link', { name: /^First words, one at a time/ }).count(), 1)
-  assert.equal(await fold.getByRole('link', { name: /Days, the clock and the weather/ }).count(), 1); assert.equal(await fold.getByRole('link', { name: /^First words/ }).count(), 0)
+  assert.equal(await fold.getByRole('link', { name: /Days, the clock and the weather/, includeHidden: true }).count(), 1); assert.equal(await fold.getByRole('link', { name: /^First words/, includeHidden: true }).count(), 0)
   assert.equal(await p.getByRole('link', { name: /Days, the clock and the weather/ }).isVisible(), false)
   await fold.getByText('Other levels', { exact: true }).click(); await fold.getByRole('heading', { name: /^Level 2:/ }).waitFor(); await fold.getByRole('link', { name: /Days, the clock and the weather/ }).click(); await p.waitForURL('**/when')
 })
