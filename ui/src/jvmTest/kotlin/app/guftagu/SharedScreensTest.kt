@@ -536,6 +536,27 @@ class SharedScreensTest {
         onNodeWithText("Level 4: ${Phase.of(4).title}").assertExists()
     }
 
+    @Test fun `by ear shows the learner's level and tucks the other levels behind one fold`() = runComposeUiTest {
+        store.update { Settings().withPhase(1).copy(welcomed = true) }
+        show(openFold = false) { PartScreen(env, "ear", {}, {}) }
+        onNodeWithText("For your level").assertExists()
+        onNodeWithText("First words, one at a time").assertExists()
+        onNodeWithText("Other levels").assertExists()
+        onNodeWithText("Find the way").assertDoesNotExist()
+        assertTrue(onAllNodesWithText("Level 2", substring = true).fetchSemanticsNodes().isEmpty(), "other levels stay shut until asked for")
+        onNodeWithText("Other levels").run { performScrollTo(); performClick() }; waitForIdle()
+        onNodeWithText("Level 2: ${Phase.of(2).title}").assertExists()
+        onNodeWithText("Find the way").assertExists()
+    }
+
+    @Test fun `together keeps the page for the helper outside the fold`() = runComposeUiTest {
+        store.update { Settings().withPhase(3).copy(welcomed = true) }
+        show(openFold = false) { PartScreen(env, "together", {}, {}) }
+        onNodeWithText("Other levels").assertExists()
+        onNodeWithText("Practise with someone").assertDoesNotExist()
+        onNodeWithText("I'm helping someone learn").performScrollTo().assertExists()
+    }
+
     @Test fun `what has been opened is marked, and can be left out`() = runComposeUiTest {
         store.update { Settings().withPhase(3).copy(welcomed = true) }
         store.begin("story:${content.stories[0].id}")
