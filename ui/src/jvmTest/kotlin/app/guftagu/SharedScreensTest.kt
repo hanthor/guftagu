@@ -526,6 +526,16 @@ class SharedScreensTest {
         onNodeWithText("For your level").assertExists()
     }
 
+    @Test fun `speaking shows the learner's level and tucks the other levels behind one fold`() = runComposeUiTest {
+        store.update { Settings().withPhase(3).copy(welcomed = true) }
+        show { PartScreen(env, "speaking", {}, {}) }
+        onNodeWithText("For your level").assertExists()
+        onNodeWithText("Other levels").assertExists()
+        assertTrue(onAllNodesWithText("Level 4", substring = true).fetchSemanticsNodes().isEmpty(), "other levels stay shut until asked for")
+        onNodeWithText("Other levels").performClick(); waitForIdle()
+        onNodeWithText("Level 4: ${Phase.of(4).title}").assertExists()
+    }
+
     @Test fun `what has been opened is marked, and can be left out`() = runComposeUiTest {
         store.update { Settings().withPhase(3).copy(welcomed = true) }
         store.begin("story:${content.stories[0].id}")
