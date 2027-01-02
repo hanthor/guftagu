@@ -276,8 +276,8 @@ real:say:heaven | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_inp
 real:say:khudi | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
 real:say:who-is-ghalib | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
 real:say:heart-stone | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
-real:say:other-sorrows | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
-real:say:evening-of-life | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:might-is-right | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:as-you-sow | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
 real:say:regret-if | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
 real:say:two-yards | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
 real:say:today | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
