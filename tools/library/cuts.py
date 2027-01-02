@@ -11,7 +11,7 @@ keeps its recording's pace and number of speakers. A recording in several packs 
 
 --out writes, for one-person level 5 recordings only, the stretches that come out at level 2 to 4 as new recordings, which have no pace of
 their own, and that pass choose.fit. With the packs go cuts.tsv, listing each stretch and what it was cut from, and sample/, about 30
-of them to listen to. Nothing is published.
+of them to listen to, Urdu ones first. Nothing is published.
 
 A recording that is held back for a person's check (a "!" tag in library/titles.txt) or may have been read aloud (doubts.txt) is not cut
 for --out: a stretch has a new id, so it would lose that mark. The measurement still counts these recordings.
@@ -107,12 +107,20 @@ def stretches(folder, round_, common, pace, pause=0.1, shortest=6.0, skipped=Non
                             info={**{k: was[k] for k in ('credit', 'source', 'licence', 'licenceUrl')}, 'changes': was['changes'] + ' Cut from a longer recording.'}))
     return out
 
+def language(g): return 'hindi' if '-hindi' in g.get('into', '') else 'urdu'
+
+def hours(found):
+    """{language: hours} of the stretches; the Urdu side is the one levels 1 to 3 are short of."""
+    out = {'urdu': 0.0, 'hindi': 0.0}
+    for g in found: out[language(g)] += (g['end'] - g['start']) / 3600
+    return out
+
 def sample(found, size=30):
-    """About [size] stretches, taken in turn from each place and level."""
+    """About [size] stretches, taken in turn from each place and level, Urdu before Hindi at each turn."""
     groups = collections.defaultdict(list)
-    for g in sorted(found, key=lambda g: g['id']): groups[g['title'], g['level']].append(g)
-    turns = [(n, key, g) for key, members in groups.items() for n, g in enumerate(members)]
-    return [g for *_, g in sorted(turns, key=lambda t: t[:2])][:size]
+    for g in sorted(found, key=lambda g: g['id']): groups[language(g), g['title'], g['level']].append(g)
+    turns = [(n, key[0] == 'hindi', key[1:], g) for key, members in groups.items() for n, g in enumerate(members)]
+    return [t[-1] for t in sorted(turns, key=lambda t: t[:3])][:size]
 
 def write(folder, out, found):
     """Cuts the sound of [found] out of the packs in [folder] and writes the new packs and lists to [out]."""
@@ -162,6 +170,7 @@ def main():
     limit = sum((got[g][1] for g in ('over 90 seconds', 'other level 5')), collections.Counter())
     print(f'{len(made)} stretches written to {o.out}. Hours written, with the upper limit measured above for one-person level 5 recordings')
     print(f'Source recordings skipped: {len(skipped["held"])} held for a check, {len(skipped["doubted"])} doubted (one can be both). The upper limit still includes them.')
+    by = hours(made); print(f'Hours written by language: Urdu {by["urdu"]:.2f}, Hindi {by["hindi"]:.2f}')
     for p in (2, 3, 4): print(f'level {p}: {sum(g["end"] - g["start"] for g in made if g["level"] == p) / 3600:.2f} of {limit[p] / 3600:.2f}')
 
 if __name__ == '__main__': main()
