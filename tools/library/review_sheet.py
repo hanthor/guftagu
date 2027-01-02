@@ -11,6 +11,7 @@ import dictionary
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 URDU, DIALOGUES, STORIES, TALES = (f'app/src/main/assets/languages/ur/{n}.txt' for n in ('urdu', 'dialogues', 'stories', 'tales'))
 BRIDGE, READS = 'app/src/main/assets/languages/ur/bridge.txt', 'core/src/texts/reads.txt'
+REAL = 'app/src/main/assets/languages/ur/real.txt'
 TITLES = 'library/titles.txt'
 # The texts of the activities of phases 1 to 6. reads.txt has a section of its own above. plots.txt and comeback.txt hold
 # English notes and wiring only, so they are left out; test_review_sheet.py fails if a file is added here or there unsorted.
@@ -21,12 +22,12 @@ ACTIVITIES = tuple(f'{ACTIVITIES_DIR}/{n}.txt' for n in (
     'weeks', 'when', 'writing'))
 NOT_READ = tuple(f'{ACTIVITIES_DIR}/{n}.txt' for n in ('reads', 'plots', 'comeback'))
 # The rest of the authored texts in languages/ur, each read as its Kotlin reader reads it. urdu.txt, dialogues.txt, stories.txt,
-# tales.txt and bridge.txt have readers and sections of their own above. The marks that are kept or left out are in SKIP and ONLY.
+# tales.txt, bridge.txt and real.txt have readers and sections of their own above. The marks that are kept or left out are in SKIP and ONLY.
 UR_DIR = 'app/src/main/assets/languages/ur'
 UR_TEXTS = tuple(f'{UR_DIR}/{n}.txt' for n in (
     'books', 'phrases', 'teacher', 'teacher_hi', 'teacher_both', 'topics', 'week', 'make', 'strips', 'structured_input',
     'role_plays', 'interviews', 'life_prompts', 'silent_videos', 'shows', 'numbers', 'commands', 'places', 'maps', 'pointing',
-    'rounds', 'phonemes', 'halves', 'real', 'voices'))
+    'rounds', 'phonemes', 'halves', 'voices'))
 UR_LETTERS = tuple(f'{UR_DIR}/{n}.txt' for n in ('devanagari', 'script'))
 HINDI = f'{UR_DIR}/hindi.txt'
 # Left out on purpose: word lists made from the corpus or the dictionary (common, readings), and files of ids, times, numbers,
@@ -35,8 +36,8 @@ NOT_READ_UR = tuple(f'{UR_DIR}/{n}.txt' for n in (
     'art', 'book-times', 'common', 'course', 'doubts', 'drawings', 'language', 'metadata', 'pace', 'readings', 'scenes', 'times',
     'video-questions', 'watch'))
 # Marks of lines that are left out: a tale's credit, the raw questions that rounds.txt is keyed by, and the corpus clips of
-# real.txt ("=" and "<", but a "=" under "# say" is a proverb) and voices.txt ("=").
-SKIP = {'books.txt': '@', 'rounds.txt': '@', 'real.txt': '<'}
+# voices.txt ("="). real.txt has its own reader, real(), and section above.
+SKIP = {'books.txt': '@', 'rounds.txt': '@'}
 ONLY = {'shows.txt': '?', 'voices.txt': '?*'}
 ARABIC, DEVANAGARI = re.compile('[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff]'), re.compile('[\u0900-\u097f]')
 OWN, WORDS = 'tools/library/dictionary.txt', 'app/src/main/assets/languages/ur/dictionary/words.tsv'
@@ -91,6 +92,26 @@ def bridge():
             if mark == '?': en += ' Answers: ' + ' / '.join(p[4:])
             elif mark == '*': en = 'Word: ' + en
             yield Row(BRIDGE, n, block, p[0], p[1], en)
+
+def real():
+    # As Real.kt reads it: "# talk|act|form|say <id>", then lines marked by their first character. ">" (a title or a moment),
+    # "*" (what to notice or what it means), "?" (a task) and a saying's "=" are Urdu | Devanagari | roman | English. A recorded
+    # "=" is clip | from | to | pack | Urdu | Devanagari | roman | English [| who], with the form in [ ] in the Urdu, and a "<"
+    # after it is from | to | Urdu | Devanagari | roman | English. The clip, the times, the pack and the roman are not read here.
+    kind = block = ''
+    for n, l in lines(REAL):
+        mark, p = l[0], cells(l[1:])
+        if mark == '#':
+            kind = p[0]
+            block = f'{kind} {p[1]}'
+        elif mark == '=' and kind != 'say':
+            en = p[7] + (f' ({p[8]})' if len(p) > 8 else '')
+            yield Row(REAL, n, block, p[4].replace('[', '').replace(']', ''), p[5], en)
+        elif mark == '<':
+            yield Row(REAL, n, block, p[2], p[3], 'Said just before: ' + p[5])
+        else:
+            label = {'>': 'Moment' if kind == 'say' else 'Title', '*': 'What it means' if kind == 'say' else 'To notice', '?': 'Task'}.get(mark)
+            yield Row(REAL, n, block, p[0], p[1], f'{label}: {p[3]}' if label else p[3])
 
 def reads():
     # As Reads.kt reads it: "# piece <id>", an "about" line of settings (not text), then "title" and "from" lines and
@@ -163,9 +184,8 @@ def authored(name):
         mark = m[1] if m else ''
         if m: c[0] = c[0][2:]
         if mark == '#':
-            part = ' / '.join(c[:2]) if base == 'real.txt' else c[0]
+            part = c[0]
         if mark and mark in SKIP.get(base, ''): continue
-        if base == 'real.txt' and mark == '=' and not part.startswith('say'): continue
         if base in ONLY and mark not in ONLY[base] + '#': continue
         key = c[0] if c[0] and not ARABIC.search(c[0]) and mark != '#' else ''
         if mark == '#' and base == 'phonemes.txt':
@@ -212,14 +232,14 @@ def titles():
         yield Row(TITLES, n, p[0], p[3], p[4], p[2])
 
 SECTIONS = (('Texts on screen', (URDU,)), ('Conversations and stories', (DIALOGUES, STORIES, TALES)),
-            ('Bridge stories', (BRIDGE,)), ('Readings for adults', (READS,)),
+            ('Bridge stories', (BRIDGE,)), ('Real lines and sayings', (REAL,)), ('Readings for adults', (READS,)),
             *((f'Lessons and phrases: {os.path.basename(name)}', (name,)) for name in (*UR_TEXTS, *UR_LETTERS, HINDI)),
             *((f'Activity texts: {os.path.basename(name)}', (name,)) for name in ACTIVITIES),
             ('A sample of titles of recordings', (TITLES,)))
 
 def rows():
     return [*on_screen(), *(r for name in (DIALOGUES, STORIES, TALES) for r in blocks(name)),
-            *bridge(), *reads(), *(r for name in UR_TEXTS for r in authored(name)), *(r for name in UR_LETTERS for r in letters(name)),
+            *bridge(), *real(), *reads(), *(r for name in UR_TEXTS for r in authored(name)), *(r for name in UR_LETTERS for r in letters(name)),
             *hindi(), *activities(), *titles()]
 
 def own_entries():

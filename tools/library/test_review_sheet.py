@@ -75,6 +75,69 @@ class ReviewSheet(unittest.TestCase):
                     self.assertFalse(field.startswith(('//', 'http')), (name, r.line))
                 self.assertFalse(review_sheet.ARABIC.search(r.en) or review_sheet.DEVANAGARI.search(r.en), (name, r.line))
 
+    def test_every_authored_line_of_real_txt_is_in_the_sheet_without_its_wiring(self):
+        got = {r.line: r for r in review_sheet.rows() if r.file == review_sheet.REAL}
+        text = read(review_sheet.REAL)
+        wanted, kinds, kind = {}, {}, ''
+        for n, l in enumerate(text, 1):
+            if l.startswith('#'): kind = l[1:].split('|')[0].strip()
+            elif l.strip(): wanted[n], kinds[n] = [c.strip() for c in l[1:].split('|')], kind
+        self.assertEqual(sorted(wanted), sorted(got))
+        self.assertEqual(615, len(got))
+        for n, c in wanted.items():
+            r, mark = got[n], text[n - 1][0]
+            # A recorded "=" is clip | from | to | pack | text, "<" is from | to | text, and the rest are text only.
+            recorded = mark == '=' and kinds[n] != 'say'
+            text_cells = c[4:] if recorded else c[2:] if mark == '<' else c
+            self.assertEqual((text_cells[0].replace('[', '').replace(']', ''), text_cells[1]), (r.ur, r.hi), n)
+            for field in (r.ur, r.hi, r.en):
+                self.assertNotIn('|', field, n)
+            for field in (r.ur, r.hi):
+                self.assertNotRegex(field, r'[\[\]]', n)
+            self.assertFalse(review_sheet.ARABIC.search(r.en) or review_sheet.DEVANAGARI.search(r.en), n)
+            self.assertTrue(r.ur and r.hi and r.en, n)
+            self.assertIn(text_cells[3], r.en, n)
+            if recorded or mark == '<':
+                for wire in c[:4] if recorded else c[:2]:
+                    self.assertNotIn(wire, (r.ur, r.hi), n)
+                self.assertNotIn(c[3] if recorded else c[0], r.en, n)
+            if recorded and len(c) > 8:
+                self.assertIn(c[8], r.en, n)
+
+    def test_all_100_sayings_are_in_the_sheet_with_a_moment_the_saying_and_what_it_means(self):
+        rows = [r for r in review_sheet.rows() if r.file == review_sheet.REAL and r.id.startswith('say ')]
+        ids = {r.id for r in rows}
+        self.assertEqual(100, len(ids))
+        for i in ids:
+            mine = sorted(r.line for r in rows if r.id == i)
+            self.assertEqual(3, len(mine), i)
+            self.assertEqual([mine[0] + 1, mine[0] + 2], mine[1:], i)
+
+    def test_lines_of_real_txt_are_read_as_real_reads_them(self):
+        rows = {r.line: r for r in review_sheet.rows() if r.file == review_sheet.REAL}
+        # A form is marked in brackets in the Urdu of a recorded line, and the marks are taken off.
+        marked = [r for r in rows.values() if r.id == 'form karwaana' and 'منگواتے' in r.ur]
+        self.assertEqual(['تو ہم لوگ کنٹینر منگواتے ہیں۔'], [r.ur for r in marked])
+        self.assertEqual(['So we have containers brought.'], [r.en for r in marked])
+        # A line of an act says who speaks, and it is kept in the English.
+        who = [r for r in rows.values() if r.en.startswith('Sir, would you give us ten minutes')]
+        self.assertEqual(['Sir, would you give us ten minutes of your valuable time? (A fan, to a famous cricketer)'], [r.en for r in who])
+        # What was said just before a line is marked as such.
+        before = rows[6]
+        self.assertEqual('greet', before.id.split()[1])
+        self.assertTrue(before.en.startswith('Said just before: '))
+
+    def test_real_txt_has_a_section_of_its_own_with_its_count(self):
+        rows = review_sheet.rows()
+        page = review_sheet.page(rows)
+        count = sum(r.file == review_sheet.REAL for r in rows)
+        self.assertGreater(count, 0)
+        self.assertIn(f'Real lines and sayings ({count})</option>', page)
+        self.assertNotIn('<h2>Other</h2>', page)
+        keys = [p.split('"')[0] for p in page.split('<tr data-key="')[1:] if p.startswith(review_sheet.REAL)]
+        self.assertEqual(count, len(keys))
+        self.assertEqual(count, len(set(keys)))
+
     def test_every_text_file_is_read_or_left_out_on_purpose(self):
         names = {f'{review_sheet.ACTIVITIES_DIR}/{n}' for n in os.listdir(os.path.join(review_sheet.ROOT, review_sheet.ACTIVITIES_DIR))}
         self.assertEqual(names, {*review_sheet.ACTIVITIES, *review_sheet.NOT_READ})
@@ -129,7 +192,7 @@ class ReviewSheet(unittest.TestCase):
     def test_every_top_level_text_of_languages_ur_is_read_or_left_out_on_purpose(self):
         names = {f'{review_sheet.UR_DIR}/{n}' for n in os.listdir(os.path.join(review_sheet.ROOT, review_sheet.UR_DIR)) if n.endswith('.txt')}
         read_here = {review_sheet.URDU, review_sheet.DIALOGUES, review_sheet.STORIES, review_sheet.TALES, review_sheet.BRIDGE,
-                     *review_sheet.UR_TEXTS, *review_sheet.UR_LETTERS, review_sheet.HINDI}
+                     review_sheet.REAL, *review_sheet.UR_TEXTS, *review_sheet.UR_LETTERS, review_sheet.HINDI}
         self.assertEqual(names, {*read_here, *review_sheet.NOT_READ_UR})
         self.assertFalse(read_here & {*review_sheet.NOT_READ_UR})
         self.assertFalse({r.file for r in review_sheet.rows()} & {*review_sheet.NOT_READ_UR})
@@ -158,15 +221,6 @@ class ReviewSheet(unittest.TestCase):
                               (review_sheet.UR_DIR + '/voices.txt', '=#'), (review_sheet.UR_DIR + '/shows.txt', '#')):
             lined = {r.line for r in rows if r.file == name}
             self.assertFalse({n for n, l in lines(name) if l.startswith(skipped)} & lined - {n for n, l in lines(name) if l.startswith('#')}, name)
-        # The clip lines of real.txt are cited from the corpus already. Only "=" under "# say" is a proverb.
-        real = review_sheet.UR_DIR + '/real.txt'
-        block, proverbs, kept = '', set(), {r.line for r in rows if r.file == real}
-        for n, l in lines(real):
-            if l.startswith('#'): block = l[2:].split('|')[0].strip()
-            if l.startswith('=') and block == 'say': proverbs.add(n)
-            elif l.startswith(('=', '<')): self.assertNotIn(n, kept, (real, n))
-            else: self.assertEqual(review_sheet.ARABIC.search(l) is not None, n in kept, (real, n))
-        self.assertTrue(proverbs and proverbs <= kept)
         # Each "?" of voices.txt brings its answers, and each "*" its gloss.
         ask = [r for r in rows if r.file == review_sheet.UR_DIR + '/voices.txt' and ' Answers: ' in r.en]
         self.assertEqual(sum(l.startswith('?') for _, l in lines(review_sheet.UR_DIR + '/voices.txt')), len(ask))
@@ -188,20 +242,6 @@ class ReviewSheet(unittest.TestCase):
         hindi = [r for r in rows if r.file == review_sheet.HINDI]
         self.assertEqual(sum(1 for l in read(review_sheet.HINDI) if l.strip() and not l.startswith('#')), len(hindi))
         self.assertTrue(all(not r.ur and review_sheet.DEVANAGARI.search(r.hi) and r.en == '' and r.id for r in hindi))
-
-    def test_a_made_up_real_text_leaves_out_the_clips(self):
-        text = ('# talk | greet\n> \u0633\u0644\u0627\u0645 | \u0938\u0932\u093e\u092e | salaam | Hello\n'
-                '= xabc | 1.0 | 2.0 | delhi | \u0627\u0686\u06be\u0627 | \u0905\u091a\u094d\u091b\u093e | achha | Good\n'
-                '< 3.0 | 4.0 | \u0679\u06be\u06cc\u06a9 | \u0920\u0940\u0915 | theek | Fine\n'
-                '# say | river\n= \u0646\u06cc\u06a9\u06cc | \u0928\u0947\u0915\u0940 | neki | A good turn\n')
-        with tempfile.TemporaryDirectory() as d:
-            path = os.path.join(d, 'real.txt')
-            with open(path, 'w', encoding='utf8') as f:
-                f.write(text)
-            with mock.patch.object(review_sheet, 'ROOT', '/'):
-                rows = list(review_sheet.authored(path))
-        self.assertEqual([(2, 'talk / greet'), (6, 'say / river')], [(r.line, r.id) for r in rows])
-        self.assertEqual(['Hello', 'A good turn'], [r.en for r in rows])
 
     def test_every_language_section_is_in_the_filter_with_its_count(self):
         rows = review_sheet.rows()
