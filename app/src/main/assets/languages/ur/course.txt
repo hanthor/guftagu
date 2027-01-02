@@ -62,12 +62,14 @@ shows: humtv hyderabadi
 # opinion | With respect, I disagree | Argue a point and give way with grace
 phrases: o01 o02 o03 o07 o08 o09 o10 o11 o13 o14 o16 c07 c09 t13 t21 m19 h13 h20 sc01 sc02 sc03 sc04 sc05 sc06 sc07 sc08 sc09 sc10 sc11 sc12 sc13 sc14 sc15 sc16 sc17 sc18 sc19 sc20 sc21 sc22 sc23 sc24 sc25 sc26 sc27 sc28 sc29 sc30
 clips: shumal
+talk: ikhtilaf
 speak: 4
 speak: 8
 topics: General knowledge, Technology
 shows: duniya shabana puliyabaazi
 # language | Polished Hindi and Urdu | Lift a plain sentence into formal Hindi or Urdu
 phrases: r01 r02 r04 r06 r07 r08 r09 r11 r12 g10 g11 g24 hr01 hr02 hr04 hr06 hr07 hr08 hr09 hr10 hr11 hr12 vf01 vf02 vf03 vf04 vf05 vf06 vf07 vf08 vf09 vf10 vf11 vf12 vf13 vf14 vf15 vf16 vf17 vf18 vf19 vf20 vf21 vf22 vf23 vf24 vf25 vf26 vf27 vf28 vf29 vf30 vf31 vf32 vf33 vf34 vf35 vf36
+talk: darkhwast
 story: zaban
 speak: 3
 speak: 6
