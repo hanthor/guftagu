@@ -473,6 +473,8 @@ class SharedScreensTest {
     }
 
     @Test fun `reviewed listener moments sit under the phone calls, and nothing shows when there are none`() = runComposeUiTest {
+        // The screen keeps its sets back until the recordings are read, and the moments come after them.
+        packs.load()
         try {
             content.listening("")
             show { KeepScreen(env) { opened += it } }
