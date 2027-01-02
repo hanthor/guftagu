@@ -17,6 +17,7 @@ phrases: s08 r10 g12 g18 c11 c17 o12 o04 o05 m20 hd01 hd02 hd03 hd04 hd05 hd06 h
 clips: machhli pani
 talk: mausam
 story: banaras
+speak: 12
 topics: Nature and farming
 shows: veena sitaar sarangi ibtedai
 # city | Out in the city | Get around the city and describe what you see
@@ -39,12 +40,14 @@ phrases: s02 s03 s09 g05 g21 g25 m08 m11 m12 m14 m17 o06 sh01 sh02 sh03 sh04 sh0
 clips: dastkari
 talk: bazaar upi_shop
 story: birbal
+speak: 13
 topics: Things people bought, Art and craft
 shows: qalai
 # health | How are you feeling? | Explain what's wrong and comfort someone who is ill
 phrases: s12 r14 f08 f09 f11 g06 g19 g20 g22 c16 r13 hr13 hr14 hc01 hc02 hc03 hc04 hc05 hc06 hc07 hc08 hc09 hc10 hc11 hc12 hc13 hc14 hc15 hc16 hc17 hc18 hc19 hc20 hc21 hc22 hc23 hc24 hc25 hc26 hc27 hc28
 clips: sehat
 talk: doctor
+speak: 14
 topics: Health
 # home | House and home | Get something fixed without losing your temper
 phrases: s05 s13 c05 c08 g03 g07 g16 m02 m09 r03 r05 e04 e05 e06 e14 e15 e16 e17 e18 e29 e30 e31 hr03 hr05 dr01 dr02 dr03 dr04 dr05 dr06 dr07 dr08 dr09 dr10 dr11 dr12 dr13 dr14 dr15 dr16 dr17 dr18 dr19 dr20 dr21 dr22 dr23 dr24 dr25 dr26 dr27 dr28 dr29 dr30 dr31 dr32 wt01 wt02 wt03 wt04 wt05 wt06 wt07 wt08 wt09 wt10 wt11 wt12 wt13 wt14 wt15 wt16 wt17 wt18 wt19 wt20 wt21 wt22 wt23 wt24 wt25 wt26 wt27 wt28 wt29 wt30 wt31 wt32
