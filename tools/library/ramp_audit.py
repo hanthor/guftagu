@@ -189,7 +189,7 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['solo_input', 'nurturer_1phone'],
         'status': 'built',
-        'built_in': 'bridge.txt (8 public-domain Phase 3A stories with previews, Android Library + Web /stories)',
+        'built_in': 'bridge.txt (20 public-domain Phase 3A stories with previews, Android Library + Web /stories)',
         'gap_note': 'Future enhancement: add recorded human audio narrations alongside TTS.',
     },
     {
