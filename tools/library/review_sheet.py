@@ -11,6 +11,7 @@ import dictionary
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 URDU, DIALOGUES, STORIES, TALES = (f'app/src/main/assets/languages/ur/{n}.txt' for n in ('urdu', 'dialogues', 'stories', 'tales'))
 BRIDGE, READS = 'app/src/main/assets/languages/ur/bridge.txt', 'core/src/texts/reads.txt'
+REAL = 'app/src/main/assets/languages/ur/real.txt'
 TITLES = 'library/titles.txt'
 # The texts of the activities of phases 1 to 6. reads.txt has a section of its own above. plots.txt and comeback.txt hold
 # English notes and wiring only, so they are left out; test_review_sheet.py fails if a file is added here or there unsorted.
@@ -74,6 +75,26 @@ def bridge():
             elif mark == '*': en = 'Word: ' + en
             yield Row(BRIDGE, n, block, p[0], p[1], en)
 
+def real():
+    # As Real.kt reads it: "# talk|act|form|say <id>", then lines marked by their first character. ">" (a title or a moment),
+    # "*" (what to notice or what it means), "?" (a task) and a saying's "=" are Urdu | Devanagari | roman | English. A recorded
+    # "=" is clip | from | to | pack | Urdu | Devanagari | roman | English [| who], with the form in [ ] in the Urdu, and a "<"
+    # after it is from | to | Urdu | Devanagari | roman | English. The clip, the times, the pack and the roman are not read here.
+    kind = block = ''
+    for n, l in lines(REAL):
+        mark, p = l[0], cells(l[1:])
+        if mark == '#':
+            kind = p[0]
+            block = f'{kind} {p[1]}'
+        elif mark == '=' and kind != 'say':
+            en = p[7] + (f' ({p[8]})' if len(p) > 8 else '')
+            yield Row(REAL, n, block, p[4].replace('[', '').replace(']', ''), p[5], en)
+        elif mark == '<':
+            yield Row(REAL, n, block, p[2], p[3], 'Said just before: ' + p[5])
+        else:
+            label = {'>': 'Moment' if kind == 'say' else 'Title', '*': 'What it means' if kind == 'say' else 'To notice', '?': 'Task'}.get(mark)
+            yield Row(REAL, n, block, p[0], p[1], f'{label}: {p[3]}' if label else p[3])
+
 def reads():
     # As Reads.kt reads it: "# piece <id>", an "about" line of settings (not text), then "title" and "from" lines and
     # paragraphs, each Urdu | Devanagari | roman | English. The roman is not read here.
@@ -119,13 +140,13 @@ def titles():
         yield Row(TITLES, n, p[0], p[3], p[4], p[2])
 
 SECTIONS = (('Texts on screen', (URDU,)), ('Conversations and stories', (DIALOGUES, STORIES, TALES)),
-            ('Bridge stories', (BRIDGE,)), ('Readings for adults', (READS,)),
+            ('Bridge stories', (BRIDGE,)), ('Real lines and sayings', (REAL,)), ('Readings for adults', (READS,)),
             *((f'Activity texts: {os.path.basename(name)}', (name,)) for name in ACTIVITIES),
             ('A sample of titles of recordings', (TITLES,)))
 
 def rows():
     return [*on_screen(), *(r for name in (DIALOGUES, STORIES, TALES) for r in blocks(name)),
-            *bridge(), *reads(), *activities(), *titles()]
+            *bridge(), *real(), *reads(), *activities(), *titles()]
 
 def own_entries():
     # The loan and gap lines of dictionary.txt that nobody has marked "checked", read as dictionary.py reads them.
