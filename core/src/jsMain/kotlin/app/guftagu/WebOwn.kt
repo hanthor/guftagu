@@ -506,7 +506,8 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun choose(id: String) = store.choose(id)
     fun list(id: String): dynamic = ListKind.entries.find { it.wire == id }?.let { k -> val all = listed()
         json("label" to tr(k.label), "sub" to tr(k.sub), "hint" to tr(k.hint), "most" to Lists.LETTERS, "events" to (k == ListKind.EVENTS), "known" to (k == ListKind.PLACES || k == ListKind.THINGS), "next" to (Lists.next(all, store.chosen).firstOrNull()?.id ?: ""), "all" to all.filter { it.kind == k }.sortedBy { it.told }.data { row(it) },
-            "plots" to (k == ListKind.PLOTS), "offers" to Lists.offers(k, content, store.ideas.values).data { (label, l) -> json("label" to tr(label), "all" to l.data { (i, title) -> json("id" to i.id, "name" to gist(title)) }) }) }
+            "plots" to (k == ListKind.PLOTS), "fit" to if (k == ListKind.PLOTS) KnownPlots.suggested(store, store.ideas.values)?.let { json("id" to Lists.plot(it.id, 0).id, "name" to gist(it.title), "reason" to tr(it.reason), "band" to it.band, "down" to it.steppedDown) } else null,
+            "offers" to Lists.offers(k, content, store.ideas.values).data { (label, l) -> json("label" to tr(label), "all" to l.data { (i, title) -> json("id" to i.id, "name" to gist(title)) }) }) }
     fun listAdd(kind: String, text: String, now: Double) { val k = ListKind.entries.find { it.wire == kind } ?: return
         Lists.idea(k, text, now.toLong(), store.ideas.values)?.let { i -> store.list(i); if (k == ListKind.EVENTS) store.event(i.id) { it.copy(lived = true) } } }
     /** Puts one of the app's own on the list of [kind], by the id it was offered under. */
@@ -554,7 +555,8 @@ class WebOwn internal constructor(private val store: Store, private val content:
             "steps" to EventStep.entries.filter { it >= kind.first }.data { st -> val over = st.ordinal < (next?.ordinal ?: EventStep.entries.size); val empty = !there && (st == EventStep.CLEAR || st == EventStep.WORDS)
                 json("id" to st.name, "n" to st.ordinal - kind.first.ordinal + (if (day) 2 else 1), "label" to tr(Lists.step(kind, st).label), "sub" to tr(Lists.step(kind, st).sub), "over" to (over && !empty), "open" to (!before && (st == next || over && !empty))) },
             "ask" to Events.ask(g).data(), "cues" to run.cues.toTypedArray(), "enough" to (run.cues.size >= Events.FEWEST), "full" to (run.cues.size >= Events.MOST), "fewest" to Events.FEWEST, "most" to Events.LETTERS, "between" to Lists.between(g).data { it.data() },
-            "whole" to Lists.whole(kind).data(), "called" to name(g.line), "words" to run.words.toTypedArray(), "round" to Events.round(id))
+            "whole" to Lists.whole(kind).data(), "called" to name(g.line), "words" to run.words.toTypedArray(), "round" to Events.round(id),
+            "plot" to (kind == ListKind.PLOTS), "clearPace" to run.clearPace)
     }
     /** The new words from the recording of an event, or of a round someone acted out. */
     fun newWords(id: String): dynamic = store.event(id).words.let { json("all" to it.toTypedArray(), "room" to (it.size < Events.WORDS), "most" to Events.LETTERS, "explain" to Events.EXPLAIN.data()) }
@@ -564,6 +566,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun uncue(id: String, at: Int) = store.event(id) { it.copy(cues = it.cues.filterIndexed { n, _ -> n != at }) }
     fun newWord(id: String, text: String) = store.event(id) { it.copy(words = Events.word(it.words, text)) }
     fun unword(id: String, word: String) = store.event(id) { it.copy(words = it.words - word) }
+    fun clearPace(id: String, pace: Int) = store.event(id) { it.copy(clearPace = pace.coerceIn(0, Events.CLEAR_OVER_30)) }
     fun eventOver(id: String, step: String) { val st = EventStep.valueOf(step); if (st == EventStep.CLEAR) store.event(id).story.takeIf { it in held }?.let { store.finish("clip:$it") }; store.event(id) { it.copy(done = maxOf(it.done, st.ordinal + 1)) } }
     /** A new recording has to be cleared up from the start. */
     fun eventKept(id: String, recording: String) = store.event(id) { it.copy(story = recording, done = EventStep.RECORD.ordinal + 1) }

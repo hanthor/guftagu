@@ -81,7 +81,17 @@ private fun Env.listed() = Lists.all(content, store, privateLibrary.stories, sto
             if (l.id == next?.id) Text(tr("This is next"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             else if (!l.told) TextButton({ s.choose(l.id) }, contentPadding = PaddingValues(0.dp)) { Text(tr("Do this next")) }
         } }
-        if (kind == ListKind.PLOTS) Quiet("Tap one that you've both seen or read, in any language. Your guide can watch it again beforehand.")
+        if (kind == ListKind.PLOTS) {
+            Quiet("Tap one that you've both seen or read, in any language. Your guide can watch it again beforehand.")
+            KnownPlots.suggested(s, s.ideas.values)?.let { fit ->
+                Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
+                    Text(tr("Good fit for now"), style = MaterialTheme.typography.titleMedium)
+                    Text(env.gist(fit.title), style = MaterialTheme.typography.titleLarge)
+                    Quiet(fit.reason)
+                    FilledTonalButton({ s.list(Lists.plot(fit.id, now())) }) { Text(tr("Put on the list")) }
+                }
+            }
+        }
         Lists.offers(kind, env.content, s.ideas.values).forEach { (label, more) ->
             Text(tr(label), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { more.forEach { (i, title) -> AssistChip({ s.list(i.copy(at = now())) }, { Text(env.gist(title)) }) } }

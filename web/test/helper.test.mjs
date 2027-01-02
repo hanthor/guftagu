@@ -53,6 +53,23 @@ test('a guide is asked for the plot of a film they both know, and it is recorded
   await p.goto(U + '/tell?q=' + encodeURIComponent('event-plot-sholay')); await p.getByText('Now you tell it, from beginning to end', { exact: false }).first().waitFor()
 })
 
+test('a familiar story suggestion adjusts when clearing up took more than thirty minutes', async t => {
+  const p = await talker(t); await p.goto(U + '/lists?kind=plot')
+  await p.getByText('Good fit for now').waitFor(); await p.tap1('Put on the list')
+  await p.locator('[data-idea="plot-br_bears"]').waitFor()
+  await p.locator('[data-idea="plot-br_bears"] a').click()
+  await p.locator('.bottom button').click(); for (const x of ['लड़की', 'घर', 'भालू']) await adds(p, 'What happens next', x)
+  await p.locator('.bottom .main').click(); await p.tap1('Fill in the gaps'); await p.locator('.bottom .main').click()
+  await p.tap1('Record it'); await records(p); await p.waitForTimeout(1300); await p.tap1('Stop recording'); await p.tap1('Keep this recording')
+  await p.tap1('Clear it up'); await p.getByText('How long did clearing up take?').waitFor()
+  await p.tap1('More than thirty minutes')
+  assert.equal(await p.getByRole('button', { name: 'More than thirty minutes' }).getAttribute('aria-pressed'), 'true')
+  await p.locator('.bottom .main').click()
+  await p.goto(U + '/lists?kind=plot')
+  await p.getByText('The last story took more than thirty minutes to clear up', { exact: false }).waitFor()
+  await p.locator('.panel.soft', { hasText: 'The Tortoise and the Hare' }).waitFor()
+})
+
 test('a thing they both hold is talked about and recorded, and a place goes on their list', async t => {
   const p = await talker(t); await p.practise('together'); await p.getByRole('link', { name: /^Places and things we both know/ }).click(); await heading(p, 'Places and things we both know'); await p.shot('known', true); await p.getByRole('link', { name: /^A lock and key/ }).click(); await heading(p, 'A lock and key')
   await p.getByLabel('We have one here').check(); await p.getByText(/^Fetch one first/).waitFor({ state: 'hidden' }); assert.equal(await p.getByRole('link', { name: 'Draw a map of it together' }).count(), 0); await p.shot('known-thing', true); await p.locator('.bottom button').click(); await heading(p, "Say what it's for"); for (const x of ['खोलना', 'बंद करना', 'छिपाना']) await adds(p, 'The next thing', x); await p.locator('.bottom .main').click()

@@ -527,7 +527,10 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         if (weeks.isEmpty() && lifeLists.isEmpty() && more.isEmpty() && words.isEmpty() && sprint.isEmpty && events.isEmpty() && ideas.isEmpty() && chosen.isEmpty() && tales.isEmpty() && news.isEmpty() && toAsk.isEmpty() && worked.isEmpty() && sessions.isEmpty() && looks.isEmpty() && grown == null && restart == null) all else JsonObject(
             all + more
                 + (if (words.isEmpty()) emptyList() else listOf("words" to JsonObject(words.mapValues { (_, k) -> array(listOf((k.sure * 100).toInt() / 100.0, k.met, k.last)) })))
-                + (if (events.isEmpty()) emptyList() else listOf("events" to JsonObject(events.mapValues { (_, e) -> json("lived" to e.lived, "cues" to array(e.cues), "words" to array(e.words), "story" to e.story, "done" to e.done) })))
+                + (if (events.isEmpty()) emptyList() else listOf("events" to JsonObject(events.mapValues { (_, e) ->
+                    json(*listOfNotNull("lived" to e.lived, "cues" to array(e.cues), "words" to array(e.words), "story" to e.story, "done" to e.done,
+                        if (e.clearPace != 0) "clearPace" to e.clearPace else null).toTypedArray())
+                })))
                 + (if (ideas.isEmpty()) emptyList() else listOf("ideas" to JsonObject(ideas.mapValues { (_, i) -> json("kind" to i.kind.wire, "text" to i.text, "play" to i.play, "at" to i.at) })))
                 + (if (lifeLists.isEmpty()) emptyList() else listOf("lifeLists" to JsonArray(lifeLists.values.sortedBy { it.id }.map { json("id" to it.id, "about" to it.about, "tie" to it.tie, "items" to JsonArray(it.items.map { i -> array(listOf(i.text, i.by)) }),
                     "asked" to array(it.asked), "names" to array(it.names), "nameless" to it.nameless, "story" to it.story, "at" to it.at) })))
@@ -594,7 +597,12 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         }
         if (other.words.isNotEmpty()) lexicon++
         // The one that got further, whole: its words belong to its recording.
-        other.events.forEach { (id, e) -> val cur = event(id); events[id] = (if (e.done > cur.done || cur.done == 0 && cur.cues.isEmpty()) e else cur).copy(lived = cur.lived || e.lived) }
+        other.events.forEach { (id, e) ->
+            val cur = event(id)
+            val pick = if (e.done > cur.done || cur.done == 0 && cur.cues.isEmpty()) e else cur
+            val otherPace = if (pick === e) cur.clearPace else e.clearPace
+            events[id] = pick.copy(lived = cur.lived || e.lived, clearPace = if (pick.clearPace != 0) pick.clearPace else otherPace)
+        }
         other.ideas.forEach { (id, i) -> if (id !in ideas) ideas[id] = i }
         // The one that got further, whole: its parts belong together.
         other.tales.forEach { (id, t) -> val cur = tales[id]; if (cur == null || t.reach > cur.reach) tales[id] = t }
@@ -707,7 +715,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             )
         } ?: SprintState()
         val eve = o["events"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonObject.run {
-            EventRun(flag("lived"), at("cues").jsonArray.map { it.jsonPrimitive.content }, at("words").jsonArray.map { it.jsonPrimitive.content }, at("story").jsonPrimitive.content, int("done").coerceIn(0, EventStep.TELL.ordinal)) } }
+            EventRun(flag("lived"), at("cues").jsonArray.map { it.jsonPrimitive.content }, at("words").jsonArray.map { it.jsonPrimitive.content }, at("story").jsonPrimitive.content, int("done").coerceIn(0, EventStep.TELL.ordinal), (get("clearPace")?.jsonPrimitive?.int ?: 0).coerceIn(0, Events.CLEAR_OVER_30)) } }
         val ide = o["ideas"]?.jsonObject.orEmpty().mapNotNull { (id, v) -> v.jsonObject.run {
             ListKind.entries.find { it.wire == at("kind").jsonPrimitive.content }?.let { id to Idea(id, it, at("text").jsonPrimitive.content, at("play").jsonPrimitive.content, at("at").jsonPrimitive.long) } } }.toMap()
         val telling = o["tales"]?.jsonObject.orEmpty().mapNotNull { (id, v) -> v.jsonObject.run {
