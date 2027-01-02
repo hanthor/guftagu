@@ -201,7 +201,7 @@ object Road {
         return here.singleOrNull() ?: here.singleOrNull { parts.getOrNull(1) in it.sets }
     }
     /** What one of something is called, where its list has another name. */
-    private val ONE = mapOf("strip" to "strips", "act" to "acts", "form" to "forms", "silent" to "silents", "chai" to "routines", "make" to "routines", Plots.KIND to Plots.PAGE, Sessions.ONE to Sessions.PAGE, RolePlay.KIND to "roles", Ways.ONE to Ways.PAGE, "topic" to "things", "watch" to "watching", "talk" to "part:talks", Unseen.FIRST to Unseen.KIND)
+    private val ONE = mapOf("strip" to "strips", "act" to "acts", "form" to "forms", "silent" to "silents", "chai" to "routines", "make" to "routines", Plots.KIND to Plots.PAGE, Sessions.ONE to Sessions.PAGE, RolePlay.KIND to "roles", Ways.ONE to Ways.PAGE, "topic" to "things", "subject" to "things", "watch" to "watching", "talk" to "part:talks", Unseen.FIRST to Unseen.KIND)
 
     /** What is built, wholly or in part, and has no step of its own, with the reason. */
     val ASIDE = mapOf(

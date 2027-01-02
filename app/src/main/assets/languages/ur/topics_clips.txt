@@ -1,0 +1,62 @@
+# cooking | کھانا پکانا | खाना पकाना | khaana pakaana | Cooking | 2
+= salan
+= chulha
+= khana
+? آپ کو کون سا کھانا پکانا سب سے اچھا لگتا ہے؟ | आपको कौन सा खाना पकाना सबसे अच्छा लगता है? | aapko kaun sa khaana pakaana sabse achha lagta hai? | Which dish do you like cooking best?
+? اسے بنانے کا طریقہ شروع سے بتائیے۔ | इसे बनाने का तरीक़ा शुरू से बताइए। | ise banaane ka tareeqa shuru se bataaiye. | Tell how it is made, from the start.
+? آپ کے گھر میں کھانا عام طور پر کون بناتا ہے؟ | आपके घर में खाना आम तौर पर कौन बनाता है? | aapke ghar mein khaana aam taur par kaun banaata hai? | Who usually cooks in your home?
+# family | گھر والے | घर वाले | ghar waale | Family | 11
+= chulha
+= salan
+? آپ کی امی یا نانی کون سی چیز خاص طور پر بناتی تھیں؟ | आपकी अम्मी या नानी कौन सी चीज़ ख़ास तौर पर बनाती थीं? | aapki ammi ya naani kaun si cheez khaas taur par banaati thin? | What did your mother or grandmother make that was special?
+? آپ کے گھر والے مل کر کیا کرتے ہیں؟ | आपके घर वाले मिलकर क्या करते हैं? | aapke ghar waale milkar kya karte hain? | What does your family do together?
+# films | فلمیں | फ़िल्में | filmen | Films | 6
+= cinema
+? آپ نے آخری فلم کہاں دیکھی تھی؟ | आपने आख़िरी फ़िल्म कहाँ देखी थी? | aapne aakhri film kahaan dekhi thi? | Where did you see your last film?
+? آپ سینما میں فلم دیکھنا پسند کرتے ہیں یا گھر پر؟ کیوں؟ | आप सिनेमा में फ़िल्म देखना पसंद करते हैं या घर पर? क्यों? | aap cinema mein film dekhna pasand karte hain ya ghar par? kyon? | Do you prefer a film at the cinema or at home? Why?
+# lucknow | لکھنؤ | लखनऊ | Lucknow | Lucknow | 5
+= cinema
+= dastkari
+? لکھنؤ کی کون سی جگہ آپ کو سب سے زیادہ یاد آتی ہے؟ | लखनऊ की कौन सी जगह आपको सबसे ज़्यादा याद आती है? | Lucknow ki kaun si jagah aapko sabse zyaada yaad aati hai? | Which place in Lucknow do you miss most?
+? لکھنؤ کی کوئی چیز بتائیے جو آپ کسی مہمان کو دکھائیں گے۔ | लखनऊ की कोई चीज़ बताइए जो आप किसी मेहमान को दिखाएँगे। | Lucknow ki koi cheez bataaiye jo aap kisi mehmaan ko dikhaayenge. | Name something in Lucknow that you would show a guest.
+# work | کام اور ہنر | काम और हुनर | kaam aur hunar | Work and crafts | 9
+= dastkari
+= sehat
+? آپ کا کام کیا ہے؟ کسی کو سمجھائیے۔ | आपका काम क्या है? किसी को समझाइए। | aapka kaam kya hai? kisi ko samjhaaiye. | What is your work? Explain it to someone.
+? آپ کے کام میں سب سے مشکل بات کیا ہے؟ | आपके काम में सबसे मुश्किल बात क्या है? | aapke kaam mein sabse mushkil baat kya hai? | What is the hardest part of your work?
+? آپ نے اپنا کام کس سے سیکھا؟ | आपने अपना काम किससे सीखा? | aapne apna kaam kisse seekha? | Who did you learn your work from?
+# health | صحت | सेहत | sehat | Health |
+= sehat
+= salan
+? آپ بیمار ہوں تو کیا کرتے ہیں؟ | आप बीमार हों तो क्या करते हैं? | aap beemaar hon to kya karte hain? | What do you do when you are ill?
+? صحت کے لیے آپ کون سی چیز روز کرتے ہیں؟ | सेहत के लिए आप कौन सी चीज़ रोज़ करते हैं? | sehat ke liye aap kaun si cheez roz karte hain? | What do you do every day for your health?
+# rivers | دریا اور مچھلی | दरिया और मछली | dariya aur machhli | Rivers and fishing |
+= machhli
+= pani
+? آپ کے شہر میں پانی کیسا ہے؟ | आपके शहर में पानी कैसा है? | aapke shehar mein paani kaisa hai? | What is the water like in your town?
+? پانی کو صاف رکھنے کے لیے کیا کرنا چاہیے؟ | पानी को साफ़ रखने के लिए क्या करना चाहिए? | paani ko saaf rakhne ke liye kya karna chaahiye? | What should be done to keep water clean?
+# travel | سفر | सफ़र | safar | Travel | 10
+= pahaad
+= shumal
+? آپ کہاں کہاں گئے ہیں؟ آپ کو سب سے اچھی جگہ کون سی لگی؟ | आप कहाँ-कहाँ गए हैं? आपको सबसे अच्छी जगह कौन सी लगी? | aap kahaan-kahaan gaye hain? aapko sabse achhi jagah kaun si lagi? | Where have you been? Which place did you like best?
+? سفر پر آپ اپنے ساتھ کیا لے جاتے ہیں؟ | सफ़र पर आप अपने साथ क्या ले जाते हैं? | safar par aap apne saath kya le jaate hain? | What do you take with you on a journey?
+# sport | کھیل اور چڑھائی | खेल और चढ़ाई | khel aur chadhaai | Sport and climbing |
+= pahaad
+= chadhna
+= dar
+? آپ کون سا کھیل کھیلتے یا دیکھتے ہیں؟ | आप कौन सा खेल खेलते या देखते हैं? | aap kaun sa khel khelte ya dekhte hain? | Which sport do you play or watch?
+? کیا کبھی کسی چیز سے ڈر لگا اور پھر آپ نے اس پر قابو پایا؟ بتائیے۔ | क्या कभी किसी चीज़ से डर लगा और फिर आपने उस पर क़ाबू पाया? बताइए। | kya kabhi kisi cheez se dar laga aur phir aapne us par qaabu paaya? bataaiye. | Were you ever afraid of something, and then got the better of it? Tell us.
+# eating-out | باہر کا کھانا | बाहर का खाना | baahar ka khaana | Eating out |
+= order
+= khana
+? آپ باہر کھانا کہاں کھانا پسند کرتے ہیں؟ | आप बाहर खाना कहाँ खाना पसंद करते हैं? | aap baahar khaana kahaan khaana pasand karte hain? | Where do you like to eat out?
+? فون پر کھانا منگواتے وقت آپ کیا کہتے ہیں؟ | फ़ोन पर खाना मँगवाते वक़्त आप क्या कहते हैं? | phone par khaana mangwaate waqt aap kya kehte hain? | What do you say when you order food by phone?
+# market | بازار اور مول تول | बाज़ार और मोल-तोल | baazaar aur mol-tol | Markets and haggling |
+= mol
+? آپ عام طور پر سامان کہاں سے خریدتے ہیں؟ | आप आम तौर पर सामान कहाँ से ख़रीदते हैं? | aap aam taur par saamaan kahaan se khareedte hain? | Where do you usually buy your things?
+? کیا کبھی آپ نے دکان دار سے قیمت کم کروائی؟ کیسے؟ | क्या कभी आपने दुकानदार से क़ीमत कम करवाई? कैसे? | kya kabhi aapne dukaandaar se qeemat kam karwaai? kaise? | Have you ever got a shopkeeper to lower the price? How?
+# culture | رہن سہن اور تہذیب | रहन-सहन और तहज़ीब | rahan-sahan aur tehzeeb | Ways of living and culture | 7
+= shumal
+= dastkari
+? آپ کے علاقے میں مہمانوں کا استقبال کیسے کرتے ہیں؟ | आपके इलाक़े में मेहमानों का इस्तक़बाल कैसे करते हैं? | aapke ilaaqe mein mehmaanon ka istaqbaal kaise karte hain? | How are guests welcomed where you live?
+? آپ کے علاقے کا کھانا اور لباس دوسرے علاقوں سے کیسے الگ ہے؟ | आपके इलाक़े का खाना और लिबास दूसरे इलाक़ों से कैसे अलग है? | aapke ilaaqe ka khaana aur libaas doosre ilaaqon se kaise alag hai? | How do the food and clothes of your region differ from other regions?

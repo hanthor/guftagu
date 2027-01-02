@@ -117,6 +117,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "letters" -> LettersScreen(env, Script.valueOf(arg))
                     "lines" -> LinesScreen(env, Script.valueOf(arg))
                     "topic" -> TopicScreen(env, arg.toInt(), go)
+                    "subject" -> SubjectScreen(env, env.content.subjects.first { it.id == arg }, go)
                     "tell" -> TellScreen(env, env.store.told[arg.toIntOrNull()], go)
                     "told" -> ToldScreen(env, arg.toInt(), go)
                     Sentences.PAGE -> arg.toIntOrNull()?.let { SentencesScreen(env, it, go) } ?: SentencesListScreen(env, go)

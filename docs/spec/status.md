@@ -7,11 +7,11 @@
 | [Every phase](everywhere.md) | 14 | 2 | 0 |
 | [Phase 1](phase-1.md) | 26 | 1 | 0 |
 | [Phase 2](phase-2.md) | 12 | 2 | 0 |
-| [Phase 3](phase-3.md) | 16 | 2 | 0 |
+| [Phase 3](phase-3.md) | 17 | 1 | 0 |
 | [Phase 4](phase-4.md) | 12 | 1 | 0 |
 | [Phase 5](phase-5.md) | 9 | 2 | 0 |
 | [Phase 6](phase-6.md) | 7 | 0 | 0 |
-| **All** | **96** | **10** | **0** |
+| **All** | **97** | **9** | **0** |
 
 ## What can start now
 
@@ -31,8 +31,8 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [P2-08 Easy stories with a voice](phase-2.md#p2-08--easy-stories-with-a-voice)
 1. [P2-14 How listeners listen](phase-2.md#p2-14--how-listeners-listen)
 1. [P3-01 Stories known the world over](phase-3.md#p3-01--stories-known-the-world-over)
-1. [P3-13 Topics I already know well](phase-3.md#p3-13--topics-i-already-know-well)
 1. [P4-12 Recordings of lives, for learners alone](phase-4.md#p4-12--recordings-of-lives-for-learners-alone)
+1. [P5-01 Speech that wasn't meant for me](phase-5.md#p5-01--speech-that-wasnt-meant-for-me)
 
 ## Counted from the content
 
@@ -76,7 +76,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P2-08 Easy stories with a voice](phase-2.md#p2-08--easy-stories-with-a-voice) | partial | people | Eight fables at this level; few recordings by people. |
 | [P2-14 How listeners listen](phase-2.md#p2-14--how-listeners-listen) | partial | people | Small words from phone calls are there; nothing to watch. |
 | [P3-01 Stories known the world over](phase-3.md#p3-01--stories-known-the-world-over) | partial | people | Twenty stories, written by us and read by the phone, and a guide can pick any of them from the Stories screen to tell and record; the pair isn't yet steered to one that fits in under half an hour. |
-| [P3-13 Topics I already know well](phase-3.md#p3-13--topics-i-already-know-well) | partial | people | Twelve subjects to speak on, and few recordings that explain. |
 | [P4-12 Recordings of lives, for learners alone](phase-4.md#p4-12--recordings-of-lives-for-learners-alone) | partial | people | About seven hours; four units have no checked recording at all. |
 | [P5-01 Speech that wasn't meant for me](phase-5.md#p5-01--speech-that-wasnt-meant-for-me) | partial | people | About 29 hours, nearly all phone calls or outside programmes. |
 | [P5-07 Things everyone here knows](phase-5.md#p5-07--things-everyone-here-knows) | partial | people | 100 sayings and couplets are in; native speakers from India and Pakistan still have to review them (status: draft in metadata.txt). |

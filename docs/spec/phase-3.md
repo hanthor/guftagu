@@ -135,13 +135,12 @@ Twelve steps of difficulty, from wordless books through tales, films and longer 
 ## 3C: beyond simple stories
 
 ### P3-13 · Topics I already know well
-Explanations are harder than stories, unless the subject is yours.
+Explanations are harder than stories, unless the subject is yours. Twelve subjects in topics_clips.txt each link to recordings of real people from voices.txt and to questions for a guide. No recording yet suits the prompts on someone who influenced you, a language mistake that made people laugh, social media, or technology and sport beyond climbing; record or harvest a short explanation of each.
 - Must: a learner picks subjects they know, and is offered recordings about them, or questions for a guide to talk about them.
 - Must: at least twelve subjects with recordings.
-- Status: partial
+- Status: built
 - Owner: people
-- Have: app/src/main/assets/languages/ur/topics.txt, app/src/main/assets/languages/ur/voices.txt
-- Gap: Twelve subjects to speak on, and few recordings that explain.
+- Have: app/src/main/assets/languages/ur/topics.txt, app/src/main/assets/languages/ur/voices.txt, app/src/main/assets/languages/ur/topics_clips.txt, core/src/commonMain/kotlin/app/guftagu/Subjects.kt, core/src/commonTest/kotlin/app/guftagu/SubjectsTest.kt#twelveFamiliarSubjectsHaveRecordingsAndGuideQuestions, ui/src/commonMain/kotlin/app/guftagu/SubjectScreen.kt
 - Audit: expository_and_speed_3c
 - Source: Phase 3 guide, 3C, familiar topics
 

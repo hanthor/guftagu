@@ -226,6 +226,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             add("library:${Course.OTHER}")
             scripts.forEach { s -> c.lessons.getValue(s).indices.forEach { add("${s.id}:$it") }; add("letters:$s"); add("lines:$s") }
             c.topics.indices.forEach { add("topic:$it") }
+            c.subjects.forEach { add("subject:${it.id}") }
             Life.STORIES.forEach { add("life:${it.id}") }
             Asking.OPENERS.forEach { add("ask:${it.first}") }
             c.real.talk.forEach { add("keep:${it.id}") }
