@@ -275,6 +275,9 @@ class Content(read: (String) -> String) {
 
     /** Questions about clips of videos, by people who watched them. There may be none. */
     val quizzes = Quiz.read(taught("video-questions.txt"))
+    /** Two-person video moments showing how listeners listen, signed by people who watched them. There may be none. */
+    var listening = ListenerCues.read(tryTaught("listener_cues.txt")); private set
+    fun listening(text: String) { listening = ListenerCues.read(text) }
 
     /** What the teacher says at each moment. */
     val teacher: Map<String, Line> = blocks(taught("teacher.txt")).associate { (h, body) -> h[0] to line(cells(body.single())) }

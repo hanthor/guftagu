@@ -5836,3 +5836,12 @@ Tap again to remove them. The recording stays. | ہٹانے کے لیے پھر �
 Play it to them first, and tell them what you understood. Then record what they say. | پہلے انہیں یہ سنائیے، اور بتائیے کہ آپ کو کیا سمجھ آیا۔ پھر جو وہ کہیں، اسے ریکارڈ کیجیے۔ | पहले उन्हें यह सुनाइए, और बताइए कि आपको क्या समझ आया। फिर जो वे कहें, उसे रिकॉर्ड कीजिए।
 The recording stays. | ریکارڈنگ رہے گی۔ | रिकॉर्डिंग रहेगी।
 Who they are, why they say it like that, and what you'd have done | وہ کون ہیں، ایسے کیوں کہتے ہیں، اور آپ کیا کرتے | वे कौन हैं, ऐसे क्यों कहते हैं, और आप क्या करते
+Watch how they listen | دیکھیے وہ کیسے سنتے ہیں | देखिए वे कैसे सुनते हैं
+Two people talk. Watch how the listener nods, looks and says small words. | دو لوگ بات کرتے ہیں۔ دیکھیے سننے والا کیسے سر ہلاتا، دیکھتا اور چھوٹے لفظ کہتا ہے۔ | दो लोग बात करते हैं। देखिए सुनने वाला कैसे सिर हिलाता, देखता और छोटे लफ़्ज़ कहता है।
+What the listener does | سننے والا کیا کرتا ہے | सुनने वाला क्या करता है
+Play this moment | یہ لمحہ چلائیے | यह लम्हा चलाइए
+Now you listen | اب آپ سنیے | अब आप सुनिए
+Say it back at the same moment they did, in the same small voice. | اسی لمحے پر، اسی دھیمی آواز میں، یہ لفظ لوٹائیے۔ | उसी लम्हे पर, उसी धीमी आवाज़ में, यह लफ़्ज़ लौटाइए।
+A nod | سر ہلانا | सिर हिलाना
+Eyes and posture | نظر اور بیٹھنے کا انداز | नज़र और बैठने का अंदाज़
+A small word | ایک چھوٹا لفظ | एक छोटा लफ़्ज़

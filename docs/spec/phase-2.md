@@ -145,6 +145,6 @@ Watch two people talk. What do they do and say while they listen?
 - Must: the learner practises giving them back.
 - Status: partial
 - Owner: people
-- Have: app/src/main/assets/languages/ur/real.txt
-- Gap: Small words from phone calls are there; nothing to watch.
+- Have: app/src/main/assets/languages/ur/real.txt, core/src/commonMain/kotlin/app/guftagu/Videos.kt#object ListenerCues, ui/src/commonMain/kotlin/app/guftagu/RealScreen.kt#fun ListeningScreen, core/src/commonTest/kotlin/app/guftagu/VideosTest.kt#listenerCuesAreReadOnlyWhenSigned, docs/listener-cues-sheet.md
+- Gap: Small words from phone calls are there, and the cue cards with a give-back are built; no reviewed two-person clip is in listener_cues.txt yet.
 - Source: Phase 2 guide, 2C, watching conversations

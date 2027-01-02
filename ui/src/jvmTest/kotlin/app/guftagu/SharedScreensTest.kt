@@ -472,6 +472,22 @@ class SharedScreensTest {
         tap("A story"); onNodeWithContentDescription("Not this one").assertExists(); assertTrue("quiz:s" in store.finished)
     }
 
+    @Test fun `reviewed listener moments sit under the phone calls, and nothing shows when there are none`() = runComposeUiTest {
+        try {
+            content.listening("")
+            show { KeepScreen(env) { opened += it } }
+            onNodeWithText("Watch how they listen").assertDoesNotExist(); onNodeWithText("Keep the talk going").assertExists()
+            content.listening("# two | https://youtu.be/abcDEF123_- | 0:05 | 0:30 | Finish | a test, 2027-01-02\n@ 0:10 | 0:12 | nod | سر ہلانا | सिर हिलाना | sir hilaana | A slow nod\n? ہاں | हाँ | haan | Yes\n")
+            opened.clear(); show { KeepScreen(env) { opened += it } }
+            onNodeWithText("Watch how they listen").assertExists(); tap("Finish"); assertEquals(listOf("listen:two"), opened)
+            phone.answer = "\"1,2,3,60,0\""
+            show { ListeningScreen(env, "two") }
+            onNodeWithText("What the listener does").assertExists(); onNodeWithText("Now you listen").assertExists(); onNodeWithText("Yes").assertExists()
+            tap("Play the clip. YouTube will see your visit"); waitUntil { phone.calls.isNotEmpty() }; tap("Play this moment"); assertEquals("play(10.0,12.0)", phone.calls.last())
+            tap("Done"); assertTrue("listen:two" in store.finished)
+        } finally { content.listening("") }
+    }
+
     @Test fun `a phone without a player still opens videos outside`() = runComposeUiTest {
         phone.plays = false; show { ShowScreen(env, content.shows.first { it.video != null }) }
         onNodeWithText("on this phone yet", substring = true).assertExists(); onNodeWithText("Watch it here", substring = true).assertDoesNotExist(); onNodeWithText("Open it on YouTube instead").assertExists()
