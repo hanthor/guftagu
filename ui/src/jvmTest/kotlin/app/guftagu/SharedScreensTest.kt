@@ -532,7 +532,7 @@ class SharedScreensTest {
         onNodeWithText("For your level").assertExists()
         onNodeWithText("Other levels").assertExists()
         assertTrue(onAllNodesWithText("Level 4", substring = true).fetchSemanticsNodes().isEmpty(), "other levels stay shut until asked for")
-        onNodeWithText("Other levels").performClick(); waitForIdle()
+        onNodeWithText("Other levels").run { performScrollTo(); performClick() }; waitForIdle()
         onNodeWithText("Level 4: ${Phase.of(4).title}").assertExists()
     }
 
