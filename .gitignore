@@ -4,6 +4,8 @@ local.properties
 .idea/
 *.iml
 .kotlin/
+.android/
+.m2/
 
 signing/
 __pycache__/
