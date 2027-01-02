@@ -161,14 +161,14 @@ object Curriculum {
     private val DIALOGUE_IDS = setOf(
         "makaan", "bazaar", "train", "doctor", "mehmaan", "dost", "rukhsat",
         "chai_shop", "parichay", "tyohar", "upi_shop", "cab_delivery", "office_flat",
-        "karachi_chai", "lahore_riksha",
+        "karachi_chai", "lahore_riksha", "mausam",
     )
 
     fun dialoguePhase(id: String, meta: ContentMetadata = ContentMetadata.EMPTY): Int {
         meta.of("talk", id)?.let { if (it.phase in 1..6) return it.phase }
         return when (id) {
             "chai_shop", "parichay", "upi_shop", "karachi_chai" -> 2
-            "makaan", "bazaar", "train", "doctor", "cab_delivery", "office_flat", "lahore_riksha" -> 3
+            "makaan", "bazaar", "train", "doctor", "cab_delivery", "office_flat", "lahore_riksha", "mausam" -> 3
             "mehmaan", "dost", "rukhsat", "tyohar" -> 4
             else -> 3
         }
