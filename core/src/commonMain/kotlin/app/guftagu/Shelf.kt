@@ -147,8 +147,11 @@ object Flow {
         val twins = Cuts.heard(clips, store.finished)
         fun last(c: Clip) = listOfNotNull(store.finished[key(c)], store.finished["clip:${c.id}"], twins[c.id]).maxOrNull()
         val dice = Random(store.day())
+        // Someone who leans to Urdu hears Urdu and shared voices before the Hindi-only ones.
+        val urdu = store.settings.effectiveSpectrum >= 3
+        fun hindi(c: Clip) = urdu && Curriculum.clipRegister(c, content.metadata) <= 1
         // Shuffled first, so that one speaker or pack doesn't come all in a row; then the longest unheard leads.
-        val order = at.sortedBy { it.first.id }.shuffled(dice).sortedWith(compareBy({ last(it.first) ?: Long.MIN_VALUE }, { it.second > level }, { -it.second })).map { it.first }
+        val order = at.sortedBy { it.first.id }.shuffled(dice).sortedWith(compareBy({ hindi(it.first) }, { last(it.first) ?: Long.MIN_VALUE }, { it.second > level }, { -it.second })).map { it.first }
         // A new stretch of a new recording in the queue will have been heard by the time it comes, so it waits at the end.
         val new = order.filter { last(it) == null }.map { it.id }.toSet()
         val (later, first) = order.partition { it.id in new && it.cutFrom in new }

@@ -8,7 +8,7 @@ class RealTest {
     private fun Real.texts() = recorded.flatMap { s -> listOf(s.title, s.notice, s.task) + s.lines.flatMap { listOfNotNull(it.said.line, it.before?.line) } } + proverbs.flatMap { listOf(it.moment, it.line, it.meaning) }
 
     @Test fun everythingIsThere() {
-        assertEquals(7, real.talk.size); assertEquals(listOf("ask", "yes", "refuse", "sorry", "promise"), real.acts.map { it.id }); assertEquals(14, real.forms.size); assertEquals(6, real.proverbs.size)
+        assertEquals(7, real.talk.size); assertEquals(listOf("ask", "yes", "refuse", "sorry", "promise"), real.acts.map { it.id }); assertEquals(14, real.forms.size); assertEquals(100, real.proverbs.size)
         real.talk.forEach { assertTrue(it.lines.size >= 3, it.id); it.lines.forEach { l -> assertNull(l.mark) } }
         (real.talk + real.forms).flatMap { it.lines }.forEach { assertEquals("", it.who) }
         real.forms.forEach { f -> assertTrue(f.lines.size in 9..10, f.id); assertEquals(f.lines.size, f.lines.map { it.clip to it.said.from }.toSet().size)

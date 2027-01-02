@@ -25,7 +25,7 @@ const drawn = (p, n) => p.waitForFunction(n => { const all = [...document.queryS
 const adds = async (p, text) => { await p.locator('.adding input').fill(text); await p.tap1('Add') }
 
 test('a day is lived, remembered with its photos, recorded with them, and told back', async t => {
-  const p = await talker(t), on = p.locator('.bottom .main'); await p.goto(U + '/practise/together'); await p.getByRole('link', { name: /^Remember when we/ }).click(); await heading(p, 'Remember when we…'); await p.getByRole('link', { name: /old photo/ }).waitFor(); await p.shot('remember-start', true)
+  const p = await talker(t), on = p.locator('.bottom .main'); await p.practise('together'); await p.getByRole('link', { name: /^Remember when we/ }).click(); await heading(p, 'Remember when we…'); await p.getByRole('link', { name: /old photo/ }).waitFor(); await p.shot('remember-start', true)
   await p.tap1('A picnic in the park'); await heading(p, 'A picnic in the park'); await p.getByText('What shall we do now?').waitFor(); assert.ok(await p.locator('[data-step=LIST]').isDisabled(), 'nothing to remember yet'); await p.shot('remember-before', true); await p.tap1("We've done it"); await p.locator('[data-step=LIST]:enabled').waitFor()
 
   await p.getByRole('link', { name: 'Add photos of the day' }).click(); await heading(p, 'Photos of the day'); await p.locator('input[type=file]').setInputFiles(taken(t)); await drawn(p, 3)

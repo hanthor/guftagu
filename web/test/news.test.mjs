@@ -9,7 +9,7 @@ const saved = p => p.evaluate(() => Object.values(JSON.parse(localStorage.getIte
 
 test('someone follows a story for three days, and then talks it over', async t => {
   const p = await person(t, SCREEN); await speaks(p); await p.clock.install({ time: new Date('2027-01-04T10:00:00') }); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: 'Follow a news story' }).click()
+  await p.practise('speaking'); await p.getByRole('link', { name: 'Follow a news story' }).click()
   await p.getByRole('heading', { name: 'What kind of story?' }).waitFor(); await p.shot('news-start', true); const follow = p.getByRole('button', { name: 'Follow this story' }); assert.ok(await follow.isDisabled())
   const links = await p.locator('[data-source]').evaluateAll(all => all.map(a => [a.href, a.target, a.rel])); assert.ok(links.length >= 10); assert.ok(links.every(([to, where, rel]) => to.startsWith('https://') && where === '_blank' && rel.includes('noopener') && rel.includes('noreferrer')))
   await p.locator('main .chip').nth(1).click(); await p.getByLabel('What the story is about', { exact: false }).fill('The <b>flood'); await follow.click()
@@ -37,6 +37,6 @@ test('a story fits a laptop, and a small screen with large text and no Latin in 
 test('the steps are fetched only when the page is opened, and again if that failed', async t => {
   const p = await person(t, { ...SCREEN, serviceWorkers: 'block' }); await begin(p, /^Just starting/, [/Hindi letters/]); let asked = 0
   await p.route('**/a/news-*.txt', r => ++asked === 1 ? r.abort() : r.continue())
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: 'Follow a news story' }).waitFor(); assert.equal(asked, 0)
+  await p.practise('speaking'); await p.getByRole('link', { name: 'Follow a news story' }).waitFor(); assert.equal(asked, 0)
   await p.getByRole('link', { name: 'Follow a news story' }).click(); await p.tap1('Try again'); await p.getByRole('heading', { name: 'Where the news is' }).waitFor(); assert.equal(asked, 2)
 })

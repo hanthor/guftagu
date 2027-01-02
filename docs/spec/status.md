@@ -51,7 +51,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P2-09](phase-2.md#p2-09--how-things-are-done) | make routines | 8 | 8 |
 | [P2-10](phase-2.md#p2-10--role-plays-with-a-guide) | role plays | 18 | 10 |
 | [P2-12](phase-2.md#p2-12--my-story-in-drawings) | life prompts | 13 | 12 |
-| [P3-01](phase-3.md#p3-01--stories-known-the-world-over) | bridge stories | 8 | 20 |
+| [P3-01](phase-3.md#p3-01--stories-known-the-world-over) | bridge stories | 20 | 20 |
 | [P3-02](phase-3.md#p3-02--how-a-day-goes) | routine guides | 43 | 40 |
 | [P3-04](phase-3.md#p3-04--tell-me-what-youre-watching) | silent videos | 7 | 7 |
 | [P3-05](phase-3.md#p3-05--be-me-for-a-while) | role plays | 18 | 12 |
@@ -75,7 +75,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-13 Videos and picture books that explain themselves](phase-1.md#p1-13--videos-and-picture-books-that-explain-themselves) | partial | people | 9.6 of 15 offline minutes; no Hindi voice on the easiest books. |
 | [P2-08 Easy stories with a voice](phase-2.md#p2-08--easy-stories-with-a-voice) | partial | people | Eight fables at this level; few recordings by people. |
 | [P2-14 How listeners listen](phase-2.md#p2-14--how-listeners-listen) | partial | people | Small words from phone calls are there; nothing to watch. |
-| [P3-01 Stories known the world over](phase-3.md#p3-01--stories-known-the-world-over) | partial | people | Eight stories, written by us and read by the phone; a guide isn't yet asked to tell one. |
+| [P3-01 Stories known the world over](phase-3.md#p3-01--stories-known-the-world-over) | partial | people | Twenty stories, written by us and read by the phone, and a guide can pick any of them from the Stories screen to tell and record; the pair isn't yet steered to one that fits in under half an hour. |
 | [P4-12 Recordings of lives, for learners alone](phase-4.md#p4-12--recordings-of-lives-for-learners-alone) | partial | people | About seven hours; four units have no checked recording at all. |
 | [P5-01 Speech that wasn't meant for me](phase-5.md#p5-01--speech-that-wasnt-meant-for-me) | partial | people | About 29 hours, nearly all phone calls or outside programmes. |
-| [P5-07 Things everyone here knows](phase-5.md#p5-07--things-everyone-here-knows) | partial | people | A few sayings and couplets. |
+| [P5-07 Things everyone here knows](phase-5.md#p5-07--things-everyone-here-knows) | partial | people | 100 sayings and couplets are in; native speakers from India and Pakistan still have to review them (status: draft in metadata.txt). |

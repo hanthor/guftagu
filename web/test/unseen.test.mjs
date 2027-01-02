@@ -18,7 +18,7 @@ const heard = async (p, parts) => { await p.waitForFunction(ps => ps.some(x => x
 
 test('a story is heard, then found in its pictures, and told in the past another day', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/ear'); await p.getByRole('link', { name: /Heard first, seen later/ }).click(); await p.waitForURL('**/unseen'); await p.locator('.card').nth(11).waitFor(); await p.shot('unseen-list', true)
+  await p.practise('ear'); await p.getByRole('link', { name: /Heard first, seen later/ }).click(); await p.waitForURL('**/unseen'); await p.locator('.card').nth(11).waitFor(); await p.shot('unseen-list', true)
   await p.getByRole('link', { name: 'The mango basket' }).click(); await head(p, "Only listen. There's nothing to see yet."); assert.equal(await p.locator('main img').count(), 0); assert.equal(await heard(p, NOW), 0); await p.shot('unseen-listen')
   await p.getByRole('button', { name: 'Show the words' }).click(); assert.ok((await p.locator('main .t').innerText()).includes(NOW[0])); for (let i = 1; i < 6; i++) { await p.tap1('Next part'); assert.equal(await heard(p, NOW), i) }
   await p.tap1('Now the pictures'); await head(p, 'Which picture is it?'); await drawn(p); assert.equal(await p.locator('.whiches button').count(), 6); await p.shot('unseen-find')

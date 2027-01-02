@@ -7,7 +7,7 @@ const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-peo
 
 test('a few ideas for where the learner lives, and whom they met', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: 'Meet new people' }).click()
+  await p.practise('speaking'); await p.getByRole('link', { name: 'Meet new people' }).click()
   await p.shot('meeting-where'); await p.tap1('Where I know nobody who speaks it')
   await p.getByText('Send a short voice message', { exact: false }).waitFor(); assert.equal(await p.getByText('You could say').count(), 3); assert.equal(await p.getByText('On a train or a bus', { exact: false }).count(), 0)
   await p.getByRole('button', { name: 'Listen' }).first().click(); await p.waitForFunction(() => window.said.some(s => s[1].includes('बहुत दिन')))

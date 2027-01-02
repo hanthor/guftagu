@@ -7,7 +7,7 @@ const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-gro
 
 test('someone finds a group, listens, and then takes on small jobs', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: 'Join a group' }).click()
+  await p.practise('speaking'); await p.getByRole('link', { name: 'Join a group' }).click()
   await p.getByRole('heading', { name: 'What do you like doing?' }).waitFor(); await p.shot('groups-start', true)
   await p.getByRole('link', { name: 'Cooking and eating' }).click(); await p.tap1('Where some people speak the language')
   await p.getByText('a community kitchen', { exact: false }).waitFor(); await p.getByRole('button', { name: 'Listen' }).first().click(); await p.waitForFunction(() => window.said.some(s => s[1].includes('आपकी रसोई')))
@@ -35,6 +35,6 @@ test('a group fits a laptop, and a small screen with large text and no Latin in 
 test('the ideas are fetched only when the page is opened, and again if that failed', async t => {
   const p = await person(t, { ...SCREEN, serviceWorkers: 'block' }); await begin(p, /^Just starting/, [/Hindi letters/]); let asked = 0
   await p.route('**/a/groups-*.txt', r => ++asked === 1 ? r.abort() : r.continue())
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: 'Join a group' }).waitFor(); assert.equal(asked, 0)
+  await p.practise('speaking'); await p.getByRole('link', { name: 'Join a group' }).waitFor(); assert.equal(asked, 0)
   await p.getByRole('link', { name: 'Join a group' }).click(); await p.tap1('Try again'); await p.getByRole('link', { name: 'Tea and talk' }).waitFor(); assert.equal(asked, 2)
 })

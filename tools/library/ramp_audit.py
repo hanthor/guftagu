@@ -189,7 +189,7 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['solo_input', 'nurturer_1phone'],
         'status': 'built',
-        'built_in': 'bridge.txt (8 public-domain Phase 3A stories with previews, Android Library + Web /stories)',
+        'built_in': 'bridge.txt (20 public-domain Phase 3A stories with previews, Android Library + Web /stories)',
         'gap_note': 'Future enhancement: add recorded human audio narrations alongside TTS.',
     },
     {
@@ -309,7 +309,7 @@ ARCHETYPES = [
         'subphase': '5',
         'target_modes': ['solo_input', 'solo_active', 'world_bridge'],
         'status': 'partial',
-        'built_in': 'real.txt (# say 6 proverbs), shows.txt P5 (9), phrases.txt (register/poetry/hindi_register/dohe), reads.txt (54 graded texts for adults), Reading/Dictionary',
+        'built_in': 'real.txt (# say 100 proverbs), shows.txt P5 (9), phrases.txt (register/poetry/hindi_register/dohe), reads.txt (54 graded texts for adults), Reading/Dictionary',
         'gap_note': 'Add post-clip 5-lens cultural discussion prompts, humor/allusion pack, and serialized epic storytelling.',
     },
     {

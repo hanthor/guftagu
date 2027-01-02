@@ -8,7 +8,7 @@ const kept = p => p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-prog
 const done = (p, step) => p.locator(`[data-step="${step}"]`).getByText('Finished', { exact: true }).waitFor()
 
 test('each step opens the activity for it, and is done there', async t => {
-  const p = await talker(t); await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: /^A few weeks on one part of life/ }).click(); await heading(p, 'A few weeks on one part of life'); await p.shot('weeks-start', true)
+  const p = await talker(t); await p.practise('speaking'); await p.getByRole('link', { name: /^A few weeks on one part of life/ }).click(); await heading(p, 'A few weeks on one part of life'); await p.shot('weeks-start', true)
   await p.locator('[data-pick="mechanic"]').click(); await p.getByRole('heading', { name: 'Having the car repaired' }).waitFor(); assert.match(await p.locator('.bottom').innerText(), /Collect the words/); await p.shot('weeks-plan', true)
   await p.locator('.bottom button').click(); await p.getByRole('heading', { name: 'On the list: 0' }).waitFor()
   for (const x of ['a tyre', 'a jack', 'oil', 'brakes']) { await p.locator('[data-add=item] input').fill(x); await p.locator('[data-add=item] button').click() } await p.goBack(); await done(p, 'WORDS')

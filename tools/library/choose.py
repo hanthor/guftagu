@@ -185,6 +185,7 @@ def main():
         like[key] += 1; places[c['title'], side] += 1; speakers.update(w for w in c['who'] if w); picked.append(c)
         if c['kind'] != 'easy': minutes += c['seconds'] / 60
     print(len(picked), 'chosen,', round(sum(c['seconds'] for c in picked) / 3600, 1), 'hours; passed over', dict(why))
+    print('hours by language', {side: round(sum(c['seconds'] for c in picked if c['hindi'] == (side == 'hindi')) / 3600, 2) for side in ('urdu', 'hindi')})
     for name, k in (('place', lambda c: [c['title'] + (' hi' if c['hindi'] else '')]), ('kind', lambda c: [c['kind'] or 'usual']), ('topic', lambda c: [c['r'].topic]), ('about', lambda c: c['about']), ('calls', lambda c: [str(bool(c['r'].roles))]), ('district', lambda c: [c['r'].district])):
         n = collections.Counter(x for c in picked for x in k(c)); print(name, dict(n.most_common()))
     if o.list:

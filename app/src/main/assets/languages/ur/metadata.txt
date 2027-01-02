@@ -190,6 +190,100 @@ real:say:cumin | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_inpu
 real:say:thunder | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | reviewed |
 real:say:daal | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | reviewed |
 real:say:yard | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | reviewed |
+real:say:acacia | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:rope | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:crow | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:lamp | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:fingers | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:bell | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:sparrows | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:blanket | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:clap | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:mountain | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:elephant | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:cash | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:hen | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:eleven | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:camel | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:dogs | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:blind | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:crocodile | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:pilgrimage | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:idle | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:boats | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:knife | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:walls | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:pouch | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:moonlight | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:quack | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:one-eyed | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:patience | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:buttermilk | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:eid | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:salt | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:date-palm | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:mountain-camel | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:mango-stones | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:ear | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:exaggerate | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:buffalo | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:daal-roti | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:life | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:time | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:haste | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:parrot-mouth | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:sleeper | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:feet | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:sweets | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:costume | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:goldsmith | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:stick-of-god | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:cheap | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:friend | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:hint | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:mice | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:ground | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:bull | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:sand | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:chickpea | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:ginger | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:idle-hands | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:nine-two-eleven | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:one-road | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:ghee | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:dust | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:camel-sit | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:moon-spit | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:straw | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:mortar | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:two-mullahs | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:desperate | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:nose-breath | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:nose-cut | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:dawn | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:melon | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:pond | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:two-meals | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:parrot-drum | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:hunger | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:dry-paddy | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:neighbour | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:guest | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:wishes | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:love-idle | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:beyond-stars | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:heaven | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:khudi | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:who-is-ghalib | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:heart-stone | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:might-is-right | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:as-you-sow | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:regret-if | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:two-yards | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:today | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:drops | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:tea-water | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
+real:say:jugaad | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | draft |
 
 # ---- Speaking topics (12)
 topic:0 | 3 | 3C | 0..4 | Lucknow,Shared | expository_and_speed_3c | solo_active | reviewed |
@@ -388,6 +482,18 @@ story:br_crow | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer
 story:br_bears | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A wandering girl tastes three bowls of porridge, finishes the just-right one, and falls asleep in the little bed.
 story:br_ant | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | An ant stores grain all summer while a grasshopper sings, then shares food when winter arrives.
 story:br_cinder | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A kind girl attends a palace party with a fairy's help, rushes home at midnight, and leaves a glass slipper behind.
+story:br_goose | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A farmer's hen lays a golden egg each day until greed makes him cut her open and lose everything.
+story:br_sticks | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | An old father shows his quarrelling sons that a bundle of sticks cannot be broken but single sticks snap easily.
+story:br_mice | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A country mouse visits a town mouse for a grand dinner, runs from a cat, and goes home to his plain bread.
+story:br_dogbone | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A dog crossing a bridge sees his reflection, snaps at the bigger bone he imagines, and drops his own.
+story:br_windsun | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | The wind and the sun bet on who can make a traveller take off his shawl; warmth wins where force fails.
+story:br_pigs | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | Three pigs build houses of straw, sticks and bricks, and only the brick house stands up to the wolf.
+story:br_hood | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A girl takes bread to her grandmother through the forest, meets a wolf, and is saved by a woodcutter.
+story:br_duckling | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A teased duckling runs away, survives the winter, and finds at the lake that he has grown into a swan.
+story:br_emperor | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | Two swindlers sell a king invisible clothes until a child says out loud that he has nothing on.
+story:br_jack | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A boy trades a cow for magic beans, climbs the vine to a giant's castle, and cuts the vine down to escape.
+story:br_snow | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A princess hides with seven dwarfs from her jealous stepmother, eats a poisoned apple, and wakes again.
+story:br_sleeping | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A princess pricks her finger on a spinning wheel, sleeps for a hundred years behind thorns, and is woken by a prince.
 
 # ---- Phase 3A wordless CC-BY animated shorts (7)
 silent:caminandes1 | 3 | 3A | 0..4 | Shared | silent_cartoon_3a | solo_input,nurturer_1phone,nurturer_2phone | reviewed |

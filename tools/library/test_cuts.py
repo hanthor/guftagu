@@ -1,5 +1,5 @@
 """python3 -m pytest tools/library   (needs numpy)"""
-import json, os, shutil, subprocess, sys, zipfile
+import collections, json, os, shutil, subprocess, sys, zipfile
 import pytest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cuts
@@ -158,6 +158,30 @@ def test_the_sample_is_spread_over_places_and_levels():
     many = [{'id': f'x{i}', 'title': 'AB'[i % 2], 'level': 2 + i % 3} for i in range(120)]
     got = cuts.sample(many)
     assert len(got) == 30 and {(g['title'], g['level']) for g in got} == {(t, p) for t in 'AB' for p in (2, 3, 4)}
+
+
+def test_the_sample_and_the_hours_put_urdu_first():
+    many = [{'id': f'x{i}', 'title': 'A', 'level': 2, 'start': 0, 'end': 3600, 'into': 'a-hindi-cut-9' if i % 2 else 'a-cut-9'} for i in range(60)]
+    got = cuts.sample(many)
+    assert [cuts.language(g) for g in got[:2]] == ['urdu', 'hindi'] and sum(cuts.language(g) == 'urdu' for g in got) == 15
+    assert cuts.hours(many) == {'urdu': 30.0, 'hindi': 30.0}
+
+
+def test_the_command_reports_the_hours_written_by_language(tmp_path, monkeypatch, capsys):
+    made = [{'id': f'x{i}', 'level': 2, 'start': 0, 'end': 5400 * (1 + i), 'into': 'a-hindi-cut-9' if i else 'a-cut-9'} for i in range(2)]
+    limit = collections.Counter({2: 3600, 3: 3600, 4: 3600})
+    monkeypatch.setattr(cuts.coverage, 'rows', lambda name: [])
+    monkeypatch.setattr(cuts, 'clips', lambda folder: [{'id': 'x0'}])
+    monkeypatch.setattr(cuts, 'measure', lambda *a: {'over 90 seconds': (collections.Counter(), limit), 'other level 5': (collections.Counter(), collections.Counter())})
+
+    def stretches(*args):
+        args[-1].update(held=[], doubted=[])      # what it reports of the recordings it left out
+        return made
+    monkeypatch.setattr(cuts, 'stretches', stretches)
+    monkeypatch.setattr(cuts, 'write', lambda folder, out, found: found)
+    monkeypatch.setattr(sys, 'argv', ['cuts.py', str(tmp_path), '--out', str(tmp_path / 'out'), '--round', '9'])
+    cuts.main()
+    assert 'Hours written by language: Urdu 1.50, Hindi 3.00' in capsys.readouterr().out
 
 
 @needs_ffmpeg

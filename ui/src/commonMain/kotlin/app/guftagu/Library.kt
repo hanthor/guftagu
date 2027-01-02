@@ -135,7 +135,6 @@ val PRACTISE = listOf(
  * so nothing is out of sight. Telling about the day heads the page for anyone who can hold a conversation.
  */
 @Composable private fun Speaking(env: Env, open: (String) -> Unit) {
-    @Composable fun heading(text: String) = Text(text, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     val level = env.settings.effectiveSpeakPhase
     val ways = buildList<Pair<Int, @Composable () -> Unit>> {
         if (level < 3) add(3 to { TellCard(env, open) })
@@ -176,14 +175,71 @@ val PRACTISE = listOf(
         add(6 to { NewerEntry(env, open) })
     }
     if (level >= 3) TellCard(env, open)
+    Levelled(ways, level)
+}
+
+/**
+ * Lays [ways] out by the level where each starts: what is at the learner's [level] first, under "For your level", then every other level behind one fold,
+ * so that nothing is out of sight.
+ */
+@Composable private fun Levelled(ways: List<Pair<Int, @Composable () -> Unit>>, level: Int) {
+    @Composable fun heading(text: String) = Text(text, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     val levels = ways.map { it.first }.distinct().sorted()
     val mine = levels.lastOrNull { it <= level } ?: levels.first()
     heading(tr("For your level"))
     ways.filter { it.first == mine }.forEach { it.second() }
-    (levels - mine).forEach { n ->
-        heading(tr("Level %d: %s", n, tr(Phase.of(n).title)))
-        ways.filter { it.first == n }.forEach { it.second() }
+    if (levels.size > 1) Fold("Other levels") {
+        (levels - mine).forEach { n ->
+            heading(tr("Level %d: %s", n, tr(Phase.of(n).title)))
+            ways.filter { it.first == n }.forEach { it.second() }
+        }
     }
+}
+
+/**
+ * Listening, each way at the level where it starts, laid out as [Speaking] does. The learner's listening level decides what comes first.
+ * The sets of sounds and of sentences start where the content says they do.
+ */
+@Composable private fun ByEar(env: Env, open: (String) -> Unit) {
+    val meta = env.content.metadata
+    Levelled(buildList<Pair<Int, @Composable () -> Unit>> {
+        add(1 to { PointEntry(env, open) })
+        add(1 to { PictureBookEntry(env, open) })
+        add(1 to { RefreshEntry(env, open) })
+        add(1 to { YesNoEntry(env, open) })
+        add(2 to { MarketEntry(env, open) })
+        add(1 to { QuestionsEntry(env, open) })
+        add(2 to { UnseenEntry(env, open) })
+        add(1 to { CommandEntry(env, open) })
+        add(2 to { PlacesEntry(env, open) })
+        add(2 to { WayEntry(env, open) })
+        add(2 to { WhenEntry(env, open) })
+        add((env.content.phonemes.minOfOrNull { Curriculum.phonemePhase(it.id, meta) } ?: 1) to { PhonemesEntry(env, open) })
+        add((env.content.structuredInput.minOfOrNull { Curriculum.siPhase(it, meta) } ?: 1) to { StructuredInputEntry(env, open) })
+        add(1 to { SnagsEntry(env, open) })
+    }, env.settings.effectivePhase)
+}
+
+/**
+ * Practising with somebody, each way at the level where it starts, laid out as [Speaking] does. What the learner says with them decides what comes first.
+ * What is for the person beside the learner is not part of any level, so it stays out of the fold.
+ */
+@Composable private fun WithSomebody(env: Env, open: (String) -> Unit) {
+    Levelled(buildList<Pair<Int, @Composable () -> Unit>> {
+        add(1 to { Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), TOGETHER in env.store.finished, Pic(env, "friends")) { open(TOGETHER) } })
+        add(1 to { SessionsEntry(env, open) })
+        add(1 to { LookBackEntry(env, open) })
+        add(2 to { BarrierEntry(env, open) })
+        add(2 to { RolePlaysEntry(env, open) })
+        add(2 to { SwapsEntry(env, open) })
+        add(2 to { FilmsEntry(env, open) })
+        add(2 to { MarketEntry(env, open) })
+        add(2 to { BingoEntry(env, open) })
+        add(1 to { ActingEntry(env, open) })
+        add(1 to { RefreshGameEntry(env, open) })
+        add(1 to { AloneEntry(env, open) })
+    }, env.settings.effectiveSpeakPhase)
+    Entry("I'm helping someone learn", null, tr("For the person who already speaks the language"), false, Pic(env, "welcome")) { open("nurturer") }
 }
 
 /** One part of the Library or of Practise, by its id. */
@@ -196,22 +252,8 @@ val PRACTISE = listOf(
         "talks" -> Listing(env, env.content.dialogues.map { d -> "talk:${d.id}".let { Listed(it, it, d.title, d.ur, tr(d.sub), Curriculum.dialoguePhase(d.id, env.content.metadata)) } }, open)
         "speaking" -> Speaking(env, open)
         "reading" -> ReadingLessons(env, open)
-        "ear" -> { PointEntry(env, open); PictureBookEntry(env, open); RefreshEntry(env, open); YesNoEntry(env, open); MarketEntry(env, open); QuestionsEntry(env, open); UnseenEntry(env, open); CommandEntry(env, open); PlacesEntry(env, open); WayEntry(env, open); WhenEntry(env, open); PhonemesEntry(env, open); StructuredInputEntry(env, open); SnagsEntry(env, open) }
-        "together" -> {
-            Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), TOGETHER in s.finished, Pic(env, "friends")) { open(TOGETHER) }
-            SessionsEntry(env, open)
-            LookBackEntry(env, open)
-            BarrierEntry(env, open)
-            RolePlaysEntry(env, open)
-            SwapsEntry(env, open)
-            FilmsEntry(env, open)
-            MarketEntry(env, open)
-            BingoEntry(env, open)
-            ActingEntry(env, open)
-            RefreshGameEntry(env, open)
-            AloneEntry(env, open)
-            Entry("I'm helping someone learn", null, tr("For the person who already speaks the language"), false, Pic(env, "welcome")) { open("nurturer") }
-        }
+        "ear" -> ByEar(env, open)
+        "together" -> WithSomebody(env, open)
         "books" -> Books(env, open)
         "stories" -> {
             val c = env.content
@@ -222,6 +264,8 @@ val PRACTISE = listOf(
                 "Longer stories" to "Written for children, and good reading for learners. They come from Pratham Books.",
                 "Old tales" to "From the Panchatantra and later tellings of it, known from India to Persia and beyond. We tell them in our own words.",
             ))
+            // Below the filters, so the chips stay where they were on a small screen with large text.
+            Entry("Your guide tells one of the twenty familiar stories", null, tr("A guide tells it in their own words, and you clear it up together"), false, Pic(env, "tale")) { open("${Lists.PAGE}:${ListKind.PLOTS.wire}") }
         }
         "phrases" -> Listing(env, env.content.decks.map { d ->
             val met = d.phrases.count { "${it.id}:L" in s.memory }

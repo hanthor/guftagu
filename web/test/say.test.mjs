@@ -11,7 +11,7 @@ const take = async (p, name) => { const said = await p.evaluate(() => window.sai
 test('alone, each try is heard beside a speaker, and the third is the last', async t => {
   const p = await person(t, IPHONE); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
   const all = await packs(p)
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: /Say what you know by ear/ }).click(); await p.getByText(/from the next day on/).waitFor()
+  await p.practise('speaking'); await p.getByRole('link', { name: /Say what you know by ear/ }).click(); await p.getByText(/from the next day on/).waitFor()
   await found(p, 0, all.slice(0, 1)); await p.goto(U + '/say'); await p.getByText(/from the next day on/).waitFor()
   await found(p, 1, all.slice(0, 1)); await p.goto(U + '/say'); await p.getByText('Try 1 of 3').waitFor(); await p.shot('say')
   assert.deepEqual(await p.evaluate(() => window.said), [], 'the word is not given away')
