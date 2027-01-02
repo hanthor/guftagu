@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class VideosTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private var day = 100L
     private fun store(saved: String? = null) = Store(saved, { day }) {}
     private val v = "abcDEF123_-"

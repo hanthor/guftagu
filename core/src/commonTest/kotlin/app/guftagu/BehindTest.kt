@@ -6,7 +6,7 @@ import kotlin.test.*
 class BehindTest {
     private var today = 100L
     private var saved = ""
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val store = Store(null, { today }) { saved = it }.apply { update { it.copy(phase = 5) } }
     private fun due() = Behind.today(store)?.id
 

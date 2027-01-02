@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** A long recording and the stretches cut from it hold the same sound, so hearing one makes the other old. */
 class CutFromTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private fun lib(id: String, seconds: Float, from: String? = null) = content.clips.first { it.id == "khana" }.copy(id = id, seconds = seconds, cutFrom = from)
     private val long = lib("long", 30f); private val one = lib("one", 40f, "long"); private val two = lib("two", 50f, "long"); private val other = lib("other", 60f)
     private val all = listOf(long, one, two, other)

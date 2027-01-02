@@ -17,8 +17,8 @@ fun TaskContainer.texts(name: String, vararg trees: FileCollection, visible: Str
         } + ")\n")
     }
 }
-/** Content and test files, because tests on an iPhone simulator can't read them from the project. */
-val testFiles by tasks.texts("testFiles", rootProject.fileTree("app/src/main/assets/languages/ur") { include("*.txt") }, fileTree("src/commonTest/data"), fileTree("src/texts"))
+/** Content and test files for jsTest; phoneTest reads them lazily from disk so native compilation stays small. */
+val testFiles by tasks.texts("testFiles", rootProject.fileTree("app/src/main/assets/languages/ur") { include("*.txt") }, fileTree("src/commonTest/data"), fileTree("src/texts"), visible = "actual ")
 /** What the phone apps carry inside them and the web version fetches: see HeldTexts.kt. */
 val phoneTexts by tasks.texts("phoneTexts", fileTree("src/texts"), visible = "internal ")
 
@@ -43,7 +43,8 @@ kotlin {
             implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
         }
         named("phoneMain") { kotlin.srcDir(phoneTexts); dependencies { api("com.squareup.okio:okio:3.16.4") } }
-        commonTest { kotlin.srcDir(testFiles); dependencies { implementation(kotlin("test")) } }
+        commonTest { dependencies { implementation(kotlin("test")) } }
+        jsTest { kotlin.srcDir(testFiles) }
     }
 }
 
@@ -55,6 +56,9 @@ tasks.withType<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest
     val voices = rootProject.file("app/src/main/assets/languages/ur/voices")
     inputs.file(voices.resolve("cinema.ogg")).withPathSensitivity(PathSensitivity.NONE)
     environment("SIMCTL_CHILD_VOICES", voices.path)
+    inputs.files(rootProject.fileTree("app/src/main/assets/languages/ur") { include("*.txt") }, fileTree("src/commonTest/data"), fileTree("src/texts"))
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    environment("SIMCTL_CHILD_ROOT", rootProject.projectDir.path)
     // Says why a test failed, not only where.
     testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
 }
@@ -81,7 +85,9 @@ tasks.matching { it.name == "iosSimulatorArm64Test" }.configureEach { finalizedB
 
 // IPhoneFilesTest compares what the iPhone app reads with what Xcode puts in it.
 tasks.named<Test>("jvmTest") {
+    systemProperty("guftagu.root", rootProject.projectDir.path)
     inputs.files(rootProject.fileTree("app/src/main/assets"), rootProject.fileTree("app/src/main/res/font"),
+        fileTree("src/commonTest/data"), fileTree("src/texts"),
         rootProject.files("library/titles.txt", "library/catalog.json", "iosApp/iosApp.xcodeproj/project.pbxproj", "iosApp/src/iosMain/kotlin/app/guftagu/Main.kt", "core/src/iosMain/kotlin/app/guftagu/ClipPlayer.kt"))
         .withPathSensitivity(PathSensitivity.RELATIVE)
 }

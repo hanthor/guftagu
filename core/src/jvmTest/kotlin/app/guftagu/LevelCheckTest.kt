@@ -7,7 +7,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class LevelCheckTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     @Test fun bothChecksHaveTenRoundsWithTheAnswerAmongFour() {
         for ((level, speaks) in listOf(1 to true, 1 to false, 2 to true)) {

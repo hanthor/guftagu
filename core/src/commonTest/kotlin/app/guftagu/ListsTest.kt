@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class ListsTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val stories = mutableListOf<PrivateStory>()
     private fun story(id: String) = PrivateStory(id, "Bus", "Dadi", StorySource.NURTURER, "/tmp/a.m4a", seconds = 30f, segments = emptyList())
     private fun Store.add(kind: ListKind, text: String, at: Long = 1L) = Lists.idea(kind, text, at, ideas.values)!!.also(::list)

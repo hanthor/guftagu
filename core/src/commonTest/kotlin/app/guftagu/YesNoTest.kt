@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class YesNoTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val packs = content.pointing
     private val all = packs.flatMap { it.items }
     private val rules = YesNo(packs)

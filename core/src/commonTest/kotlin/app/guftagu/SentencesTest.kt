@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class SentencesTest {
-    private val forms = Content { testFiles.getValue(it) }.real.forms.map { it.id }
+    private val forms = testContent.real.forms.map { it.id }
     private val t = Telling(1, 100, 30f)
     private fun Telling.with(theirs: String, mine: String = "", to: Float = far + 5, voice: Float = 0f) = Sentences.put(this, Sentence(Sentences.number(this), Sentences.start(this), to, 100, mine, theirs, voice = voice))
 

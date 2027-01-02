@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class QualityTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private fun lib(id: String, seconds: Float = 30f) = content.clips.first { it.id == "khana" }.copy(id = id, title = "Health", seconds = seconds)
     /** Someone very comfortable, who has heard the app's own recordings and practised for [since] days. */
     private fun learner(day: () -> Long, since: Long = 100) = Store(null, day) {}.also { s -> s.update { it.copy(level = 4) }; content.clips.forEach { s.finished["clip:${it.id}"] = 0L }; s.days[day() - since] = DayLog(reviews = 1) }

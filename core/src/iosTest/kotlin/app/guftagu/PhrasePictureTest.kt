@@ -18,7 +18,7 @@ class PhrasePictureTest {
     /** The app's own typeface; build.gradle.kts says where it is. */
     private val font = FileSystem.SYSTEM.read(assertNotNull(NSProcessInfo.processInfo.environment["NASTALIQ"] as? String, "NASTALIQ should be the path of the font").toPath()) { readByteArray() }
     private val picture = PhrasePicture(font)
-    private val lines = Content { testFiles.getValue(it) }.phrases.values.flatMap { p -> listOf(false, true).map { p.line.forSpeaker(it).ur } }.distinct()
+    private val lines = testContent.phrases.values.flatMap { p -> listOf(false, true).map { p.line.forSpeaker(it).ur } }.distinct()
 
     private class Pixels(val w: Int, val h: Int, private val rgba: UByteArray) {
         /** Whether the pixel is [rgb], give or take what a change of colour space does. */

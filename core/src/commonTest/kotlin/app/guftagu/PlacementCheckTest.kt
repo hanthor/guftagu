@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class PlacementCheckTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     /** The levels tried for, and where it ends, when [can] says which checks are passed. */
     private fun place(canDo: Int, can: (Int) -> Boolean): Pair<List<Int>, Int> {

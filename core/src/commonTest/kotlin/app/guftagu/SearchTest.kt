@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class SearchTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private fun line(ur: String, hi: String) = Line(ur, hi, Roman.of(hi), "")
     private fun search(vararg all: Pair<String, List<Line>>) = Search(all.map { (id, l) -> Doc(id, listOf(id), l) })
     private fun Search.ids(q: String, also: List<Forms> = emptyList()) = find(q, also).map { it.doc.id }

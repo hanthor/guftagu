@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class PhonemesTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     @Test fun sixPacksWithEightValidMinimalPairsEach() {
         assertEquals(6, content.phonemes.size)

@@ -19,7 +19,7 @@ class ToFriendTest {
     @Test fun whatStillHasToBeFollowedLeads() {
         val all = listOf(story(1), story(2), story(3), story(5, 1), story(6, 2), story(7, 3)); assertEquals(listOf(3, 2, 1), ToFriend.both(all, store).ids())
         store.finish(ToFriend.key("private_3")); assertEquals(listOf(2, 1, 3), ToFriend.both(all, store).ids())
-        assertEquals(1, Road.ALL.single { it.entry == "P3-15" }.count(Tally(Content { testFiles.getValue(it) }, emptyList(), store)))
+        assertEquals(1, Road.ALL.single { it.entry == "P3-15" }.count(Tally(testContent, emptyList(), store)))
     }
 
     @Test fun theOldestStoryTheyKnowIsSuggestedFirst() {

@@ -35,7 +35,7 @@ class RemindersIosTest {
         fun show(id: String, content: UNNotificationContent) { delivered += id; cards[id] = content }
     }
 
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val words = Words(testFiles.getValue("urdu.txt"))
     private val monday = LocalDate(2026, 1, 5)
     private val morning = monday.atTime(8, 0)
