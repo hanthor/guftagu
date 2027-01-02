@@ -10,7 +10,7 @@ import kotlin.test.*
 
 /** The coming notifications, worded in advance for a phone that can't decide at the last moment. */
 class NoticesTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val words = Words(testFiles.getValue("urdu.txt"))
     private val monday = LocalDate(2026, 1, 5)
     private val today = monday.toEpochDays()

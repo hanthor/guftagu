@@ -4,7 +4,7 @@ import kotlin.test.*
 
 class ReadsTest {
     private val all = Reads.all
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     @Test fun thereAreFiftyThingsForAdultsInEveryStep() {
         assertTrue(all.size >= 50, "${all.size}"); assertEquals(all.size, all.map { it.id }.toSet().size); assertEquals(all.sortedBy { it.step }.map { it.id }, all.map { it.id }, "the file goes from easy to hard")

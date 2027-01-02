@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class CurriculumTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     @Test fun devanagariSettlesHowCommonAWordIs() {
         val common = content.common

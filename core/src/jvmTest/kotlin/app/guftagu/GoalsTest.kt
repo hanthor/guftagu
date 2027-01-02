@@ -20,7 +20,7 @@ import kotlin.test.assertEquals
  *   GOALS_PACKS=/folder/of/packs GOALS_WRITE=1 gradle :core:jvmTest --tests app.guftagu.GoalsTest --rerun   after changing packs or level rules
  */
 class GoalsTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val measured = File("../library/levels.tsv")
     private val report = File("../docs/goals.md")
 

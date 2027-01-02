@@ -21,7 +21,7 @@ class AbilityTest {
     @Test fun withoutAnAnswerNothingMoves() { val a = Ability(0.5f); assertEquals(a.at, a.after(900, Heard()).at) }
     @Test fun aLongOneCountsForLess() { val a = Ability(1f); assertTrue(a.after(900, hard, 0.3f).at > a.after(900, hard).at) }
     @Test fun whatEveryoneFoundHardLoadsMore() {
-        val content = Content { testFiles.getValue(it) }; val c = content.clips[0]; val s = Store(null, { 1L }) {}; val before = Ladder.aim(content, emptyList(), s).load(c)
+        val content = testContent; val c = content.clips[0]; val s = Store(null, { 1L }) {}; val before = Ladder.aim(content, emptyList(), s).load(c)
         s.crowd = Crowd(true, hard = mapOf(c.id to 1f)); assertTrue(Ladder.aim(content, emptyList(), s).load(c) in (before * 1.6f).toInt()..(before * 1.7f).toInt())
     }
 }

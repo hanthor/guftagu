@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class HalvesTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val drawings = content.art.drawings
     private fun boards(kind: BarrierKind) = (0 until 300).map { Barrier.build(kind, 1000 + it * 37, it % 5, content.halves) }
     private val Line.all get() = listOf(ur, hi, ro, en)
@@ -12,7 +12,7 @@ class HalvesTest {
         assertEquals(listOf("grid16", "bazaar", "train", "place", "draw", "differ"), Barrier.kinds(content.halves).map { it.wire })
         // A language without boards has only the first three.
         assertEquals(3, Barrier.kinds(Halves.NONE).size); assertFailsWith<IllegalArgumentException> { Barrier.build(BarrierKind.DRAW, 5) }
-        BarrierKind.entries.filter { it.scene }.forEach { k -> assertEquals(Barrier.build(k, 77, 2, content.halves), Barrier.build(k, 77, 2, Content { testFiles.getValue(it) }.halves)) }
+        BarrierKind.entries.filter { it.scene }.forEach { k -> assertEquals(Barrier.build(k, 77, 2, content.halves), Barrier.build(k, 77, 2, testContent.halves)) }
     }
 
     @Test fun roundsGoThroughTheRoomTheMarketAndTheTown() = listOf(BarrierKind.PLACE, BarrierKind.DIFFER).forEach { k ->

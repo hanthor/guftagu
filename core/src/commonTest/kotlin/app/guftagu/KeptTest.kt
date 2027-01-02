@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class KeptTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val words = Words(testFiles.getValue("urdu.txt"))
     private var day = 100L
     private fun store() = Store(null, { day }) {}

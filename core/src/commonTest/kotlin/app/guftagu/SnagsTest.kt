@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class SnagsTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private var day = 100L
     private fun store(json: String? = null, spectrum: Int = 2, phase: Int = 2) = Store(json, { day }) {}.also { s -> if (json == null) s.update { it.withSpectrum(spectrum).withPhase(phase, pinned = true).copy(welcomed = true) } }
     private val dental = content.phonemes.first { it.id == "retro_dental" }

@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class GuideTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val common = content.common.keys.toList()
     private fun lib(id: String, title: String = "Health", seconds: Float = 30f, rank: Int = 100, place: String = "Lucknow") = content.clips[0].let { c ->
         c.copy(id = id, title = title, sub = place, seconds = seconds, segments = listOf(c.segments[0].copy(line = Line((common.drop(10).take(10) + common.drop(rank).take(10)).joinToString(" "), "", "", "")))) }

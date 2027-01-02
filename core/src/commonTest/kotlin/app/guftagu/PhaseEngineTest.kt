@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class PhaseEngineTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val common = content.common.keys.toList()
     private fun lib(id: String, title: String = "Health", seconds: Float = 30f, rank: Int = 100, file: String? = null, roles: List<String> = emptyList()) =
         content.clips[0].let { c ->

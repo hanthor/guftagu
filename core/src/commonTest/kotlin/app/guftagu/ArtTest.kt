@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class ArtTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     @Test fun everythingInTheLibraryHasAPicture() {
         val c = content; val have = c.art.pictures.keys

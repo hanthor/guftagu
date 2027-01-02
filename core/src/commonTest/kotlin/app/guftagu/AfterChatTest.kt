@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** P3-18: from the third level on a session keeps a few minutes for small talk, and then something to do is offered. */
 class AfterChatTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private fun store(level: Int, quiet: Boolean = false) = Store(null, { 100L }) {}.apply { update { it.copy(phase = level, listenOnly = quiet) } }
     private fun offers(s: Store, web: Boolean = false) = AfterChat.offers(Lists.all(content, s, emptyList()), Tally(content, emptyList(), s), web)
 

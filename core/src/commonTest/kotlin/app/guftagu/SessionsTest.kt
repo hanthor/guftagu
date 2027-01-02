@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class SessionsTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private var day = 300L
     private fun store(listenOnly: Boolean = false) = Store(null, { day }) {}.also { s -> s.update { it.copy(listenOnly = listenOnly) } }
     private val packs = content.pointing.flatMap { it.items }.associateBy { it.picture }

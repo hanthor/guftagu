@@ -27,7 +27,7 @@ class ClipWordsTest {
     private val hand = Hand()
     private val clips = ClipPlayer(hand, Turns(hand))
     // A line of several words, each said at its own moment before the line ends.
-    private val timed = Content { testFiles.getValue(it) }.clips.firstNotNullOf { c ->
+    private val timed = testContent.clips.firstNotNullOf { c ->
         c.segments.firstOrNull { s ->
             val t = Times.read(s.beats)
             t.size >= 4 && t.zipWithNext().all { (a, b) -> b > a } && t.last() + 0.1f < s.end - s.start && s.end < c.seconds

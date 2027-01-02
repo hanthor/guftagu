@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** The Musts of P6-03 in docs/spec/phase-6.md. */
 class WeeksTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val store = Store(null, { 5L }) {}
     private fun plan(id: String) = store.weeks.getValue(id)
 

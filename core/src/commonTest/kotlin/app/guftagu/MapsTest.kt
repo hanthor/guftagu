@@ -4,7 +4,7 @@ import kotlin.math.abs
 import kotlin.test.*
 
 class MapsTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val all = content.maps
     private val near = all.first { it.id == "near" }; private val river = all.first { it.id == "river" }; private val city = all.first { it.id == "city" }
     private fun TownMap.halt(id: String) = halts.first { it.id == id }

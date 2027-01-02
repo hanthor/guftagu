@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class MetadataTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val meta = content.metadata
 
     @Test fun everyAuthoredItemExistsInMetadataWithZeroOrphans() {
