@@ -20,7 +20,7 @@ Real people only, each recording or video counted once, at the level the app giv
 
 | Goal | Target | Have | Met |
 |---|---|---|---|
-| Enough to hear before level 2 (levels 1 and 2 together) | 20 h | 33.2 h | ✅ |
+| Enough to hear before level 2 (levels 1 and 2 together) | 20 h | 33.1 h | ✅ |
 | Picture book reading that works offline (levels 1 and 2) | 15 min | 9.5 min | ❌ |
 
 ## Each unit of the course

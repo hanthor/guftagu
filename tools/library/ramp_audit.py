@@ -69,7 +69,7 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input'],
         'status': 'partial',
-        'built_in': 'watch.txt P1–2: 347 videos (168 P1 + 179 P2; plus 166 P3), books.txt (11 books)',
+        'built_in': 'watch.txt P1–2: 346 videos (167 P1 + 179 P2; plus 166 P3), books.txt (11 books)',
         'gap_note': '0 Hindi-voiced Phase 1 book audio tracks (R0-R1); add South-Asia-native mini-books.',
     },
     {
