@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class RememberTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private fun names(vararg n: Int) = n.map { Shared.name("photo$it") }
 
     @Test fun photosStayInOrderAndInTheirOwnFile() {

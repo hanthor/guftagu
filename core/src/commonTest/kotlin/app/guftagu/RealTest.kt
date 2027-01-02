@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** The lines picked by hand from the recordings. The recordings themselves are checked by RealLinesTest in the app. */
 class RealTest {
-    private val real = Content { testFiles.getValue(it) }.real
+    private val real = testContent.real
     private fun Real.texts() = recorded.flatMap { s -> listOf(s.title, s.notice, s.task) + s.lines.flatMap { listOfNotNull(it.said.line, it.before?.line) } } + proverbs.flatMap { listOf(it.moment, it.line, it.meaning) }
 
     @Test fun everythingIsThere() {

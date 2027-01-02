@@ -4,7 +4,7 @@ import kotlinx.serialization.json.*
 import kotlin.test.*
 
 class RatingsTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private var day = 200L
     private val store = Store(null, { day }) {}
     private val tally get() = Tally(content, emptyList(), store)

@@ -4,7 +4,7 @@ import kotlin.math.hypot
 import kotlin.test.*
 
 class PlacesTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val all = content.boards
     private val room = all.first { it.id == "room" }
 

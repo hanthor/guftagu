@@ -8,7 +8,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class Wave7ATest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     @Test fun lifePromptsAssetHasPromptsAcrossAllModes() {
         assertEquals(13, content.lifePrompts.size)

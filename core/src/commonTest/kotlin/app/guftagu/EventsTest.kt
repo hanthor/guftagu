@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class EventsTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val all = Events.all(content)
     private fun story(id: String) = PrivateStory(id, "Bus", "Dadi", StorySource.NURTURER, "/tmp/a.m4a", seconds = 30f, segments = emptyList())
 

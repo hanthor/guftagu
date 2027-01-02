@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class RefreshTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val rules = Refresh(content)
     private val packs = content.pointing
     private var day = 100L

@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class ByTurnsTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private fun tale(about: String = "", text: String = "", at: Long = 1L) = Tales.new(TaleKind.TURNS, text, about, at, emptyList())!!
     private fun Tale.say(words: String = "") = copy(parts = listOf(ByTurns.said(part, words)))
 

@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** The Musts of P2-10 in docs/spec/phase-2.md. */
 class RolePlaysTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val all = content.rolePlays
 
     @Test fun atLeastTenSituationsInTwoParts() {

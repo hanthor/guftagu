@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class CoreTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     @Test fun contentIsComplete() {
         assertEquals(26, content.decks.size)

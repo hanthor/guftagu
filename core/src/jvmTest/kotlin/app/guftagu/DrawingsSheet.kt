@@ -7,7 +7,7 @@ import kotlin.test.Test
 class DrawingsSheet {
     @Test fun write() {
         val page = System.getenv("DRAWINGS_PAGE") ?: return
-        val drawings = Content { testFiles.getValue(it) }.art.pictures
+        val drawings = testContent.art.pictures
         File(page).absoluteFile.apply { parentFile.mkdirs() }.writeText("<!doctype html><meta charset=utf-8><title>Drawings</title><style>body{font:13px sans-serif;display:grid;grid-template-columns:repeat(auto-fill,160px);gap:10px}</style>" +
             drawings.entries.joinToString("\n") { (name, p) -> "<div>${p.svg()}$name</div>" })
     }

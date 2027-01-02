@@ -23,7 +23,7 @@ class GuideStoriesTest {
 
     @Test fun tellingItBackFinishesIt() {
         val step = Road.ALL.single { it.entry == "P2-13" }; val p = GuideStories.prompt("private_1")
-        fun count() = step.count(Tally(Content { testFiles.getValue(it) }, emptyList(), store))
+        fun count() = step.count(Tally(testContent, emptyList(), store))
         assertEquals(p, GuideStories.asked(p.id)); assertNull(GuideStories.asked("tell-day")); assertEquals(0, count())
         store.tell(Telling(1, 100, 30f, round = p.id)); assertTrue(GuideStories.done("private_1", store)); assertEquals(1, count())
         store.tell(Telling(2, 101, 30f, first = 1, round = p.id)); assertEquals(1, count(), "the same story again"); assertEquals(2, GuideStories.last(store.told.values, "private_1")?.id)

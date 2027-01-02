@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** Talking that stretches: arguing for a view, explaining, giving a talk and going on with a long story. */
 class StretchTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val kinds = TaleKind.entries.filter { it.stretch }
     private fun tale(k: TaleKind, about: String = "", text: String = "") = Tales.new(k, text, about, 1L, emptyList())!!
 

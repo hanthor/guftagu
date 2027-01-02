@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** Titles, tags, the opening set, the search and the place someone wants to hear. */
 class LibraryTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val common = content.common.keys.toList()
     private fun line(ur: String, hi: String = "", ro: String = "") = Line(ur, hi, ro, "")
     /** A recording of twenty words, half of them from [rank] on in the list of common ones. */

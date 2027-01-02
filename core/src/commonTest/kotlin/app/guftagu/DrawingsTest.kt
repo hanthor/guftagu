@@ -4,7 +4,7 @@ import kotlin.math.abs
 import kotlin.test.*
 
 class DrawingsTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val all = content.art.drawings
     private fun boxes(p: ArtPicture) = p.shapes.map { ArtPath(it.path).box }
     /** How often a shape in the colour [name] comes up, not counting edges. */

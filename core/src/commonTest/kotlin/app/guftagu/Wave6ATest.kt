@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class Wave6ATest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     @Test fun eightBridgeStoriesAreValidWithPreviewsAndZeroLatinErrors() {
         assertEquals(8, content.bridge.size)

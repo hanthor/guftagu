@@ -4,7 +4,7 @@ import kotlin.random.Random
 import kotlin.test.*
 
 class BingoTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     @Test fun everyoneGetsACardOfTheirOwn() = Bingo.TOPS.forEach { top -> (2..Bingo.MOST_PLAYERS).forEach { players -> repeat(30) { seed ->
         val b = Bingo(top, players, seed)

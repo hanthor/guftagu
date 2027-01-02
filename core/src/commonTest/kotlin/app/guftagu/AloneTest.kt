@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** Learning with nobody near (X-12). */
 class AloneTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     /** Follows Today for up to [days] days from [level], alone and with only what comes with the app, until the next level is offered. Gives the day it was, or null, and all that was offered. */
     private fun follow(level: Int, days: Int, spectrum: Int, listenOnly: Boolean, felt: Felt = Felt.RIGHT): Pair<Int?, List<Item>> {

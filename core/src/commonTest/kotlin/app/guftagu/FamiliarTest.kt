@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class FamiliarTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val places = Familiar.all(content).filter { it.list == ListKind.PLACES }
     private val things = Familiar.all(content).filter { it.list == ListKind.THINGS }
 

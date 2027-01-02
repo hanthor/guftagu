@@ -21,7 +21,7 @@ class CardAnswersTest {
         override fun replace(id: String, next: UNNotificationContent, then: () -> Unit) { replaced += id to next; then() }
     }
 
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val words = Words(testFiles.getValue("urdu.txt"))
     private val folder = NSTemporaryDirectory().toPath() / "guftagu-cards-${NSUUID().UUIDString}"
     private val file = folder / "progress.json"
