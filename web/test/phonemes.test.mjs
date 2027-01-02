@@ -6,7 +6,7 @@ const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
 
 test('phonemic acuity session plays audio, hides words until answer, and saves completion', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/]); await p.goto(U)
-  await p.goto(U + '/practise/ear')
+  await p.practise('ear')
   await p.getByRole('link', { name: /Train your ear/ }).click()
   await p.waitForURL('**/phonemes')
   await p.getByRole('link', { name: /Retroflex vs\. dental/ }).click()

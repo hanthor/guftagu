@@ -5,7 +5,7 @@ import { LAPTOP, SMALL, person, speaks, latin, large, fits, inSight, U } from '.
 import { talker, heading, talks, plays, records } from './talkers.mjs'
 
 test('someone tells about their day, listens back, mends one thing and tells it again', async t => {
-  const p = await talker(t); await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: /^Tell me about your day/ }).click(); await heading(p, 'Tell me about your day')
+  const p = await talker(t); await p.practise('speaking'); await p.getByRole('link', { name: /^Tell me about your day/ }).click(); await heading(p, 'Tell me about your day')
   await p.shot('tell'); await talks(p); await heading(p, 'Listen back'); assert.match(p.url(), /\/told\?n=1$/)
   const stuck = p.getByRole('button', { name: 'I got stuck' }); assert.ok(await stuck.isDisabled(), 'nothing heard yet, nothing to mark')
   await plays(p.locator('.look')); await stuck.click(); await p.getByRole('button', { name: /^0:01 · I got stuck/ }).waitFor()

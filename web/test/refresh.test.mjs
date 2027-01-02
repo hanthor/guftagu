@@ -17,7 +17,7 @@ const kept = p => p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-prog
 
 test('everything met comes back, the longest unheard first, and it can be left at any time', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/ear'); await p.getByRole('link', { name: /The big review/ }).click(); await p.waitForURL('**/refresh'); await p.getByText('This is about pictures you already know. Learn a few first.').waitFor()
+  await p.practise('ear'); await p.getByRole('link', { name: /The big review/ }).click(); await p.waitForURL('**/refresh'); await p.getByText('This is about pictures you already know. Learn a few first.').waitFor()
   await know(p, 9, 'animals', 'fruit'); await know(p, 5, 'kitchen', 'clothes'); await p.reload()
   const all = p.locator('.whiches'), which = p.getByRole('heading', { name: 'Which one is it?' }); await which.waitFor(); await p.shot('refresh-phone')
   await (await heard(p, all)).wrong.click(); await p.getByRole('heading', { name: 'Listen, then tap this picture' }).waitFor(); assert.equal(await all.locator('.right').count(), 1); await p.shot('refresh-miss'); await all.locator('.right').click()
@@ -30,7 +30,7 @@ test('everything met comes back, the longest unheard first, and it can be left a
 
 test('two people race for the same pictures on one screen', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/]); await know(p, 5, 'animals', 'fruit', 'kitchen')
-  await p.goto(U + '/practise/together'); await p.getByRole('link', { name: /Who finds it first/ }).click(); await p.waitForURL('**/race')
+  await p.practise('together'); await p.getByRole('link', { name: /Who finds it first/ }).click(); await p.waitForURL('**/race')
   const side = n => p.getByRole('region', { name: `Player ${n}` }), next = p.getByRole('button', { name: 'Next', exact: true }); await side(2).waitFor(); await p.shot('race-phone')
   assert.ok(await side(2).locator('.which').last().evaluate(e => e.getBoundingClientRect().bottom < document.querySelector('.bottom').getBoundingClientRect().top), 'both sides fit on a phone')
   // One wrong tap, and it's up to the other.

@@ -6,7 +6,7 @@ import { talker, heading, plays, records } from './talkers.mjs'
 
 test('both rounds are recorded and gone through, with the helper as the learner first', async t => {
   const p = await talker(t), mine = p.locator('[data-card="learner"]'), theirs = p.locator('[data-card="helper"]'), on = p.locator('.bottom .main')
-  await p.goto(U + '/practise/together'); await p.getByRole('link', { name: /^Be me for a while/ }).click(); await heading(p, 'Be me for a while'); await p.locator('.list a').nth(11).waitFor(); await p.shot('swaps', true)
+  await p.practise('together'); await p.getByRole('link', { name: /^Be me for a while/ }).click(); await heading(p, 'Be me for a while'); await p.locator('.list a').nth(11).waitFor(); await p.shot('swaps', true)
   await p.locator('.list a[href$="n=savaari"]').click(); await p.locator('[data-round]').nth(1).waitFor(); assert.match(await p.locator('[data-round="0"]').textContent(), /You: The taxi driver.*Your guide: The passenger/); await p.shot('swap', true)
   const acts = async () => {
     await p.tap1('Act it out'); await mine.waitFor(); assert.equal(await theirs.count(), 0); await p.shot('swap-card'); await p.tap1('Hide it and pass the phone'); await p.getByText('Give the phone to your guide.').waitFor(); assert.equal(await mine.count(), 0)

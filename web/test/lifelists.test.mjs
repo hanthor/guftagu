@@ -19,7 +19,7 @@ test('something heard becomes a list, several people add to it, and it gets its 
   for (const x of ['they read', 'the radio', 'cards']) await adds(p, 'item', x); await adds(p, 'who', 'a neighbour'); await p.getByText('Read them the list first.', { exact: false }).waitFor(); await adds(p, 'item', 'a walk'); await p.getByText('Next: Ask other people').waitFor(); await p.shot('lifelists-people', true)
   let [l] = await lists(p); assert.deepEqual([l.story, l.at, l.tie, l.asked], ['private_1_a', 10, 'kind', ['a neighbour']]); assert.deepEqual(l.items, [['they read', 0], ['the radio', 0], ['cards', 0], ['a walk', 1]])
   await adds(p, 'who', 'the tailor'); await p.getByText("Next: Ask what it's called").waitFor(); await adds(p, 'name', 'timepass'); await adds(p, 'name', 'fursat'); await p.tap1('fursat'); await p.getByRole('heading', { name: 'fursat' }).waitFor(); await p.getByText('You began it as: After supper').waitFor(); assert.equal(await p.locator('.next').count(), 0); await p.shot('lifelists-named', true)
-  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: /^Lists of life/ }).click(); await p.getByText('On the list: 4 · People asked: 3').waitFor(); await p.shot('lifelists-list', true)
+  await p.practise('speaking'); await p.getByRole('link', { name: /^Lists of life/ }).click(); await p.getByText('On the list: 4 · People asked: 3').waitFor(); await p.shot('lifelists-list', true)
   await p.getByRole('link', { name: /^fursat/ }).click(); await p.tap1('Delete this list'); await p.tap1('Delete'); await p.getByRole('heading', { name: 'Questions to begin with' }).waitFor(); assert.deepEqual(await lists(p), [])
 })
 

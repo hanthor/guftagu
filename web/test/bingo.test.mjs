@@ -11,7 +11,7 @@ const called = async p => { const said = JSON.stringify(await p.evaluate(() => w
 
 test('two people play number bingo on one screen, by ear', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/together'); await p.getByRole('link', { name: /Number bingo/ }).click(); await p.waitForURL('**/bingo')
+  await p.practise('together'); await p.getByRole('link', { name: /Number bingo/ }).click(); await p.waitForURL('**/bingo')
   await p.getByRole('button', { name: '100', exact: true }).click(); await p.getByRole('button', { name: 'Start' }).click()
   const card = n => p.getByRole('region', { name: `Player ${n}` }), won = p.getByRole('heading', { name: 'Player 2 has a full card!' })
   assert.equal(await card(1).getByRole('button').count(), 9); assert.equal(await card(2).getByRole('button').count(), 9)

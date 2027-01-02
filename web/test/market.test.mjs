@@ -42,7 +42,7 @@ async function visit(p, id, shots = false) {
 
 test('someone alone buys and sells by ear', async t => {
   const p = await person(t, IPHONE); await speaks(p, undefined, 1); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/ear'); await p.getByRole('link', { name: /At the market/ }).click(); await p.locator('.bottom a', { hasText: 'Buy, by ear' }).waitFor(); await p.shot('market')
+  await p.practise('ear'); await p.getByRole('link', { name: /At the market/ }).click(); await p.locator('.bottom a', { hasText: 'Buy, by ear' }).waitFor(); await p.shot('market')
   const buy = await visit(p, 'buy:ear', true); for (const h of ['How much is it?', 'What is the price now?', 'Pay for it', 'Is your change right?']) assert.ok(buy.has(h), h)
   const sell = await visit(p, 'sell:ear', true); for (const h of ['What do they want?', 'How much do they offer?', 'Give them their change']) assert.ok(sell.has(h), h)
   await p.goto(U + '/market'); await p.locator('.bottom a', { hasText: 'Buy, aloud' }).waitFor()

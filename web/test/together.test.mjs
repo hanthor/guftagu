@@ -6,7 +6,7 @@ const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
 
 test('together mode runs with By ear (no reading) TTS and saves completion', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/]); await p.goto(U)
-  await p.goto(U + '/practise/together')
+  await p.practise('together')
   await p.getByRole('link', { name: /Practise with someone/ }).click()
   await p.waitForURL('**/together')
   await p.getByLabel(/By ear \(no reading\)/).check()

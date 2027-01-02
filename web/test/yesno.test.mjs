@@ -14,7 +14,7 @@ const know = (p, ...packs) => p.evaluate(packs => { const s = JSON.parse(localSt
 
 test('sentences about known pictures are true or not, and a miss is put right', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/practise/ear'); await p.getByRole('link', { name: /Yes or no/ }).click(); await p.waitForURL('**/yesno')
+  await p.practise('ear'); await p.getByRole('link', { name: /Yes or no/ }).click(); await p.waitForURL('**/yesno')
   await p.getByText('This is about pictures you already know. Learn a few first.').waitFor()
   await know(p, 'sky', 'animals', 'eating'); await p.reload()
   const no = p.getByRole('button', { name: 'No', exact: true }), yes = p.getByRole('button', { name: 'Yes', exact: true }), end = p.getByRole('heading', { name: 'You understood 9 of 10' })
