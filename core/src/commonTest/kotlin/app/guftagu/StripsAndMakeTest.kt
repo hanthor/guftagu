@@ -5,7 +5,7 @@ import kotlin.test.*
 
 /** Verifies M1.1 multi-routine make.txt, M1.2 solo strips, and M1.3 spectrum-aware BookBox Urdu videos. */
 class StripsAndMakeTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
 
     @Test fun fourMakeRoutinesParseAndHonorListenOnly() {
         val ids = content.makes.map { it.id }

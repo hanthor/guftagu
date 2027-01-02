@@ -4,7 +4,7 @@ import kotlin.test.*
 
 /** P6-04: somebody who comes back is asked what they can still follow, starts from there, and has six sessions to get going again. */
 class ComebackTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private var day = 1000L
     private fun store(level: Int = 3, quiet: Boolean = false, alone: Boolean = false) = Store(null, { day }) {}.also { s -> s.update { it.withPhase(level).copy(listenOnly = quiet, alone = alone) } }
     private fun Store.practise(vararg days: Long) { val now = day; days.forEach { day = it; finish("yesno") }; day = now }

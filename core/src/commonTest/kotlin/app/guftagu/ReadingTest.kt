@@ -5,7 +5,7 @@ import kotlin.random.Random
 import kotlin.test.*
 
 class ReadingTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val phrases = content.phrases.values
     private fun each(f: (Script, List<ScriptLesson>) -> Unit) = content.lessons.forEach { (s, l) -> f(s, l) }
 

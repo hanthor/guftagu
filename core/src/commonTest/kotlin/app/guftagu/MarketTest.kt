@@ -4,7 +4,7 @@ import kotlin.random.Random
 import kotlin.test.*
 
 class MarketTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private val market = Market(content.numbers)
     private fun store() = Store(null, { 100L }) {}
     private val runs = TradeKind.entries.flatMap { k -> (0 until 60).map { k to it } }

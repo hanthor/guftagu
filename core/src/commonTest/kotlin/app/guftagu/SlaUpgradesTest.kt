@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class SlaUpgradesTest {
-    private val content = Content { testFiles.getValue(it) }
+    private val content = testContent
     private fun ex(id: String, text: String): Example {
         val l = Line(text, text, text, text)
         val seg = Segment(0f, 3f, -1, l)

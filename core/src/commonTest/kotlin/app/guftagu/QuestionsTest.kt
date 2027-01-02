@@ -73,7 +73,7 @@ class QuestionsTest {
     }
 
     @Test fun theDaySuggestsItOnceTheWordsAreKnown() {
-        val content = Content { testFiles.getValue(it) }; var day = 100L; val store = Store(null, { day }) {}; assertNull(Questions.due(content, store, day))
+        val content = testContent; var day = 100L; val store = Store(null, { day }) {}; assertNull(Questions.due(content, store, day))
         content.pointing.take(8).forEach { store.finish(it.key) }; assertEquals(Questions.KEY, Questions.due(content, store, day))
         store.finish(Questions.KEY); assertNull(Questions.due(content, store, day)); day++; assertEquals(Questions.GAME, Questions.due(content, store, day))
         store.finish(Questions.GAME); assertNull(Questions.due(content, store, day + 3)); assertEquals(Questions.KEY, Questions.due(content, store, day + 4))

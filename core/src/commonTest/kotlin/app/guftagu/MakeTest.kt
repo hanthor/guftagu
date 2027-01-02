@@ -3,7 +3,7 @@ package app.guftagu
 import kotlin.test.*
 
 class MakeTest {
-    private val m = Content { testFiles.getValue(it) }.make
+    private val m = testContent.make
 
     @Test fun everyStepAndSlipIsWhole() {
         assertEquals(8, m.steps.size); assertEquals(6, m.slips.size)
